@@ -12,8 +12,9 @@ test suite, which fails when the two disagree:
 [what is recomputed](claims/README.md) lists those sentences entry by entry,
 and counts the quantities that are still only copied.
 
-As of 2026-11-07. A result recorded later belongs in its own record first and
-here second.
+The dates and outcomes in the underlying records are unchanged. The
+[November literature review](RAIN_LITERATURE_REVIEW.md) records corrections
+to interpretation and next tests, not revisions to frozen results.
 
 ## How to read an entry
 
@@ -45,33 +46,33 @@ Three boundaries hold for every entry:
 
 ## Summary
 
-| #   | Claim                                                                                                                                                                                                         | Class                              | Outcome                                    |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------ |
-| 1   | [ECHO's recent history can be recomputed independently](#1-echos-recent-history-can-be-recomputed-independently)                                                                                              | Observation of the original        | 361 of 361 seals, #2,566–#2,927            |
-| 2   | [Engine changes reached ECHO without replacing it](#2-engine-changes-reached-echo-without-replacing-it)                                                                                                       | Observation of the original; tests | 4 recorded continuations                   |
-| 3   | [The old physics trapped flies in buildings; `digital-fly/9` fixes it](#3-the-old-physics-trapped-flies-in-buildings-digital-fly9-fixes-it)                                                                   | Seeded comparison                  | 9 of 12 trapped → 0 of 12                  |
-| 4   | [The repaired physics let the deployed ECHO out](#4-the-repaired-physics-let-the-deployed-echo-out)                                                                                                           | Observation of the original        | Left; first meal 8 h later                 |
-| 5   | [The self-model compensates for a hidden impairment (ECHO-01)](#5-the-self-model-compensates-for-a-hidden-impairment-echo-01)                                                                                 | Registered; held-out conditions    | Supported                                  |
-| 6   | [The self-model attributes hidden changes better than simpler rules (ECHO-02)](#6-the-self-model-attributes-hidden-changes-better-than-simpler-rules-echo-02)                                                 | Registered; held-out conditions    | Supported, still overconfident             |
-| 7   | [Memory, workspace and second look help the self-model (ECHO-03–05)](#7-memory-workspace-and-second-look-help-the-self-model-echo-0305)                                                                       | Registered                         | Inconclusive (all three)                   |
-| 8   | [Individuals from one genesis acquire distinct, persistent preferences](#8-individuals-from-one-genesis-acquire-distinct-persistent-preferences)                                                              | Seeded study                       | Supported in the yard                      |
-| 9   | [Memory helps where food keeps moving](#9-memory-helps-where-food-keeps-moving)                                                                                                                               | Seeded study; held-out             | Negative                                   |
-| 10  | [A learning circuit makes behaviour depend on the fly's own history](#10-a-learning-circuit-makes-behaviour-depend-on-the-flys-own-history)                                                                   | Seeded study (after a pilot)       | Supported for extinction only              |
-| 11  | [A learned search preference transfers and pays](#11-a-learned-search-preference-transfers-and-pays)                                                                                                          | Held-out (sealed); development     | Transfers; benefit not shown               |
-| 12  | [Learning when to search widely beats a fixed search](#12-learning-when-to-search-widely-beats-a-fixed-search)                                                                                                | Development                        | Negative: fixed wins                       |
-| 13  | [The simulated fly matches published recordings of real flies](#13-the-simulated-fly-matches-published-recordings-of-real-flies)                                                                              | Held-out (sealed observations)     | Narrow pass for v2                         |
-| 14  | [Commanded walking survives physical simulation](#14-commanded-walking-survives-physical-simulation)                                                                                                          | Engineering benchmark              | Failed (on `digital-fly/4`)                |
-| 15  | [Published connectome predictions reproduce](#15-published-connectome-predictions-reproduce-fafb-v783)                                                                                                        | Registered; dev and held-out seeds | 10 of 12 criteria                          |
-| 16  | [Connectome-level learning, discrimination and control](#16-connectome-level-learning-discrimination-and-control)                                                                                             | Registered                         | Mixed; two negatives                       |
-| 17  | [Flies in separate worlds perceive and recognise each other](#17-flies-in-separate-worlds-perceive-and-recognise-each-other)                                                                                  | Seeded studies, frozen protocols   | Perception yes; recognition negative       |
-| 18  | [Research infrastructure results (R.A.I.N., Noeterra)](#18-research-infrastructure-results)                                                                                                                   | Model-assisted; scripted           | Inconclusive; simulator-only               |
-| 19  | [Every claim in the Lop Nur twin carries its evidence](#19-every-claim-in-the-lop-nur-twin-carries-its-evidence)                                                                                              | Build-enforced rules               | 37 rules, each tested                      |
-| 20  | [Seeing looming from an image beats sensing it from geometry](#20-seeing-looming-from-an-image-beats-sensing-it-from-geometry)                                                                                | Held-out (two frozen protocols)    | Negative overall; selective                |
-| 21  | [A world that lives on its own, changed by a fly only through records](#21-a-world-that-lives-on-its-own-changed-by-a-fly-only-through-records)                                                               | Tests; seeded reference            | Passed (deterministic; books close)        |
-| 22  | [Homeostatic feedback keeps a mortal research fly hydrated](#22-homeostatic-feedback-keeps-a-mortal-research-fly-hydrated)                                                                                    | Held-out (frozen protocol)         | Primary failed; 3 of 6                     |
-| 23  | [A 496-neuron circuit cut from the FlyWire brain feeds exactly as the whole brain does](#23-a-496-neuron-circuit-cut-from-the-flywire-brain-feeds-exactly-as-the-whole-brain-does)                            | Held-out (frozen config)           | Passed (3 of 3)                            |
-| 24  | [Embodied plasticity can join the two originals without changing them, and does not yet improve them](#24-embodied-plasticity-can-join-the-two-originals-without-changing-them-and-does-not-yet-improve-them) | Held-out (fixed in code); tests    | Shadow identical; no benefit               |
-| 25  | [Embodied plasticity helps a research fly with impaired legs eat (metrology bench)](#25-embodied-plasticity-helps-a-research-fly-with-impaired-legs-eat-metrology-bench)                                      | Held-out (frozen protocol)         | Inconclusive; small regression when severe |
+| #   | Claim                                                                                                                                                                                   | Class                              | Outcome                                    |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------ |
+| 1   | [ECHO's recent history can be recomputed independently](#1-echos-recent-history-can-be-recomputed-independently)                                                                        | Observation of the original        | 361 of 361 seals, #2,566–#2,927            |
+| 2   | [Engine changes reached ECHO without replacing it](#2-engine-changes-reached-echo-without-replacing-it)                                                                                 | Observation of the original; tests | 4 recorded continuations                   |
+| 3   | [The old physics trapped flies in buildings; `digital-fly/9` fixes it](#3-the-old-physics-trapped-flies-in-buildings-digital-fly9-fixes-it)                                             | Seeded comparison                  | 9 of 12 trapped → 0 of 12                  |
+| 4   | [The repaired physics let the deployed ECHO out](#4-the-repaired-physics-let-the-deployed-echo-out)                                                                                     | Observation of the original        | Left; first meal 8 h later                 |
+| 5   | [The self-model compensates for a hidden impairment (ECHO-01)](#5-the-self-model-compensates-for-a-hidden-impairment-echo-01)                                                           | Registered; held-out conditions    | Supported                                  |
+| 6   | [The self-model attributes hidden changes better than simpler rules (ECHO-02)](#6-the-self-model-attributes-hidden-changes-better-than-simpler-rules-echo-02)                           | Registered; held-out conditions    | Supported, still overconfident             |
+| 7   | [Memory, workspace and second look tests were inconclusive (ECHO-03–05)](#7-memory-workspace-and-second-look-help-the-self-model-echo-0305)                                             | Registered                         | Inconclusive (all three)                   |
+| 8   | [Individuals from one genesis acquire distinct, persistent preferences](#8-individuals-from-one-genesis-acquire-distinct-persistent-preferences)                                        | Seeded study                       | Supported in the yard                      |
+| 9   | [Memory did not improve feeding when food moved](#9-memory-helps-where-food-keeps-moving)                                                                                               | Seeded study; held-out             | Negative                                   |
+| 10  | [A learning circuit makes behaviour depend on the fly's own history](#10-a-learning-circuit-makes-behaviour-depend-on-the-flys-own-history)                                             | Seeded study (after a pilot)       | Supported for extinction only              |
+| 11  | [A learned search preference transferred; feeding benefit was not shown](#11-a-learned-search-preference-transfers-and-pays)                                                            | Held-out (sealed); development     | Transfers; benefit not shown               |
+| 12  | [A fixed wide search beat the learner in development](#12-learning-when-to-search-widely-beats-a-fixed-search)                                                                          | Development                        | Negative: fixed wins                       |
+| 13  | [One held-out calibration rule passed on published summary data](#13-the-simulated-fly-matches-published-recordings-of-real-flies)                                                      | Held-out (sealed observations)     | Narrow pass for v2                         |
+| 14  | [Commanded walking failed the physical simulation gate](#14-commanded-walking-survives-physical-simulation)                                                                             | Engineering benchmark              | Failed (on `digital-fly/4`)                |
+| 15  | [Published connectome predictions reproduce](#15-published-connectome-predictions-reproduce-fafb-v783)                                                                                  | Registered; dev and held-out seeds | 10 of 12 criteria                          |
+| 16  | [Connectome-level learning, discrimination and control](#16-connectome-level-learning-discrimination-and-control)                                                                       | Registered                         | Mixed; two negatives                       |
+| 17  | [Research flies responded across worlds; recognition was not shown](#17-flies-in-separate-worlds-perceive-and-recognise-each-other)                                                     | Seeded studies, frozen protocols   | Perception yes; recognition negative       |
+| 18  | [Research infrastructure results (R.A.I.N., Noeterra)](#18-research-infrastructure-results)                                                                                             | Model-assisted; scripted           | Inconclusive; simulator-only               |
+| 19  | [Every claim in the Lop Nur twin carries its evidence](#19-every-claim-in-the-lop-nur-twin-carries-its-evidence)                                                                        | Build-enforced rules               | 37 rules, each tested                      |
+| 20  | [The image-based looming detector was more selective, not better overall](#20-seeing-looming-from-an-image-beats-sensing-it-from-geometry)                                              | Held-out (two frozen protocols)    | Negative overall; selective                |
+| 21  | [A world that lives on its own, changed by a fly only through records](#21-a-world-that-lives-on-its-own-changed-by-a-fly-only-through-records)                                         | Tests; seeded reference            | Passed (deterministic; books close)        |
+| 22  | [Hydration feedback missed its primary held-out criterion](#22-homeostatic-feedback-keeps-a-mortal-research-fly-hydrated)                                                               | Held-out (frozen protocol)         | Primary failed; 3 of 6                     |
+| 23  | [A reduced FlyWire circuit preserved the modeled sugar response within tolerance](#23-a-496-neuron-circuit-cut-from-the-flywire-brain-feeds-exactly-as-the-whole-brain-does)            | Held-out (frozen config)           | Passed (3 of 3)                            |
+| 24  | [Shadow mode preserved research-copy behavior; an active benefit was not shown](#24-embodied-plasticity-can-join-the-two-originals-without-changing-them-and-does-not-yet-improve-them) | Held-out (fixed in code); tests    | Shadow identical; no benefit               |
+| 25  | [Held-out metrology did not demonstrate a plasticity benefit](#25-embodied-plasticity-helps-a-research-fly-with-impaired-legs-eat-metrology-bench)                                      | Held-out (frozen protocol)         | Inconclusive; small regression when severe |
 
 ## Persistence and continuity of the original
 
@@ -200,7 +201,9 @@ so the registered results below stand. [Results](PROJECT_ECHO.md#results-in-brie
   inconclusive.
 - **Record.** [FLY-ea1f81b9…](benchmarks/fly-behavior/FLY-ea1f81b92313cd532b36b4a8/report.md).
 
-### 7. Memory, workspace and second look help the self-model (ECHO-03–05)
+<a name="7-memory-workspace-and-second-look-help-the-self-model-echo-0305"></a>
+
+### 7. Memory, workspace and second look tests were inconclusive (ECHO-03–05)
 
 - **Results.** All three **inconclusive** against their minimum effects. ECHO-03:
   a reset memory concluded 1.60 s later (below a 3 s minimum). ECHO-04: without the
@@ -226,7 +229,9 @@ so the registered results below stand. [Results](PROJECT_ECHO.md#results-in-brie
   site in 300 s. Not preregistered.
 - **Record.** [Study A](INDIVIDUAL_CONTINUITY.md#study-a-distinct-histories-from-one-genesis).
 
-### 9. Memory helps where food keeps moving
+<a name="9-memory-helps-where-food-keeps-moving"></a>
+
+### 9. Memory did not improve feeding when food moved
 
 - **Hypothesis.** Remembering food places improves feeding when food relocates.
 - **Baseline.** The same lives with memory erased every tick.
@@ -256,7 +261,9 @@ so the registered results below stand. [Results](PROJECT_ECHO.md#results-in-brie
   memory of food in the first 14 meals after the repair.
 - **Record.** [Study C](INDIVIDUAL_CONTINUITY.md#study-c-learning-from-omission-the-mushroom-body).
 
-### 11. A learned search preference transfers and pays
+<a name="11-a-learned-search-preference-transfers-and-pays"></a>
+
+### 11. A learned search preference transferred; feeding benefit was not shown
 
 - **Hypothesis.** A preference acquired from a fly's own meals carries to unseen
   places and helps it find food there.
@@ -270,7 +277,9 @@ so the registered results below stand. [Results](PROJECT_ECHO.md#results-in-brie
   a meal. Their "not shown" cannot tell no benefit from a masked one.
 - **Record.** [`ECHO_ACQUIRED_BEHAVIOR.md`](ECHO_ACQUIRED_BEHAVIOR.md#limits).
 
-### 12. Learning when to search widely beats a fixed search
+<a name="12-learning-when-to-search-widely-beats-a-fixed-search"></a>
+
+### 12. A fixed wide search beat the learner in development
 
 - **Hypothesis.** A fly that learns between a default and a wider search does
   better than either fixed setting.
@@ -284,7 +293,9 @@ so the registered results below stand. [Results](PROJECT_ECHO.md#results-in-brie
 
 ## Comparison with real flies and with physics
 
-### 13. The simulated fly matches published recordings of real flies
+<a name="13-the-simulated-fly-matches-published-recordings-of-real-flies"></a>
+
+### 13. One held-out calibration rule passed on published summary data
 
 - **Hypothesis.** The circuit-informed/v2 controller agrees better with real flies
   than the earlier controllers, on observations it never saw.
@@ -300,7 +311,9 @@ so the registered results below stand. [Results](PROJECT_ECHO.md#results-in-brie
 - **Record.** [Calibration](DIGITAL_FLY.md#calibration-against-real-flies);
   [report](benchmarks/fly-calibration/README.md).
 
-### 14. Commanded walking survives physical simulation
+<a name="14-commanded-walking-survives-physical-simulation"></a>
+
+### 14. Commanded walking failed the physical simulation gate
 
 - **Gate.** Five plans (straight at 1, 2 and 3 cm/s, turning, walking while
   turning) within engineering tolerances in FlyBody's MuJoCo model.
@@ -345,7 +358,9 @@ are unavailable and zero-filled.
 
 ## Encounters, infrastructure and the twin
 
-### 17. Flies in separate worlds perceive and recognise each other
+<a name="17-flies-in-separate-worlds-perceive-and-recognise-each-other"></a>
+
+### 17. Research flies responded across worlds; recognition was not shown
 
 - **Encounters** (seeded study, frozen protocol): through the bridge, research
   flies escaped from each other in 43–45% of sessions against 0% alone. A recording
@@ -382,9 +397,11 @@ are unavailable and zero-filled.
 - **Record.** [Site model](SITE_MODEL.md); [provenance](DATA_PROVENANCE.md);
   [`/analysis`](https://lop-nur-twin.vercel.app/analysis).
 
-### 20. Seeing looming from an image beats sensing it from geometry
+<a name="20-seeing-looming-from-an-image-beats-sensing-it-from-geometry"></a>
 
-- **Claim.** A research fly in the deployed configuration that sees looming
+### 20. The image-based looming detector was more selective, not better overall
+
+- **Hypothesis tested.** A research fly in the deployed configuration that sees looming
   through an image-forming compound eye (Hassenstein–Reichardt detectors,
   LPLC2-like units with radial motion opponency) escapes better than one using
   the deployed giant-fiber proxy, which reads the object's size and expansion
@@ -425,9 +442,11 @@ are unavailable and zero-filled.
 - **Record.** [R.A.I.N. Genesis](RAIN_GENESIS.md);
   [`benchmarks/ecology/`](benchmarks/ecology/README.md).
 
-### 22. Homeostatic feedback keeps a mortal research fly hydrated
+<a name="22-homeostatic-feedback-keeps-a-mortal-research-fly-hydrated"></a>
 
-- **Claim.** Thirst and heat feedback layered over the deployed controller
+### 22. Hydration feedback missed its primary held-out criterion
+
+- **Hypothesis tested.** Thirst and heat feedback layered over the deployed controller
   (R.A.I.N. Genesis Stage B), reading only what a fly could sense (its own
   water and temperature, humidity at its antennae, water under its feet, the
   light's direction), keeps a mortal research fly better hydrated in a dry
@@ -452,11 +471,13 @@ are unavailable and zero-filled.
 - **Record.** [R.A.I.N. Genesis](RAIN_GENESIS.md#the-study-and-its-held-out-result);
   [`benchmarks/homeostasis/`](benchmarks/homeostasis/README.md).
 
-### 23. A 496-neuron circuit cut from the FlyWire brain feeds exactly as the whole brain does
+<a name="23-a-496-neuron-circuit-cut-from-the-flywire-brain-feeds-exactly-as-the-whole-brain-does"></a>
 
-- **Claim.** In Shiu et al.'s model on FAFB v783, the neurons that sugar makes
-  spike, 496 of 139,255, reproduce the whole brain's sugar → MN9 response
-  spike for spike on sugar input they were not cut on. They run in a research
+### 23. A reduced FlyWire circuit preserved the modeled sugar response within tolerance
+
+- **Hypothesis tested.** In Shiu et al.'s model on FAFB v783, the neurons
+  retained by the sugar-driven reduction, 496 of 139,255, reproduce the whole
+  brain's sugar → MN9 mean-rate response within tolerance on new sugar input. They run in a research
   fly's loop at 20–28 times faster than real time.
 - **Test.** `fly-neural/experiments/feeding-reduced-v783.json`:
   - The circuit was cut on development input: sugar at 10–300 Hz and in
@@ -468,19 +489,25 @@ are unavailable and zero-filled.
     engine on a synthetic network.
 - **Outcome.** **Passed, 3 of 3.**
   - MN9 within tolerance in every held-out condition.
-  - 109 of 110 trials exact on every kept neuron.
-  - Every trial without a closure violation exact.
+  - 109 of 110 trials exact on every kept neuron **by total spike count**.
+  - Every trial without a closure violation matched spike counts; the held-out
+    comparison did not test individual spike times.
 - **Limitations.**
   - This compares two models, not a model with a fly: the cut is exact only
     within this model, and only for input whose spiking set it contains.
-  - Closure violations appear at high rates, 150 Hz and above.
+  - The development frequency at which closure first failed is not a
+    guaranteed boundary. The held-out archive also records a violation at a
+    lower tested rate.
   - The circuit is a connectivity table derived from FlyWire. It stays outside
     the repository, and the records name its SHA-256.
-  - BANC was not used: its tables need the owner's Codex sign-in.
+  - This archived reduction used FAFB only. The separate
+    [public BANC import](BANC_PUBLIC_GENESIS.md) is not part of this result.
 - **Record.** [R.A.I.N. Genesis](RAIN_GENESIS.md#stage-c-a-circuit-from-the-flywire-brain-in-the-loop);
   [held-out check](benchmarks/fly-neural/adaptive/feeding-reduced-v783-heldout.json).
 
-### 24. Embodied plasticity can join the two originals without changing them, and does not yet improve them
+<a name="24-embodied-plasticity-can-join-the-two-originals-without-changing-them-and-does-not-yet-improve-them"></a>
+
+### 24. Shadow mode preserved research-copy behavior; an active benefit was not shown
 
 - **Claim.** Learning added to ECHO (`echo-embodied-plasticity/v2`) and to Eva
   (`eva-embodied-plasticity/v1`) leaves each fly's behaviour unchanged in shadow
@@ -512,9 +539,11 @@ are unavailable and zero-filled.
   [ECHO held-out](benchmarks/echo-plasticity/heldout/README.md);
   [Eva held-out](benchmarks/eva-plasticity/heldout/README.md).
 
-### 25. Embodied plasticity helps a research fly with impaired legs eat (metrology bench)
+<a name="25-embodied-plasticity-helps-a-research-fly-with-impaired-legs-eat-metrology-bench"></a>
 
-- **Claim.** ECHO's embodied plasticity (`echo-embodied-plasticity/v2`, active
+### 25. Held-out metrology did not demonstrate a plasticity benefit
+
+- **Hypothesis tested.** ECHO's embodied plasticity (`echo-embodied-plasticity/v2`, active
   mode) makes a research fly with impaired legs take in more energy than the
   deployed controller does, beyond what slowing down alone achieves, including in
   conditions its development never met.

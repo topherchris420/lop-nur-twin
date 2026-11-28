@@ -25,6 +25,20 @@ const terms = (s: string) =>
   [...new Set(s.toLowerCase().match(/[a-z]{3,}/g) ?? [])]
     .filter((t) => !stop.has(t))
     .slice(0, 30);
+// Attribution is metadata for new citations, not part of the archived
+// projection used to replay a source packet. Bind exceptions to exact bytes.
+function corpusAuthors(path: string, digest: string): string[] {
+  if (path === "Guarino Industries LLC.md")
+    return digest === "becb9e52dd59aa8d2040e26b597efb015385966d54aeccfb04bf6232261aee3d"
+      ? ["Brian Guarino"]
+      : [];
+  if (path === "Resonant Dynamics of Sovereign Debt.md")
+    return digest === "0748c7f43070ea347062d86383ce9c0a478d196fc251e71cbb93b7d7f4532110"
+      ? ["Vers3Dynamics"]
+      : [];
+  return ["Christopher Woodyard"];
+}
+
 export function corpusContext(
   query: string,
   limit = 4,
@@ -71,7 +85,7 @@ export function corpusContext(
         Math.min(start + 1800, f.text.length) +
         ". Not independent validation.",
       retrieved_at: origin.importedAt,
-      authors: ["Christopher Woodyard"],
+      authors: corpusAuthors(f.path, f.sha256),
       year: null,
       doi: null,
     }));

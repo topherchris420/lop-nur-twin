@@ -117,7 +117,7 @@ bun run rain:scientific:demo --dir .rain-research/my-fixture
 bun run rain:scientific:draft
 # After reviewing the complete plan, explicitly authorize its exact digest
 bun run rain:scientific --execute-reviewed <full-plan-sha256>
-# Frozen baseline/candidate local-model pilot; guidance stays inactive
+# Feasibility pilot: four pairs cannot clear the significance gate
 bun run rain:learning:live --tasks 4
 # Independently validate the retained public demonstration artifacts
 bun run rain:scientific:verify
@@ -129,6 +129,11 @@ incomplete local model calls remain in the journal. Public evidence exports cont
 only our original outputs; review them before using `--publish-dir`.
 
 ## Evaluation interpretation
+
+The four-pair live pilot above can test feasibility and completion, not
+establish the required improvement. Even four candidate wins and zero losses
+yield two-sided exact p = 0.125. See the [decision rule and next
+design](RAIN_RESEARCH_LEARNING.md#installed-evaluation-and-its-limits).
 
 The [scripted integration evidence](rea-research/evaluations/scripted/demonstration.json)
 contains eight frozen held-out compiler tasks, distinct from the two training

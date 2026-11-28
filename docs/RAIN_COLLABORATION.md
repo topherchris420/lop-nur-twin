@@ -23,6 +23,14 @@ flowchart LR
   K --> X["rain-interop-evidence/v1<br/>(optional James interface)"]
 ```
 
+## Read before a review
+
+Start with the [dated R.A.I.N. research review](RAIN_LITERATURE_REVIEW.md).
+It indexes the pinned paper corpus, distinguishes corrections from proposals,
+and links the underlying evidence. It is a shared reading record for people
+and agents inspecting this repository, not an automatic change to their
+context, identities, or authority.
+
 ## What it is
 
 | Part             | File                                             | Rule                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |

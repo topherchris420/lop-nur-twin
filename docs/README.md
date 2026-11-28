@@ -9,6 +9,10 @@ hand.
 [claims register](RESEARCH_CLAIMS.md), which lists every prominent result with
 its evidence class and its record.
 
+For the imported papers and the current methods review, see the
+[R.A.I.N. literature review and errata](RAIN_LITERATURE_REVIEW.md). It keeps
+new interpretations separate from the frozen primary records.
+
 ## By what you came to do
 
 | I want to…                                 | Start with                                                                                                                                                             |

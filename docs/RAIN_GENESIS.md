@@ -308,14 +308,16 @@ checked here, not about the fly.
   records name its SHA-256. `reduce cut` from the pinned release reproduces
   it.
 - **How it is checked.** `reduce check` runs the whole brain and the cut side
-  by side, with the same random draws. It counts exact trials and the neurons
-  outside the cut that spiked (closure violations).
+  by side, with the same random draws. It compares total spike counts for
+  each kept neuron, not individual spike times, and counts the neurons outside
+  the cut that spiked (closure violations).
 - **The development check (110 trials) passed all three criteria:**
   - MN9 within tolerance in every condition, with 0.76 Hz to spare;
   - 106 trials exact;
   - every trial without a closure violation exact.
 
-  Closure violations appear only at 150 Hz and above.
+  On the development panel, closure violations appeared at 150 Hz and
+  above. The held-out panel does not preserve that boundary.
 
 - **The held-out check passed all three criteria.** The regime was new rates,
   two ramps, a step down and a flicker, with new seeds: 110 trials, run once
@@ -326,8 +328,8 @@ checked here, not about the fly.
   | Criterion                                                                 | Result | Measured                             |
   | ------------------------------------------------------------------------- | ------ | ------------------------------------ |
   | R1 (primary): MN9 within 2% or 1 Hz of the whole brain in every condition | pass   | at least 1.0 Hz inside the tolerance |
-  | R2: at least 95% of trials exact on every kept neuron                     | pass   | 109 of 110                           |
-  | R3: every trial without a closure violation exact                         | pass   | 107 of 107 (3 violations in all)     |
+  | R2: at least 95% of trials match spike counts on every kept neuron        | pass   | 109 of 110                           |
+  | R3: spike counts match in each trial without a closure violation          | pass   | 107 of 107 (3 violations in all)     |
 
   In the same Python engine, the whole brain cost 3.27 s per simulated
   second on this machine and the cut 0.30 s.
