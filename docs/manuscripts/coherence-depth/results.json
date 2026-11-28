@@ -1,0 +1,91 @@
+{
+  "schema": "rain-coherence-depth/2",
+  "maximum_sieve_input": 10000000,
+  "prime_count": 664579,
+  "prime_power_jumps": 665134,
+  "settings": {
+    "samples": 4096,
+    "alpha": 0.85,
+    "b": 0.5,
+    "sigma": 1.0,
+    "iterations": 32,
+    "jump_value": "midpoint",
+    "phase_radians": [0.0, 0.7853981634, 1.570796327]
+  },
+  "prime_windows": [
+    {
+      "bounds": [1000, 1000000],
+      "dc_limit": 0.05985351025,
+      "lambda": 0.3483387779,
+      "raw_at_1": 0.088760355,
+      "raw_at_4": 0.05985827103,
+      "centered_at_1": 0.06566127691,
+      "centered_at_4": 0.0007562873617,
+      "centered_at_8": 1.10596097e-5
+    },
+    {
+      "bounds": [10000, 10000000],
+      "dc_limit": 0.01562835128,
+      "lambda": 0.3483387779,
+      "raw_at_1": 0.0648040104,
+      "raw_at_4": 0.01562993635,
+      "centered_at_1": 0.0628989722,
+      "centered_at_4": 0.0002226180197,
+      "centered_at_8": 3.202681247e-6
+    }
+  ],
+  "synthetic_modes": [
+    {
+      "cycles": 2.0,
+      "growth_times_window": 0.0,
+      "D4_min": 0.002413730436,
+      "D4_max": 0.002413730436
+    },
+    {
+      "cycles": 2.0,
+      "growth_times_window": 0.5,
+      "D4_min": 0.002512365523,
+      "D4_max": 0.002849881151
+    },
+    {
+      "cycles": 2.0,
+      "growth_times_window": 1.0,
+      "D4_min": 0.002765661733,
+      "D4_max": 0.003797929756
+    },
+    {
+      "cycles": 2.0,
+      "growth_times_window": 2.0,
+      "D4_min": 0.003421203303,
+      "D4_max": 0.005761815047
+    },
+    {
+      "cycles": 2.375,
+      "growth_times_window": 0.0,
+      "D4_min": 0.003107511004,
+      "D4_max": 0.004619882775
+    },
+    {
+      "cycles": 2.375,
+      "growth_times_window": 0.5,
+      "D4_min": 0.002991645094,
+      "D4_max": 0.004543168963
+    },
+    {
+      "cycles": 2.375,
+      "growth_times_window": 1.0,
+      "D4_min": 0.00293783876,
+      "D4_max": 0.004551304763
+    },
+    {
+      "cycles": 2.375,
+      "growth_times_window": 2.0,
+      "D4_min": 0.002978115879,
+      "D4_max": 0.004776833667
+    }
+  ],
+  "verification": {
+    "single_bin_rate_bin_2": 0.2216522742,
+    "phase_case": "identical profiles"
+  }
+}
