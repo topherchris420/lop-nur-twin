@@ -1,46 +1,49 @@
-import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { useTwinStore } from "@/lib/store";
 
 /**
- * Branded boot screen shown while the 3D scene warms up (texture generation,
- * first frame). Fades out once the store's `ready` flag flips, then unmounts so
- * it never eats pointer events afterwards.
+ * The first rendered frame dismisses the boot screen, but its evidence links
+ * work before then. Keep a focused link available until the visitor leaves it.
  */
 export function IntroOverlay() {
   const ready = useTwinStore((s) => s.ready);
+  const sceneUnavailable = useTwinStore((s) => s.sceneUnavailable);
   const [mounted, setMounted] = useState(true);
-  const timer = useRef<number | undefined>(undefined);
+  const [hasFocus, setHasFocus] = useState(false);
 
   useEffect(() => {
-    if (!ready) return;
-    // keep the panel up briefly after the first frame, then fade + unmount
-    timer.current = window.setTimeout(() => setMounted(false), 900);
-    return () => window.clearTimeout(timer.current);
-  }, [ready]);
+    if (!ready || hasFocus) return;
+    const timer = window.setTimeout(() => setMounted(false), 900);
+    return () => window.clearTimeout(timer);
+  }, [ready, hasFocus]);
 
-  if (!mounted) return null;
+  if (!mounted || sceneUnavailable) return null;
+  const fading = ready && !hasFocus;
 
   return (
     <div
       className={[
-        // Under the panels only where both fit, since the panels work during the load.
-        // Below that size, a phone either way up included, they cover what this says.
-        "pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center",
+        // Let the main scene's panels remain accessible during load only
+        // where they can fit alongside this card. Phones see the boot links.
+        "pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto px-4 py-5",
         "[@media(min-width:1024px)_and_(min-height:600px)]:z-auto",
-        "bg-background transition-opacity duration-700 ease-out",
-        ready ? "opacity-0" : "opacity-100",
+        "bg-background transition-opacity duration-700 ease-out motion-reduce:transition-none",
+        fading ? "opacity-0" : "opacity-100",
       ].join(" ")}
     >
-      {/* faint reticle rings */}
-      <div className="relative flex h-40 w-40 items-center justify-center">
-        <span className="absolute inset-0 animate-ping rounded-full border border-primary/25" />
+      <div
+        aria-hidden="true"
+        className="relative flex h-24 w-24 shrink-0 items-center justify-center sm:h-40 sm:w-40"
+      >
+        <span className="absolute inset-0 animate-ping rounded-full border border-primary/25 motion-reduce:animate-none" />
         <span className="absolute inset-3 rounded-full border border-primary/20" />
         <span className="absolute inset-8 rounded-full border border-primary/30" />
-        <span className="scan-sweep absolute inset-0 rounded-full" />
+        <span className="scan-sweep absolute inset-0 rounded-full motion-reduce:animate-none" />
         <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_12px_var(--color-primary)]" />
       </div>
 
-      <div className="mt-8 text-center">
+      <div className="mt-6 text-center sm:mt-8">
         <div className="text-foreground/90 font-mono text-sm tracking-[0.4em] uppercase">
           Lop Nur
         </div>
@@ -49,14 +52,34 @@ export function IntroOverlay() {
         </div>
       </div>
 
-      {/* Full-strength muted foreground: the dimmed variant fell below the
-          4.5:1 contrast threshold against the boot background. */}
       <div
         role="status"
-        className="text-muted-foreground mt-6 font-mono text-[10px] tracking-[0.2em] uppercase"
+        className="text-muted-foreground mt-5 font-mono text-[10px] tracking-[0.2em] uppercase"
       >
-        {ready ? "Site online" : "Reconstructing site…"}
+        {ready ? "3D twin ready" : "Reconstructing site…"}
       </div>
+      <nav
+        aria-label="Read without 3D"
+        className="pointer-events-auto mt-3 flex flex-wrap justify-center gap-2"
+        inert={fading}
+        onFocus={() => setHasFocus(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
+        }}
+      >
+        <Link
+          to="/analysis"
+          className="text-primary border-primary/45 bg-card hover:border-primary focus-visible:ring-ring inline-flex min-h-11 items-center rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none"
+        >
+          Read the evidence
+        </Link>
+        <Link
+          to="/compare"
+          className="text-foreground border-border bg-card hover:border-primary focus-visible:ring-ring inline-flex min-h-11 items-center rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none"
+        >
+          Compare revisions
+        </Link>
+      </nav>
     </div>
   );
 }
