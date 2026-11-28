@@ -19,6 +19,32 @@ describe("November literature review", () => {
     );
   });
 
+  it("distinguishes the current DRR reading copy and the other source categories", () => {
+    const review = readFileSync(
+      new URL("../../../docs/RAIN_LITERATURE_REVIEW.md", import.meta.url),
+      "utf8",
+    );
+    const queue = review
+      .split("## Paper-by-paper revision queue")[1]!
+      .split("## Digital flies")[0]!;
+    const block = (heading: string) =>
+      queue.split("### " + heading)[1]!.split("\n### ")[0]!;
+    expect(block("Dynamic Resonance Rooting: which version to read")).toContain(
+      "/blob/1b1ab6b7372d3457c5a2760789f60d2def3dc49d/paper/drr-v3/main.pdf",
+    );
+    const quantum = block("Quantum geometry: one research line, two retained drafts");
+    expect(quantum).toContain("Emergent Time and Quantum Correlations");
+    expect(quantum).toContain("Geometric Dynamic Location Theory");
+    expect(block("External reference, not a lab-authored manuscript")).toContain(
+      "Guarino Industries LLC",
+    );
+    const disclosures = block("Engineering disclosures, not research findings");
+    expect(disclosures).toContain("Integrated Plasma Confinement");
+    expect(disclosures).toContain(
+      "System and Method for Active Environmental Modulation",
+    );
+  });
+
   it("checks the curvature from the metric rather than an entanglement label", () => {
     // For a metric dα² + f(α)² dβ², R = -2 f''/f away from the poles.
     for (const alpha of [0.13, Math.PI / 4, 1.39]) {
