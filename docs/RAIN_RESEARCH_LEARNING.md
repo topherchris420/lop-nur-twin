@@ -49,6 +49,15 @@ removes its guidance and does not silently reactivate another version.
 
 ## Installed evaluation and its limits
 
+The live four-pair preset is a **feasibility pilot**. The exact two-sided
+sign test drops ties and has minimum p = 2^(1−d) with d discordant pairs.
+The best possible p with four such pairs is 0.125; with five it is 0.0625.
+Six discordant pairs is the mathematical minimum for p ≤ 0.05, not a
+recommended or powered sample size. The archived live pilot completed no
+pairs. For a new study, freeze a sample-size justification that accounts for
+ties and incompletion, an identical budget, task families, and a failure-reporting
+rule before either arm runs. Reusing the spent task panel is not confirmation.
+
 `evaluateProposal` implements an explicitly **scripted** parameter-grid suite with
 eight new held-out Bethesda fire designs. Both arms receive identical questions,
 available evidence, populations, seeds and budgets. The baseline submits its

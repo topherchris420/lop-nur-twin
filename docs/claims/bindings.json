@@ -5,13 +5,13 @@
   "documents": [
     {
       "path": "docs/RESEARCH_CLAIMS.md",
-      "quantities": 352,
+      "quantities": 349,
       "recomputed": 246,
       "sections": [
         {
           "section": "summary",
           "title": "Summary",
-          "quantities": 18,
+          "quantities": 17,
           "recomputed": 11
         },
         {
@@ -52,7 +52,7 @@
         },
         {
           "section": "7",
-          "title": "Memory, workspace and second look help the self-model (ECHO-03–05)",
+          "title": "Memory, workspace and second look tests were inconclusive (ECHO-03–05)",
           "quantities": 15,
           "recomputed": 15
         },
@@ -64,7 +64,7 @@
         },
         {
           "section": "9",
-          "title": "Memory helps where food keeps moving",
+          "title": "Memory did not improve feeding when food moved",
           "quantities": 6,
           "recomputed": 3
         },
@@ -76,25 +76,25 @@
         },
         {
           "section": "11",
-          "title": "A learned search preference transfers and pays",
+          "title": "A learned search preference transferred; feeding benefit was not shown",
           "quantities": 21,
           "recomputed": 16
         },
         {
           "section": "12",
-          "title": "Learning when to search widely beats a fixed search",
+          "title": "A fixed wide search beat the learner in development",
           "quantities": 6,
           "recomputed": 6
         },
         {
           "section": "13",
-          "title": "The simulated fly matches published recordings of real flies",
+          "title": "One held-out calibration rule passed on published summary data",
           "quantities": 9,
           "recomputed": 5
         },
         {
           "section": "14",
-          "title": "Commanded walking survives physical simulation",
+          "title": "Commanded walking failed the physical simulation gate",
           "quantities": 8,
           "recomputed": 4
         },
@@ -112,7 +112,7 @@
         },
         {
           "section": "17",
-          "title": "Flies in separate worlds perceive and recognise each other",
+          "title": "Research flies responded across worlds; recognition was not shown",
           "quantities": 4,
           "recomputed": 3
         },
@@ -130,7 +130,7 @@
         },
         {
           "section": "20",
-          "title": "Seeing looming from an image beats sensing it from geometry",
+          "title": "The image-based looming detector was more selective, not better overall",
           "quantities": 25,
           "recomputed": 23
         },
@@ -142,25 +142,25 @@
         },
         {
           "section": "22",
-          "title": "Homeostatic feedback keeps a mortal research fly hydrated",
+          "title": "Hydration feedback missed its primary held-out criterion",
           "quantities": 23,
           "recomputed": 17
         },
         {
           "section": "23",
-          "title": "A 496-neuron circuit cut from the FlyWire brain feeds exactly as the whole brain does",
-          "quantities": 14,
+          "title": "A reduced FlyWire circuit preserved the modeled sugar response within tolerance",
+          "quantities": 12,
           "recomputed": 6
         },
         {
           "section": "24",
-          "title": "Embodied plasticity can join the two originals without changing them, and does not yet improve them",
+          "title": "Shadow mode preserved research-copy behavior; an active benefit was not shown",
           "quantities": 24,
           "recomputed": 18
         },
         {
           "section": "25",
-          "title": "Embodied plasticity helps a research fly with impaired legs eat (metrology bench)",
+          "title": "Held-out metrology did not demonstrate a plasticity benefit",
           "quantities": 33,
           "recomputed": 31
         }
@@ -2189,13 +2189,13 @@
       "id": "readme.04.recomputed",
       "document": "README.md",
       "section": "04",
-      "statement": "**246 of the 352 quantities**",
+      "statement": "**246 of the 349 quantities**",
       "computed": [
         "246",
-        "352"
+        "349"
       ],
       "model": "scripts/claims/check.ts",
-      "evidence_sha256": "e4dc76ee4d546ab2dd79fa42467c3efcf188a8cff3a0983af1e35ffb9b410f11",
+      "evidence_sha256": "7f329a436044244b13a8b4dd880056c4362d1eff7cb6155dccf3937b72bf5124",
       "records": [
         "README.md",
         "docs/ECHO_COLLISION.md",
@@ -2285,9 +2285,9 @@
     }
   ],
   "records": {
-    "README.md": "a8cea9231d46177bfce817099f5569f40097cd99d3568a7a5b3f8f834c065468",
+    "README.md": "90527a9f41a8dcd78f633309a5b5b4ebd3ab2a150ff0299be0ae46a50d79d533",
     "docs/ECHO_COLLISION.md": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
-    "docs/RESEARCH_CLAIMS.md": "2c6907e050d136ac576d03d5e9b8a21a757dc614b7b4b4729cc9a787c263753f",
+    "docs/RESEARCH_CLAIMS.md": "466b147db3f038714a9682646edfeb0a17d8d7a8eec31a8d6aea2e6ca4b03c7d",
     "docs/benchmarks/echo-acquired/2026-11-02/report-city-day2.json": "c54f261d0b382e7ad388f790fab6d40b5976fca48696011338a2db4ec6f6fc40",
     "docs/benchmarks/echo-acquired/2026-11-02/report-heldout.json": "e4e8560bf293c551442bcb9cf2177963c072d9a3c738e9952c334dce8a953ade",
     "docs/benchmarks/echo-collision/2026-11-03/flies/control-301.jsonl": "04b2391da901d5b13d8ade7f4bd5f484c3b124f5c6261c65cad96628f1fbde2a",

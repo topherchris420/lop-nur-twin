@@ -109,14 +109,14 @@ The existing append-only discovery journal records source receipts, inference
 requests and answers, design validation, admissions, results and criticism.
 `programs/DS-.../` adds immutable, hash-bound artifacts:
 
-| Artifact                                       | Meaning                                                                          |
-| ---------------------------------------------- | -------------------------------------------------------------------------------- |
-| `N-manuscript.md` / `.json`                    | Human-readable draft and structured writer response for revision N               |
-| `N-evidence.json`                              | Source context and actual replay-verified measurements used by that draft        |
-| `N-figure.svg`                                 | Host-generated paired differences, separate scales for each metric and unit      |
-| `N-references.bib`                             | Bibliography with source identity, pinned location and reading scope             |
-| `N-review.json`                                | Independent inference call's criticism, alternatives and proposed investigations |
-| `evidence.json`, `graph.json`, `delivery.json` | Final checkpoint, complete program lineage and unresolved delivery gaps          |
+| Artifact                                       | Meaning                                                                                                      |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `N-manuscript.md` / `.json`                    | Human-readable draft and structured writer response for revision N                                           |
+| `N-evidence.json`                              | Source context and actual replay-verified measurements used by that draft                                    |
+| `N-figure.svg`                                 | Host-generated paired differences, separate scales for each metric and unit                                  |
+| `N-references.bib`                             | Bibliography with source identity, pinned location and reading scope                                         |
+| `N-review.json`                                | Criticism, alternatives and proposed investigations from a separate model call; not independent human review |
+| `evidence.json`, `graph.json`, `delivery.json` | Final checkpoint, complete program lineage and unresolved delivery gaps                                      |
 
 The graph connects sources, perspective hypotheses, proposed experiments,
 measurements, failures, follow-ups and manuscript revisions. It is a view of the
@@ -158,6 +158,14 @@ discovery, persistence and backward compatibility. CI uses scripted fixtures;
 it requires neither LM Studio nor an Internet connection.
 
 ## Present limits
+
+The archived urban-simulator draft is a scripted integration artifact. Its
+linked sovereign-debt excerpt is fixture context, not support for a claim
+about collective movement. The two reported paired means describe separate
+simulator protocols on different seed panels; they do not identify a
+population interaction or establish behavior outside this simulator.
+The [literature review](RAIN_LITERATURE_REVIEW.md#rain-evaluation-and-lab-handoff)
+records an interpretation check without altering the sealed draft.
 
 This release's executable experiments use Bethesda's supported single-event urban
 simulator vocabulary. It cannot invent simulator mechanisms, execute generated

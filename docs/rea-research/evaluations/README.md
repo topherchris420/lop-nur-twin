@@ -12,6 +12,11 @@ evaluation against the journal prefix that existed before its admission.
 | [Live learning pilot](live-learning-pilot/journal.json)         | Four paired tasks preregistered; first baseline call timed out after 90 seconds; zero completed pairs                                                                                                   | No live comparison rate, effect, interval or intelligence improvement can be estimated. The frozen plan remains consumed, rather than retried after outcomes.                  |
 | [Live Gemma experiment](gemma-live/README.md)                   | Two actual drafting replies, one rejected sample budget, one compiled and operator-approved design; actual simulation, independent replay and registry admission                                        | The experiment is inconclusive: analytic accuracy guards fail. The result and initial refusal remain inspectable; no scientific support or live comparison benefit is claimed. |
 
+Even if all four planned pairs in the live pilot had completed and favored
+the candidate, p could not have fallen below 0.125 under the frozen
+two-sided sign test. That plan measures feasibility, not a possible activation
+result.
+
 For the scripted valid-proposal rates, Wilson 95% intervals are [0, 0.324] and
 [0.676, 1]. The fixed paired sign calculation is 0.0078125. The related deterministic
 fixtures do not establish representative sampling or exchangeability, so these

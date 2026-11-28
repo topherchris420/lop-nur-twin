@@ -155,6 +155,8 @@ _The line is drawn from ECHO’s recorded positions. [Read the incident and reco
 
 <a id="04-the-test-results-including-the-ones-that-did-not-work"></a>
 
+[Read the lab’s literature review and paper errata](docs/RAIN_LITERATURE_REVIEW.md).
+
 ## 04. Research results and their records
 
 | Question                                                             | What the experiment found                                                                                                                                                                                                                                                                                           |
@@ -164,7 +166,7 @@ _The line is drawn from ECHO’s recorded positions. [Read the incident and reco
 | Does an independent critic improve R.A.I.N.’s oscillator results?    | The single self-checking policy and the multi-seat protocol both avoided errors made by the fixed template. The extra critic increased computational work without improving accuracy on this benchmark. [Registered comparison](docs/benchmarks/rain-collaboration/README.md)                                       |
 | Can CIRCLE and TRIAD retain useful measurements under motion?        | Two alternative acceptance rules passed the registered screen on both synthetic pulse generators. The relative contribution of each rule change remains unresolved. [Compound-motion replication](experiments/crosslab/replication/README.md)                                                                       |
 
-Each result belongs to the protocol, inputs, and software revision in its record. The test suite rebuilds **246 of the 352 quantities** stated in the claims register from committed records. [Claims and evidence](docs/RESEARCH_CLAIMS.md) · [Which quantities are checked](docs/claims/README.md).
+Each result belongs to the protocol, inputs, and software revision in its record. The test suite rebuilds **246 of the 349 quantities** stated in the claims register from committed records. [Claims and evidence](docs/RESEARCH_CLAIMS.md) · [Which quantities are checked](docs/claims/README.md).
 
 <details>
 <summary>Organism studies, including negative and inconclusive results</summary>

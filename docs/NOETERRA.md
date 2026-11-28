@@ -431,6 +431,13 @@ These describe the simulator's agents and rules, not ancient states.
 
 ## Limitations
 
+The second canonical memory-ablation run repeats the direction on a fresh
+seed panel, but uses a different frozen decision threshold. It is not a
+replication of the first decision rule. Replaying either archive checks the
+simulator and its record; it does not validate the rules against history or
+establish the identity of a model provider. See the [review of the
+paired results](RAIN_LITERATURE_REVIEW.md#noeterra-and-the-twin).
+
 - The rules are illustrative and coarse: one army type, no navies (sea lanes are
   links), no trade routes beyond treaties, no internal politics beyond
   stability, succession and revolt.

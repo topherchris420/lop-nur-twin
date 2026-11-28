@@ -61,12 +61,18 @@ statistically.
   and its sign is the presynaptic neuron's predicted transmitter. The model
   has been shown to predict some sensorimotor pathways (Shiu et al. 2024).
 - **It is not** the fly's nervous system. It has no neuromodulation, gap
-  junctions, dendritic morphology, short-term plasticity, glia or ventral
-  nerve cord, and two signs where real synapses have many kinds. A
+  junctions, dendritic morphology, short-term plasticity or glia, and uses
+  two signs where real synapses have many kinds. FAFB is brain-only; the
+  separately described BANC graph includes the ventral nerve cord. The
+  limb/wing values reported for the BANC adapter are readouts, not evidence
+  that the model actuated those limbs. A
   correlation between its readouts and ECHO's behaviour is a statement about
   two models.
 - **Nothing here concerns awareness or experience.** The words used are
   functional: a population fires, a readout crosses a threshold.
+
+For recent contrasting studies and proposed attribution controls, see the
+[November literature review](RAIN_LITERATURE_REVIEW.md#digital-flies).
 
 ## The original fly
 
@@ -674,6 +680,9 @@ within a few percent):
   the front and middle legs through routes other than the giant fiber.
 
 ### A second file: the weight per synapse, scaled to BANC's density
+
+This is model sensitivity, not evidence that the rescaled network better
+represents a real fly. The specificity control still governs interpretation.
 
 Shiu et al. set the weight per synapse, w_syn, by hand (0.275 mV) for
 FAFB. After the dev run above, and before any run of its own,
