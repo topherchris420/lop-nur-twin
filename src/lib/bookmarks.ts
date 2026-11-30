@@ -32,6 +32,7 @@ import {
   parseEvidenceMode,
   type EvidenceMode,
 } from "./evidenceMode";
+import { analysisSearchFor } from "./claims";
 import { manifestHashesComparable } from "./manifestSchema";
 import { isIsoDate, snapshotDateForYear } from "./temporal";
 import type { MeasurePoint } from "./measure";
@@ -686,6 +687,14 @@ export function shareableUrl(
   route: "/" | "/analysis" = "/",
 ): string {
   const params = new URLSearchParams(shareableSearchParams(bookmark));
+  // Only the analysis route can reopen a selected non-structure as a claim.
+  if (route === "/analysis" && bookmark.view.selectedId !== null) {
+    const selection = analysisSearchFor(bookmark.view.selectedId);
+    if ("claim" in selection) {
+      params.delete("structure");
+      params.set("claim", selection.claim);
+    }
+  }
   const base = origin.replace(/\/+$/, "");
   return `${base}${route}?${params.toString()}`;
 }

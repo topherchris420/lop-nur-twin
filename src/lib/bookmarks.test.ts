@@ -490,6 +490,21 @@ describe("shareable links", () => {
     expect(parsed.searchParams.get("note")).toBeNull();
   });
 
+  it("opens pavement selections as claims on the analysis route", () => {
+    const origin = "https://example.invalid";
+    const pavement = bookmark({ view: view({ selectedId: "apron-main" }) });
+    const analysis = new URL(shareableUrl(pavement, origin, "/analysis")).searchParams;
+    expect(analysis.get("claim")).toBe("apron-main");
+    expect(analysis.has("structure")).toBe(false);
+    const scene = new URL(shareableUrl(pavement, origin, "/")).searchParams;
+    expect(scene.get("structure")).toBe("apron-main");
+    expect(scene.has("claim")).toBe(false);
+    const building = bookmark({ view: view({ selectedId: "hangar-main" }) });
+    const structure = new URL(shareableUrl(building, origin, "/analysis")).searchParams;
+    expect(structure.get("structure")).toBe("hangar-main");
+    expect(structure.has("claim")).toBe(false);
+  });
+
   it("builds a link for either front door", () => {
     const saved = bookmark();
     expect(shareableUrl(saved, "https://example.invalid/", "/")).toContain(

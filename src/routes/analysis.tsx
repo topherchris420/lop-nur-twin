@@ -70,6 +70,7 @@ import {
   type SourceSupport,
 } from "@/lib/spatialQuery";
 import { getSpatialSubject } from "@/lib/spatialCatalog";
+import { getPlanSubject } from "@/lib/sitePlan";
 
 /**
  * `/analysis` — the model without the 3D scene.
@@ -207,6 +208,22 @@ function AnalysisView() {
     useState<readonly EvidenceClassification[]>(ALL_CLASSIFICATIONS);
   const manifest = useModelManifest(true);
 
+  const linkedSubject = highlighted ?? openClaim;
+  const linkedFootprint =
+    linkedSubject !== undefined && getPlanSubject(linkedSubject) !== undefined
+      ? linkedSubject
+      : undefined;
+  // Keep the pinned card local to this route: changing it should not navigate
+  // or scroll to the table. Null records an explicit Clear, so saving cannot
+  // bring back the URL or an earlier 3D selection.
+  const [planSelection, setPlanSelection] = useState<string | null | undefined>(
+    linkedFootprint,
+  );
+  useEffect(() => {
+    // Opening a non-footprint claim leaves the pinned card alone.
+    if (linkedFootprint !== undefined) setPlanSelection(linkedFootprint);
+  }, [linkedFootprint]);
+
   // The same store the 3D route uses, so a mode chosen here and a mode chosen
   // there are one setting rather than two that drift.
   const evidenceMode = useTwinStore((state) => state.evidenceMode);
@@ -281,7 +298,7 @@ function AnalysisView() {
       snapshotDate: state.snapshotDate,
       comparisonDate: state.comparisonDate,
       evidenceMode: state.evidenceMode,
-      selectedId: highlighted ?? state.selectedId,
+      selectedId: planSelection === undefined ? state.selectedId : planSelection,
       measurePoints: state.measurePoints,
       showUncertainty: state.showUncertainty,
       showLens: state.showLens,
@@ -289,7 +306,7 @@ function AnalysisView() {
       night: state.night,
       qualityTier: state.qualityTier,
     };
-  }, [highlighted]);
+  }, [planSelection]);
 
   const currentModel = manifest.status === "ready" ? manifest.manifest : null;
   const spatialIdentity =
@@ -414,7 +431,8 @@ function AnalysisView() {
             model claims about it; every footprint is also a link to its claim.
           </p>
           <SitePlanPanel
-            highlighted={highlighted ?? openClaim}
+            selectedId={planSelection ?? undefined}
+            onSelectionChange={(id) => setPlanSelection(id ?? null)}
             snapshotDate={snapshotDate}
             onSnapshotDateChange={setSnapshotDate}
             evidenceMode={evidenceMode}
