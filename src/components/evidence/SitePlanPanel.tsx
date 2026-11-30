@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import { Link, useRouter } from "@tanstack/react-router";
 import { Box, Crosshair } from "lucide-react";
 import {
@@ -40,27 +40,18 @@ function useAnalysisHref(): (id: string) => string {
  * from the table's "Inspect claim" — is the plan's selection too.
  */
 export function SitePlanPanel({
-  highlighted,
+  selectedId,
+  onSelectionChange,
   snapshotDate,
   onSnapshotDateChange,
   evidenceMode,
 }: {
-  highlighted: string | undefined;
+  selectedId: string | undefined;
+  onSelectionChange: (id: string | undefined) => void;
   snapshotDate: string | null;
   onSnapshotDateChange: (date: string | null) => void;
   evidenceMode: EvidenceMode;
 }) {
-  const [selectedId, setSelectedId] = useState<string | undefined>(() =>
-    highlighted !== undefined && getPlanSubject(highlighted) !== undefined
-      ? highlighted
-      : undefined,
-  );
-  useEffect(() => {
-    // A claim with no footprint (a runway measurement, the climatology) opens
-    // in the claim list and leaves the plan's selection where it was.
-    if (highlighted !== undefined && getPlanSubject(highlighted) !== undefined)
-      setSelectedId(highlighted);
-  }, [highlighted]);
   const hrefFor = useAnalysisHref();
 
   const tally = useMemo(
@@ -75,7 +66,7 @@ export function SitePlanPanel({
           snapshotDate={snapshotDate}
           evidenceMode={evidenceMode}
           selectedId={selectedId}
-          onSelect={setSelectedId}
+          onSelect={onSelectionChange}
           hrefFor={hrefFor}
           label={`Site plan of the modeled compound, ${PRIMARY_CRS} grid`}
           tone="panel"
@@ -120,7 +111,7 @@ export function SitePlanPanel({
           id={selectedId}
           snapshotDate={snapshotDate}
           evidenceMode={evidenceMode}
-          onClear={() => setSelectedId(undefined)}
+          onClear={() => onSelectionChange(undefined)}
         />
 
         <div>
