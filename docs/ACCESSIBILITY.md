@@ -26,7 +26,8 @@ canvas, no animation and no timers.
 | Semantic headings              | One `<h1>`, `<h2>` per section, no level skipped                                                                                                             |
 | Landmarks                      | `<header>`, `<nav aria-label>`, `<section aria-labelledby>`, `<footer>`                                                                                      |
 | Proper table markup            | `<caption>`, `<thead>`, `<th scope="col">`, row headers as `<th scope="row">`                                                                                |
-| Full keyboard navigation       | Native controls only — no custom widgets, no keyboard traps, no positive `tabindex`                                                                          |
+| Full keyboard navigation       | Native controls plus one composite, the site plan; no keyboard traps, no positive `tabindex`                                                                 |
+| Site plan                      | Named SVG group; each footprint a link naming its status; one tab stop, arrows move spatially; the caption states the painted tally in words                 |
 | Logical tab order              | DOM order matches visual order                                                                                                                               |
 | Visible focus indicators       | `focus-visible:ring-2` on every link, button, input and checkbox, including the spatial query controls                                                       |
 | Screen-reader labels           | `<label for>` on the search field and every filter checkbox; `aria-describedby` hint; external links append a visually-hidden "(opens in a new tab)"         |
