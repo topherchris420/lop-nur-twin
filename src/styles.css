@@ -740,6 +740,51 @@ body {
   outline-offset: 4px;
 }
 
+/* The compound plan beside the copy: the airfield, not only its runway. */
+.airfield-print-plan {
+  margin: 0;
+  width: 100%;
+  padding: 0.35rem 0.85rem 0.8rem;
+  border-radius: 0.6rem;
+  background: rgba(20, 23, 19, 0.92);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.38);
+}
+.airfield-print-plan figcaption {
+  margin-top: 0.55rem;
+  font: 500 0.66rem/1.45 var(--font-mono, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #d9d3c2;
+}
+@media (min-width: 1000px) {
+  .airfield-print {
+    grid-template-columns: minmax(16rem, 25rem) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+  .airfield-print-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .airfield-print-plan {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    /* As wide as the column allows while the square plan, its readout and
+       caption still fit the window's height. */
+    width: min(100%, 44rem, calc(100dvh - 2 * clamp(1.4rem, 6vw, 6rem) - 6.5rem));
+  }
+}
+@media (max-width: 999px) {
+  .airfield-print {
+    align-content: end;
+    row-gap: 1.6rem;
+  }
+  /* The plan covers the plate's drawing that this labels. */
+  .airfield-print-caption {
+    display: none;
+  }
+}
 @media (max-width: 699px) {
   .airfield-print {
     padding-bottom: max(1.4rem, env(safe-area-inset-bottom));
@@ -768,5 +813,120 @@ body {
   }
   .airfield-print-copy h2 {
     font-size: 3.25rem;
+  }
+}
+
+/*
+ * The site plan (src/components/evidence/SitePlan.tsx). Strokes, dashes,
+ * glyphs and labels are sized in the component, in metres per CSS pixel, so
+ * they hold their screen size at any column width; only colour lives here.
+ */
+.site-plan {
+  color: #f1ecdf;
+}
+.site-plan-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  font-family: var(--font-mono);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.site-plan-panel .site-plan-svg {
+  background: oklch(0.19 0.012 80);
+  border: 1px solid var(--color-border);
+}
+.site-plan-print .site-plan-svg {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(244, 239, 223, 0.1);
+}
+.site-plan-grid line {
+  stroke: currentColor;
+  stroke-opacity: 0.07;
+}
+.site-plan-grid text {
+  fill: currentColor;
+  fill-opacity: 0.42;
+}
+.site-plan-furniture text {
+  fill: #f1ecdf;
+}
+.site-plan-plate {
+  fill: #14120e;
+  fill-opacity: 0.72;
+}
+.site-plan-subject {
+  cursor: pointer;
+}
+/* The overlay draws focus as a ring around the footprint itself; the
+   browser's box would be the bounding rectangle of a rotated building. */
+.site-plan-subject:focus {
+  outline: none;
+}
+.site-plan-ring-selected {
+  color: var(--color-primary);
+}
+.site-plan-ring-focus {
+  color: #ffce80;
+}
+.site-plan-ring-hover {
+  color: #f1ecdf;
+}
+/* A fixed height: the readout changes on every footprint the pointer
+   crosses, and a line that wrapped would move the plan under the pointer. */
+.site-plan-readout {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 2.6rem;
+  align-items: end;
+  padding-bottom: 0.5rem;
+  font: 400 0.72rem/1.4 var(--font-mono);
+  color: var(--color-muted-foreground);
+}
+.site-plan-readout-subject {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.site-plan-readout strong {
+  color: var(--color-foreground);
+  font-weight: 600;
+}
+.site-plan-print .site-plan-readout {
+  color: #d9d3c2;
+}
+.site-plan-print .site-plan-readout strong {
+  color: #f4efdf;
+}
+.site-plan-readout-pointer {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.site-plan-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.75rem;
+}
+.site-plan-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.site-plan-key svg {
+  width: 1.9rem;
+  height: 0.9rem;
+  flex: none;
+}
+@media print {
+  .site-plan-readout {
+    display: none;
   }
 }

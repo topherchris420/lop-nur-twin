@@ -2,14 +2,16 @@ import {
   Component,
   lazy,
   Suspense,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
+  type ComponentType,
   type ReactNode,
 } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useTwinStore } from "@/lib/store";
 import { prebuildTerrainAssets, Terrain } from "./Terrain";
 import { Pavements } from "./Pavements";
@@ -21,6 +23,8 @@ import { UncertaintyLayer } from "./UncertaintyLayer";
 import { LiveTraffic } from "./LiveTraffic";
 import { Atmosphere } from "./Atmosphere";
 import { LakebedPlate } from "./LakebedPlate";
+import type { FallbackPlanProps } from "./FallbackPlan";
+import { analysisSearchFor } from "@/lib/claims";
 import { CameraRigs } from "./CameraRigs";
 import { AdaptiveQualityManager } from "./AdaptiveQuality";
 import { pauseRendering, warmProgramsThenRender } from "./programWarmup";
@@ -30,6 +34,13 @@ import { canCreateWebGLContext } from "@/lib/webgl";
 import { isChunkLoadError, reloadPage, STALE_BUILD_NOTICE } from "@/lib/staleBuild";
 
 const Effects = lazy(() => import("./Effects"));
+/**
+ * The fallback's compound plan. A chunk that cannot load — the stale-build case
+ * this fallback also serves — leaves the plate and the copy, not a second crash.
+ */
+const FallbackPlan = lazy((): Promise<{ default: ComponentType<FallbackPlanProps> }> =>
+  import("./FallbackPlan").catch(() => ({ default: () => null })),
+);
 
 /**
  * Flips the store's `ready` flag once the scene has actually rendered, so the
@@ -181,9 +192,27 @@ function SceneContents({
   );
 }
 
+/**
+ * The twin without WebGL. The lakebed plate gives the site; the compound plan
+ * gives the airfield itself — every footprint the scene would have built, by
+ * evidence status, under the mode and timeline date this visit carries — and
+ * each footprint opens its claim on `/analysis`, so a visitor who cannot fly
+ * the model can still walk into it.
+ */
 function WebGLFallback({ stale = false }: { stale?: boolean }) {
   const setReady = useTwinStore((state) => state.setReady);
   const setSceneUnavailable = useTwinStore((state) => state.setSceneUnavailable);
+  const navigate = useNavigate();
+  const router = useRouter();
+  const openClaim = useCallback(
+    (id: string) => void navigate({ to: "/analysis", search: analysisSearchFor(id) }),
+    [navigate],
+  );
+  const claimHref = useCallback(
+    (id: string) =>
+      router.buildLocation({ to: "/analysis", search: analysisSearchFor(id) }).href,
+    [router],
+  );
   useEffect(() => {
     setReady();
     // The HUD drives a view that is not there, and would sit behind this panel
@@ -196,9 +225,10 @@ function WebGLFallback({ stale = false }: { stale?: boolean }) {
     <div className="airfield-print">
       <LakebedPlate />
       <div className="airfield-print-shade" />
-      <div className="airfield-print-caption">
-        Runway and graded strips · Illustrative terrain
-      </div>
+      <div className="airfield-print-caption">Illustrative terrain</div>
+      <Suspense fallback={null}>
+        <FallbackPlan onSelect={openClaim} hrefFor={claimHref} />
+      </Suspense>
       <div className="airfield-print-copy">
         <p className="airfield-print-location">Xinjiang · Desert airfield</p>
         <h2>Lop Nur</h2>

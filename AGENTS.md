@@ -57,6 +57,12 @@ Guidance for coding agents (and humans) working on this repo.
   renders one `<main>` and one `<h1>`. The claim inspector answers for every subject the ledger claims
   anything about (`CLAIM_SUBJECT_IDS`), not only structures, and the ruler has
   a form (`MeasureBetween`) that offers exactly the vertices it would snap to.
+  The site plan (`src/lib/sitePlan.ts`, `src/components/evidence/SitePlan.tsx`)
+  is the model's map outside the canvas, on `/analysis` and in the no-WebGL
+  fallback: footprints come from `spatialCatalog.ts`, how each is drawn from
+  `drawState.ts`, and it decides neither, so a new structure appears on it
+  without a change there. The fallback loads it with `import()` and hands it
+  the router's navigation, so `/` downloads none of it.
 - **A measurement states only the error its own evidence documents.** Each
   endpoint's positional error comes from the subject that positions it
   (`positionalStatement()` in `measure.ts`); the runway's ±40 m belongs to the

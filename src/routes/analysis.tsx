@@ -54,6 +54,7 @@ import { ClaimInspector } from "@/components/evidence/ClaimInspector";
 import { inspectClaim, isClaimSubject } from "@/lib/claims";
 import { ClaimList } from "@/components/evidence/ClaimList";
 import { MeasureBetween } from "@/components/evidence/MeasureBetween";
+import { SitePlanPanel } from "@/components/evidence/SitePlanPanel";
 import { ScrollRegion } from "@/components/ui/ScrollRegion";
 import {
   parseBooleanValue,
@@ -400,6 +401,23 @@ function AnalysisView() {
             onChange={setEvidenceMode}
             idPrefix="analysis-evidence-mode"
             className="mt-3"
+          />
+        </section>
+
+        <section aria-labelledby="plan-heading" className="mt-10">
+          <h2 id="plan-heading" className="text-lg font-semibold">
+            Site plan
+          </h2>
+          <p className="text-muted-foreground mt-1 max-w-4xl text-sm leading-relaxed">
+            The compound drawn to scale and painted by evidence status, under the mode
+            above and at the evidence-timeline date. Choose a footprint to see what the
+            model claims about it; every footprint is also a link to its claim.
+          </p>
+          <SitePlanPanel
+            highlighted={highlighted ?? openClaim}
+            snapshotDate={snapshotDate}
+            onSnapshotDateChange={setSnapshotDate}
+            evidenceMode={evidenceMode}
           />
         </section>
 

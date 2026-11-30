@@ -135,6 +135,20 @@ export function isClaimSubject(subjectId: string): boolean {
   return CLAIM_SUBJECT_SET.has(subjectId);
 }
 
+/**
+ * The `/analysis` search that opens a subject's claim: a structure's row in
+ * the structure table, anything else's entry in the claim list. The route
+ * accepts `structure` only for a structure and `claim` only for anything else,
+ * so a link that swapped them would be dropped by its validator.
+ */
+export function analysisSearchFor(
+  subjectId: string,
+): { structure: string } | { claim: string } {
+  return getStructure(subjectId) === undefined
+    ? { claim: subjectId }
+    : { structure: subjectId };
+}
+
 /** A subject's human name, from whichever registry holds it. */
 export function claimSubjectLabel(subjectId: string): string {
   return (
