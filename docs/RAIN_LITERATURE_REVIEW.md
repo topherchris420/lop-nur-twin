@@ -38,6 +38,15 @@ produce the stated tiny dimensionless number. In SI it has inverse
 `kg² m²` units if the curvature is dimensionless. A measured bound
 requires a dimensionally complete, identifiable response model.
 
+### Finite-clock readout control
+
+The [Emergent Time revision and numerical verifier](EMERGENT_TIME_CLOCK_READOUT.md)
+show that clock-label noise can reduce conditional phase information while
+leaving the prepared joint state and its curvature unchanged. For matched
+noise, reported-label and system data alone cannot distinguish this from
+physical dephasing. The note derives a separate joint measurement that can
+under stated assumptions. This is a two-qubit model, not an atomic-clock result.
+
 ### Coherence Depth
 
 - **Withdraw the pointwise bound in §V.B, Proposition 12, and any error
@@ -143,7 +152,7 @@ evidence. Keep their distinct questions and original texts, and apply the
 
 | Pinned manuscript                      | What to keep, correct, or test next                                                                                                                                                                                                                         |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Emergent Time and Quantum Correlations | Keep relational-time motivation and the exact metric. The positive intrinsic curvature [calculation above](#two-state-space-curvature-manuscripts) holds for the displayed family; the rate postulate and empirical implications need separate derivations. |
+| Emergent Time and Quantum Correlations | Keep relational-time motivation and the exact metric. The positive intrinsic curvature [calculation above](#two-state-space-curvature-manuscripts) holds for the displayed family; the rate postulate and empirical implications need separate derivations. See the [finite-clock revision](EMERGENT_TIME_CLOCK_READOUT.md) for an explicit readout-control calculation. |
 | Geometric Dynamic Location Theory      | Use the same positive-curvature correction, specify the dimensions of every coupling, and withdraw the numerical suppression estimate until it follows from a complete response law.                                                                        |
 
 ### External reference, not a lab-authored manuscript
