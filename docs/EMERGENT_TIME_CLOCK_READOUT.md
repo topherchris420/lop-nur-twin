@@ -54,13 +54,13 @@ label. If the phase is calibrated as $\phi=\Delta t/\hbar$, this local
 conditional information for $t$ is $(\Delta/\hbar)^2F_\phi$; it does not include
 uncertainty in the clock calibration.
 
-| Offset law | $F_\phi$ relative to the ideal phase-information factor |
-| --- | ---: |
-| No shift | 1 |
-| Equal probability of offset 0 or 1 | 1/2 |
-| Equal probability of offset 0 or 2 | 0 |
-| Uniform over all four offsets | 0 |
-| Fixed offset 1 | 1 (phase biased by $\pi/2$) |
+| Offset law                         | $F_\phi$ relative to the ideal phase-information factor |
+| ---------------------------------- | ------------------------------------------------------: |
+| No shift                           |                                                       1 |
+| Equal probability of offset 0 or 1 |                                                     1/2 |
+| Equal probability of offset 0 or 2 |                                                       0 |
+| Uniform over all four offsets      |                                                       0 |
+| Fixed offset 1                     |                             1 (phase biased by $\pi/2$) |
 
 ## What can and cannot tell the mechanisms apart?
 
@@ -108,7 +108,7 @@ information via finite differences, and the exchange decision rule.
 The two product endpoints are included. It requires no packages or data.
 
 ```js
-const offsets = [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2];
+const offsets = [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2];
 const laws = {
   ideal: [1, 0, 0, 0],
   adjacent: [0.5, 0.5, 0, 0],
@@ -117,7 +117,8 @@ const laws = {
   shifted: [0, 1, 0, 0],
   asymmetric: [0.6, 0.2, 0.15, 0.05],
 };
-let checked = 0, max = 0;
+let checked = 0,
+  max = 0;
 function near(actual, expected, tol = 1e-12) {
   const error = Math.abs(actual - expected);
   if (!Number.isFinite(error) || error > tol) {
@@ -126,57 +127,65 @@ function near(actual, expected, tol = 1e-12) {
   if (tol === 1e-12) max = Math.max(max, error);
 }
 function ideal(a, phi) {
-  const s = Math.sin(a), c = Math.cos(a);
-  const u = s * Math.cos(phi), v = s * Math.sin(phi);
-  return [u*u + v*v, c*c, u*c, v*c]; // rho00, rho11, Re rho01, Im rho01
+  const s = Math.sin(a),
+    c = Math.cos(a);
+  const u = s * Math.cos(phi),
+    v = s * Math.sin(phi);
+  return [u * u + v * v, c * c, u * c, v * c]; // rho00, rho11, Re rho01, Im rho01
 }
 function mixed(a, phi, w) {
-  return w.reduce((sum, wk, k) =>
-    ideal(a, phi + offsets[k]).map((x, i) => sum[i] + wk*x), [0, 0, 0, 0]);
+  return w.reduce(
+    (sum, wk, k) => ideal(a, phi + offsets[k]).map((x, i) => sum[i] + wk * x),
+    [0, 0, 0, 0],
+  );
 }
 for (const w of Object.values(laws)) {
-  const x = w[0] - w[2], y = w[1] - w[3];
-  for (const a of [0, 0.19, 0.42, Math.PI/4, Math.PI/2]) {
-    const p = Math.sin(a)*Math.cos(a);
-    const incoming = [2*p, 0], dephased = [2*p*x, 2*p*y];
+  const x = w[0] - w[2],
+    y = w[1] - w[3];
+  for (const a of [0, 0.19, 0.42, Math.PI / 4, Math.PI / 2]) {
+    const p = Math.sin(a) * Math.cos(a);
+    const incoming = [2 * p, 0],
+      dephased = [2 * p * x, 2 * p * y];
     const diff = incoming.map((v, i) => v - dephased[i]);
-    const D = Math.hypot(...diff)/2;
+    const D = Math.hypot(...diff) / 2;
     // The probabilities are those for the two outcomes of the exchange observable.
     if (D > 1e-12) {
-      const axis = diff.map(v => v/(2*D));
-      const positive = r => (1 + r[0]*axis[0] + r[1]*axis[1])/2;
-      near((positive(incoming) + 1 - positive(dephased))/2, (1 + D)/2);
+      const axis = diff.map((v) => v / (2 * D));
+      const positive = (r) => (1 + r[0] * axis[0] + r[1] * axis[1]) / 2;
+      near((positive(incoming) + 1 - positive(dephased)) / 2, (1 + D) / 2);
     }
     const marginal = [0, 0, 0, 0];
     for (const phi of offsets) {
-      const aBlock = mixed(a, phi, w).map(v => v/4);
-      const [d0,d1,u,v] = ideal(a, phi);
-      const bBlock = [d0, d1, x*u - y*v, y*u + x*v].map(v => v/4);
+      const aBlock = mixed(a, phi, w).map((v) => v / 4);
+      const [d0, d1, u, v] = ideal(a, phi);
+      const bBlock = [d0, d1, x * u - y * v, y * u + x * v].map((v) => v / 4);
       aBlock.forEach((value, i) => {
         near(value, bBlock[i]);
         marginal[i] += value;
       });
-      near(aBlock[0] + aBlock[1], 1/4);
+      near(aBlock[0] + aBlock[1], 1 / 4);
       const tangent = [-aBlock[3], aBlock[2]];
       const length = Math.hypot(...tangent);
       if (length > 1e-12) {
-        const hit = angle => {
+        const hit = (angle) => {
           const r = mixed(a, angle, w);
-          return 0.5 + (tangent[0]*r[2] + tangent[1]*r[3])/length;
+          return 0.5 + (tangent[0] * r[2] + tangent[1] * r[3]) / length;
         };
         near(hit(phi), 0.5);
         const h = 1e-5;
-        const derivative = (hit(phi+h) - hit(phi-h))/(2*h);
-        near(4*derivative**2, 4*p*p*(x*x+y*y), 1e-8);
+        const derivative = (hit(phi + h) - hit(phi - h)) / (2 * h);
+        near(4 * derivative ** 2, 4 * p * p * (x * x + y * y), 1e-8);
       } else {
-        near(4*p*p*(x*x+y*y), 0);
+        near(4 * p * p * (x * x + y * y), 0);
       }
       checked++;
     }
-    const [d0,d1] = ideal(a,0);
-    marginal.forEach((v,i) => near(v,[d0,d1,0,0][i]));
+    const [d0, d1] = ideal(a, 0);
+    marginal.forEach((v, i) => near(v, [d0, d1, 0, 0][i]));
   }
 }
-const success = (1 + Math.hypot(0.5, -0.5)/2)/2;
-console.log(`${checked} label/state cases passed; max algebraic residual ${max}; balanced adjacent success ${success.toFixed(10)}.`);
+const success = (1 + Math.hypot(0.5, -0.5) / 2) / 2;
+console.log(
+  `${checked} label/state cases passed; max algebraic residual ${max}; balanced adjacent success ${success.toFixed(10)}.`,
+);
 ```
