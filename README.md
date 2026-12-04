@@ -112,6 +112,14 @@ In held-out trials, separately seeded research flies responded to familiar chemi
 
 </details>
 
+### Emergent Time: finite-clock discrimination
+
+Two specified noise mechanisms can yield identical conditional system states while remaining distinguishable by a trusted joint clock-system measurement. For the balanced preparation, the ideal positive-outcome probabilities are 0.853553 and 0.5. Classifying as classical reporting noise when at least 13 of 18 independent measurements are positive gives exact false-positive and false-negative probabilities of 4.8126% and 3.7766%, respectively.
+
+The simulation notebook explores illustrative visibility, damping, phase, depolarization and readout errors. The hardware protocol separates calibration from blinded validation and retains all outcomes without postselection. These are model predictions and synthetic results, not hardware measurements or evidence that time itself is emergent. The archived manuscript is unchanged.
+
+[Finite-clock readout revision](docs/EMERGENT_TIME_CLOCK_READOUT.md) · [Simulation notebook](docs/finite_clock_discrimination.ipynb) · [Prospective hardware protocol](docs/finite_clock_hardware_protocol.md)
+
 <a id="05-the-brain-boundary"></a>
 
 ## 05. What the evidence covers
