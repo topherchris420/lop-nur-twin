@@ -120,6 +120,8 @@ The simulation notebook explores illustrative visibility, damping, phase, depola
 
 [Finite-clock readout revision](docs/EMERGENT_TIME_CLOCK_READOUT.md) · [Simulation notebook](docs/finite_clock_discrimination.ipynb) · [Prospective hardware protocol](docs/finite_clock_hardware_protocol.md)
 
+[Power-aware design notebook and offline Qiskit package](docs/research/finite-clock/README.md). Hardware remains untested.
+
 <a id="05-the-brain-boundary"></a>
 
 ## 05. What the evidence covers
