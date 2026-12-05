@@ -19,7 +19,7 @@ wrong, and nothing checks them.
 | Document | Quantities stated | Recomputed from records | Share |
 | :-- | --: | --: | --: |
 | [Claims register](../../docs/RESEARCH_CLAIMS.md) | 349 | 246 | 70% |
-| [README](../../README.md) | 35 | 22 | 63% |
+| [README](../../README.md) | 41 | 22 | 54% |
 
 92 sentences, 84 record files. A quantity is a number written in
 digits in a document's prose ([what counts](#what-counts-as-a-quantity)). It is
@@ -72,12 +72,12 @@ Entries with nothing recomputed, and why:
 | :-- | --: | --: | --: |
 | [01. Lop Nur and the evidence behind it](../../README.md#01-lop-nur-and-the-evidence-behind-it) | 2 | 0 | 0% |
 | [03. What can be replayed](../../README.md#03-what-can-be-replayed) | 9 | 5 | 56% |
-| [04. Research results and their records](../../README.md#04-research-results-and-their-records) | 17 | 15 | 88% |
+| [04. Research results and their records](../../README.md#04-research-results-and-their-records) | 23 | 15 | 65% |
 | [05. What the evidence covers](../../README.md#05-what-the-evidence-covers) | 2 | 2 | 100% |
 | [07. Reproduce the work](../../README.md#07-reproduce-the-work) | 3 | 0 | 0% |
 | [09. Recordings and film](../../README.md#09-recordings-and-film) | 1 | 0 | 0% |
 | [10. License and research use](../../README.md#10-license-and-research-use) | 1 | 0 | 0% |
-| **All** | **35** | **22** | **63%** |
+| **All** | **41** | **22** | **54%** |
 
 ## The recomputed sentences
 
@@ -246,7 +246,7 @@ changes that digest, so evidence cannot move under a claim unseen.
 - then asked it again on <b>40</b> new research subjects in nine conditions: <b>inconclusive</b><br><sub>`readme.04.metrology-prose` · [`docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json`](../../docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json) · evidence `155d6f3b8132`</sub>
 - | Memory with continuously moving food | Negative: <b>1.2</b> fewer meals per life |<br><sub>`readme.04.memory` · [`docs/benchmarks/fly-individuality/report.json`](../../docs/benchmarks/fly-individuality/report.json) · evidence `8843200a9fa1`</sub>
 - | FlyWire FAFB v783 reproduction | <b>10</b> / <b>12</b> registered criteria met |<br><sub>`readme.04.connectome` · 2 records in [`docs/benchmarks/fly-neural/`](../../docs/benchmarks/fly-neural/) · evidence `65a3e8af5169`</sub>
-- **<b>246</b> of the <b>349</b> quantities**<br><sub>`readme.04.recomputed` · 84 records in 27 folders under `/`, with `scripts/claims/check.ts` · evidence `1e80a26d3453`</sub>
+- **<b>246</b> of the <b>349</b> quantities**<br><sub>`readme.04.recomputed` · 84 records in 27 folders under `/`, with `scripts/claims/check.ts` · evidence `bd9f1509892e`</sub>
 
 #### 05. What the evidence covers
 
