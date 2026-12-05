@@ -168,7 +168,7 @@
     },
     {
       "path": "README.md",
-      "quantities": 35,
+      "quantities": 41,
       "recomputed": 22,
       "sections": [
         {
@@ -192,7 +192,7 @@
         {
           "section": "04",
           "title": "Research results and their records",
-          "quantities": 17,
+          "quantities": 23,
           "recomputed": 15
         },
         {
@@ -2195,7 +2195,7 @@
         "349"
       ],
       "model": "scripts/claims/check.ts",
-      "evidence_sha256": "1e80a26d3453d6fcfaab4a37d502f219b63916ba61890fc30370fffba6a7f819",
+      "evidence_sha256": "bd9f1509892e60d567bcb0e9b938797073f86dcd6b8f2f185ccce0f32525e3ce",
       "records": [
         "README.md",
         "docs/ECHO_COLLISION.md",
@@ -2285,7 +2285,7 @@
     }
   ],
   "records": {
-    "README.md": "b601cee51a77d005a0786695980e6fffc28cf47839bb72df23ea36075080a69d",
+    "README.md": "c6d7a60e4b15272ba4782d8e02e7fa088ece2c162388f8040754c37fb90374d2",
     "docs/ECHO_COLLISION.md": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
     "docs/RESEARCH_CLAIMS.md": "466b147db3f038714a9682646edfeb0a17d8d7a8eec31a8d6aea2e6ca4b03c7d",
     "docs/benchmarks/echo-acquired/2026-11-02/report-city-day2.json": "c54f261d0b382e7ad388f790fab6d40b5976fca48696011338a2db4ec6f6fc40",
