@@ -6,6 +6,8 @@ Beyond the airfield, you can follow a bus through Bethesda, govern Loulan for a 
 
 **[Open the 3D twin](https://lop-nur-twin.vercel.app/)** · [Choose a world](#02-explore-the-worlds) · [Follow ECHO’s collision repair](#echos-collision-repair) · [Run locally](#07-reproduce-the-work)
 
+**[Visit the R.A.I.N. Lab showcase](https://rainlabteam.vercel.app/)** to explore the lab’s exhibits and research beyond the twin.
+
 <picture>
   <source media="(max-width: 600px)" srcset="docs/media/readme/gallery/worlds-mobile.webp">
   <img src="docs/media/readme/gallery/worlds.webp" alt="Three views from the app: the color-coded airfield, a tree-lined Bethesda street and Noeterra’s political map." width="1440">
