@@ -1,7 +1,7 @@
 # Read & Respond
 
 [Open the browser exhibit](https://lop-nur-twin.vercel.app/read-respond). No accounts,
-downloads, electrodes, WebGL, personal data, or live fly services are involved.
+required downloads, electrodes, WebGL, personal data, or live fly services are involved.
 
 This is a synthetic teaching model, separate from the live Eva and ECHO systems
 and the [BANC offline rehearsal](https://github.com/topherchris420/lop-nur-twin/pull/226).
@@ -51,3 +51,22 @@ The fixed synthetic set gives 82/96 correct versus 52/96 for the baseline:
 rejections. These are deterministic demonstration results from a planted
 generator, not independent validation. A connectome follow-up would need
 separate, offline research copies and predeclared targets, timing, and controls.
+
+### Verify a downloaded paired replay
+
+After **Compare paired runs**, choose **Download paired replay**. This creates
+a local JSON file with the schema and model versions, held-out seed, selected
+rule, decoder prediction and threshold, pre-response samples, and both response
+traces and outcomes. It includes no visitor prediction or personal data. Nothing
+is uploaded.
+
+From the repository root, using Node 22.18+:
+
+```sh
+node scripts/run-ts.mjs scripts/verify-read-respond-replay.ts /path/to/read-respond-1010-pulse.json
+```
+
+The verifier refits the decoder and regenerates all three traces from the seed.
+It exits nonzero when a supported replay does not match, or when a version,
+seed or rule is unsupported. A match verifies reproduction of this synthetic
+model, not provenance or biological validity.

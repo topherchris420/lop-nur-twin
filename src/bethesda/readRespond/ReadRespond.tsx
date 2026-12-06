@@ -1,14 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  benchmark,
-  MODEL,
-  predict,
-  readWindow,
-  replay,
-  TEST_SEEDS,
-  type Frame,
-} from "./model";
+import { benchmark, MODEL, TEST_SEEDS, type Frame } from "./model";
+import { makePairedReplay, type PulseRule } from "./pairedReplay";
 import "./readRespond.css";
 
 const stats = benchmark();
@@ -63,12 +56,30 @@ function responseLabel(step: number | null) {
 export default function ReadRespond() {
   const [seed, setSeed] = useState(example);
   const [guess, setGuess] = useState<boolean | null>(null);
-  const [mode, setMode] = useState<"pulse" | "feedback">("pulse");
+  const [mode, setMode] = useState<PulseRule>("pulse");
   const [stage, setStage] = useState(0);
-  const { frames, checkpoint } = readWindow(seed);
-  const estimate = predict(frames, stats.threshold);
-  const sham = replay(checkpoint, "sham");
-  const trial = replay(checkpoint, mode, estimate);
+  const comparison = makePairedReplay(seed, mode, stats.threshold);
+  const {
+    preResponse: frames,
+    decoder: { predictsEscape: estimate },
+    sham,
+    selected: trial,
+  } = comparison;
+
+  function downloadReplay() {
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(comparison, null, 2) + "\n"], {
+        type: "application/json",
+      }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `read-respond-${seed}-${mode}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
   function selectTrial(next: number) {
     setSeed(next);
@@ -255,6 +266,11 @@ export default function ReadRespond() {
               </div>
             )}
           </div>
+          {stage === 3 && (
+            <button type="button" onClick={downloadReplay}>
+              Download paired replay
+            </button>
+          )}
         </section>
         <section className="rr-panel" aria-labelledby="rr-check">
           <p className="rr-kicker">03 / Check the decoder</p>
