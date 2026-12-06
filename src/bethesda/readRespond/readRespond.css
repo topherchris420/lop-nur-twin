@@ -1,0 +1,152 @@
+.rr-shell {
+  height: 100%;
+  overflow-y: auto;
+  background: #111913;
+  color: #f2ebd9;
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+}
+.rr-wrap {
+  width: min(100% - 2rem, 54rem);
+  margin-inline: auto;
+  padding-block: 1.25rem 4rem;
+}
+.rr-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #485747;
+}
+.rr-nav a {
+  color: #e8bd8e;
+  text-decoration: underline;
+}
+.rr-nav span,
+.rr-kicker,
+.rr-badge {
+  font-family: ui-monospace, monospace;
+  color: #c5d4ab;
+  letter-spacing: 0.07em;
+  font-size: 0.8rem;
+}
+.rr-header {
+  padding-block: clamp(2rem, 6vw, 4rem) 2rem;
+  max-width: 41rem;
+}
+.rr-shell h1,
+.rr-shell h2 {
+  font-family: Georgia, serif;
+  line-height: 1.04;
+}
+.rr-shell h1 {
+  font-size: clamp(2.8rem, 9vw, 5.8rem);
+  margin-block: 0.5rem 1rem;
+}
+.rr-shell h2 {
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  margin-block: 0.45rem 0.8rem;
+}
+.rr-shell p {
+  margin-block: 0.6rem;
+  line-height: 1.55;
+}
+.rr-badge {
+  display: inline-block;
+  border: 1px solid #687856;
+  padding: 0.45rem 0.65rem;
+}
+.rr-panel {
+  border: 1px solid #485747;
+  background: #1b2720;
+  padding: clamp(0.85rem, 4vw, 1.65rem);
+  margin-bottom: 1rem;
+}
+.rr-traces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.rr-trace {
+  width: 100%;
+  display: block;
+  background: #101b15;
+  border: 1px solid #485747;
+}
+.rr-grid {
+  stroke: #46554a;
+  fill: none;
+}
+.rr-signal,
+.rr-sham {
+  fill: none;
+  stroke: #b7e290;
+  stroke-width: 2;
+}
+.rr-sham {
+  stroke: #efb18a;
+  stroke-dasharray: 4 3;
+}
+.rr-actions,
+.rr-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-block: 0.8rem;
+}
+.rr-shell button,
+.rr-shell select {
+  background: #293c2d;
+  border: 1px solid #a3b78b;
+  min-height: 44px;
+  color: inherit;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+.rr-shell button:enabled:hover,
+.rr-shell button[aria-pressed="true"] {
+  background: #c5dba7;
+  color: #111913;
+}
+.rr-shell button:disabled {
+  cursor: default;
+}
+.rr-shell :focus-visible {
+  outline: 3px solid #ffcb8c;
+  outline-offset: 3px;
+}
+.rr-shell summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  text-decoration: underline;
+}
+.rr-shell table {
+  text-align: right;
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: min(100%, 25rem);
+}
+.rr-shell th,
+.rr-shell td {
+  padding: 0.25rem;
+  border-bottom: 1px solid #485747;
+}
+.rr-shell fieldset {
+  border: 1px solid #687856;
+  padding: 0.4rem 0.75rem;
+  margin: 1rem 0;
+  min-width: 0;
+}
+.rr-shell fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+.rr-shell input {
+  accent-color: #b7e290;
+}

@@ -66,6 +66,19 @@ const ROUTES = [
   // canvas, so every axe finding on it is a real finding about real markup
   // rather than a complaint about a WebGL surface.
   { path: "/compare", label: "Model manifest comparison", gate: true, settle: 1500 },
+  {
+    path: "/read-respond",
+    label: "Read & Respond (paired result and numeric trace)",
+    gate: true,
+    settle: 200,
+    prepare: async (page) => {
+      const main = await page.waitForSelector(".rr-shell");
+      await main.$eval("summary", (control) => control.click());
+      const button = await page.locator("::-p-aria(Compare paired runs)").waitHandle();
+      await button.click();
+      await page.waitForSelector(".rr-result");
+    },
+  },
   // Noeterra draws SVG, not a canvas: gated. The lobby, then a game of Loulan
   // after one resolved season, so the map, events and panels are what axe reads.
   { path: "/noeterra", label: "Noeterra worlds", gate: true, settle: 3000 },

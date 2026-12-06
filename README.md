@@ -35,6 +35,8 @@ Two text views work without WebGL. **Analysis** links a claim to its sources and
 | <a id="blacksite"></a>**Blacksite**       | Play a fictional first-person match. In the evaluation viewer, a recorded episode shows the choices a scripted or model-controlled player made with the information it had. [Play Blacksite](https://lop-nur-twin.vercel.app/play) · [Inspect an episode](https://lop-nur-twin.vercel.app/evaluation)                                                                                            |
 | <a id="eva-and-echo"></a>**Eva and ECHO** | Open either observer to join a persistent digital fly partway through its day. Eva has a garden of her own. ECHO lives in a separate Bethesda simulation, where you can inspect its recent actions and saved history. [Visit Eva’s garden](https://bethesda-garden-viewer.ciao-chris.chatgpt.site/) · [Observe ECHO](https://lop-nur-twin.vercel.app/live)                                       |
 
+**Read & Respond:** [try the neural interface exhibit](https://lop-nur-twin.vercel.app/read-respond). Predict a toy fly’s escape from a trace, then compare a virtual pulse with an untreated replay from the same checkpoint. [Methods and limits](docs/READ_AND_RESPOND.md).
+
 <details>
 <summary>Find the hidden entrances to Bethesda and R.A.I.N. Lab</summary>
 

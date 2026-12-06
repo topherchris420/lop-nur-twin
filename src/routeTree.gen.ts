@@ -17,6 +17,7 @@ import { Route as LiveRouteImport } from './routes/live'
 import { Route as MetrologyRouteImport } from './routes/metrology'
 import { Route as NoeterraRouteImport } from './routes/noeterra'
 import { Route as PlayRouteImport } from './routes/play'
+import { Route as ReadRespondRouteImport } from './routes/read-respond'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const PlayRoute = PlayRouteImport.update({
   path: '/play',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReadRespondRoute = ReadRespondRouteImport.update({
+  id: '/read-respond',
+  path: '/read-respond',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/metrology': typeof MetrologyRoute
   '/noeterra': typeof NoeterraRoute
   '/play': typeof PlayRoute
+  '/read-respond': typeof ReadRespondRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/metrology': typeof MetrologyRoute
   '/noeterra': typeof NoeterraRoute
   '/play': typeof PlayRoute
+  '/read-respond': typeof ReadRespondRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/metrology': typeof MetrologyRoute
   '/noeterra': typeof NoeterraRoute
   '/play': typeof PlayRoute
+  '/read-respond': typeof ReadRespondRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/metrology'
     | '/noeterra'
     | '/play'
+    | '/read-respond'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/metrology'
     | '/noeterra'
     | '/play'
+    | '/read-respond'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/metrology'
     | '/noeterra'
     | '/play'
+    | '/read-respond'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   MetrologyRoute: typeof MetrologyRoute
   NoeterraRoute: typeof NoeterraRoute
   PlayRoute: typeof PlayRoute
+  ReadRespondRoute: typeof ReadRespondRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/read-respond': {
+      id: '/read-respond'
+      path: '/read-respond'
+      fullPath: '/read-respond'
+      preLoaderRoute: typeof ReadRespondRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   MetrologyRoute: MetrologyRoute,
   NoeterraRoute: NoeterraRoute,
   PlayRoute: PlayRoute,
+  ReadRespondRoute: ReadRespondRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
