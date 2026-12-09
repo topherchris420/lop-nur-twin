@@ -62,7 +62,7 @@ from fly_neural import connectome as cx  # noqa: E402
 from fly_neural import controls, sensory  # noqa: E402
 from fly_neural import lif as candidate_lif  # noqa: E402
 from fly_neural import populations as P  # noqa: E402
-from fly_neural.record import code_state, environment  # noqa: E402
+from fly_neural.record import code_state, environment, sealed  # noqa: E402
 from fly_neural.resources import machine, peak_rss_mb, rss_mb  # noqa: E402
 
 WORKLOADS = ("sugar-fafb", "serve-fafb-v2", "banc-v3", "banc-v3-pr226", "controls-fafb")
@@ -401,7 +401,7 @@ def main(argv=None) -> int:
     if args.cmd == "equivalence":
         Path(args.scratch).mkdir(parents=True, exist_ok=True)
     res = equivalence(args) if args.cmd == "equivalence" else sustained(args)
-    text = json.dumps(res, indent=1, sort_keys=False) + "\n"
+    text = json.dumps(sealed(res), indent=1, sort_keys=False) + "\n"
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(text, encoding="utf-8")

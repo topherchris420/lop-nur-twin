@@ -15,8 +15,12 @@ from __future__ import annotations
 import argparse
 import json
 import statistics
+import sys
 from collections import defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fly_neural.record import check_seal, sealed  # noqa: E402
 
 
 def stat(xs):
@@ -35,6 +39,9 @@ def main(argv=None) -> int:
     ap.add_argument("--out")
     args = ap.parse_args(argv)
     recs = [(Path(p).name, json.loads(Path(p).read_text(encoding="utf-8"))) for p in args.records]
+    unsealed = [name for name, r in recs if not check_seal(r)]
+    if unsealed:
+        ap.error("these records do not match their own sha256: " + ", ".join(unsealed))
     by = defaultdict(lambda: defaultdict(list))
     for name, r in recs:
         by[r["workload"]][r["impl"]].append((name, r))
@@ -72,7 +79,7 @@ def main(argv=None) -> int:
         out["workloads"][w] = row
     out["machine"] = recs[0][1]["machine"]
     out["environment"] = recs[0][1]["environment"]
-    text = json.dumps(out, indent=1) + "\n"
+    text = json.dumps(sealed(out), indent=1) + "\n"
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
     print(text)

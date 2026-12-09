@@ -141,7 +141,7 @@ def main(argv=None) -> int:
         "machine": ic.machine(),
         "environment": ic.environment(),
     }
-    text = json.dumps(out, indent=1) + "\n"
+    text = json.dumps(ic.sealed(out), indent=1) + "\n"
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
     print(text)

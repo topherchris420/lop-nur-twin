@@ -72,5 +72,6 @@
   "polars": "2.1.0",
   "brian2": null
  },
- "threads": "one (NumPy, no parallelism)"
+ "threads": "one (NumPy, no parallelism)",
+ "sha256": "85a3ba97ae650759d50b9d8bef73d7d8680592f4639cda330ee20475d7d805d8"
 }

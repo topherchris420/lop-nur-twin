@@ -78,5 +78,6 @@
   "scipy": "1.17.1",
   "polars": "2.1.0",
   "brian2": null
- }
+ },
+ "sha256": "3739a84febd95aa111e31d2c85afa90da183d1ff04b6c6708e49f5daf7d731fa"
 }

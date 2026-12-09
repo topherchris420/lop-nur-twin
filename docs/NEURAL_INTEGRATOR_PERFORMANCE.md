@@ -107,7 +107,7 @@ sustained input it saturates within about a second of simulated time: 110,000
 of FAFB's 139,255 neurons, and 70,000 of the public BANC's 188,508. In a
 persistent run, cost therefore follows the size of the active set more than it
 follows spikes. That differs from the per-trial picture in
-[ECHO_CONNECTOME.md](ECHO_CONNECTOME.md#benchmarks), where cost follows the
+[ECHO_CONNECTOME.md](ECHO_CONNECTOME.md#cost-on-this-machine), where cost follows the
 synaptic events of short trials from rest.
 
 ### Conventional options compared
