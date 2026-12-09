@@ -243,6 +243,8 @@ def equivalence(args) -> dict:
         first_diff = None
         spikes = 0
         decisions = {}
+        # Once the runs differ, how far they drift: spikes in one run only, and readout decisions that disagree.
+        drift = {"first_spike_difference_chunk": None, "chunks_with_spike_differences": 0, "spikes_only_baseline": 0, "spikes_only_candidate": 0, "decision_disagreements": {}}
         t0 = time.monotonic()
         for k in range(n):
             if k == cut:
@@ -262,6 +264,16 @@ def equivalence(args) -> dict:
                     if isinstance(v, dict) and "predicted" in v:
                         decisions[key] = decisions.get(key, 0) + int(bool(v["predicted"]))
             sb = state_arrays(b.state)
+            if not np.array_equal(tb.spikes_logged, tc.spikes_logged):
+                sp_b, sp_c = {tuple(x) for x in tb.spikes_logged.tolist()}, {tuple(x) for x in tc.spikes_logged.tolist()}
+                drift["first_spike_difference_chunk"] = k if drift["first_spike_difference_chunk"] is None else drift["first_spike_difference_chunk"]
+                drift["chunks_with_spike_differences"] += 1
+                drift["spikes_only_baseline"] += len(sp_b - sp_c)
+                drift["spikes_only_candidate"] += len(sp_c - sp_b)
+            if isinstance(rb, dict) and isinstance(rc, dict):
+                for key, v in rb.items():
+                    if isinstance(v, dict) and "predicted" in v and bool(v["predicted"]) != bool(rc.get(key, {}).get("predicted")):
+                        drift["decision_disagreements"][key] = drift["decision_disagreements"].get(key, 0) + 1
             if first_diff is None:
                 d = {"trial": diff_trials(tb, tc), "state": diff_states(sb, state_arrays(c.state)), "readouts": None if json.dumps(rb, sort_keys=True) == json.dumps(rc, sort_keys=True) else [rb, rc]}
                 if any(d.values()):
@@ -280,6 +292,7 @@ def equivalence(args) -> dict:
             "readout_decisions_true": decisions or None,
             "identical": first_diff is None,
             "first_difference": first_diff,
+            "divergence": drift if first_diff is not None else None,
             "final_state_sha256": digest_state(state_arrays(b.state)),
             "checkpoint_cross_restore": {name: {"from_chunk": cut, "identical": x["first_diff"] is None, "first_difference": x["first_diff"]} for name, x in cross.items()} or None,
             "wall_s": round(time.monotonic() - t0, 1),
