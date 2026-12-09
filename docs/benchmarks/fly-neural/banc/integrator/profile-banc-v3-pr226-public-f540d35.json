@@ -1,0 +1,82 @@
+{
+ "schema": "fly-neural-phase-profile/v1",
+ "lif": {
+  "ref": "f540d35",
+  "commit": "f540d3505c5c9ecf119071f833bbcbc77b852344",
+  "lif_sha256": "0275aeba6bff5b5cf6c46439d93a8ad60504f10bd13a22c42b7697b23ccea18b"
+ },
+ "workload": "banc-v3-pr226",
+ "neurons": 188508,
+ "pairs": 3638916,
+ "synapses": 29198720,
+ "dataset": "public GCS release (not the reviewed Codex bytes)",
+ "simulated_s": 3.0,
+ "wall_s": 8.021,
+ "sim_s_per_wall_s": 0.37401,
+ "share_of_wall_inside_lif_run": 0.9842,
+ "phase_share_of_lif_run": {
+  "setup": 0.0083,
+  "integrate": 0.6512,
+  "threshold": 0.0454,
+  "bookkeep": 0.0246,
+  "gather": 0.1035,
+  "deliver": 0.0588,
+  "poisson": 0.101,
+  "reset": 0.0043,
+  "loop": 0.0029
+ },
+ "phase_us_per_step": {
+  "setup": 2.18,
+  "integrate": 171.36,
+  "threshold": 11.95,
+  "bookkeep": 6.48,
+  "gather": 27.25,
+  "deliver": 15.48,
+  "poisson": 26.57,
+  "reset": 1.13,
+  "loop": 0.76
+ },
+ "mean_active_neurons": 6441.5,
+ "integrate_plus_threshold_ns_per_active_neuron": 28.46,
+ "spikes_per_simulated_s": 19184.0,
+ "synaptic_events_per_simulated_s": 411370.3,
+ "active_neurons_sampled": [
+  714,
+  6409,
+  6773
+ ],
+ "window_latency_ms": {
+  "p50": 28.235,
+  "p99": 31.851,
+  "max": 34.549
+ },
+ "serialization_at_end": {
+  "save_checkpoint_ms": 6.915,
+  "checkpoint_bytes": 6299332,
+  "load_checkpoint_ms": 6.487,
+  "pr226_style_pack_ms": 27.183,
+  "pr226_style_pack_base64_chars": 227644,
+  "serve_response_json_encode_ms": 0.006
+ },
+ "machine": {
+  "processor": "x86_64",
+  "arch": "x86_64",
+  "os": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+  "logical_cpus": 4,
+  "total_ram_mb": 16087,
+  "available_ram_mb": 15491,
+  "gpu": null,
+  "physical_cpus": 4,
+  "cpu_busy_percent_over_1s": 0.7
+ },
+ "environment": {
+  "python": "3.13.18",
+  "implementation": "cpython",
+  "platform": "linux x86_64",
+  "processor": "x86_64",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "polars": "2.1.0",
+  "brian2": null
+ }
+}
