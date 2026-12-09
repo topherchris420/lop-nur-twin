@@ -1,0 +1,554 @@
+{
+ "schema": "fly-neural-integrator-equivalence/v1",
+ "rule": "exact: every spike (step, neuron, order), count, population bin, readout and checkpoint array byte for byte; zero tolerance",
+ "baseline": {
+  "ref": "86261085d710622adbe5a6b756729a8657cdca9b",
+  "commit": "86261085d710622adbe5a6b756729a8657cdca9b",
+  "lif_sha256": "86a62d673e117923eb4bff6d79709149a2b1ea48044dd0cc1ee380e035be20db"
+ },
+ "candidate": {
+  "lif_sha256": "777b26af2f10df596dca29f96fcce9ef8c2c89008af0d4e25e0075ea51244370",
+  "commit": "ba00f8f4d8fdb1a3ce7d48040d0f66c986151771",
+  "dirty": false,
+  "fly_neural": {
+   "sha256": "c7a97df5b883c56e4a5bdb9609796c1b35fd115f9fbb8b2b502c4f95ce446120",
+   "files": 30
+  }
+ },
+ "seconds_per_serve_workload": 5.0,
+ "workloads": [
+  {
+   "workload": "sugar-fafb",
+   "neurons": 139255,
+   "pairs": 15091983,
+   "synapses": 54492922,
+   "dataset": "fafb-v783",
+   "chunks": 5,
+   "simulated_s": 5.0,
+   "spikes_compared": 46199,
+   "readout_decisions_true": null,
+   "identical": false,
+   "first_difference": {
+    "chunk": 0,
+    "state": {
+     "g": {
+      "dtype": [
+       "float64",
+       "float64"
+      ],
+      "shape": [
+       [
+        139255
+       ],
+       [
+        139255
+       ]
+      ],
+      "max_abs_diff": 7.105427357601002e-15,
+      "elements_differing": 86
+     },
+     "v": {
+      "dtype": [
+       "float64",
+       "float64"
+      ],
+      "shape": [
+       [
+        139255
+       ],
+       [
+        139255
+       ]
+      ],
+      "max_abs_diff": 1.1368683772161603e-13,
+      "elements_differing": 161
+     }
+    }
+   },
+   "divergence": {
+    "first_spike_difference_chunk": null,
+    "chunks_with_spike_differences": 0,
+    "spikes_only_baseline": 0,
+    "spikes_only_candidate": 0,
+    "decision_disagreements": {}
+   },
+   "final_state_sha256": "0eefc828f6470d20d944b97fe3093c029fcd88e864b777fc354adccf564c8957",
+   "checkpoint_cross_restore": null,
+   "wall_s": 20.3
+  },
+  {
+   "workload": "serve-fafb-v2",
+   "neurons": 139255,
+   "pairs": 15091983,
+   "synapses": 54492922,
+   "dataset": "fafb-v783",
+   "chunks": 500,
+   "simulated_s": 5.0,
+   "spikes_compared": 2611436,
+   "readout_decisions_true": {
+    "feed": 275,
+    "escape": 91,
+    "walk": 0,
+    "backward": 0,
+    "groom": 0,
+    "land": 172,
+    "turn": 464
+   },
+   "identical": false,
+   "first_difference": {
+    "chunk": 0,
+    "state": {
+     "g": {
+      "dtype": [
+       "float64",
+       "float64"
+      ],
+      "shape": [
+       [
+        139255
+       ],
+       [
+        139255
+       ]
+      ],
+      "max_abs_diff": 1.4210854715202004e-14,
+      "elements_differing": 84
+     },
+     "v": {
+      "dtype": [
+       "float64",
+       "float64"
+      ],
+      "shape": [
+       [
+        139255
+       ],
+       [
+        139255
+       ]
+      ],
+      "max_abs_diff": 3.552713678800501e-14,
+      "elements_differing": 79
+     }
+    }
+   },
+   "divergence": {
+    "first_spike_difference_chunk": null,
+    "chunks_with_spike_differences": 0,
+    "spikes_only_baseline": 0,
+    "spikes_only_candidate": 0,
+    "decision_disagreements": {}
+   },
+   "final_state_sha256": "0abc57c85cd8756d34d1196dde647c68e58d43c7ff7a84d93728e023324304f6",
+   "checkpoint_cross_restore": {
+    "candidate_from_baseline_checkpoint": {
+     "from_chunk": 250,
+     "identical": false,
+     "first_difference": {
+      "chunk": 250,
+      "state": {
+       "g": {
+        "dtype": [
+         "float64",
+         "float64"
+        ],
+        "shape": [
+         [
+          139255
+         ],
+         [
+          139255
+         ]
+        ],
+        "max_abs_diff": 1.1368683772161603e-13,
+        "elements_differing": 5643
+       },
+       "v": {
+        "dtype": [
+         "float64",
+         "float64"
+        ],
+        "shape": [
+         [
+          139255
+         ],
+         [
+          139255
+         ]
+        ],
+        "max_abs_diff": 3.410605131648481e-13,
+        "elements_differing": 5731
+       }
+      }
+     }
+    },
+    "baseline_from_candidate_checkpoint": {
+     "from_chunk": 250,
+     "identical": false,
+     "first_difference": {
+      "chunk": 250,
+      "state": {
+       "g": {
+        "dtype": [
+         "float64",
+         "float64"
+        ],
+        "shape": [
+         [
+          139255
+         ],
+         [
+          139255
+         ]
+        ],
+        "max_abs_diff": 1.7763568394002505e-14,
+        "elements_differing": 569
+       },
+       "v": {
+        "dtype": [
+         "float64",
+         "float64"
+        ],
+        "shape": [
+         [
+          139255
+         ],
+         [
+          139255
+         ]
+        ],
+        "max_abs_diff": 3.410605131648481e-13,
+        "elements_differing": 5024
+       }
+      }
+     }
+    }
+   },
+   "wall_s": 368.7
+  },
+  {
+   "workload": "banc-v3-pr226",
+   "neurons": 188508,
+   "pairs": 3638916,
+   "synapses": 29198720,
+   "dataset": "public GCS release (not the reviewed Codex bytes)",
+   "chunks": 500,
+   "simulated_s": 5.0,
+   "spikes_compared": 95500,
+   "readout_decisions_true": {
+    "feed": 0,
+    "escape": 0,
+    "walk": 0,
+    "backward": 0,
+    "groom": 0,
+    "land": 0,
+    "turn": 0,
+    "jump": 0
+   },
+   "identical": false,
+   "first_difference": {
+    "chunk": 0,
+    "state": {
+     "g": {
+      "dtype": [
+       "float64",
+       "float64"
+      ],
+      "shape": [
+       [
+        188508
+       ],
+       [
+        188508
+       ]
+      ],
+      "max_abs_diff": 3.552713678800501e-15,
+      "elements_differing": 1
+     },
+     "v": {
+      "dtype": [
+       "float64",
+       "float64"
+      ],
+      "shape": [
+       [
+        188508
+       ],
+       [
+        188508
+       ]
+      ],
+      "max_abs_diff": 1.4210854715202004e-14,
+      "elements_differing": 1
+     }
+    }
+   },
+   "divergence": {
+    "first_spike_difference_chunk": null,
+    "chunks_with_spike_differences": 0,
+    "spikes_only_baseline": 0,
+    "spikes_only_candidate": 0,
+    "decision_disagreements": {}
+   },
+   "final_state_sha256": "c706c0a9a8330bd8f8b0cf27ba5df06c20e1c366be520ff3fced77d7d89856e4",
+   "checkpoint_cross_restore": {
+    "candidate_from_baseline_checkpoint": {
+     "from_chunk": 250,
+     "identical": false,
+     "first_difference": {
+      "chunk": 250,
+      "state": {
+       "g": {
+        "dtype": [
+         "float64",
+         "float64"
+        ],
+        "shape": [
+         [
+          188508
+         ],
+         [
+          188508
+         ]
+        ],
+        "max_abs_diff": 3.552713678800501e-15,
+        "elements_differing": 6
+       },
+       "v": {
+        "dtype": [
+         "float64",
+         "float64"
+        ],
+        "shape": [
+         [
+          188508
+         ],
+         [
+          188508
+         ]
+        ],
+        "max_abs_diff": 5.684341886080802e-14,
+        "elements_differing": 6
+       }
+      }
+     }
+    },
+    "baseline_from_candidate_checkpoint": {
+     "from_chunk": 250,
+     "identical": false,
+     "first_difference": {
+      "chunk": 250,
+      "state": {
+       "g": {
+        "dtype": [
+         "float64",
+         "float64"
+        ],
+        "shape": [
+         [
+          188508
+         ],
+         [
+          188508
+         ]
+        ],
+        "max_abs_diff": 3.885780586188048e-16,
+        "elements_differing": 1
+       },
+       "v": {
+        "dtype": [
+         "float64",
+         "float64"
+        ],
+        "shape": [
+         [
+          188508
+         ],
+         [
+          188508
+         ]
+        ],
+        "max_abs_diff": 4.263256414560601e-14,
+        "elements_differing": 9
+       }
+      }
+     }
+    }
+   },
+   "wall_s": 27.1
+  },
+  {
+   "workload": "banc-v3",
+   "neurons": 188508,
+   "pairs": 3638916,
+   "synapses": 29198720,
+   "dataset": "public GCS release (not the reviewed Codex bytes)",
+   "chunks": 500,
+   "simulated_s": 5.0,
+   "spikes_compared": 1878284,
+   "readout_decisions_true": {
+    "feed": 0,
+    "escape": 73,
+    "walk": 0,
+    "backward": 478,
+    "groom": 0,
+    "land": 101,
+    "turn": 444,
+    "jump": 0
+   },
+   "identical": false,
+   "first_difference": {
+    "chunk": 0,
+    "state": {
+     "g": {
+      "dtype": [
+       "float64",
+       "float64"
+      ],
+      "shape": [
+       [
+        188508
+       ],
+       [
+        188508
+       ]
+      ],
+      "max_abs_diff": 1.4210854715202004e-14,
+      "elements_differing": 17
+     },
+     "v": {
+      "dtype": [
+       "float64",
+       "float64"
+      ],
+      "shape": [
+       [
+        188508
+       ],
+       [
+        188508
+       ]
+      ],
+      "max_abs_diff": 2.842170943040401e-14,
+      "elements_differing": 14
+     }
+    }
+   },
+   "divergence": {
+    "first_spike_difference_chunk": null,
+    "chunks_with_spike_differences": 0,
+    "spikes_only_baseline": 0,
+    "spikes_only_candidate": 0,
+    "decision_disagreements": {}
+   },
+   "final_state_sha256": "cba2c0e345c0042d834df844fd0e52321719c63dcb5f2ebd5e60db230b518f42",
+   "checkpoint_cross_restore": {
+    "candidate_from_baseline_checkpoint": {
+     "from_chunk": 250,
+     "identical": false,
+     "first_difference": {
+      "chunk": 250,
+      "state": {
+       "g": {
+        "dtype": [
+         "float64",
+         "float64"
+        ],
+        "shape": [
+         [
+          188508
+         ],
+         [
+          188508
+         ]
+        ],
+        "max_abs_diff": 5.684341886080802e-14,
+        "elements_differing": 594
+       },
+       "v": {
+        "dtype": [
+         "float64",
+         "float64"
+        ],
+        "shape": [
+         [
+          188508
+         ],
+         [
+          188508
+         ]
+        ],
+        "max_abs_diff": 1.2789769243681803e-13,
+        "elements_differing": 718
+       }
+      }
+     }
+    },
+    "baseline_from_candidate_checkpoint": {
+     "from_chunk": 250,
+     "identical": false,
+     "first_difference": {
+      "chunk": 250,
+      "state": {
+       "g": {
+        "dtype": [
+         "float64",
+         "float64"
+        ],
+        "shape": [
+         [
+          188508
+         ],
+         [
+          188508
+         ]
+        ],
+        "max_abs_diff": 7.105427357601002e-15,
+        "elements_differing": 75
+       },
+       "v": {
+        "dtype": [
+         "float64",
+         "float64"
+        ],
+        "shape": [
+         [
+          188508
+         ],
+         [
+          188508
+         ]
+        ],
+        "max_abs_diff": 1.9895196601282805e-13,
+        "elements_differing": 718
+       }
+      }
+     }
+    }
+   },
+   "wall_s": 259.9
+  }
+ ],
+ "all_identical": false,
+ "machine": {
+  "processor": "x86_64",
+  "arch": "x86_64",
+  "os": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+  "logical_cpus": 4,
+  "total_ram_mb": 16087,
+  "available_ram_mb": 15337,
+  "gpu": null,
+  "physical_cpus": 4,
+  "cpu_busy_percent_over_1s": 0.0
+ },
+ "environment": {
+  "python": "3.13.18",
+  "implementation": "cpython",
+  "platform": "linux x86_64",
+  "processor": "x86_64",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "polars": "2.1.0",
+  "brian2": null
+ }
+}

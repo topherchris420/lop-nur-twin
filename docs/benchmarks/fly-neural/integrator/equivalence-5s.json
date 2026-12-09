@@ -1,0 +1,182 @@
+{
+ "schema": "fly-neural-integrator-equivalence/v1",
+ "rule": "exact: every spike (step, neuron, order), count, population bin, readout and checkpoint array byte for byte; zero tolerance",
+ "baseline": {
+  "ref": "f540d35",
+  "commit": "f540d3505c5c9ecf119071f833bbcbc77b852344",
+  "lif_sha256": "0275aeba6bff5b5cf6c46439d93a8ad60504f10bd13a22c42b7697b23ccea18b"
+ },
+ "candidate": {
+  "lif_sha256": "777b26af2f10df596dca29f96fcce9ef8c2c89008af0d4e25e0075ea51244370",
+  "commit": "2cf54d4cd4f43c8c9c5067ee2bd7d3a5c4251b12",
+  "dirty": false,
+  "fly_neural": {
+   "sha256": "c7a97df5b883c56e4a5bdb9609796c1b35fd115f9fbb8b2b502c4f95ce446120",
+   "files": 30
+  }
+ },
+ "seconds_per_serve_workload": 5.0,
+ "workloads": [
+  {
+   "workload": "sugar-fafb",
+   "neurons": 139255,
+   "pairs": 15091983,
+   "synapses": 54492922,
+   "dataset": "fafb-v783",
+   "chunks": 5,
+   "simulated_s": 5.0,
+   "spikes_compared": 46199,
+   "readout_decisions_true": null,
+   "identical": true,
+   "first_difference": null,
+   "final_state_sha256": "d65860c4cdb48157ff690d427f8ef003cf438b1d567903973a5c24c73cd3d9da",
+   "checkpoint_cross_restore": null,
+   "wall_s": 16.8
+  },
+  {
+   "workload": "serve-fafb-v2",
+   "neurons": 139255,
+   "pairs": 15091983,
+   "synapses": 54492922,
+   "dataset": "fafb-v783",
+   "chunks": 500,
+   "simulated_s": 5.0,
+   "spikes_compared": 2611436,
+   "readout_decisions_true": {
+    "feed": 275,
+    "escape": 91,
+    "walk": 0,
+    "backward": 0,
+    "groom": 0,
+    "land": 172,
+    "turn": 464
+   },
+   "identical": true,
+   "first_difference": null,
+   "final_state_sha256": "8f709e302d6a50bcd421a6300c3fcc90bb323e16999be4e75a56229ab1bc8755",
+   "checkpoint_cross_restore": {
+    "candidate_from_baseline_checkpoint": {
+     "from_chunk": 250,
+     "identical": true,
+     "first_difference": null
+    },
+    "baseline_from_candidate_checkpoint": {
+     "from_chunk": 250,
+     "identical": true,
+     "first_difference": null
+    }
+   },
+   "wall_s": 382.6
+  },
+  {
+   "workload": "banc-v3",
+   "neurons": 188508,
+   "pairs": 3638916,
+   "synapses": 29198720,
+   "dataset": "public GCS release (not the reviewed Codex bytes)",
+   "chunks": 500,
+   "simulated_s": 5.0,
+   "spikes_compared": 1878284,
+   "readout_decisions_true": {
+    "feed": 0,
+    "escape": 73,
+    "walk": 0,
+    "backward": 478,
+    "groom": 0,
+    "land": 101,
+    "turn": 444,
+    "jump": 0
+   },
+   "identical": true,
+   "first_difference": null,
+   "final_state_sha256": "e607614404ccb5c5f842bdfbb4429afa63247763c2ee3414a696fe1a5bbefdd5",
+   "checkpoint_cross_restore": {
+    "candidate_from_baseline_checkpoint": {
+     "from_chunk": 250,
+     "identical": true,
+     "first_difference": null
+    },
+    "baseline_from_candidate_checkpoint": {
+     "from_chunk": 250,
+     "identical": true,
+     "first_difference": null
+    }
+   },
+   "wall_s": 271.3
+  },
+  {
+   "workload": "banc-v3-pr226",
+   "neurons": 188508,
+   "pairs": 3638916,
+   "synapses": 29198720,
+   "dataset": "public GCS release (not the reviewed Codex bytes)",
+   "chunks": 500,
+   "simulated_s": 5.0,
+   "spikes_compared": 95500,
+   "readout_decisions_true": {
+    "feed": 0,
+    "escape": 0,
+    "walk": 0,
+    "backward": 0,
+    "groom": 0,
+    "land": 0,
+    "turn": 0,
+    "jump": 0
+   },
+   "identical": true,
+   "first_difference": null,
+   "final_state_sha256": "927e416a4d0ab91d3a419eae70f2f7c074e815cfff666484cb9c9baae00547aa",
+   "checkpoint_cross_restore": {
+    "candidate_from_baseline_checkpoint": {
+     "from_chunk": 250,
+     "identical": true,
+     "first_difference": null
+    },
+    "baseline_from_candidate_checkpoint": {
+     "from_chunk": 250,
+     "identical": true,
+     "first_difference": null
+    }
+   },
+   "wall_s": 27.0
+  },
+  {
+   "workload": "controls-fafb",
+   "neurons": 139255,
+   "pairs": 15091983,
+   "synapses": 54492922,
+   "dataset": "fafb-v783",
+   "chunks": 1,
+   "simulated_s": 1.0,
+   "spikes_compared": 7611,
+   "readout_decisions_true": null,
+   "identical": true,
+   "first_difference": null,
+   "final_state_sha256": "c84f44235eba29f63cad61c0f1c9620aaaba717c1d9db3f481c44db61c27df91",
+   "checkpoint_cross_restore": null,
+   "wall_s": 21.4
+  }
+ ],
+ "all_identical": true,
+ "machine": {
+  "processor": "x86_64",
+  "arch": "x86_64",
+  "os": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+  "logical_cpus": 4,
+  "total_ram_mb": 16087,
+  "available_ram_mb": 14969,
+  "gpu": null,
+  "physical_cpus": 4,
+  "cpu_busy_percent_over_1s": 0.3
+ },
+ "environment": {
+  "python": "3.13.18",
+  "implementation": "cpython",
+  "platform": "linux x86_64",
+  "processor": "x86_64",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "polars": "2.1.0",
+  "brian2": null
+ }
+}

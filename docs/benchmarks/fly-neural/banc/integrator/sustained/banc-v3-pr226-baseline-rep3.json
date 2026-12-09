@@ -1,0 +1,78 @@
+{
+ "schema": "fly-neural-integrator-sustained/v1",
+ "impl": "baseline",
+ "lif": {
+  "ref": "f540d35",
+  "commit": "f540d3505c5c9ecf119071f833bbcbc77b852344",
+  "lif_sha256": "0275aeba6bff5b5cf6c46439d93a8ad60504f10bd13a22c42b7697b23ccea18b"
+ },
+ "workload": "banc-v3-pr226",
+ "neurons": 188508,
+ "pairs": 3638916,
+ "synapses": 29198720,
+ "dataset": "public GCS release (not the reviewed Codex bytes)",
+ "request_window_ms": 10.0,
+ "simulated_s": 10.0,
+ "warmup_s": 2.0,
+ "load_s": 0.254,
+ "wall_s": 24.373,
+ "sim_s_per_wall_s": 0.4103,
+ "steady_sim_s_per_wall_s": 0.43727,
+ "steady_latency_ms": {
+  "windows": 800,
+  "mean": 22.869,
+  "p50": 20.562,
+  "p90": 30.637,
+  "p99": 35.436,
+  "max": 46.254,
+  "over_window_fraction": 1.0
+ },
+ "neurons_active_at_end": 7388,
+ "spikes_last_window": 179,
+ "readout_decisions_true": {
+  "feed": 0,
+  "escape": 0,
+  "walk": 0,
+  "backward": 0,
+  "groom": 0,
+  "land": 0,
+  "turn": 0,
+  "jump": 0
+ },
+ "rss_start_mb": 36.625,
+ "rss_end_mb": 202.796875,
+ "peak_rss_mb_process": 233.7265625,
+ "final_state_sha256": "c0432f499fd94c25de3187b4e630222e9cf00fb21dd33276eb38891f4ab54a75",
+ "readouts_sha256": "ea8d5b5dc7ceea96e3da3fff64dce9509ecf7e15297a2d5482fe710f6feb0a37",
+ "counts_sha256": "efd49704935514df024a5a8439aca1f5b94b9181a68c9af98fb25006c05e101d",
+ "code": {
+  "commit": "2cf54d4cd4f43c8c9c5067ee2bd7d3a5c4251b12",
+  "dirty": false,
+  "fly_neural": {
+   "sha256": "c7a97df5b883c56e4a5bdb9609796c1b35fd115f9fbb8b2b502c4f95ce446120",
+   "files": 30
+  }
+ },
+ "machine": {
+  "processor": "x86_64",
+  "arch": "x86_64",
+  "os": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+  "logical_cpus": 4,
+  "total_ram_mb": 16087,
+  "available_ram_mb": 15515,
+  "gpu": null,
+  "physical_cpus": 4,
+  "cpu_busy_percent_over_1s": 0.0
+ },
+ "environment": {
+  "python": "3.13.18",
+  "implementation": "cpython",
+  "platform": "linux x86_64",
+  "processor": "x86_64",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "polars": "2.1.0",
+  "brian2": null
+ },
+ "threads": "one (NumPy, no parallelism)"
+}

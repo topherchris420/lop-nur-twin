@@ -1,0 +1,77 @@
+{
+ "schema": "fly-neural-integrator-sustained/v1",
+ "impl": "baseline",
+ "lif": {
+  "ref": "f540d35",
+  "commit": "f540d3505c5c9ecf119071f833bbcbc77b852344",
+  "lif_sha256": "0275aeba6bff5b5cf6c46439d93a8ad60504f10bd13a22c42b7697b23ccea18b"
+ },
+ "workload": "serve-fafb-v2",
+ "neurons": 139255,
+ "pairs": 15091983,
+ "synapses": 54492922,
+ "dataset": "fafb-v783",
+ "request_window_ms": 10.0,
+ "simulated_s": 10.0,
+ "warmup_s": 2.0,
+ "load_s": 0.989,
+ "wall_s": 400.181,
+ "sim_s_per_wall_s": 0.02499,
+ "steady_sim_s_per_wall_s": 0.02454,
+ "steady_latency_ms": {
+  "windows": 800,
+  "mean": 407.58,
+  "p50": 405.766,
+  "p90": 510.592,
+  "p99": 619.713,
+  "max": 686.395,
+  "over_window_fraction": 1.0
+ },
+ "neurons_active_at_end": 112988,
+ "spikes_last_window": 5175,
+ "readout_decisions_true": {
+  "feed": 585,
+  "escape": 150,
+  "walk": 0,
+  "backward": 0,
+  "groom": 0,
+  "land": 327,
+  "turn": 941
+ },
+ "rss_start_mb": 36.62109375,
+ "rss_end_mb": 350.27734375,
+ "peak_rss_mb_process": 410.75390625,
+ "final_state_sha256": "a5e86114a56a73991c2ece4fd3c51f5e3743f2bb4f9d67d02e65bdc24f6b5eb0",
+ "readouts_sha256": "bce33932b6f4be559e3ac69a006eceb46248172aa78c136432f7e3f7d7a960cb",
+ "counts_sha256": "b71833da2140e37bc3cdff3efc03f4ae75577e0282c95949f52ddad96ec93a3a",
+ "code": {
+  "commit": "2cf54d4cd4f43c8c9c5067ee2bd7d3a5c4251b12",
+  "dirty": false,
+  "fly_neural": {
+   "sha256": "c7a97df5b883c56e4a5bdb9609796c1b35fd115f9fbb8b2b502c4f95ce446120",
+   "files": 30
+  }
+ },
+ "machine": {
+  "processor": "x86_64",
+  "arch": "x86_64",
+  "os": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+  "logical_cpus": 4,
+  "total_ram_mb": 16087,
+  "available_ram_mb": 15464,
+  "gpu": null,
+  "physical_cpus": 4,
+  "cpu_busy_percent_over_1s": 0.0
+ },
+ "environment": {
+  "python": "3.13.18",
+  "implementation": "cpython",
+  "platform": "linux x86_64",
+  "processor": "x86_64",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "polars": "2.1.0",
+  "brian2": null
+ },
+ "threads": "one (NumPy, no parallelism)"
+}
