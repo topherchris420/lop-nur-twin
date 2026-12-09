@@ -1,0 +1,77 @@
+{
+ "schema": "fly-neural-integrator-sustained/v1",
+ "impl": "candidate",
+ "lif": {
+  "lif_sha256": "777b26af2f10df596dca29f96fcce9ef8c2c89008af0d4e25e0075ea51244370"
+ },
+ "workload": "banc-v3",
+ "neurons": 188508,
+ "pairs": 3638916,
+ "synapses": 29198720,
+ "dataset": "public GCS release (not the reviewed Codex bytes)",
+ "request_window_ms": 10.0,
+ "simulated_s": 10.0,
+ "warmup_s": 2.0,
+ "load_s": 0.266,
+ "wall_s": 80.546,
+ "sim_s_per_wall_s": 0.12415,
+ "steady_sim_s_per_wall_s": 0.11911,
+ "steady_latency_ms": {
+  "windows": 800,
+  "mean": 83.954,
+  "p50": 85.944,
+  "p90": 106.066,
+  "p99": 115.57,
+  "max": 117.324,
+  "over_window_fraction": 1.0
+ },
+ "neurons_active_at_end": 73164,
+ "spikes_last_window": 3729,
+ "readout_decisions_true": {
+  "feed": 0,
+  "escape": 119,
+  "walk": 0,
+  "backward": 978,
+  "groom": 0,
+  "land": 174,
+  "turn": 898,
+  "jump": 0
+ },
+ "rss_start_mb": 35.15234375,
+ "rss_end_mb": 214.04296875,
+ "peak_rss_mb_process": 243.4921875,
+ "final_state_sha256": "95f1c2ccc3235aceedc29a557e9b75e341e1641d1f6a55973d37e70d9958026d",
+ "readouts_sha256": "47f157e9f15b360b9c67dd9122b58955ea1031577a36585539dbe023e2d7e7a5",
+ "counts_sha256": "61f5ee1f4ae38d39e33c5f881621313e9dd34ecabd05e2d5ed9db9c59f24f18b",
+ "code": {
+  "commit": "2cf54d4cd4f43c8c9c5067ee2bd7d3a5c4251b12",
+  "dirty": false,
+  "fly_neural": {
+   "sha256": "c7a97df5b883c56e4a5bdb9609796c1b35fd115f9fbb8b2b502c4f95ce446120",
+   "files": 30
+  }
+ },
+ "machine": {
+  "processor": "x86_64",
+  "arch": "x86_64",
+  "os": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+  "logical_cpus": 4,
+  "total_ram_mb": 16087,
+  "available_ram_mb": 15517,
+  "gpu": null,
+  "physical_cpus": 4,
+  "cpu_busy_percent_over_1s": 0.0
+ },
+ "environment": {
+  "python": "3.13.18",
+  "implementation": "cpython",
+  "platform": "linux x86_64",
+  "processor": "x86_64",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "polars": "2.1.0",
+  "brian2": null
+ },
+ "threads": "one (NumPy, no parallelism)",
+ "sha256": "3eaad88e35b9758786dd73ef1b5ae448dcc378d5c640dd52a0c6ee3c5cae7fea"
+}

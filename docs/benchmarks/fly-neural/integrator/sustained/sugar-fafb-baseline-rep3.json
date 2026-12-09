@@ -1,0 +1,70 @@
+{
+ "schema": "fly-neural-integrator-sustained/v1",
+ "impl": "baseline",
+ "lif": {
+  "ref": "f540d35",
+  "commit": "f540d3505c5c9ecf119071f833bbcbc77b852344",
+  "lif_sha256": "0275aeba6bff5b5cf6c46439d93a8ad60504f10bd13a22c42b7697b23ccea18b"
+ },
+ "workload": "sugar-fafb",
+ "neurons": 139255,
+ "pairs": 15091983,
+ "synapses": 54492922,
+ "dataset": "fafb-v783",
+ "request_window_ms": 1000.0,
+ "simulated_s": 5.0,
+ "warmup_s": 0.0,
+ "load_s": 0.218,
+ "wall_s": 14.146,
+ "sim_s_per_wall_s": 0.35345,
+ "steady_sim_s_per_wall_s": 0.35357,
+ "steady_latency_ms": {
+  "windows": 5,
+  "mean": 2828.302,
+  "p50": 2579.652,
+  "p90": 3470.284,
+  "p99": 3603.971,
+  "max": 3618.825,
+  "over_window_fraction": 1.0
+ },
+ "neurons_active_at_end": 10877,
+ "spikes_last_window": 8966,
+ "readout_decisions_true": null,
+ "rss_start_mb": 36.6171875,
+ "rss_end_mb": 272.25390625,
+ "peak_rss_mb_process": 350.875,
+ "final_state_sha256": "d65860c4cdb48157ff690d427f8ef003cf438b1d567903973a5c24c73cd3d9da",
+ "readouts_sha256": "1fd8bad0bf9bfb6cbccd650f59e7e25d1533559c6793cc4130f1995b236ad55b",
+ "counts_sha256": "70189199a1f0133874c676e940afe7bfc826c93ef4475f2e7b29a2c460b24f63",
+ "code": {
+  "commit": "2cf54d4cd4f43c8c9c5067ee2bd7d3a5c4251b12",
+  "dirty": false,
+  "fly_neural": {
+   "sha256": "c7a97df5b883c56e4a5bdb9609796c1b35fd115f9fbb8b2b502c4f95ce446120",
+   "files": 30
+  }
+ },
+ "machine": {
+  "processor": "x86_64",
+  "arch": "x86_64",
+  "os": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+  "logical_cpus": 4,
+  "total_ram_mb": 16087,
+  "available_ram_mb": 15472,
+  "gpu": null,
+  "physical_cpus": 4,
+  "cpu_busy_percent_over_1s": 0.0
+ },
+ "environment": {
+  "python": "3.13.18",
+  "implementation": "cpython",
+  "platform": "linux x86_64",
+  "processor": "x86_64",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "polars": "2.1.0",
+  "brian2": null
+ },
+ "threads": "one (NumPy, no parallelism)",
+ "sha256": "4e233cd4e9b7b7005db69ebf4fdecdfb04f210d6105c04d09297e6e6793a6088"
+}

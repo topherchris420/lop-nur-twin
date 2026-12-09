@@ -210,6 +210,7 @@ table missing a required column is refused with the columns it has.
 | `fly_neural/banc.py`        | BANC v888 compiled for the simulator from the reviewed Codex pin; per-neuron transmitter signs; its neuron table for populations. |
 | `experiments/`              | Pre-registered experiment files. Their bytes are hashed into every result; do not reformat them.                                  |
 | `reference/shiu_brian2.py`  | Shiu et al.'s own `model.py` under Brian 2: the conformance fixture and full-brain reference trials.                              |
+| `perf/`                     | Phase profile, and exact-equivalence and sustained-cost checks for `lif.py` (docs/NEURAL_INTEGRATOR_PERFORMANCE.md).              |
 | `tests/`                    | Unit and small integration tests on synthetic data; `tests/data/brian2_conformance.json` is Brian 2's output on synthetic nets.   |
 
 ## Rules

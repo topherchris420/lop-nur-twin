@@ -220,12 +220,58 @@ class State:
         return s
 
 
-def _touch(state: State, idx: np.ndarray) -> None:
-    new = idx[~state.touched[idx]]
-    if new.size:
-        new = np.unique(new)
-        state.touched[new] = True
-        state.active = np.concatenate([state.active, new])
+class _Working:
+    """The active neurons' membrane, conductance and refractory end, held contiguously
+    for the length of one ``run`` call, in the order of ``state.active``.
+
+    That order is the order in which spikes are found, queued and delivered, so
+    every floating-point operation and sum is the same, on the same values in the
+    same order, as when each step gathered and scattered through
+    ``state.active``; only the memory access is contiguous. ``State`` (and so a
+    checkpoint) is unchanged: ``store`` writes the values back when the call
+    ends, however it ends. docs/NEURAL_INTEGRATOR_PERFORMANCE.md has the
+    measurement and the byte-for-byte comparison with the previous loop."""
+
+    def __init__(self, state: State, n: int):
+        self.state = state
+        act = state.active
+        m = self.m = int(act.size)
+        self.act = np.empty(n, dtype=np.int64)
+        self.v = np.empty(n, dtype=np.float64)
+        self.g = np.empty(n, dtype=np.float64)
+        self.free_at = np.empty(n, dtype=np.int64)  # last + ref: integrated while step >= free_at
+        self.pos = np.empty(n, dtype=np.int64)  # index into the arrays above; read only for touched neurons
+        self.act[:m] = act
+        self.v[:m] = state.v[act]
+        self.g[:m] = state.g[act]
+        self.free_at[:m] = state.last[act] + state.ref[act]
+        self.pos[act] = np.arange(m)
+        self.tmp = np.empty(n, dtype=np.float64)
+        self.vn = np.empty(n, dtype=np.float64)
+        self.free = np.empty(n, dtype=bool)
+        self.over = np.empty(n, dtype=bool)
+
+    def touch(self, idx: np.ndarray) -> None:
+        """Neurons leaving rest join the end of the active list, as they always have (sorted, once each)."""
+        s = self.state
+        new = idx[~s.touched[idx]]
+        if new.size:
+            new = np.unique(new)
+            s.touched[new] = True
+            m, k = self.m, new.size
+            self.act[m : m + k] = new
+            self.v[m : m + k] = s.v[new]
+            self.g[m : m + k] = s.g[new]
+            self.free_at[m : m + k] = s.last[new] + s.ref[new]
+            self.pos[new] = np.arange(m, m + k)
+            self.m = m + k
+
+    def store(self) -> None:
+        s, m = self.state, self.m
+        act = self.act[:m].copy()
+        s.v[act] = self.v[:m]
+        s.g[act] = self.g[:m]
+        s.active = act
 
 
 def _writable(state: State, idx: np.ndarray, step: int) -> np.ndarray:
@@ -293,80 +339,99 @@ def run(
     dt_over_tau = p.dt_ms / p.tau_ms
     check_every = budget.check_every_steps if budget else 1000
 
-    while state.step < end:
-        step = state.step
-        act = state.active
-        # 1. groups: integrate the non-refractory active neurons.
-        if act.size:
-            free = (step - state.last[act]) >= state.ref[act]
-            idx = act[free] if not free.all() else act
-            g = state.g[idx]
-            u = state.v[idx] - v0
-            if A is not None:
-                state.v[idx] = v0 + (u - A * g) * ev + A * g * eg
-            else:  # tau == t_mbr: the degenerate solution
-                state.v[idx] = v0 + (u + g * dt_over_tau) * ev
-            state.g[idx] = g * eg
-            # 2. thresholds
-            fired = idx[state.v[idx] > p.v_th_mV]
-        else:
-            fired = np.zeros(0, dtype=np.int64)
-        if fired.size:
-            state.last[fired] = step
-            counts[fired] += 1
-            b = min(int(step * p.dt_ms / bin_ms), n_bins - 1)
-            for name, member in pop_member.items():
-                pop_bins[name][b] += int(member[fired].sum())
-            if max_logged_spikes:
-                sel = fired if log_mask is None else fired[log_mask[fired]]
-                room = max_logged_spikes - n_logged
-                if sel.size > room:
-                    dropped += sel.size - room
-                    sel = sel[:room]
-                if sel.size:
-                    logged.append(np.stack([np.full(sel.size, step, dtype=np.int64), sel.astype(np.int64)], axis=1))
-                    n_logged += sel.size
-            # 3a. queue this step's spikes for delivery t_dly later.
-            src = fired[~silenced[fired]]
-            if src.size:
-                tgt, w = _gather(net, src)
-                if tgt.size:
-                    state.queue[(step + net.delay_steps) % L].append((tgt, w))
-        # 3b. deliver what is due now, to neurons that are not refractory.
-        slot = state.queue[step % L]
-        if slot:
-            for tgt, w in slot:
-                ok = _writable(state, tgt, step)
-                if not ok.all():
-                    tgt, w = tgt[ok], w[ok]
-                np.add.at(state.g, tgt, w)
-                _touch(state, tgt)
-            state.queue[step % L] = []
-        # 3c. Poisson input and deterministic kicks (same conditional write on v).
-        for pg in stim.poisson:
-            r = pg.rate_at(step, p.dt_ms)
-            if r > 0:
-                hit = np.asarray(pg.indices, dtype=np.int64)[state.rng.random(len(pg.indices)) < r * p.dt_ms * 1e-3]
-                hit = hit[_writable(state, hit, step)]
-                if hit.size:
-                    np.add.at(state.v, hit, w_poi)
-                    _touch(state, hit)
-        kick = stim.kicks.get(step)
-        if kick is not None and len(kick):
-            kick = np.asarray(kick, dtype=np.int64)
-            kick = kick[_writable(state, kick, step)]
-            np.add.at(state.v, kick, w_poi)
-            _touch(state, kick)
-        # 4. resets
-        if fired.size:
-            state.v[fired] = p.v_rst_mV
-            state.g[fired] = 0.0
-        state.step += 1
-        if state.step % check_every == 0:
-            if act.size and not (np.isfinite(state.v[act]).all() and np.isfinite(state.g[act]).all()):
-                raise NumericalInstability(f"non-finite membrane state at step {state.step}")
-            if budget:
-                budget.check()
+    work = _Working(state, n)
+    try:
+        while state.step < end:
+            step = state.step
+            m = work.m
+            # 1. groups: integrate the non-refractory active neurons. Every active
+            # neuron is computed and only the free ones are written, so refractory
+            # neurons stay frozen.
+            if m:
+                v, g, tmp = work.v[:m], work.g[:m], work.tmp[:m]
+                free = np.less_equal(work.free_at[:m], step, out=work.free[:m])
+                vn = np.subtract(v, v0, out=work.vn[:m])  # u = v - v_0
+                if A is not None:  # v_0 + (u - A g) e_v + (A g) e_g
+                    np.multiply(g, A, out=tmp)
+                    vn -= tmp
+                    vn *= ev
+                    vn += v0
+                    tmp *= eg
+                    vn += tmp
+                else:  # tau == t_mbr: v_0 + (u + g dt/tau) e_v
+                    np.multiply(g, dt_over_tau, out=tmp)
+                    vn += tmp
+                    vn *= ev
+                    vn += v0
+                np.copyto(v, vn, where=free)
+                np.multiply(g, eg, out=tmp)
+                np.copyto(g, tmp, where=free)
+                # 2. thresholds, in active order
+                over = np.greater(vn, p.v_th_mV, out=work.over[:m])
+                over &= free
+                fired_at = np.flatnonzero(over)
+                fired = work.act[fired_at]
+            else:
+                fired_at = fired = np.zeros(0, dtype=np.int64)
+            if fired.size:
+                state.last[fired] = step
+                work.free_at[fired_at] = step + state.ref[fired]
+                counts[fired] += 1
+                b = min(int(step * p.dt_ms / bin_ms), n_bins - 1)
+                for name, member in pop_member.items():
+                    pop_bins[name][b] += int(member[fired].sum())
+                if max_logged_spikes:
+                    sel = fired if log_mask is None else fired[log_mask[fired]]
+                    room = max_logged_spikes - n_logged
+                    if sel.size > room:
+                        dropped += sel.size - room
+                        sel = sel[:room]
+                    if sel.size:
+                        logged.append(np.stack([np.full(sel.size, step, dtype=np.int64), sel.astype(np.int64)], axis=1))
+                        n_logged += sel.size
+                # 3a. queue this step's spikes for delivery t_dly later.
+                src = fired[~silenced[fired]]
+                if src.size:
+                    tgt, w = _gather(net, src)
+                    if tgt.size:
+                        state.queue[(step + net.delay_steps) % L].append((tgt, w))
+            # 3b. deliver what is due now, to neurons that are not refractory.
+            slot = state.queue[step % L]
+            if slot:
+                for tgt, w in slot:
+                    ok = _writable(state, tgt, step)
+                    if not ok.all():
+                        tgt, w = tgt[ok], w[ok]
+                    work.touch(tgt)
+                    np.add.at(work.g, work.pos[tgt], w)
+                state.queue[step % L] = []
+            # 3c. Poisson input and deterministic kicks (same conditional write on v).
+            for pg in stim.poisson:
+                r = pg.rate_at(step, p.dt_ms)
+                if r > 0:
+                    hit = np.asarray(pg.indices, dtype=np.int64)[state.rng.random(len(pg.indices)) < r * p.dt_ms * 1e-3]
+                    hit = hit[_writable(state, hit, step)]
+                    if hit.size:
+                        work.touch(hit)
+                        np.add.at(work.v, work.pos[hit], w_poi)
+            kick = stim.kicks.get(step)
+            if kick is not None and len(kick):
+                kick = np.asarray(kick, dtype=np.int64)
+                kick = kick[_writable(state, kick, step)]
+                work.touch(kick)
+                np.add.at(work.v, work.pos[kick], w_poi)
+            # 4. resets
+            if fired.size:
+                work.v[fired_at] = p.v_rst_mV
+                work.g[fired_at] = 0.0
+            state.step += 1
+            if state.step % check_every == 0:
+                if m and not (np.isfinite(work.v[:m]).all() and np.isfinite(work.g[:m]).all()):
+                    raise NumericalInstability(f"non-finite membrane state at step {state.step}")
+                if budget:
+                    budget.check()
+    finally:
+        work.store()
 
     spikes = np.concatenate(logged) if logged else np.zeros((0, 2), dtype=np.int64)
     trial = Trial(

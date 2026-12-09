@@ -821,8 +821,8 @@ leaky integrate-and-fire model on FlyWire v783, reproductions of their
 experiments, and an offline shadow of a research fly. Read
 `docs/ECHO_CONNECTOME.md` and `fly-neural/README.md` first. Outside
 `fly-neural/` it adds `scripts/echo-neural-shadow.ts` (with its test),
-`scripts/echo-neural-plasticity.ts`, `docs/benchmarks/fly-neural/`, its
-entries in `NOTICE`, the `.fly-neural/` and `fly-neural/*.egg-info/` lines of
+`scripts/echo-neural-plasticity.ts`, `docs/benchmarks/fly-neural/`,
+`docs/NEURAL_INTEGRATOR_PERFORMANCE.md`, its entries in `NOTICE`, the `.fly-neural/` and `fly-neural/*.egg-info/` lines of
 `.gitignore`, the `.fly-neural/**` line of `eslint.config.js` and its lines in
 `.prettierignore`.
 
@@ -870,7 +870,12 @@ entries in `NOTICE`, the `.fly-neural/` and `fly-neural/*.egg-info/` lines of
   is Brian 2 running Shiu et al.'s unmodified `model.py` on synthetic
   networks; `test_lif.py` requires the same spikes, step for step. A change
   to `lif.py` keeps it passing; regenerate the fixture only with
-  `reference/shiu_brian2.py conformance`.
+  `reference/shiu_brian2.py conformance`. A change made for speed also
+  answers to the code it replaces: `perf/integrator_check.py equivalence`
+  must find every spike, readout and checkpoint array identical to the
+  previous `lif.py`, byte for byte, on real connectomes
+  (`docs/NEURAL_INTEGRATOR_PERFORMANCE.md`). Anything less is a change to
+  the model's arithmetic, a separate experiment, not a speed-up.
 - **No claim beyond the model.** It is a two-sign spiking network with one
   weight per synapse, no neuromodulation, gap junctions or morphology; on
   FAFB no ventral nerve cord, and on BANC the cord's chemical synapses only.

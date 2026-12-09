@@ -1,0 +1,85 @@
+{
+ "schema": "fly-neural-phase-profile/v1",
+ "lif": {
+  "ref": "f540d35",
+  "commit": "f540d3505c5c9ecf119071f833bbcbc77b852344",
+  "lif_sha256": "0275aeba6bff5b5cf6c46439d93a8ad60504f10bd13a22c42b7697b23ccea18b"
+ },
+ "workload": "sugar-fafb",
+ "neurons": 139255,
+ "pairs": 15091983,
+ "synapses": 54492922,
+ "dataset": "fafb-v783",
+ "simulated_s": 5.0,
+ "wall_s": 16.705,
+ "sim_s_per_wall_s": 0.29931,
+ "share_of_wall_inside_lif_run": 0.9974,
+ "phase_share_of_lif_run": {
+  "setup": 0.0004,
+  "integrate": 0.7323,
+  "threshold": 0.0708,
+  "bookkeep": 0.0172,
+  "gather": 0.0685,
+  "deliver": 0.0522,
+  "poisson": 0.0533,
+  "reset": 0.003,
+  "loop": 0.0024
+ },
+ "phase_us_per_step": {
+  "setup": 0.12,
+  "integrate": 244.03,
+  "threshold": 23.58,
+  "bookkeep": 5.72,
+  "gather": 22.83,
+  "deliver": 17.4,
+  "poisson": 17.75,
+  "reset": 1.0,
+  "loop": 0.8
+ },
+ "mean_active_neurons": 8770.8,
+ "integrate_plus_threshold_ns_per_active_neuron": 30.51,
+ "spikes_per_simulated_s": 9239.8,
+ "synaptic_events_per_simulated_s": 1395975.4,
+ "active_neurons_sampled": [
+  10865,
+  10580,
+  10590,
+  10873,
+  10877
+ ],
+ "window_latency_ms": {
+  "p50": 3311.837,
+  "p99": 3831.298,
+  "max": 3847.977
+ },
+ "serialization_at_end": {
+  "save_checkpoint_ms": 3.651,
+  "checkpoint_bytes": 4700583,
+  "load_checkpoint_ms": 4.549,
+  "pr226_style_pack_ms": 27.125,
+  "pr226_style_pack_base64_chars": 275024,
+  "serve_response_json_encode_ms": 0.002
+ },
+ "machine": {
+  "processor": "x86_64",
+  "arch": "x86_64",
+  "os": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+  "logical_cpus": 4,
+  "total_ram_mb": 16087,
+  "available_ram_mb": 15521,
+  "gpu": null,
+  "physical_cpus": 4,
+  "cpu_busy_percent_over_1s": 0.0
+ },
+ "environment": {
+  "python": "3.13.18",
+  "implementation": "cpython",
+  "platform": "linux x86_64",
+  "processor": "x86_64",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "polars": "2.1.0",
+  "brian2": null
+ },
+ "sha256": "223db21ece7e2f7ca0939bea8b6d7a869055a807fb35866c1bcbf3208ddf296d"
+}
