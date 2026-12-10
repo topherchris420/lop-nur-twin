@@ -61,6 +61,21 @@ const NARROW_VIEWPORT = { width: 390, height: 844 };
 
 /** `gate: true` means axe violations fail the run, not just get printed. */
 const ROUTES = [
+  {
+    path: "/film/tour/",
+    label: "Film player, chapters and transcript",
+    gate: true,
+    settle: 200,
+    prepare: async (page) => {
+      await page.waitForSelector("h3 button");
+      await page.$eval('track[kind="captions"]', (element) => {
+        element.track.mode = "hidden";
+      });
+      await page.waitForFunction(
+        () => document.querySelector("track").track.cues?.length > 0,
+      );
+    },
+  },
   { path: "/analysis", label: "Accessible analysis table", gate: true, settle: 1500 },
   // `/compare` is gated for the same reason `/analysis` is: it renders no
   // canvas, so every axe finding on it is a real finding about real markup
