@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnalysisRouteImport } from './routes/analysis'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as EvaluationRouteImport } from './routes/evaluation'
+import { Route as GuideRouteImport } from './routes/guide'
 import { Route as LiveRouteImport } from './routes/live'
 import { Route as MetrologyRouteImport } from './routes/metrology'
 import { Route as NoeterraRouteImport } from './routes/noeterra'
@@ -37,6 +38,11 @@ const CompareRoute = CompareRouteImport.update({
 const EvaluationRoute = EvaluationRouteImport.update({
   id: '/evaluation',
   path: '/evaluation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuideRoute = GuideRouteImport.update({
+  id: '/guide',
+  path: '/guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LiveRoute = LiveRouteImport.update({
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/analysis': typeof AnalysisRoute
   '/compare': typeof CompareRoute
   '/evaluation': typeof EvaluationRoute
+  '/guide': typeof GuideRoute
   '/live': typeof LiveRoute
   '/metrology': typeof MetrologyRoute
   '/noeterra': typeof NoeterraRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/analysis': typeof AnalysisRoute
   '/compare': typeof CompareRoute
   '/evaluation': typeof EvaluationRoute
+  '/guide': typeof GuideRoute
   '/live': typeof LiveRoute
   '/metrology': typeof MetrologyRoute
   '/noeterra': typeof NoeterraRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/analysis': typeof AnalysisRoute
   '/compare': typeof CompareRoute
   '/evaluation': typeof EvaluationRoute
+  '/guide': typeof GuideRoute
   '/live': typeof LiveRoute
   '/metrology': typeof MetrologyRoute
   '/noeterra': typeof NoeterraRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/analysis'
     | '/compare'
     | '/evaluation'
+    | '/guide'
     | '/live'
     | '/metrology'
     | '/noeterra'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/analysis'
     | '/compare'
     | '/evaluation'
+    | '/guide'
     | '/live'
     | '/metrology'
     | '/noeterra'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/analysis'
     | '/compare'
     | '/evaluation'
+    | '/guide'
     | '/live'
     | '/metrology'
     | '/noeterra'
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   AnalysisRoute: typeof AnalysisRoute
   CompareRoute: typeof CompareRoute
   EvaluationRoute: typeof EvaluationRoute
+  GuideRoute: typeof GuideRoute
   LiveRoute: typeof LiveRoute
   MetrologyRoute: typeof MetrologyRoute
   NoeterraRoute: typeof NoeterraRoute
@@ -175,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/evaluation'
       fullPath: '/evaluation'
       preLoaderRoute: typeof EvaluationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide': {
+      id: '/guide'
+      path: '/guide'
+      fullPath: '/guide'
+      preLoaderRoute: typeof GuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/live': {
@@ -220,6 +240,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnalysisRoute: AnalysisRoute,
   CompareRoute: CompareRoute,
   EvaluationRoute: EvaluationRoute,
+  GuideRoute: GuideRoute,
   LiveRoute: LiveRoute,
   MetrologyRoute: MetrologyRoute,
   NoeterraRoute: NoeterraRoute,

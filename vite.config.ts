@@ -1,3 +1,4 @@
+import { guideArchive } from "./scripts/guide-archive.js";
 import { createDiscoveryHandler } from "./server/rain/discovery.js";
 import { defineConfig, loadEnv, type Connect, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
@@ -343,6 +344,18 @@ export default defineConfig(({ mode }) => ({
   preview: { headers: SECURITY_HEADERS },
   plugins: [
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
+    // Keep the gzip reader and full street model in the build process.
+    // The generated record belongs only to the code-split field guide.
+    {
+      name: "echo-archive",
+      resolveId(id) {
+        if (id === "virtual:echo-archive") return "\0" + id;
+      },
+      load(id) {
+        if (id === "\0virtual:echo-archive")
+          return "export default " + JSON.stringify(guideArchive());
+      },
+    },
     react(),
     tailwindcss(),
     jevDecisionApi(loadEnv(mode, process.cwd(), "TYPESAFE_")),
@@ -369,7 +382,7 @@ export default defineConfig(({ mode }) => ({
     chunkSizeWarningLimit: 1200,
     rolldownOptions: {
       output: {
-        // Three vendor chunks, so a release that changes only this project's
+        // Separate vendor chunks, so a release that changes only this project's
         // code leaves them cached. A group also takes what its modules depend
         // on, so the order matters: without the first group, React landed in
         // the chunk with three.js, the entry imported that chunk to get React,
@@ -384,6 +397,12 @@ export default defineConfig(({ mode }) => ({
               name: "framework",
               test: /node_modules[\\/](?:react|react-dom|scheduler|zustand|use-sync-external-store)[\\/]/,
               priority: 30,
+            },
+            // LakebedPlate shares only colour math with the scene.
+            {
+              name: "plate-math",
+              test: /node_modules[\\/]three[\\/]src[\\/]math[\\/](?:Color|MathUtils)\.js$/,
+              priority: 25,
             },
             { name: "three", test: /node_modules[\\/]three[\\/]/, priority: 20 },
             // Not @react-three/postprocessing: the effects are loaded on the top

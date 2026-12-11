@@ -240,6 +240,12 @@ export default function LiveFly() {
             on one server whether or not anyone watches. Everyone who opens this page sees
             the same individual.
           </p>
+          <a
+            className="mt-3 inline-block text-sm text-amber-200 underline underline-offset-4"
+            href="/guide"
+          >
+            Replay ECHO’s recorded exit · 4 Nov 2026
+          </a>
           {view.reason && o ? (
             <p className="mt-2 text-sm text-amber-300">{view.reason}.</p>
           ) : null}

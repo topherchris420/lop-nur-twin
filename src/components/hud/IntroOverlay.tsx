@@ -68,6 +68,12 @@ export function IntroOverlay() {
         }}
       >
         <Link
+          to="/guide"
+          className="bg-primary text-primary-foreground inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          Field guide
+        </Link>
+        <Link
           to="/analysis"
           className="text-primary border-primary/45 bg-card hover:border-primary focus-visible:ring-ring inline-flex min-h-11 items-center rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none"
         >

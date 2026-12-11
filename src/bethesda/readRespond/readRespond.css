@@ -150,3 +150,42 @@
 .rr-shell input {
   accent-color: #b7e290;
 }
+
+.rr-groups summary {
+  padding-block: 0.7rem;
+  border-top: 1px solid #61705d;
+  text-decoration: none;
+}
+.rr-groups strong {
+  color: #d7edbd;
+  white-space: nowrap;
+  margin-left: 0.5rem;
+}
+.rr-groups meter {
+  display: block;
+  width: 100%;
+  height: 1rem;
+  margin-top: 0.25rem;
+}
+.rr-groups meter::-webkit-meter-optimum-value {
+  background: #b7e290;
+}
+.rr-groups button {
+  font-variant-numeric: tabular-nums;
+}
+#rr-respond {
+  scroll-margin: 1.5rem;
+}
+#rr-upload {
+  display: block;
+  width: 100%;
+  margin-top: 0.6rem;
+}
+#rr-upload::file-selector-button {
+  background: #d5e7b5;
+  color: #111913;
+  min-height: 44px;
+  padding-inline: 0.8rem;
+  margin-right: 0.7rem;
+  cursor: pointer;
+}

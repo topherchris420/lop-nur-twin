@@ -1,6 +1,11 @@
-import { useMemo, useRef, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { useTwinStore } from "@/lib/store";
-import { touchInput, isCoarsePointer } from "@/lib/touchInput";
+import { touchInput, isCoarsePointer, resetTouchInput } from "@/lib/touchInput";
 
 const RADIUS = 58; // px of thumb travel = full deflection
 const SPRINT_AT = 0.9;
@@ -22,6 +27,22 @@ export function TouchControls() {
   const lookLast = useRef({ x: 0, y: 0 });
   const baseRef = useRef<HTMLDivElement>(null);
   const thumbRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!coarse || mode !== "fps") return;
+    const release = () => {
+      moveId.current = lookId.current = null;
+      if (baseRef.current) baseRef.current.style.opacity = "0";
+      resetTouchInput();
+    };
+    window.addEventListener("blur", release);
+    document.addEventListener("visibilitychange", release);
+    return () => {
+      window.removeEventListener("blur", release);
+      document.removeEventListener("visibilitychange", release);
+      release();
+    };
+  }, [coarse, mode]);
 
   if (!coarse || mode !== "fps") return null;
 
@@ -92,6 +113,7 @@ export function TouchControls() {
       onPointerMove={onPointerMove}
       onPointerUp={endPointer}
       onPointerCancel={endPointer}
+      onLostPointerCapture={endPointer}
       onContextMenu={(e) => e.preventDefault()}
     >
       {/* zone affordances */}

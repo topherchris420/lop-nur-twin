@@ -118,6 +118,8 @@ for (const [path, expectedTitleFragment, settle] of [
   ["/evaluation", "Blacksite evaluation", 2500],
   ["/play", "Blacksite", 6000],
   ["/noeterra", "Noeterra", 4000],
+  ["/guide", "Field guide", 750],
+  ["/read-respond", "Read & Respond", 750],
   // Unlisted, and linked from the README: it reads only files built into it.
   ["/metrology", "metrology bench", 2500],
 ]) {
@@ -142,12 +144,132 @@ for (const [path, expectedTitleFragment, settle] of [
   await page.close();
 }
 
+/* Local records work without a renderer or a connection to an observer. */
+console.log("\n=== recorded moments and local verification ===");
+{
+  const { page, errors } = await open(`${previewOrigin}/guide?tick=7664060`, {
+    webgl: false,
+    viewport: { width: 390, height: 844 },
+    settle: 500,
+  });
+  const range = await page.waitForSelector('input[aria-label="Recorded samples"]');
+  check(
+    "a shared moment opens at the exact exit checkpoint",
+    await page.evaluate(
+      () =>
+        document.querySelector(".fg-readout")?.textContent.includes("7,664,060") &&
+        document.querySelector(".fg-stamp")?.textContent.includes("Checkpoint"),
+    ),
+  );
+  const copy = await page.waitForSelector("::-p-aria(Copy moment)", { timeout: 5000 });
+  check("Copy moment has a usable accessible name", !!copy);
+  await range.focus();
+  await page.keyboard.press("ArrowLeft");
+  await page.click(".fg-play");
+  await page.waitForSelector('button[aria-label="Play records"]');
+  check(
+    "keyboard stepping and replay pause on the crossing",
+    await page.evaluate(() =>
+      document.querySelector(".fg-readout")?.textContent.includes("7,664,060"),
+    ),
+  );
+  await page.click(".fg-chapters button:nth-child(3)");
+  check(
+    "the gap is named and the trace lifts at the silence",
+    await page.evaluate(
+      () =>
+        document
+          .querySelector(".fg-chapters [role=status]")
+          ?.textContent.includes("14:30:34") &&
+        document
+          .querySelector('.fg-map path[stroke="#69ebcc"]')
+          ?.getAttribute("d")
+          ?.split("M").length === 3,
+    ),
+  );
+  await page.click(".fg-heading button:last-child");
+  check(
+    "the guide filters and stays within a phone",
+    await page.evaluate(
+      () =>
+        document.querySelectorAll(".fg-directory li").length === 1 &&
+        document.querySelector(".fg-directory li a")?.getAttribute("href") ===
+          "/read-respond" &&
+        document.querySelector("main").scrollWidth <= 390,
+    ),
+  );
+  check(
+    "guide requests no third-party data or WebGL engine",
+    (await page.evaluate(() =>
+      performance
+        .getEntriesByType("resource")
+        .every(
+          ({ name }) =>
+            new URL(name).origin === location.origin &&
+            !/\/(three|r3f|TwinCanvas)-/.test(name),
+        ),
+    )) && errors.length === 0,
+    errors[0],
+  );
+  await page.close();
+}
+{
+  const { page, errors } = await open(`${previewOrigin}/read-respond`, {
+    webgl: false,
+    settle: 500,
+  });
+  const { fitDecoder } = await import("../src/bethesda/readRespond/model.ts");
+  const { makePairedReplay } =
+    await import("../src/bethesda/readRespond/pairedReplay.ts");
+  const pair = makePairedReplay(1010, "pulse", fitDecoder().threshold);
+  await page.waitForSelector("#rr-upload");
+  async function upload(value) {
+    await page.$eval(
+      "#rr-upload",
+      (el, content) => {
+        const transfer = new DataTransfer();
+        transfer.items.add(
+          new File([content], "trial.json", { type: "application/json" }),
+        );
+        el.files = transfer.files;
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      },
+      JSON.stringify(value),
+    );
+  }
+  await upload(pair);
+  await page.waitForSelector('[aria-labelledby="rr-verify"] button');
+  await page.click('[aria-labelledby="rr-verify"] button');
+  await page.waitForSelector(".rr-result");
+  check(
+    "reopen a verified synthetic pair",
+    await page.evaluate(() =>
+      document.querySelector(".rr-result")?.textContent.includes("tick +13"),
+    ),
+  );
+  pair.selected.frames[0].motor += 1;
+  await upload(pair);
+  await page.waitForFunction(() =>
+    document
+      .querySelector('[aria-labelledby="rr-verify"] [role=status]')
+      ?.textContent.includes("differs"),
+  );
+  check(
+    "a changed trace revokes the verified result",
+    !(await page.$('[aria-labelledby="rr-verify"] button')) && errors.length === 0,
+    errors[0],
+  );
+  await page.close();
+}
+
 /* ------------------------------------------------------------------ */
 /* 2. Hostile and malformed query parameters                           */
 /* ------------------------------------------------------------------ */
 
 console.log("\n=== malformed and hostile query parameters ===");
 const HOSTILE = [
+  "/guide?tick=1e309",
+  "/guide?tick[]=7664060&tick=-3",
   "/?quality=999999",
   "/?quality=-1&month=99",
   "/?quality=1e309",
@@ -694,6 +816,38 @@ for (const view of [
     `${view.name}: the pan-stick is ${view.touch ? "offered" : "left out"}`,
     layout.stick === view.touch,
   );
+  if (view.name === "phone" || view.name === "laptop") {
+    const control = ".telemetry-panel button";
+    await page.focus("#timeline-position");
+    await page.keyboard.press("Home");
+    await page.focus(control);
+    if (view.touch) await page.tap(control);
+    else await page.keyboard.press("v");
+    await page.waitForSelector(control + '[aria-expanded="false"]');
+    check(
+      `${view.name}: folded panels leave the evidence key and date visible`,
+      await page.evaluate(
+        (date) =>
+          !document.querySelector(".minimap-panel, .timeline-panel, .telemetry-row") &&
+          !!document.querySelector(".evidence-legend") &&
+          document
+            .querySelector(".telemetry-panel")
+            ?.textContent.includes("As of " + date),
+        TEMPORAL_SNAPSHOT_DATES[0],
+      ),
+    );
+    await page.keyboard.press("m");
+    await page.waitForSelector(".minimap-panel");
+    check(
+      `${view.name}: measurement brings back the map and readout`,
+      await page.evaluate(
+        () =>
+          !!document.querySelector(".telemetry-row") &&
+          !!document.querySelector(".timeline-panel"),
+      ),
+    );
+    await page.keyboard.press("Escape");
+  }
   const opened = await page.evaluate(async () => {
     const legend = document.querySelector(".evidence-legend");
     const toggle = legend.querySelector("button[aria-controls=evidence-legend-body]");
@@ -965,13 +1119,23 @@ if (devOrigin !== "-") {
 
 console.log("\n=== without WebGL ===");
 for (const [path, ways] of [
-  ["/", ["/analysis", "/compare"]],
+  ["/", ["/analysis", "/compare", "/guide"]],
   ["/play", ["/evaluation", "/analysis"]],
 ]) {
   const { page, errors } = await open(`${previewOrigin}${path}`, {
     settle: 3000,
     webgl: false,
   });
+  if (path === "/") {
+    check(
+      "the plan downloads no 3D renderer",
+      await page.evaluate(() =>
+        performance
+          .getEntriesByType("resource")
+          .every(({ name }) => !/\/(three|r3f|TwinCanvas)-/.test(name)),
+      ),
+    );
+  }
   const stops = [];
   for (let index = 0; index < 10; index += 1) {
     await page.keyboard.press("Tab");

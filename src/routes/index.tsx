@@ -82,6 +82,7 @@ function TwinView() {
 
   // Without a 3D view its fallback covers the page, pointing to the routes
   // that work without one; the HUD would only be controls hidden behind it.
+  const compact = useTwinStore((state) => state.compactHud);
   const sceneUnavailable = useTwinStore((state) => state.sceneUnavailable);
 
   return (
@@ -100,13 +101,11 @@ function TwinView() {
           <TopBar />
           {/* One grid for everything along the bottom edge (see `.hud-dock`). */}
           <div className="hud-dock">
-            <div className="hud-dock-map">
-              <Minimap />
-            </div>
+            <div className="hud-dock-map">{!compact && <Minimap />}</div>
             <div className="hud-dock-center">
               <CinematicCaption />
               <ModeHint />
-              <TimelineControl />
+              {!compact && <TimelineControl />}
             </div>
             <div className="hud-dock-side">
               <OrbitJoystick />

@@ -36,11 +36,14 @@ public/model-manifest.json
 noeterra/target/
 public/noeterra/
 
-# Documentation and screenshots are not needed to serve the app — except the
-# archived benchmark runs, which /evaluation bundles at build time. Without
-# them the container served /evaluation with nothing to open.
-docs/
+# The evaluation viewer and field guide read committed archives at build
+# time. copy-fly-film.mjs also checks all 16 film assets before publishing.
+# Keep the rest of the media and documentation out of the build context.
+docs/*
 !docs/benchmarks/
+!docs/media/
+docs/media/*
+!docs/media/fly-film/
 *.md
 !README.md
 

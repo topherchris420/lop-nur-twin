@@ -17,3 +17,9 @@ declare const __LAB_REVISION__: {
   dirty: boolean | null;
   source: "ci" | "git" | "unknown";
 };
+
+declare module "virtual:echo-archive" {
+  import type { Archive } from "@/guide/track";
+  const archive: Archive;
+  export default archive;
+}
