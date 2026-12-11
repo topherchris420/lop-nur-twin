@@ -1,0 +1,19 @@
+{
+  "ticks": 2,
+  "uninterrupted": {
+    "physical_sha256": "c3db02f90a729ee8829c766c325df930cb330a2f4c743ade84b45f9dccb5f67f",
+    "readout_history_sha256": "5dee8c78ff8480ac3e6f1d2945e6367f1b76c5dcb8b6857350d6bda193e1cef4",
+    "state_sha256": "32ebc6d2f8d632227a781f055deb82208940bc90107f60157a3cc4cbfaa683d7",
+    "schema": "banc-body-continuation/v1",
+    "model_pin": "e71bf27b8321814e26f2e13b1bd8f4d7d32ff2646da7effbfd3943ef26a04f59",
+    "individual": "00000000-0000-0000-0000-0000000000e2",
+    "neural_steps": 100000
+  },
+  "exact": {
+    "candidate_uninterrupted": true,
+    "midpoints": true,
+    "candidate_from_baseline": true,
+    "baseline_from_candidate": true,
+    "candidate_from_candidate": true
+  }
+}

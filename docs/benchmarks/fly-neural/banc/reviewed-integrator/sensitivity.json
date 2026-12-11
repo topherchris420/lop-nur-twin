@@ -1,0 +1,46 @@
+{
+ "mutation": "reversed delivery summation, diagnostic baseline only",
+ "original_baseline": {
+  "ref": "9edc52d5f4372270b97a56a6df5104fb60ff6624",
+  "commit": "9edc52d5f4372270b97a56a6df5104fb60ff6624",
+  "lif_sha256": "0275aeba6bff5b5cf6c46439d93a8ad60504f10bd13a22c42b7697b23ccea18b"
+ },
+ "model_pin": "e71bf27b8321814e26f2e13b1bd8f4d7d32ff2646da7effbfd3943ef26a04f59",
+ "detected_window_one_based": 1,
+ "state_difference": {
+  "g": {
+   "dtype": [
+    "float64",
+    "float64"
+   ],
+   "shape": [
+    [
+     158262
+    ],
+    [
+     158262
+    ]
+   ],
+   "max_abs_diff": 3.552713678800501e-15,
+   "elements_differing": 11
+  },
+  "v": {
+   "dtype": [
+    "float64",
+    "float64"
+   ],
+   "shape": [
+    [
+     158262
+    ],
+    [
+     158262
+    ]
+   ],
+   "max_abs_diff": 2.842170943040401e-14,
+   "elements_differing": 12
+  }
+ },
+ "trial_difference": null,
+ "readout_difference": false
+}

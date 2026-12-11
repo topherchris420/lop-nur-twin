@@ -1,0 +1,120 @@
+{
+ "schema": "fly-neural-integrator-equivalence/v1",
+ "rule": "exact: every spike (step, neuron, order), count, population bin, readout and checkpoint array byte for byte; zero tolerance",
+ "baseline": {
+  "ref": "9edc52d5f4372270b97a56a6df5104fb60ff6624",
+  "commit": "9edc52d5f4372270b97a56a6df5104fb60ff6624",
+  "lif_sha256": "0275aeba6bff5b5cf6c46439d93a8ad60504f10bd13a22c42b7697b23ccea18b"
+ },
+ "candidate": {
+  "lif_sha256": "777b26af2f10df596dca29f96fcce9ef8c2c89008af0d4e25e0075ea51244370",
+  "commit": "9edc52d5f4372270b97a56a6df5104fb60ff6624",
+  "dirty": true,
+  "fly_neural": {
+   "sha256": "886f7c712bb42d5db8db544526d46c350668e7d4ff36dc24b43b61e9e800c92b",
+   "files": 31
+  }
+ },
+ "seconds_per_serve_workload": 5.0,
+ "workloads": [
+  {
+   "workload": "banc-v3-pr226",
+   "model_pin": "e71bf27b8321814e26f2e13b1bd8f4d7d32ff2646da7effbfd3943ef26a04f59",
+   "neurons": 158262,
+   "pairs": 3037361,
+   "synapses": 23556214,
+   "dataset": "reviewed Codex import",
+   "chunks": 500,
+   "simulated_s": 5.0,
+   "spikes_compared": 252232,
+   "readout_decisions_true": {
+    "feed": 0,
+    "escape": 0,
+    "walk": 0,
+    "backward": 0,
+    "groom": 0,
+    "land": 0,
+    "turn": 0,
+    "jump": 0
+   },
+   "identical": true,
+   "first_difference": null,
+   "divergence": null,
+   "final_state_sha256": "58b7fb617e42aee340c444aeb12f60d3ae676d05a922b6586d10f3b4527830f6",
+   "checkpoint_cross_restore": {
+    "candidate_from_baseline_checkpoint": {
+     "from_chunk": 250,
+     "identical": true,
+     "first_difference": null
+    },
+    "baseline_from_candidate_checkpoint": {
+     "from_chunk": 250,
+     "identical": true,
+     "first_difference": null
+    }
+   },
+   "wall_s": 44.1
+  },
+  {
+   "workload": "banc-v3",
+   "model_pin": "e71bf27b8321814e26f2e13b1bd8f4d7d32ff2646da7effbfd3943ef26a04f59",
+   "neurons": 158262,
+   "pairs": 3037361,
+   "synapses": 23556214,
+   "dataset": "reviewed Codex import",
+   "chunks": 500,
+   "simulated_s": 5.0,
+   "spikes_compared": 1470531,
+   "readout_decisions_true": {
+    "feed": 0,
+    "escape": 57,
+    "walk": 0,
+    "backward": 83,
+    "groom": 0,
+    "land": 0,
+    "turn": 445,
+    "jump": 0
+   },
+   "identical": true,
+   "first_difference": null,
+   "divergence": null,
+   "final_state_sha256": "fe721f084630d584cbc469ff31d05cd1e68c5cde75391a8cbcbf47210718ef98",
+   "checkpoint_cross_restore": {
+    "candidate_from_baseline_checkpoint": {
+     "from_chunk": 250,
+     "identical": true,
+     "first_difference": null
+    },
+    "baseline_from_candidate_checkpoint": {
+     "from_chunk": 250,
+     "identical": true,
+     "first_difference": null
+    }
+   },
+   "wall_s": 174.0
+  }
+ ],
+ "all_identical": true,
+ "machine": {
+  "processor": null,
+  "arch": "x86_64",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logical_cpus": 9,
+  "total_ram_mb": 9967,
+  "available_ram_mb": 5839,
+  "gpu": null,
+  "physical_cpus": 9,
+  "cpu_busy_percent_over_1s": 24.4
+ },
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "cpython",
+  "platform": "linux x86_64",
+  "processor": null,
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "polars": "2.1.0",
+  "brian2": null
+ },
+ "sha256": "6a038bf6f80908ddb43afec829344a47621a381bafad54160b3b402635fe4b9c"
+}

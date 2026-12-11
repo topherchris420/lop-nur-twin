@@ -1,0 +1,155 @@
+{
+  "pr251-workload": {
+    "runs": [
+      {
+        "rep": 1,
+        "impl": "baseline",
+        "throughput": 0.24659408923076068,
+        "p99_ms": 64.56193252995148,
+        "over_10_ms": 800,
+        "max_ms": 105.80600999992384,
+        "peak_rss_mib": 215.265625,
+        "pass": false
+      },
+      {
+        "rep": 1,
+        "impl": "candidate",
+        "throughput": 0.8128498735803976,
+        "p99_ms": 20.200143890011745,
+        "over_10_ms": 798,
+        "max_ms": 36.39189000000442,
+        "peak_rss_mib": 208.16796875,
+        "pass": false
+      },
+      {
+        "rep": 2,
+        "impl": "candidate",
+        "throughput": 0.718340434135521,
+        "p99_ms": 28.877281620035532,
+        "over_10_ms": 800,
+        "max_ms": 97.2298410000576,
+        "peak_rss_mib": 211.875,
+        "pass": false
+      },
+      {
+        "rep": 2,
+        "impl": "baseline",
+        "throughput": 0.24416550974846735,
+        "p99_ms": 69.4949320999501,
+        "over_10_ms": 800,
+        "max_ms": 79.95869199999106,
+        "peak_rss_mib": 206.58203125,
+        "pass": false
+      },
+      {
+        "rep": 3,
+        "impl": "baseline",
+        "throughput": 0.2366096939272691,
+        "p99_ms": 56.95338110000989,
+        "over_10_ms": 800,
+        "max_ms": 113.8912750000145,
+        "peak_rss_mib": 210.8828125,
+        "pass": false
+      },
+      {
+        "rep": 3,
+        "impl": "candidate",
+        "throughput": 0.7327773365019548,
+        "p99_ms": 27.469187550028664,
+        "over_10_ms": 800,
+        "max_ms": 93.23808999999983,
+        "peak_rss_mib": 208.94140625,
+        "pass": false
+      }
+    ],
+    "matched": {
+      "model_pin": "e71bf27b8321814e26f2e13b1bd8f4d7d32ff2646da7effbfd3943ef26a04f59",
+      "readouts_sha256": "4283665be93838c3715a8f9a1200286a34cf696243410425aa8bf6c5ab2f7d6e",
+      "final_state_sha256": "61017d065200a6819d9db2eb1d2c04cecd5c2cde5769f7c86070052b25b3f1d9",
+      "counts_sha256": "15557474de2b61566b4e9a62c2df14d9eef31289b14b5a9c3e03016656d67d94"
+    },
+    "paired_speedup": [
+      3.2963072071842707,
+      2.9420225439519925,
+      3.096987804426988
+    ],
+    "mean_paired_speedup": 3.1117725185210836,
+    "all_candidate_repetitions_pass": false
+  },
+  "persistent-step": {
+    "runs": [
+      {
+        "rep": 1,
+        "impl": "baseline",
+        "throughput": 0.22382177976633427,
+        "p99_ms": 67.49439047,
+        "over_10_ms": 800,
+        "max_ms": 76.135637,
+        "peak_rss_mib": 194.83203125,
+        "pass": false
+      },
+      {
+        "rep": 1,
+        "impl": "candidate",
+        "throughput": 0.6340571785219895,
+        "p99_ms": 42.409735729999994,
+        "over_10_ms": 800,
+        "max_ms": 62.299361,
+        "peak_rss_mib": 202.3671875,
+        "pass": false
+      },
+      {
+        "rep": 2,
+        "impl": "candidate",
+        "throughput": 0.6979095933220414,
+        "p99_ms": 28.54200418999999,
+        "over_10_ms": 800,
+        "max_ms": 44.545163,
+        "peak_rss_mib": 202.015625,
+        "pass": false
+      },
+      {
+        "rep": 2,
+        "impl": "baseline",
+        "throughput": 0.2216518681154333,
+        "p99_ms": 74.49663152,
+        "over_10_ms": 800,
+        "max_ms": 93.467497,
+        "peak_rss_mib": 194.0859375,
+        "pass": false
+      },
+      {
+        "rep": 3,
+        "impl": "baseline",
+        "throughput": 0.22446690791819052,
+        "p99_ms": 61.61024510999998,
+        "over_10_ms": 800,
+        "max_ms": 74.968933,
+        "peak_rss_mib": 195.43359375,
+        "pass": false
+      },
+      {
+        "rep": 3,
+        "impl": "candidate",
+        "throughput": 0.6433181390812456,
+        "p99_ms": 35.03473977999999,
+        "over_10_ms": 800,
+        "max_ms": 58.763,
+        "peak_rss_mib": 197.1953125,
+        "pass": false
+      }
+    ],
+    "matched": {
+      "model_pin": "e71bf27b8321814e26f2e13b1bd8f4d7d32ff2646da7effbfd3943ef26a04f59",
+      "readouts_sha256": "aeec94312bbaf4a20105d5e71617dc26b3891538c9ecf377facf66b916b259ea",
+      "final_state_sha256": "854bf6737031b37b8e00c7e8741b05aa5de37fd76c8d628896ebbf1cb68038fe"
+    },
+    "paired_speedup": [
+      2.8328663063261015,
+      3.148674537489481,
+      2.865982095301594
+    ],
+    "mean_paired_speedup": 2.949174313039059,
+    "all_candidate_repetitions_pass": false
+  }
+}

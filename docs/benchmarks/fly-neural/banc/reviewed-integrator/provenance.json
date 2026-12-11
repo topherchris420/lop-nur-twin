@@ -1,0 +1,124 @@
+{
+  "source_pr_226": "9edc52d5f4372270b97a56a6df5104fb60ff6624",
+  "source_pr_251": "e21dd4d89e7b26e26bcbd78b2f973d61bec5eb9a",
+  "baseline_lif_blob": "d1f9b8a59f524c0311e1fd021c5f1802afe42919",
+  "candidate_lif_blob": "1b1ed053c564d1755c10f1811404b1f203481ad2",
+  "reviewed_pin": {
+    "pin": {
+      "dataset": "banc-v888",
+      "terms": "CC BY 4.0 (BANC v888 data, per the BANC project README and Harvard Dataverse doi:10.7910/DVN/7WTH1N; files downloaded from FlyWire Codex)",
+      "cite": "Bates AS, Phelps JS, Kim M, Yang HHJ, Matsliah A, Ajabi Z, Perlman E, et al. (2026) Distributed control circuits across a brain-and-cord connectome. Nature. doi:10.1038/s41586-026-10735-w; and BANC v888 - Brain-and-nerve-cord connectome (data and analysis code), Harvard Dataverse, doi:10.7910/DVN/7WTH1N",
+      "retrieved": "2026-10-31",
+      "files": [
+        {
+          "role": "connections",
+          "file": "connections_princeton.csv.gz",
+          "size": 29164674,
+          "sha256": "8772298eb69455759c7b4a23ee1d1843f5b389965e312524e652415f8a09b312"
+        },
+        {
+          "role": "neurons",
+          "file": "neurons.csv.gz",
+          "size": 2881728,
+          "sha256": "40a2201554a8c34d2c4b07c8322543a07c1b3faf5acafbac363fd1a3d0fa617f"
+        }
+      ]
+    },
+    "reviewed": true
+  },
+  "counts": {
+    "neurons": 158262,
+    "pairs": 3037361,
+    "synapses": 23556214,
+    "autapses": 0,
+    "neurons_without_outputs": 11609,
+    "neurons_without_inputs": 9477,
+    "isolated_neurons": 4300,
+    "max_pair_synapses": 913,
+    "inhibitory_neurons": 52680
+  },
+  "compiled_arrays": {
+    "root_ids": {
+      "sha256": "27873ccbecde91312e9e977a4de2637da55f8667c500c67b42ba545b608dd954",
+      "dtype": "int64",
+      "shape": [
+        158262
+      ]
+    },
+    "indptr": {
+      "sha256": "70d39ae9c6358c0e6106c7e8f144beb4608c3eb6090c204085e5b8bf79b7658d",
+      "dtype": "int64",
+      "shape": [
+        158263
+      ]
+    },
+    "indices": {
+      "sha256": "eb4a8a896bf9c64c2d3a04e9c93b2bd6901de34787dd0da5bb526f3c7ccf6847",
+      "dtype": "int32",
+      "shape": [
+        3037361
+      ]
+    },
+    "syn_count": {
+      "sha256": "065b4321a116016243116af1da5c0c208b66a01bf9b9789ca1a891dc4f51aa1e",
+      "dtype": "int32",
+      "shape": [
+        3037361
+      ]
+    },
+    "sign": {
+      "sha256": "ad9c1fcb96ac3ef14d4f6edcb974286ad523dd8617386848b755b4a43fc634f6",
+      "dtype": "int8",
+      "shape": [
+        158262
+      ]
+    },
+    "nt": {
+      "sha256": "bdf1ba5ff04d2496c0284668975e88dfa74bf43a96c7fdf850d4156cbfc2767c",
+      "dtype": "int8",
+      "shape": [
+        158262
+      ]
+    },
+    "syn_in": {
+      "sha256": "bfbcf29a0fc367b913bf06ab46f249cc706d2091b1190c4ac784053f57a3ff8e",
+      "dtype": "int64",
+      "shape": [
+        158262
+      ]
+    },
+    "syn_out": {
+      "sha256": "edfade996c2dbbb34c09300c8978ca662608ffeee007480380be6d536e3f78ef",
+      "dtype": "int64",
+      "shape": [
+        158262
+      ]
+    },
+    "top_in_neuropil": {
+      "sha256": "64afc40810c448b658c9f82e2c7d4a54a0337a3f1ccbc9d1ae120c92e09f6794",
+      "dtype": "int16",
+      "shape": [
+        158262
+      ]
+    },
+    "top_out_neuropil": {
+      "sha256": "d4f0e95413b3707d70faffe2f4e20953b7bc8df6a37a8d829bb5a89d6bd432f9",
+      "dtype": "int16",
+      "shape": [
+        158262
+      ]
+    }
+  },
+  "two_imports_match": true,
+  "model_pin": "e71bf27b8321814e26f2e13b1bd8f4d7d32ff2646da7effbfd3943ef26a04f59",
+  "compile_environments": [
+    {
+      "numpy": "2.3.5",
+      "polars": "2.2.0"
+    },
+    {
+      "numpy": "2.4.6",
+      "polars": "2.1.0"
+    }
+  ]
+}

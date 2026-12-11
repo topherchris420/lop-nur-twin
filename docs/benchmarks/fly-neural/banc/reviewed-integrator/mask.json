@@ -1,0 +1,65 @@
+{
+ "mode": "mask",
+ "impl": "candidate",
+ "model_pin": "e71bf27b8321814e26f2e13b1bd8f4d7d32ff2646da7effbfd3943ef26a04f59",
+ "lif": {
+  "lif_sha256": "777b26af2f10df596dca29f96fcce9ef8c2c89008af0d4e25e0075ea51244370"
+ },
+ "environment": {
+  "python": "3.12.16",
+  "implementation": "cpython",
+  "platform": "linux x86_64",
+  "processor": null,
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "polars": "2.1.0",
+  "brian2": null
+ },
+ "machine": {
+  "processor": null,
+  "arch": "x86_64",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logical_cpus": 9,
+  "total_ram_mb": 9967,
+  "available_ram_mb": 4102,
+  "gpu": null,
+  "physical_cpus": 9,
+  "cpu_busy_percent_over_1s": 44.7
+ },
+ "thread_limits": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "POLARS_MAX_THREADS": "1"
+ },
+ "warmup_s": 2,
+ "measured_sim_s": 2,
+ "mask": {
+  "calls": 99857,
+  "self_s": 0.432058692,
+  "cumulative_s": 0.432058692
+ },
+ "lif_run": {
+  "calls": 200,
+  "self_s": 2.239518548,
+  "cumulative_s": 4.123225362
+ },
+ "fraction_of_profiled_lif_run": 0.10478658187881024,
+ "call_sites": {
+  "synaptic_delivery": {
+   "calls": 19857,
+   "empty": 0,
+   "indices": 2279710,
+   "blocked": 53962
+  },
+  "poisson": {
+   "calls": 80000,
+   "empty": 26016,
+   "indices": 93932,
+   "blocked": 720
+  },
+  "kick": {}
+ },
+ "final_state_sha256": "b50aa88034032e7567f4ab1bcce72ac0ae3e05953a408b2390df15960acb3aa4",
+ "sha256": "cca239806aa77fdb37d8b7eaa07d264d03014a10ef4156b3e953a54fb3b1d755"
+}
