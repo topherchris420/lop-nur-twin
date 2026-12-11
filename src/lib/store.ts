@@ -73,6 +73,9 @@ interface TwinState {
     target: [number, number, number],
   ) => void;
 
+  /** Fold the instruments without changing the evidence or camera. */
+  compactHud: boolean;
+  toggleCompactHud: () => void;
   showIndex: boolean;
   toggleIndex: () => void;
   showHelp: boolean;
@@ -229,6 +232,8 @@ export const useTwinStore = create<TwinState>()((set) => ({
       flyTo: { position, target, seq: (s.flyTo?.seq ?? 0) + 1 },
     })),
 
+  compactHud: false,
+  toggleCompactHud: () => set((s) => ({ compactHud: !s.compactHud })),
   showIndex: false,
   toggleIndex: () => set((s) => ({ showIndex: !s.showIndex, showResearch: false })),
   showHelp: false,
@@ -237,7 +242,8 @@ export const useTwinStore = create<TwinState>()((set) => ({
   toggleResearch: () => set((s) => ({ showResearch: !s.showResearch, showIndex: false })),
 
   measureMode: false,
-  toggleMeasureMode: () => set((s) => ({ measureMode: !s.measureMode })),
+  toggleMeasureMode: () =>
+    set((s) => ({ compactHud: false, measureMode: !s.measureMode })),
   measurePoints: [],
   addMeasurePoint: (point) =>
     set((s) => ({ measurePoints: [...s.measurePoints, point].slice(-64) })),

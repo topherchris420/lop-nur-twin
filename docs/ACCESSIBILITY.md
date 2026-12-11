@@ -77,6 +77,17 @@ be operable:
 - `/play` carries its disclaimer and its return link as DOM elements outside
   the game canvas, so they are readable by assistive technology.
 
+## Exploring without the 3D renderer
+
+The [field guide](FIELD_GUIDE.md) supports chapter buttons, a native sample
+slider, single steps, text readings and a CSV. Playback starts on request.
+The app serves the guide and the airfield plan without the WebGL renderer.
+A WebGL 1 context alone also opens the plan.
+
+In the 3D twin, **V** or **Hide panels** folds the telemetry, timeline and
+map while leaving the current date and evidence key available. **Show panels**
+restores the instruments. Starting measurement with **M** also restores them.
+
 ## Automated testing
 
 `tools/a11y.mjs` runs axe-core 4.12 against the **production build** served by

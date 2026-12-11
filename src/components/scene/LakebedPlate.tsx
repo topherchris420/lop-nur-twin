@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Color } from "three";
+import { Color } from "three/src/math/Color.js";
 import { lakebedColor } from "@/gfx/lakebed";
 import { LENS_PALETTE } from "@/lib/evidenceLens";
 import { RUNWAYS, SITE_SIZE, STRIPS } from "@/lib/layout";

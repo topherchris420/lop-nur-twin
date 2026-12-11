@@ -1185,6 +1185,9 @@ function EvaluationView() {
               <Crosshair className="size-4" aria-hidden="true" />
               Blacksite
             </Link>
+            <Link to="/guide" className={button}>
+              Field guide
+            </Link>
           </nav>
         </header>
 

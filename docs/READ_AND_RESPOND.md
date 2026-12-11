@@ -21,6 +21,19 @@ example, see [Flesher et al. (2021)](https://doi.org/10.1126/science.abi7262).
    escape within 32 ticks; the forced pulse crosses the threshold at tick 13.
    That is an example, not a population effect estimate.
 
+### Compare the full set
+
+In **Explore the full set**, switch between **Always pulse** and **Decoder
+decides**. Each trial appears once under the selected rule. Open a group and
+choose a seed to see its paired traces. These examples reveal the outcome up
+front. Use **Observe** for a blind prediction.
+
+A pulse can bring an escape into the response window or change its timing.
+The unchanged group means the same first escape tick or no escape in either
+run. The traces can still differ. A withheld pulse is counted separately.
+The groups come from the same paired replay function used for downloads.
+They describe this finite synthetic set.
+
 ## Reproduce the model
 
 The code is in [model.ts](../src/bethesda/readRespond/model.ts). A two-state leaky
@@ -60,7 +73,13 @@ rule, decoder prediction and threshold, pre-response samples, and both response
 traces and outcomes. It includes no visitor prediction or personal data. Nothing
 is uploaded.
 
-From the repository root, using Node 22.18+:
+Choose the file under **Verify a replay** in the exhibit. A match lets you open
+the regenerated pair. The browser reads at most 64 KiB plus one byte for
+overflow detection, and checks the complete parsed data including all sample
+values. Key order and whitespace can change. Extra or missing fields fail.
+The file never leaves the browser.
+
+The command line runs the same verifier. From the repository root with Node 22.18 or later, run
 
 ```sh
 node scripts/run-ts.mjs scripts/verify-read-respond-replay.ts /path/to/read-respond-1010-pulse.json

@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Compass,
   Clapperboard,
   CircleHelp,
   Crosshair,
@@ -46,6 +47,21 @@ export function TopBar() {
         </div>
       </div>
       <div className="topbar-controls hud-panel absolute top-4 right-4 z-10 flex items-center gap-1 p-1.5">
+        <Button
+          asChild
+          variant="secondary"
+          size="sm"
+          className="h-8 px-2 font-mono text-[10px] tracking-[0.12em] uppercase"
+        >
+          <Link
+            to="/guide"
+            aria-label="Field guide"
+            title="Field guide · Worlds, labs and ECHO’s story"
+          >
+            <Compass aria-hidden="true" />
+            <span>Guide</span>
+          </Link>
+        </Button>
         {/*
           The shooter is a separate mode, not a camera — it lives behind its own
           route, so it gets a link rather than a store toggle. It keeps a word of
@@ -60,7 +76,7 @@ export function TopBar() {
           <Link to="/play" aria-label="Play Blacksite">
             <Crosshair />
             <span>
-              Play<span className="hidden sm:inline"> Blacksite</span>
+              Play<span className="hidden md:inline"> Blacksite</span>
             </span>
           </Link>
         </Button>

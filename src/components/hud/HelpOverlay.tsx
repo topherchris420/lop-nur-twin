@@ -20,6 +20,7 @@ const SHORTCUTS: Array<[string, string]> = [
   ["Arrow Keys", "Pan camera (orbit mode)"],
   ["Mouse Drag", "Rotate view (orbit mode)"],
   ["Scroll", "Zoom in/out"],
+  ["V", "Hide or show telemetry, map and timeline"],
   ["N", "Toggle day / night"],
   ["I", "Toggle site index"],
   ["R", "Toggle research and climate"],

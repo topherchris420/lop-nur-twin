@@ -134,13 +134,19 @@ export function Lobby({
         ))}
       </svg>
       <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pt-10 pb-16">
-        <div className="flex w-full items-center justify-between text-xs">
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 text-xs">
           <Link
             to="/"
             className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-white/80 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
           >
             <MoveLeft className="size-3.5" aria-hidden="true" />
             Lop Nur twin
+          </Link>
+          <Link
+            to="/guide"
+            className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-white/90 hover:bg-white/10"
+          >
+            Field guide
           </Link>
           <p
             role="note"

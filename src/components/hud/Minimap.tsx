@@ -459,18 +459,43 @@ export function Minimap() {
     if (!canvas || !ctx) return;
 
     let raf = 0;
-    let lastPaint = 0;
+    let lastPaint = -Infinity;
+    let previous: ReturnType<typeof useTwinStore.getState> | undefined;
+    let hover: typeof hoverRef.current = null;
+    let x = NaN,
+      z = NaN,
+      headingDeg = NaN;
     const loop = (now: number) => {
       if (now - lastPaint < 50) {
         raf = requestAnimationFrame(loop);
         return;
       }
       lastPaint = now;
+      const state = useTwinStore.getState();
+      const cursor = state.measureMode ? hoverRef.current : null;
+      // Store changes use immutable point arrays. A new static layer starts
+      // a fresh effect, so even an idle camera reflects filter changes.
+      if (
+        previous &&
+        previous.selectedId === state.selectedId &&
+        previous.measurePoints === state.measurePoints &&
+        previous.measureMode === state.measureMode &&
+        hover === cursor &&
+        x === telemetry.x &&
+        z === telemetry.z &&
+        headingDeg === telemetry.heading
+      ) {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
+      previous = state;
+      hover = cursor;
+      x = telemetry.x;
+      z = telemetry.z;
+      headingDeg = telemetry.heading;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(staticLayer, 0, 0);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
-      const state = useTwinStore.getState();
 
       // selected structure highlight
       const def = state.selectedId ? getStructure(state.selectedId) : undefined;
@@ -487,7 +512,7 @@ export function Minimap() {
         ctx,
         state.measurePoints,
         state.measureMode,
-        state.measureMode ? hoverRef.current : null,
+        cursor,
         snapshotDate,
         evidenceMode,
       );

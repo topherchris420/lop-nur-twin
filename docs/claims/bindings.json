@@ -2195,7 +2195,7 @@
         "349"
       ],
       "model": "scripts/claims/check.ts",
-      "evidence_sha256": "abca07aa4a64d07060acdebf8d72a8e788ceb24b1ef75ff75f81be621b72558c",
+      "evidence_sha256": "9c3525ca0e29c977c077b10f8a3725364dc981c40ad5d77067bcec849b8067db",
       "records": [
         "README.md",
         "docs/ECHO_COLLISION.md",
@@ -2285,7 +2285,7 @@
     }
   ],
   "records": {
-    "README.md": "58f77a8c9512a573a6e6c940ec119ceb7b32fe5b3db7aacc3d01d93490b7de33",
+    "README.md": "c23d6d001dd1b19698b02fe4595638c5b6c754435362ce5a7e0e1b159b0f9b5f",
     "docs/ECHO_COLLISION.md": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
     "docs/RESEARCH_CLAIMS.md": "466b147db3f038714a9682646edfeb0a17d8d7a8eec31a8d6aea2e6ca4b03c7d",
     "docs/benchmarks/echo-acquired/2026-11-02/report-city-day2.json": "c54f261d0b382e7ad388f790fab6d40b5976fca48696011338a2db4ec6f6fc40",
