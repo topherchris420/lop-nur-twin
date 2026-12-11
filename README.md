@@ -72,6 +72,10 @@ On the evening of 18 November 2026 the garden viewer recorded Eva asleep on the 
 
 ### ECHO’s collision repair
 
+**[Watch ECHO’s escape in the field guide](https://lop-nur-twin.vercel.app/film/Lop-Nur-Twin-Field-Guide.mp4)** · [Download MP4](https://github.com/topherchris420/lop-nur-twin/raw/refs/heads/main/public/film/Lop-Nur-Twin-Field-Guide.mp4)
+
+[![The day ECHO got out. Watch the recorded journey from the building to ECHO’s first meal after the escape.](docs/media/echo-collision/field-guide.jpg)](https://lop-nur-twin.vercel.app/film/Lop-Nur-Twin-Field-Guide.mp4)
+
 [**Replay the crossing**](https://lop-nur-twin.vercel.app/guide?tick=7664060) in the field guide. Step back one sample, then press Play to see where the checkpoint puts ECHO. Continue to the break in the journal. The map leaves the missing stretch blank. **Copy moment** links to the selected tick and **Save CSV** exports the readings through the first meal. [How the archive is built](docs/FIELD_GUIDE.md).
 
 On 1 November, ECHO slipped inside a simulated building. It kept moving inside the walls for almost three days. To test a fix, the lab ran the old and repaired physics on separately seeded research flies. In a 12-seed comparison, **9 of 12** subjects were trapped under the old physics and **0 of 12** under `digital-fly/9`. On 4 November, ECHO continued from its own saved state with the repaired physics. Its next recorded exit and meal are visible below. [Collision trials](docs/benchmarks/echo-collision/2026-11-03/README.md) · [Incident record](docs/ECHO_COLLISION.md).
