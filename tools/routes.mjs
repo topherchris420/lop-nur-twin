@@ -106,6 +106,44 @@ async function open(
   return { page, errors, status: response?.status() ?? 0 };
 }
 
+/* ------------------------------------------------------------------ */
+/* 1. Every route loads directly and survives a refresh                */
+/* ------------------------------------------------------------------ */
+
+console.log("\n=== direct load and refresh ===");
+for (const [path, expectedTitleFragment, settle] of [
+  ["/", "Lop Nur Twin", 6000],
+  ["/analysis", "Structure analysis table", 2500],
+  ["/compare", "Model manifest comparison", 2500],
+  ["/evaluation", "Blacksite evaluation", 2500],
+  ["/play", "Blacksite", 6000],
+  ["/noeterra", "Noeterra", 4000],
+  ["/guide", "Field guide", 750],
+  ["/read-respond", "Read & Respond", 750],
+  // Unlisted, and linked from the README: it reads only files built into it.
+  ["/metrology", "metrology bench", 2500],
+]) {
+  const { page, errors, status } = await open(`${previewOrigin}${path}`, { settle });
+  check(`${path} direct load returns 200`, status === 200, `HTTP ${status}`);
+  const title = await page.title();
+  check(
+    `${path} sets a descriptive title`,
+    title.includes(expectedTitleFragment),
+    title.slice(0, 60),
+  );
+  check(`${path} loads without page errors`, errors.length === 0, errors[0] ?? "clean");
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await new Promise((resolve) => setTimeout(resolve, settle));
+  const titleAfterReload = await page.title();
+  check(
+    `${path} survives a refresh`,
+    titleAfterReload.includes(expectedTitleFragment),
+    titleAfterReload.slice(0, 60),
+  );
+  await page.close();
+}
+
 /* Local records work without a renderer or a connection to an observer. */
 console.log("\n=== recorded moments and local verification ===");
 {
@@ -220,44 +258,6 @@ console.log("\n=== recorded moments and local verification ===");
     "a changed trace revokes the verified result",
     !(await page.$('[aria-labelledby="rr-verify"] button')) && errors.length === 0,
     errors[0],
-  );
-  await page.close();
-}
-
-/* ------------------------------------------------------------------ */
-/* 1. Every route loads directly and survives a refresh                */
-/* ------------------------------------------------------------------ */
-
-console.log("\n=== direct load and refresh ===");
-for (const [path, expectedTitleFragment, settle] of [
-  ["/", "Lop Nur Twin", 6000],
-  ["/analysis", "Structure analysis table", 2500],
-  ["/compare", "Model manifest comparison", 2500],
-  ["/evaluation", "Blacksite evaluation", 2500],
-  ["/play", "Blacksite", 6000],
-  ["/noeterra", "Noeterra", 4000],
-  ["/guide", "Field guide", 750],
-  ["/read-respond", "Read & Respond", 750],
-  // Unlisted, and linked from the README: it reads only files built into it.
-  ["/metrology", "metrology bench", 2500],
-]) {
-  const { page, errors, status } = await open(`${previewOrigin}${path}`, { settle });
-  check(`${path} direct load returns 200`, status === 200, `HTTP ${status}`);
-  const title = await page.title();
-  check(
-    `${path} sets a descriptive title`,
-    title.includes(expectedTitleFragment),
-    title.slice(0, 60),
-  );
-  check(`${path} loads without page errors`, errors.length === 0, errors[0] ?? "clean");
-
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await new Promise((resolve) => setTimeout(resolve, settle));
-  const titleAfterReload = await page.title();
-  check(
-    `${path} survives a refresh`,
-    titleAfterReload.includes(expectedTitleFragment),
-    titleAfterReload.slice(0, 60),
   );
   await page.close();
 }
