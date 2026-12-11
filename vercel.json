@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "research/reviewed-banc-integrator": false,
+      "feature/persistent-banc-rehearsal": false
+    }
+  },
   "outputDirectory": "dist",
   "buildCommand": "bash scripts/vercel-build.sh",
   "functions": {
