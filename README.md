@@ -4,7 +4,7 @@ Lop Nur Twin is an open-source project from Vers3Dynamics for exploring simulate
 
 Beyond the airfield, you can follow a bus through Bethesda, govern Loulan for a season or observe a digital fly whose life continues after you close the browser. When one of those flies got trapped inside a building, the project kept the failure, the repair trials and the record of how it got out.
 
-**[Watch _The World Kept the Record_](https://github.com/topherchris420/lop-nur-twin/raw/refs/heads/main/docs/media/Lop-Nur-Twin-Film.mp4)** · 2 min 13 sec · English captions<br>
+**[Watch _The World Kept the Record_](https://lop-nur-twin.vercel.app/film/tour/)** · 2 min 13 sec · [Download the MP4](https://github.com/topherchris420/lop-nur-twin/raw/refs/heads/main/docs/media/Lop-Nur-Twin-Film.mp4)<br>
 Follow ECHO’s escape from a simulated building, then explore the worlds and experiments behind its story.
 
 **[Open the 3D twin](https://lop-nur-twin.vercel.app/)** · [Open the field guide](https://lop-nur-twin.vercel.app/guide) · [Choose a world](#02-explore-the-worlds) · [Follow ECHO’s collision repair](#echos-collision-repair) · [Run locally](#07-reproduce-the-work)

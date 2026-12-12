@@ -381,6 +381,7 @@ export default defineConfig(({ mode }) => ({
   build: {
     chunkSizeWarningLimit: 1200,
     rolldownOptions: {
+      input: ["index.html", "film/tour/index.html"],
       output: {
         // Separate vendor chunks, so a release that changes only this project's
         // code leaves them cached. A group also takes what its modules depend

@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00.550 --> 00:06.039
+In a simulated Bethesda, a fruit fly called ECHO
+spent nearly three days inside a wall.
+
+00:06.319 --> 00:07.146
+How do we know?
+
+00:07.146 --> 00:08.634
+This world kept the record.
+
+00:09.562 --> 00:11.474
+It begins at a desert airfield.
+
+00:11.474 --> 00:12.461
+Pick a building.
+
+00:12.461 --> 00:13.694
+Rewind the evidence.
+
+00:13.974 --> 00:18.922
+The colors tell you what was observed, reported,
+interpreted, or added as illustration.
+
+00:19.520 --> 00:21.274
+Step into Bethesda, Maryland.
+
+00:21.274 --> 00:24.600
+Catch a bus from above, then drop down to street
+level.
+
+00:24.880 --> 00:27.136
+One of those doors leads to the R.A.I.N. Lab.
+
+00:27.136 --> 00:28.240
+We’ll come back to it.
+
+00:28.853 --> 00:32.398
+A different door opens in Loulan, in seventy-seven
+B.C.
+
+00:32.678 --> 00:33.703
+Offer a treaty.
+
+00:33.703 --> 00:34.866
+Advance a season.
+
+00:34.866 --> 00:39.583
+Replay a ruler’s choices across the Tarim Basin or
+the Mediterranean.
+
+00:40.187 --> 00:42.899
+In Blacksite, play a fictional first-person match.
+
+00:43.179 --> 00:47.862
+Afterward, open the replay and see what a player knew
+at the moment it made a decision.
+
+00:48.478 --> 00:50.533
+On a warm windowsill, Eva grooms.
+
+00:50.533 --> 00:53.521
+In a separate Bethesda, ECHO is finding its way.
+
+00:53.801 --> 00:55.286
+You can close the browser.
+
+00:55.286 --> 00:56.485
+Their lives continue.
+
+00:57.437 --> 00:58.568
+Remember that wall?
+
+00:58.568 --> 01:01.782
+The old physics trapped nine of twelve research
+flies.
+
+01:01.782 --> 01:03.747
+After the repair, zero of twelve.
+
+01:04.027 --> 01:06.441
+ECHO resumed from its own saved state.
+
+01:06.441 --> 01:07.140
+It got out.
+
+01:07.140 --> 01:09.236
+Eight hours later, it found food.
+
+01:10.187 --> 01:14.860
+Separate research flies let you test vision, scent,
+memory, and first contact.
+
+01:15.140 --> 01:20.262
+Trace brain wiring with FlyWire and BANC. Study body
+mechanics with MuJoCo.
+
+01:20.853 --> 01:22.165
+Try Read and Respond.
+
+01:22.165 --> 01:24.537
+Predict whether a toy fly will escape.
+
+01:24.817 --> 01:26.908
+Give one replay a virtual pulse.
+
+01:26.908 --> 01:29.783
+Watch what changes beside the untreated run.
+
+01:30.395 --> 01:36.659
+Back inside R.A.I.N., James, Jasmine, Elena, and Luca
+take an experiment from proposal to review.
+
+01:36.939 --> 01:38.407
+Open the evidence journal.
+
+01:38.407 --> 01:43.092
+See how a late beat can spoil a pulse estimate even
+when enough beats were counted.
+
+01:43.687 --> 01:47.873
+The archive keeps the papers, the critiques, and the
+tests that came up short.
+
+01:48.153 --> 01:54.338
+There’s even a finite-clock notebook with two noise
+models to tell apart, and a hardware test still on
+paper.
+
+01:55.270 --> 01:56.714
+Run the worlds locally.
+
+01:56.714 --> 01:58.221
+Inspect the source data.
+
+01:58.221 --> 01:59.540
+Rerun the benchmarks.
+
+01:59.820 --> 02:00.534
+Pick a world.
+
+02:00.534 --> 02:01.797
+Find something strange.
+
+02:01.797 --> 02:03.720
+See if you can prove what happened.
+
+02:04.925 --> 02:05.902
+Lop Nur Twin.
+
+02:06.182 --> 02:10.134
+An open-source project by Christopher Woodyard at
+Vers3Dynamics.
