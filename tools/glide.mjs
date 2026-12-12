@@ -361,13 +361,8 @@ async function offline() {
       beforeNavigate: (fresh) =>
         interceptDecisions(fresh, "/api/glide/decision", behaviour, strays),
     });
-    // The boot screen waits for a key before it shows the menu.
-    await page
-      .waitForFunction(() => /PRESS ANY KEY/i.test(document.body.innerText), {
-        timeout: 30000,
-      })
-      .catch(() => undefined);
-    await page.keyboard.press("Enter");
+    const selector = await page.waitForSelector(".bs-control", { timeout: 30000 });
+    await selector.click();
     const found = await page
       .waitForFunction(
         () =>

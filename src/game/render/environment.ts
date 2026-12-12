@@ -1,5 +1,10 @@
 import * as THREE from "three";
-import { GROUND_MOON_DIRECTION, SKY_MODEL_GLSL, type SkyUniforms } from "./skyModel";
+import {
+  CLOUD_COVER,
+  GROUND_MOON_DIRECTION,
+  SKY_MODEL_GLSL,
+  type SkyUniforms,
+} from "./skyModel";
 
 /**
  * Image-based lighting, generated at runtime.
@@ -172,7 +177,7 @@ export class EnvironmentLighting {
       skyDay: { value: 1 },
       skySunColor: { value: SUN_WARM.clone() },
       skyTime: { value: 0 },
-      skyCloudCover: { value: 0.36 },
+      skyCloudCover: { value: CLOUD_COVER },
       skyHaze: { value: 0.5 },
       uGround: { value: DAY_GROUND.clone() },
       uSkyScale: { value: DAY_SKY_SCALE },

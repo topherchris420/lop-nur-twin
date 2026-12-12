@@ -74,9 +74,9 @@ vec3 starField(vec3 dir) {
   float off = length(star - dir * along);
   float mag = h.y * h.y * h.y * h.y;
   mag *= mag;
-  float radius = 0.1 + 0.09 * mag;
+  float radius = 0.075 + 0.055 * mag;
   float glow = exp(-off * off / (radius * radius));
-  float bright = 0.03 + 2.8 * mag * mag + 0.25 * mag;
+  float bright = 0.018 + 1.65 * mag * mag + 0.17 * mag;
   // Colour temperature: most white, some warm, a few blue.
   vec3 tint = mix(vec3(1.0, 0.86, 0.7), vec3(0.78, 0.86, 1.0), h.z);
   return tint * glow * bright * smoothstep(0.02, 0.2, dir.y);

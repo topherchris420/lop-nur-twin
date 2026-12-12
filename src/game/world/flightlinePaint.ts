@@ -29,7 +29,8 @@ export function makeStandMarkings(width: number, depth: number, pixels: number) 
   c.lineCap = "butt";
   c.fillStyle = "#bc924bcc";
   c.fillRect(0, roadY - 0.12, width, 0.24);
-  for (const [index, fraction] of [0.17, 0.39, 0.64, 0.85].entries()) {
+  const stands = [0.17, 0.39, 0.64, 0.85];
+  for (const [index, fraction] of stands.entries()) {
     const x = width * fraction;
     const stopY = depth * (index % 2 ? 0.72 : 0.66);
     for (let pass = 0; pass < 22; pass++) {
@@ -68,6 +69,30 @@ export function makeStandMarkings(width: number, depth: number, pixels: number) 
       c.stroke();
     }
     c.restore();
+  }
+
+  // The ground below a parked vehicle wears differently from the approach.
+  // Layer translucent, ragged stains and droplets at the four existing stops.
+  // A separate stream keeps the paint chips stable when this pass changes.
+  const spill = mulberry32(SITE_SEED + 1841);
+  for (const [index, fraction] of stands.entries()) {
+    const x = fraction * width;
+    const y = depth * (index % 2 ? 0.72 : 0.66);
+    for (let drop = 0; drop < 86; drop++) {
+      const radius = drop < 7 ? 0.55 + spill() * 0.94 : 0.045 + spill() ** 3 * 0.28;
+      const spread = drop < 7 ? 2 : 5;
+      const dx = x + (spill() - 0.5) * spread;
+      const dy = y - 4 + (spill() - 0.5) * spread * 1.7;
+      c.beginPath();
+      for (let j = 0; j < 23; j++) {
+        const angle = (j / 23) * Math.PI * 2;
+        const r = radius * (0.52 + spill() * 0.48);
+        c.lineTo(dx + Math.cos(angle) * r, dy + Math.sin(angle) * r * 1.32);
+      }
+      c.closePath();
+      c.fillStyle = `rgba(43,36,31,${0.07 + spill() * 0.21})`;
+      c.fill();
+    }
   }
 
   // Chips remove pigment instead of drawing sand-coloured dots over the slab.
@@ -122,6 +147,25 @@ export function makeDoorCoating(number: string, pixels: number) {
     stain.addColorStop(1, "rgba(40,36,28,0)");
     c.fillStyle = stain;
     c.fillRect(x, 0, 1 + random() ** 2 * 6, height);
+  }
+  // Grime collects in the lee of the pelmet and runs down from the glazing.
+  const cap = c.createLinearGradient(0, 0, 0, 27);
+  cap.addColorStop(0, "rgba(16,18,19,.67)");
+  cap.addColorStop(1, "rgba(16,18,19,0)");
+  c.fillStyle = cap;
+  c.fillRect(0, 0, 1024, 27);
+  const runoff = mulberry32(SITE_SEED + 1850 + Number(number));
+  for (let pane = 0; pane < 18; pane++) {
+    const x = ((pane + 0.5) * 1024) / 18;
+    for (let j = 0; j < 16; j++) {
+      const fall = 9 + runoff() ** 2 * 118;
+      const stain = c.createLinearGradient(0, 68, 0, 68 + fall);
+      stain.addColorStop(0, "rgba(42,32,23,.29)");
+      stain.addColorStop(1, "rgba(42,32,23,0)");
+      c.fillStyle = stain;
+      const offset = (j % 2 ? 1 : -1) * (23 - runoff() ** 2 * 20);
+      c.fillRect(x + offset, 68, 0.35 + runoff() * 1.5, fall);
+    }
   }
   const dust = c.createLinearGradient(0, 189, 0, 256);
   dust.addColorStop(0, "rgba(168,151,122,0)");

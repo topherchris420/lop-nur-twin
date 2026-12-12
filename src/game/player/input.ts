@@ -205,8 +205,8 @@ export class InputManager {
       this.options.onPause?.();
       return;
     }
-    if (event.code === "Tab") event.preventDefault();
     if (!this.locked) return;
+    if (event.code === "Tab") event.preventDefault();
     if (event.repeat) {
       return;
     }

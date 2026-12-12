@@ -271,13 +271,17 @@ export class NearShadowCascade {
    * the map slides under the geometry as the player walks and every shadow edge
    * crawls.
    */
-  update(camera: THREE.Camera, sunDirection: THREE.Vector3): void {
+  update(
+    camera: THREE.Camera,
+    sunDirection: THREE.Vector3,
+    lead = this.radius * LEAD_FRACTION,
+  ): void {
     camera.getWorldDirection(_forward);
     _forward.y = 0;
     if (_forward.lengthSq() < 1e-6) _forward.set(0, 0, -1);
     _forward.normalize();
 
-    _focus.copy(camera.position).addScaledVector(_forward, this.radius * LEAD_FRACTION);
+    _focus.copy(camera.position).addScaledVector(_forward, lead);
     // Sit the frustum on the ground rather than at eye height, so its depth
     // range is spent on the world and not on the air above the player.
     _focus.y -= 1.0;

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
+import { BlacksiteMenu, enterPlay } from "./BlacksiteMenu";
 import { cn } from "@/lib/utils";
 import { useGameStore, type GameScreen } from "../core/gameStore";
 import { game } from "../core/gameState";
@@ -14,9 +14,7 @@ import { DEATH_CLASS_TEXT } from "../pilot/debrief";
 /**
  * Screen shell: menus, killfeed and the in-game overlay.
  *
- * The menus render over the live scene, so they lean on a heavy scrim and
- * blur rather than an opaque background — you can always see the airfield
- * moving behind them, which is what a shipped shooter's frontend does.
+ * The lobby frames the live world. In-match screens dim it for legibility.
  */
 
 const TEAM_COLOR = { blue: "text-[#4da3ff]", red: "text-[#ff5a4d]" } as const;
@@ -29,19 +27,18 @@ function Scrim({ children }: { children: React.ReactNode }) {
   return (
     // `/play` hides the OS cursor for the crosshair; the menus need it back,
     // and a Scrim is only ever mounted on a screen where nothing is being aimed.
-    <div className="absolute inset-0 z-30 flex cursor-auto items-center-safe justify-center overflow-y-auto py-12 bg-[radial-gradient(ellipse_at_center,rgba(6,7,9,0.72),rgba(4,5,7,0.94))] backdrop-blur-[6px]">
+    <div className="bs-overlay absolute inset-0 z-30 flex cursor-auto items-center-safe justify-center overflow-y-auto pt-16 pb-14 bg-[radial-gradient(ellipse_at_center,rgba(6,7,9,0.72),rgba(4,5,7,0.94))] backdrop-blur-[6px]">
       {children}
     </div>
   );
 }
 
-/** The cut-corner menu button, shared by the in-app buttons and the route link. */
+/** Shared button style for the in-match screens. */
 function tacticalClass(primary: boolean, className?: string) {
   return cn(
     "group relative w-full px-6 py-3 text-left text-[13px] font-semibold uppercase tracking-[0.22em] transition-all duration-150",
-    "[clip-path:polygon(14px_0,100%_0,100%_calc(100%-14px),calc(100%-14px)_100%,0_100%,0_14px)]",
     primary
-      ? "bg-[#4da3ff] text-[#05070a] hover:bg-[#6fb6ff]"
+      ? "bg-[#ffac60] text-[#05070a] hover:bg-[#ffbf88]"
       : "bg-white/[0.06] text-slate-200 hover:bg-white/[0.13] hover:text-white",
     className,
   );
@@ -65,23 +62,6 @@ function TacticalButton({
   );
 }
 
-/** Same chrome as `TacticalButton`, but it leaves the shooter for a route. */
-function TacticalLink({
-  to,
-  children,
-  className,
-}: {
-  to: "/";
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <Link to={to} className={tacticalClass(false, cn("block", className))}>
-      <span className="relative z-10">{children}</span>
-    </Link>
-  );
-}
-
 function Slider({
   label,
   value,
@@ -100,8 +80,8 @@ function Slider({
   format?: (value: number) => string;
 }) {
   return (
-    <label className="flex items-center gap-4 text-[11px] uppercase tracking-[0.18em] text-slate-400">
-      <span className="w-40 shrink-0">{label}</span>
+    <label className="flex items-center gap-2 text-[11px] uppercase tracking-[0.09em] text-slate-300">
+      <span className="w-28 shrink-0 sm:w-40">{label}</span>
       <input
         type="range"
         min={min}
@@ -109,7 +89,7 @@ function Slider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-white/15 accent-[#4da3ff]"
+        className="h-6 min-w-0 flex-1 cursor-pointer accent-[#ffac60]"
       />
       <span className="w-14 shrink-0 text-right font-mono text-slate-200">
         {format ? format(value) : value.toFixed(2)}
@@ -131,13 +111,14 @@ function Toggle({
     <button
       type="button"
       onClick={onChange}
+      aria-pressed={value}
       className="flex items-center gap-4 text-[11px] uppercase tracking-[0.18em] text-slate-400 hover:text-slate-200"
     >
       <span className="w-40 shrink-0 text-left">{label}</span>
       <span
         className={cn(
           "flex h-4 w-9 items-center rounded-full p-0.5 transition-colors",
-          value ? "bg-[#4da3ff]" : "bg-white/15",
+          value ? "bg-[#ffac60]" : "bg-white/15",
         )}
       >
         <span
@@ -154,50 +135,6 @@ function Toggle({
 /* ------------------------------------------------------------------ */
 /* Screens                                                             */
 /* ------------------------------------------------------------------ */
-
-function BootScreen({ onComplete }: { onComplete: () => void }) {
-  const screen = useGameStore((s) => s.screen);
-  const setScreen = useGameStore((s) => s.setScreen);
-
-  useEffect(() => {
-    if (screen === "playing") {
-      const t = setTimeout(onComplete, 800);
-      return () => clearTimeout(t);
-    }
-  }, [screen, onComplete]);
-
-  useEffect(() => {
-    const handle = () => {
-      if (screen !== "playing") {
-        setScreen("menu");
-      }
-      onComplete();
-    };
-    window.addEventListener("keydown", handle);
-    window.addEventListener("click", handle);
-    return () => {
-      window.removeEventListener("keydown", handle);
-      window.removeEventListener("click", handle);
-    };
-  }, [screen, onComplete, setScreen]);
-
-  return (
-    <div className="absolute inset-0 z-50 flex cursor-auto flex-col items-center justify-center bg-[#05070a] text-white">
-      <div className="flex flex-col items-center opacity-0 [animation:fadeIn_1s_ease-out_forwards]">
-        <style>{`@keyframes fadeIn { to { opacity: 1; } }`}</style>
-        <h1 className="text-8xl font-black uppercase tracking-[0.05em] text-white">
-          Blacksite
-        </h1>
-        <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.4em] text-slate-400">
-          Lop Nur · One seat, many minds
-        </p>
-      </div>
-      <p className="absolute bottom-24 text-[11px] uppercase tracking-[0.3em] text-slate-300">
-        Press any key to continue
-      </p>
-    </div>
-  );
-}
 
 function Scoreboard() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -275,7 +212,7 @@ function Scoreboard() {
       ref={containerRef}
       className="pointer-events-none absolute inset-0 z-40 hidden items-center justify-center bg-black/60 backdrop-blur-sm"
     >
-      <div className="flex w-[800px] max-w-[90vw] flex-col border border-white/10 bg-[#05070a]/90 p-8 shadow-2xl">
+      <div className="flex w-[800px] max-w-[94vw] max-h-[84svh] overflow-y-auto flex-col border border-white/10 bg-[#05070a]/90 p-3 sm:p-8 shadow-2xl">
         <div className="mb-6 flex items-end justify-between border-b border-white/20 pb-3 uppercase tracking-[0.1em]">
           <div className="text-sm font-semibold tracking-[0.2em] text-slate-400">
             Match Scoreboard
@@ -285,7 +222,7 @@ function Scoreboard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-10">
           <div>
             <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.3em] text-[#4da3ff]">
               Blue Team
@@ -324,122 +261,6 @@ function Scoreboard() {
   );
 }
 
-function MainMenu() {
-  const setScreen = useGameStore((s) => s.setScreen);
-  const mode = useGameStore((s) => s.mode);
-  const setMode = useGameStore((s) => s.setMode);
-  const botCount = useGameStore((s) => s.botCount);
-  const setBotCount = useGameStore((s) => s.setBotCount);
-  const botSkill = useGameStore((s) => s.botSkill);
-  const setBotSkill = useGameStore((s) => s.setBotSkill);
-
-  const modes: { id: typeof mode; name: string; blurb: string }[] = [
-    { id: "tdm", name: "Team Deathmatch", blurb: "Two squads. 75 eliminations." },
-    {
-      id: "domination",
-      name: "Domination",
-      blurb: "Hold the apron, the shelters, the fuel farm.",
-    },
-    { id: "ffa", name: "Free-for-All", blurb: "Everyone on the flight line is hostile." },
-    {
-      id: "hardpoint",
-      name: "Hardpoint",
-      blurb: "A rotating objective across the compound.",
-    },
-  ];
-
-  return (
-    <Scrim>
-      <div className="w-full max-w-3xl px-8">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.5em] text-slate-500">
-          Vers3Dynamics · R.A.I.N. Lab
-        </p>
-        <h1 className="mt-3 text-6xl font-black uppercase leading-[0.86] tracking-[-0.03em] text-white">
-          Lop Nur
-          <span className="block text-[#4da3ff]">Blacksite</span>
-        </h1>
-        <p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-400">
-          An illustrative first-person simulation on the twin&rsquo;s public-source
-          reconstruction of the airfield: same runway, same compound, same structures.
-          Play the seat yourself, or hand it to a model or a scripted policy under the
-          same rules, and every decision is recorded.
-        </p>
-
-        <div className="mt-8 grid grid-cols-2 gap-2">
-          {modes.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              onClick={() => setMode(m.id)}
-              className={cn(
-                "border-l-2 bg-white/[0.04] px-4 py-3 text-left transition-colors",
-                mode === m.id
-                  ? "border-[#4da3ff] bg-white/[0.1]"
-                  : "border-transparent hover:bg-white/[0.08]",
-              )}
-            >
-              <div className="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-100">
-                {m.name}
-              </div>
-              <div className="mt-1 text-[11px] text-slate-500">{m.blurb}</div>
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-6 space-y-3 border-t border-white/10 pt-5">
-          <Slider
-            label="Opposition"
-            value={botCount}
-            min={0}
-            max={23}
-            step={1}
-            onChange={setBotCount}
-            format={(v) => `${v}`}
-          />
-          <Slider
-            label="Difficulty"
-            value={botSkill}
-            min={0.2}
-            max={1}
-            step={0.02}
-            onChange={setBotSkill}
-            format={(v) =>
-              v < 0.4 ? "Recruit" : v < 0.6 ? "Regular" : v < 0.8 ? "Hardened" : "Veteran"
-            }
-          />
-        </div>
-
-        <PlayerControlSelector />
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          <TacticalButton
-            primary
-            onClick={() => setScreen("playing")}
-            className="max-w-[220px]"
-          >
-            Deploy
-          </TacticalButton>
-          <TacticalButton onClick={() => setScreen("loadout")} className="max-w-[220px]">
-            Loadout
-          </TacticalButton>
-          <TacticalLink to="/" className="max-w-[340px]">
-            Return to Digital Twin
-          </TacticalLink>
-        </div>
-        <p className="mt-6 text-[10px] uppercase tracking-[0.24em] text-slate-600">
-          WASD move · Shift sprint · Ctrl crouch · Space jump/mantle · R reload · 1/2 swap
-          · H take control · Esc menu
-        </p>
-        {__BUILD_COMMIT__ ? (
-          <p className="mt-2 font-mono text-[10px] tracking-[0.18em] text-slate-400">
-            build {__BUILD_COMMIT__}
-          </p>
-        ) : null}
-      </div>
-    </Scrim>
-  );
-}
-
 function StatBar({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex items-center gap-3">
@@ -448,7 +269,7 @@ function StatBar({ label, value }: { label: string; value: number }) {
       </span>
       <span className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
         <span
-          className="block h-full rounded-full bg-[#4da3ff] transition-[width] duration-300"
+          className="block h-full rounded-full bg-[#ffac60] transition-[width] duration-300"
           style={{ width: `${Math.round(value * 100)}%` }}
         />
       </span>
@@ -488,7 +309,7 @@ function LoadoutScreen() {
 
   return (
     <Scrim>
-      <div className="grid w-full max-w-5xl grid-cols-[1.1fr_1fr] gap-10 px-8">
+      <div className="grid w-full max-w-5xl grid-cols-1 gap-6 px-5 sm:grid-cols-[1.1fr_1fr] sm:gap-10 sm:px-8">
         <div>
           <h2 className="text-[11px] font-semibold uppercase tracking-[0.4em] text-slate-500">
             Primary
@@ -502,7 +323,7 @@ function LoadoutScreen() {
                 className={cn(
                   "flex w-full items-baseline justify-between border-l-2 px-4 py-2 text-left transition-colors",
                   loadout.primaryId === w.id
-                    ? "border-[#4da3ff] bg-white/[0.1]"
+                    ? "border-[#ffac60] bg-white/[0.1]"
                     : "border-transparent bg-white/[0.03] hover:bg-white/[0.07]",
                 )}
               >
@@ -527,7 +348,7 @@ function LoadoutScreen() {
                 className={cn(
                   "px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors",
                   loadout.secondaryId === w.id
-                    ? "bg-[#4da3ff] text-[#05070a]"
+                    ? "bg-[#ffac60] text-[#05070a]"
                     : "bg-white/[0.05] text-slate-300 hover:bg-white/[0.1]",
                 )}
               >
@@ -571,7 +392,7 @@ function LoadoutScreen() {
             </dl>
           </div>
           <div className="mt-8 flex gap-3">
-            <TacticalButton primary onClick={() => setScreen("playing")}>
+            <TacticalButton primary onClick={enterPlay}>
               Deploy
             </TacticalButton>
             <TacticalButton onClick={() => setScreen("menu")}>Back</TacticalButton>
@@ -588,12 +409,12 @@ function PauseMenu() {
 
   return (
     <Scrim>
-      <div className="w-full max-w-md px-8">
+      <div className="w-full max-w-lg px-5 sm:px-8">
         <h2 className="text-[11px] font-semibold uppercase tracking-[0.4em] text-slate-500">
           Paused
         </h2>
         <div className="mt-5 space-y-2">
-          <TacticalButton primary onClick={() => setScreen("playing")}>
+          <TacticalButton primary onClick={enterPlay}>
             Resume
           </TacticalButton>
           <TacticalButton onClick={() => setScreen("loadout")}>Loadout</TacticalButton>
@@ -802,7 +623,7 @@ function ResultsScreen() {
               // A new seed gives a different match rather than a replay of the
               // one just finished; the scene rebuilds on the seed changing.
               rerollMatchSeed();
-              setScreen("playing");
+              enterPlay();
             }}
           >
             Rematch
@@ -813,7 +634,7 @@ function ResultsScreen() {
               // something — else just played started from. The same start,
               // not the same match: runs from one seed diverge.
               replayMatchSeed();
-              setScreen("playing");
+              enterPlay();
             }}
           >
             Same seed
@@ -860,9 +681,8 @@ function Killfeed() {
 
 const IN_MATCH: GameScreen[] = ["playing", "paused", "killcam"];
 
-export function GameHud() {
+export function GameHud({ ready }: { ready: boolean }) {
   const screen = useGameStore((s) => s.screen);
-  const [booting, setBooting] = useState(true);
 
   // Reset the transient HUD state whenever we leave a match.
   useEffect(() => {
@@ -884,12 +704,10 @@ export function GameHud() {
       {screen === "playing" && <JevHud />}
       {screen === "playing" && <PlacesHud />}
 
-      {booting && <BootScreen onComplete={() => setBooting(false)} />}
-
-      {!booting && screen === "menu" && <MainMenu />}
-      {!booting && screen === "loadout" && <LoadoutScreen />}
-      {!booting && screen === "paused" && <PauseMenu />}
-      {!booting && screen === "results" && <ResultsScreen />}
+      {screen === "menu" && <BlacksiteMenu ready={ready} />}
+      {screen === "loadout" && <LoadoutScreen />}
+      {screen === "paused" && <PauseMenu />}
+      {screen === "results" && <ResultsScreen />}
     </>
   );
 }

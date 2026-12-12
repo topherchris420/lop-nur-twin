@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { FileSearch, MoveLeft } from "lucide-react";
+import { MoveLeft } from "lucide-react";
 import { GameScene } from "@/game/GameScene";
 import { GameHud } from "@/game/hud/GameHud";
 import { useGameStore } from "@/game/core/gameStore";
+import { useTwinStore, type QualityTier } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { canCreateWebGLContext } from "@/lib/webgl";
 
@@ -11,10 +12,8 @@ import { canCreateWebGLContext } from "@/lib/webgl";
  * `/play` — Blacksite, the first-person engagement simulator, running on the
  * same measured airfield reconstruction as the twin at `/`.
  *
- * The route carries a standing disclaimer and a way back to the analytical
- * view. Both are deliberately outside the game HUD: the HUD is a canvas that
- * disappears between screens, and the one thing that must never disappear is
- * the statement that none of this is operational data.
+ * The menu includes its own attribution. Keep the same notice visible on
+ * every other screen, even if the WebGL context could not be created.
  */
 export const Route = createFileRoute("/play")({
   component: Play,
@@ -26,6 +25,10 @@ function Play() {
   // keeps it, to reach TAKE CONTROL.
   const brain = useGameStore((s) => s.brain);
   const [webgl] = useState(canCreateWebGLContext);
+  const quality = useTwinStore((s) => s.qualityTier);
+  const [bakedTier, setBakedTier] = useState<QualityTier | null>(null);
+  const onReady = useCallback(() => setBakedTier(quality), [quality]);
+  const lobby = webgl && screen === "menu";
 
   useEffect(() => {
     document.title =
@@ -36,13 +39,18 @@ function Play() {
     <main
       className={cn(
         "relative h-full w-full overflow-hidden bg-[#05070a] select-none",
-        brain === "human" ? "cursor-none" : "cursor-auto",
+        webgl && screen === "playing" && brain === "human"
+          ? "cursor-none"
+          : "cursor-auto",
       )}
     >
+      <h1 className="sr-only">Blacksite</h1>
       {webgl ? (
         <>
-          <GameScene />
-          <GameHud />
+          <div className="bs-world h-full">
+            <GameScene onReady={onReady} />
+          </div>
+          <GameHud ready={bakedTier === quality} />
         </>
       ) : (
         <div
@@ -67,32 +75,18 @@ function Play() {
           </div>
         </div>
       )}
-      <div className="pointer-events-none absolute top-3 left-3 z-40 flex flex-col items-start gap-2">
-        <p
-          role="note"
-          className="rounded border border-amber-300/40 bg-[#0b0e14]/80 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-amber-100 uppercase backdrop-blur-sm"
-        >
-          Illustrative simulation — not operational data
-        </p>
-        {(screen !== "boot" || !webgl) && (
-          <Link
-            to="/"
-            className="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded border border-white/15 bg-[#0b0e14]/80 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-slate-200 uppercase backdrop-blur-sm hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
-          >
-            <MoveLeft className="size-3" aria-hidden="true" />
-            Return to the analytical twin
-          </Link>
-        )}
-        {screen === "menu" && (
-          <Link
-            to="/evaluation"
-            className="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded border border-white/15 bg-[#0b0e14]/80 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-slate-200 uppercase backdrop-blur-sm hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
-          >
-            <FileSearch className="size-3" aria-hidden="true" />
-            Evaluations of the seat
-          </Link>
-        )}
-      </div>
+      {!lobby && (
+        <>
+          <p role="note" className="bs-notice">
+            Illustrative simulation · Not operational data
+          </p>
+          {(!webgl || screen !== "playing" || brain !== "human") && (
+            <Link to="/" className="bs-back">
+              <MoveLeft size={15} aria-hidden="true" /> Digital twin
+            </Link>
+          )}
+        </>
+      )}
     </main>
   );
 }

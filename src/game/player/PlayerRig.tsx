@@ -278,8 +278,8 @@ export function PlayerRig({
 
   useEffect(() => {
     // `?novm=1` hides the weapon, for isolating render problems in the probe.
-    viewmodelRoot.visible = !readFlag("novm");
-  }, [viewmodelRoot]);
+    viewmodelRoot.visible = screen !== "menu" && !readFlag("novm");
+  }, [viewmodelRoot, screen]);
 
   useEffect(() => {
     stage.setEnvironment(environment);
@@ -391,7 +391,9 @@ export function PlayerRig({
   // a spectator keeps the cursor to reach TAKE CONTROL.
   useEffect(() => {
     if (screen === "playing" && brain === "human") {
-      const id = window.setTimeout(() => input.requestLock(), 60);
+      const id = window.setTimeout(() => {
+        if (!input.isLocked) input.requestLock();
+      }, 60);
       return () => window.clearTimeout(id);
     }
     input.releaseLock();

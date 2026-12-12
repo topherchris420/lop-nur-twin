@@ -17,9 +17,18 @@ const detail = seededNoise2D(0x4b21);
 /** Ridge height at a polar position, in metres above the desert floor. */
 function reliefAt(x: number, z: number, radius: number): number {
   const t = (radius - INNER) / (OUTER - INNER);
+  // The wash below a spur cuts into the next bed. Warp both scales together
+  // so the crest crumbles into the face rather than wearing a row of teeth.
+  const warp = detail(x / 920, z / 1140);
+  const u = x + warp * 175;
+  const v = z + ridge(z / 830, x / 730) * 125;
+  const gullies = Math.abs(detail(u / 225, v / 350));
+  const ledges = 1 - Math.abs(ridge(u / 112 + gullies, v / 154));
+  const scree = 0.046 * detail(u / 68, v / 74);
+  const erosion = 0.94 - 0.13 * gullies + 0.125 * ledges + scree;
   const fold = ridge(x / 2600, z / 2600);
-  const spurs = 1 - Math.abs(ridge(x / 690 + fold, z / 510));
-  const outcrop = 0.55 + 0.45 * detail(x / 1350, z / 1750);
+  const spurs = 1 - Math.abs(ridge(x / 960 + fold * 0.68, z / 790));
+  const outcrop = 0.6 + 0.32 * detail(x / 1350, z / 1750);
   // Unequal widths give each range a long footslope and a steeper back.
   const front = Math.max(0, 1 - Math.abs(t - 0.31 - fold * 0.09) / 0.27);
   const back = Math.max(0, 1 - Math.abs(t - 0.72 + fold * 0.12) / 0.32);
@@ -30,29 +39,28 @@ function reliefAt(x: number, z: number, radius: number): number {
   return (
     THREE.MathUtils.smoothstep(t, 0, 0.2) *
     outcrop *
-    (front ** 1.65 * (135 + 208 * spurs - cut) +
-      back ** 1.45 * (285 + 295 * spurs - cut * 1.4))
+    erosion *
+    (front ** 1.65 * (158 + 219 * spurs - cut) +
+      back ** 1.45 * (360 + 365 * spurs - cut * 1.4))
   );
 }
 
-function buildRelief(detailed: boolean): THREE.BufferGeometry {
-  const sectors = detailed ? 400 : 240;
-  const rings = detailed ? 42 : 26;
+export function buildRelief(detailed: boolean): THREE.BufferGeometry {
+  const sectors = detailed ? 1024 : 400;
+  const rings = detailed ? 62 : 30;
   const vertices = (sectors + 1) * (rings + 1);
   const positions = new Float32Array(vertices * 3);
   const colors = new Float32Array(vertices * 3);
   const indices: number[] = [];
 
-  const near = new THREE.Color("#876d59");
-  const far = new THREE.Color("#76798a");
-  const exposedRock = new THREE.Color("#b59a7b");
+  const near = new THREE.Color("#685649");
+  const far = new THREE.Color("#484355");
+  const exposedRock = new THREE.Color("#997859");
   const scratch = new THREE.Color();
 
   for (let r = 0; r <= rings; r += 1) {
-    // Squared spacing: rings bunch near the viewer where the silhouette is
-    // read, and stretch out where everything is fog anyway.
     const rt = r / rings;
-    const radius = INNER + (OUTER - INNER) * rt * rt;
+    const radius = INNER + (OUTER - INNER) * rt;
     for (let a = 0; a <= sectors; a += 1) {
       const angle = ((a % sectors) / sectors) * Math.PI * 2;
       const i = r * (sectors + 1) + a;
@@ -66,7 +74,10 @@ function buildRelief(detailed: boolean): THREE.BufferGeometry {
       const bedding = height * 0.037 + detail(x / 850, z / 850) * 2.3;
       const bed = 0.5 + 0.5 * Math.cos(bedding);
       const scree = 0.5 + 0.5 * detail(x / 310, z / 460);
-      scratch.lerp(exposedRock, bed * bed * 0.32 + scree * 0.14);
+      scratch.lerp(exposedRock, bed ** 3 * 0.35 + scree * 0.14);
+      // Darken the narrow incisions that fall below the shadow map resolution.
+      const cleft = Math.abs(detail(x / 390 + ridge(x / 2600, z / 2600) * 1.7, z / 540));
+      scratch.multiplyScalar(0.68 + 0.32 * THREE.MathUtils.smoothstep(cleft, 0, 0.4));
       colors[i * 3] = scratch.r;
       colors[i * 3 + 1] = scratch.g;
       colors[i * 3 + 2] = scratch.b;
@@ -90,6 +101,22 @@ function buildRelief(detailed: boolean): THREE.BufferGeometry {
   geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
+  // The duplicate meridian shares position but not triangle adjacency.
+  const normal = geometry.getAttribute("normal");
+  const seam = new THREE.Vector3();
+  for (let r = 0; r <= rings; r++) {
+    const i = r * (sectors + 1);
+    const j = i + sectors;
+    seam
+      .set(
+        normal.getX(i) + normal.getX(j),
+        normal.getY(i) + normal.getY(j),
+        normal.getZ(i) + normal.getZ(j),
+      )
+      .normalize();
+    normal.setXYZ(i, seam.x, seam.y, seam.z);
+    normal.setXYZ(j, seam.x, seam.y, seam.z);
+  }
   geometry.computeBoundingSphere();
   return geometry;
 }

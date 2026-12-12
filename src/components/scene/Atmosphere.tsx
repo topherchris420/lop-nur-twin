@@ -59,7 +59,7 @@ const GROUND = {
   hemiGround: new THREE.Color(0.62, 0.48, 0.32),
   // The horizon haze `skyModel.ts` draws, for tiers where scene fog is the
   // only aerial perspective.
-  fogDay: new THREE.Color("#c8d0d8"),
+  fogDay: new THREE.Color("#a7a6af"),
   fogNight: new THREE.Color("#161c27"),
   // A low moon, so its light on the ground is ~0.33 of this. Moonlit sand
   // then sits near 0.027 scene-linear, which the night grade lifts to a dim,
@@ -166,7 +166,7 @@ export function Atmosphere({ groundLevel = false }: AtmosphereProps = {}) {
   const hemiRef = useRef<THREE.HemisphereLight>(null);
   const starsRef = useRef<THREE.Group>(null);
   /** 1 = full day, 0 = full night; eased toward the toggle each frame */
-  const dayFactor = useRef(1);
+  const dayFactor = useRef(groundLevel && night ? 0 : 1);
 
   const fog = useMemo(() => new THREE.FogExp2(DAY.fogColor, FOG_DENSITY_DAY), []);
   // Fog is compiled into every lit program. A passive effect runs after the first
@@ -344,7 +344,7 @@ export function Atmosphere({ groundLevel = false }: AtmosphereProps = {}) {
         // Keep distant relief just legible in dry months. At the previous
         // fixed density the horizon was fully opaque even on a clear day.
         groundLevel
-          ? 0.000145 + dustFactor * 0.00023
+          ? 0.000098 + dustFactor * 0.00013
           : FOG_DENSITY_DAY * (0.72 + dustFactor * 0.5),
         next,
       ) *

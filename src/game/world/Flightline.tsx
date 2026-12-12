@@ -7,8 +7,10 @@ import { APRONS, STRUCTURES, type StructureDef } from "@/lib/layout";
 import { useSceneDressingVisible, useSubjectFilter } from "@/lib/sceneVisibility";
 import { useTwinStore } from "@/lib/store";
 import { sunState } from "@/lib/sunState";
+import { TowerFinish } from "./TowerFinish";
 import { makeDoorCoating, makeStandMarkings } from "./flightlinePaint";
 
+const TOWER = STRUCTURES.find((s) => s.type === "tower");
 const HALLS = STRUCTURES.filter((s) => s.type === "hangar-monolith");
 const MAIN_APRON = APRONS.find((s) => s.id === "apron-main");
 const DRESSING = { noCollide: true };
@@ -151,6 +153,26 @@ function buildHangarSkin(hall: StructureDef, number: string, detailed: boolean) 
           0.04,
         );
       }
+      if (detailed) {
+        // Recessed lower kick plate, projecting sill and two lifting grips.
+        // All hardware joins the existing steel batch.
+        box(
+          frame,
+          "#454d49",
+          x,
+          windowY - height * 0.069,
+          offset + 0.2,
+          leaf * 0.95,
+          0.075,
+          0.34,
+        );
+        box(frame, "#3f4542", x, sill + 0.43, offset + 0.04, leaf * 0.985, 0.68, 0.065);
+        for (const end of [-1, 1]) {
+          const grip = x + end * (leaf * 0.5 - 0.34);
+          box(frame, "#2e3432", grip, sill + 0.98, offset + 0.07, 0.17, 0.54, 0.12);
+          box(frame, "#aba392", grip, sill + 0.98, offset + 0.15, 0.05, 0.39, 0.07);
+        }
+      }
       if (i % 2 === 0) {
         const lampX = x + leaf * 0.5;
         box(frame, "#464842", lampX, head + 0.04, 0.55, 1.65, 0.29, 0.65);
@@ -211,7 +233,7 @@ function buildHangarSkin(hall: StructureDef, number: string, detailed: boolean) 
       }
     }
   }
-  const coating = makeDoorCoating(number, detailed ? 1024 : 512);
+  const coating = makeDoorCoating(number, detailed ? 2048 : 512);
   const spill = makeDoorLightMap(coating);
   const painted = new THREE.MeshStandardMaterial({
     map: coating,
@@ -242,8 +264,9 @@ function buildHangarSkin(hall: StructureDef, number: string, detailed: boolean) 
   });
   const glass = new THREE.MeshStandardMaterial({
     vertexColors: true,
-    roughness: 0.23,
-    metalness: 0.21,
+    roughness: 0.135,
+    metalness: 0,
+    envMapIntensity: 1.65,
   });
   const fixtures = new THREE.MeshStandardMaterial({
     vertexColors: true,
@@ -307,7 +330,7 @@ function HangarSkin({
   useFrame(() => {
     const dark = 1 - THREE.MathUtils.smoothstep(sunState.dayFactor, 0.14, 0.7);
     skin.fixtures.emissiveIntensity = 0.09 + 4.6 * dark;
-    skin.painted.emissiveIntensity = 0.85 * dark;
+    skin.painted.emissiveIntensity = 1.15 * dark;
   });
   return (
     <primitive
@@ -360,6 +383,7 @@ export function Flightline() {
   if (!visible) return null;
   return (
     <>
+      {TOWER && isDrawn(TOWER) && detailed && <TowerFinish tower={TOWER} />}
       {HALLS.map(
         (hall, i) =>
           isDrawn(hall) && (
