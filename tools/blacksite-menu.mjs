@@ -143,10 +143,18 @@ try {
     await frame();
     console.log("PASS quality choice", tier);
   }
-  await p.click(".bs-done");
-  await p.click(".bs-deploy");
+  await p.locator(".bs-done").click();
+  await p.waitForSelector("dialog", { hidden: true });
+  // The short landscape viewport can leave Deploy below the fold. Wait for
+  // the scroll and layout to settle before dispatching the pointer click.
+  await p.locator(".bs-deploy:enabled").click();
+  console.log(
+    "After deploy",
+    await p.evaluate(() => globalThis.__combat.store.getState().screen),
+  );
   await p.waitForFunction(
     () => globalThis.__combat.store.getState().screen === "playing",
+    { polling: 100, timeout: 20000 },
   );
   await frame();
   assert.notDeepEqual(await pose(), mark);
