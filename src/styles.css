@@ -252,9 +252,32 @@ body {
 }
 
 /* The title would run under the camera controls on anything narrower. */
-@media (max-width: 1299px) {
+@media (max-width: 1420px) {
   .site-title {
     display: none;
+  }
+}
+
+/* Keep every action visible beside the readout, including at phone widths. */
+@media (max-width: 767px) {
+  .topbar-controls {
+    gap: 1px;
+    padding-inline: 4px;
+  }
+  .topbar-controls > div {
+    display: none;
+  }
+  .topbar-controls a {
+    padding-inline: 6px;
+    letter-spacing: 0.06em;
+  }
+}
+@media (max-width: 389px) {
+  .topbar-controls a svg {
+    display: none;
+  }
+  .topbar-controls button {
+    width: 1.75rem;
   }
 }
 
@@ -339,8 +362,8 @@ body {
     font-size: 10px;
   }
 
-  .telemetry-title {
-    display: none;
+  .telemetry-panel button {
+    min-height: 1.5rem;
   }
 
   .telemetry-row {

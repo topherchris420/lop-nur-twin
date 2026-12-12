@@ -32,11 +32,21 @@ export function OrbitJoystick() {
 
   // ensure we never leave stale deflection behind when unmounting / switching
   useEffect(() => {
-    return () => {
+    if (!coarse || mode !== "orbit") return;
+    const release = () => {
+      activeId.current = null;
       touchInput.moveX = 0;
       touchInput.moveY = 0;
+      if (thumbRef.current) thumbRef.current.style.transform = "translate(0,0)";
     };
-  }, []);
+    window.addEventListener("blur", release);
+    document.addEventListener("visibilitychange", release);
+    return () => {
+      window.removeEventListener("blur", release);
+      document.removeEventListener("visibilitychange", release);
+      release();
+    };
+  }, [coarse, mode]);
 
   if (mode !== "orbit" || !coarse) return null;
 
@@ -87,6 +97,7 @@ export function OrbitJoystick() {
         onPointerMove={onPointerMove}
         onPointerUp={endPointer}
         onPointerCancel={endPointer}
+        onLostPointerCapture={endPointer}
         onContextMenu={(e) => e.preventDefault()}
         className="pointer-events-auto relative h-28 w-28 touch-none rounded-full border border-primary/40 bg-black/25 backdrop-blur-sm"
       >

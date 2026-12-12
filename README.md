@@ -4,11 +4,10 @@ Lop Nur Twin is an open-source project from Vers3Dynamics for exploring simulate
 
 Beyond the airfield, you can follow a bus through Bethesda, govern Loulan for a season or observe a digital fly whose life continues after you close the browser. When one of those flies got trapped inside a building, the project kept the failure, the repair trials and the record of how it got out.
 
-**[Watch _The World Kept the Record_](https://lop-nur-twin.vercel.app/film/tour/)** · 2 min 13 sec · [Download the MP4](https://github.com/topherchris420/lop-nur-twin/raw/refs/heads/main/docs/media/Lop-Nur-Twin-Film.mp4)
-
+**[Watch _The World Kept the Record_](https://lop-nur-twin.vercel.app/film/tour/)** · 2 min 13 sec · [Download the MP4](https://github.com/topherchris420/lop-nur-twin/raw/refs/heads/main/docs/media/Lop-Nur-Twin-Film.mp4)<br>
 Follow ECHO’s escape from a simulated building, then explore the worlds and experiments behind its story.
 
-**[Open the 3D twin](https://lop-nur-twin.vercel.app/)** · [Choose a world](#02-explore-the-worlds) · [Follow ECHO’s collision repair](#echos-collision-repair) · [Run locally](#07-reproduce-the-work)
+**[Open the 3D twin](https://lop-nur-twin.vercel.app/)** · [Open the field guide](https://lop-nur-twin.vercel.app/guide) · [Choose a world](#02-explore-the-worlds) · [Follow ECHO’s collision repair](#echos-collision-repair) · [Run locally](#07-reproduce-the-work)
 
 **[Visit the R.A.I.N. Lab showcase](https://rainlabteam.vercel.app/)** to explore the lab’s exhibits and research beyond the twin.
 
@@ -27,6 +26,8 @@ _Application captures show the evidence lens at Lop Nur, a Bethesda street and N
 
 The model covers a 6.8 km × 6.8 km area around the airfield. The terrain is procedural. To read the reconstruction, open the evidence lens, select a structure, then move the timeline back. The colors distinguish **observed**, **reported**, **interpreted** and **illustrative** details. The timeline shows when the public record supported a claim. [Open with the lens on](https://lop-nur-twin.vercel.app/?lens=1) · [Site model](docs/SITE_MODEL.md) · [Source register](docs/DATA_PROVENANCE.md).
 
+Press **V** or select **Hide panels** for a clearer view. The evidence key stays visible. Press **V** again to restore the map, timeline and telemetry.
+
 Two text views work without WebGL. **Analysis** links a claim to its sources and uncertainty. **Compare** shows what changed between published versions, down to a revision that only changed the wording. [Inspect a claim](https://lop-nur-twin.vercel.app/analysis) · [Compare revisions](https://lop-nur-twin.vercel.app/compare).
 
 <a id="02-the-operating-systems"></a>
@@ -41,7 +42,7 @@ Two text views work without WebGL. **Analysis** links a claim to its sources and
 | <a id="blacksite"></a>**Blacksite**       | Play a fictional first-person match. In the evaluation viewer, a recorded episode shows the choices a scripted or model-controlled player made with the information it had. [Play Blacksite](https://lop-nur-twin.vercel.app/play) · [Inspect an episode](https://lop-nur-twin.vercel.app/evaluation)                                                                                            |
 | <a id="eva-and-echo"></a>**Eva and ECHO** | Open either observer to join a persistent digital fly partway through its day. Eva has a garden of her own. ECHO lives in a separate Bethesda simulation, where you can inspect its recent actions and saved history. [Visit Eva’s garden](https://bethesda-garden-viewer.ciao-chris.chatgpt.site/) · [Observe ECHO](https://lop-nur-twin.vercel.app/live)                                       |
 
-**Read & Respond:** [try the neural interface exhibit](https://lop-nur-twin.vercel.app/read-respond). Predict a toy fly’s escape from a trace, then compare a virtual pulse with an untreated replay from the same checkpoint. [Methods and limits](docs/READ_AND_RESPOND.md).
+**Read & Respond:** [try the neural interface exhibit](https://lop-nur-twin.vercel.app/read-respond). Predict a toy fly’s escape from a trace, then compare a virtual pulse with an untreated replay from the same checkpoint. Explore the whole held-out set by outcome or reopen a downloaded pair to check every sample in the browser. [Methods and limits](docs/READ_AND_RESPOND.md).
 
 <details>
 <summary>Find the hidden entrances to Bethesda and R.A.I.N. Lab</summary>
@@ -70,6 +71,12 @@ On the evening of 18 November 2026 the garden viewer recorded Eva asleep on the 
 ## 03. What can be replayed
 
 ### ECHO’s collision repair
+
+**[Watch ECHO’s escape in the field guide](https://lop-nur-twin.vercel.app/film/Lop-Nur-Twin-Field-Guide.mp4)** · [Download MP4](https://github.com/topherchris420/lop-nur-twin/raw/refs/heads/main/public/film/Lop-Nur-Twin-Field-Guide.mp4)
+
+[![The day ECHO got out. Watch the recorded journey from the building to ECHO’s first meal after the escape.](docs/media/echo-collision/field-guide.jpg)](https://lop-nur-twin.vercel.app/film/Lop-Nur-Twin-Field-Guide.mp4)
+
+[**Replay the crossing**](https://lop-nur-twin.vercel.app/guide?tick=7664060) in the field guide. Step back one sample, then press Play to see where the checkpoint puts ECHO. Continue to the break in the journal. The map leaves the missing stretch blank. **Copy moment** links to the selected tick and **Save CSV** exports the readings through the first meal. [How the archive is built](docs/FIELD_GUIDE.md).
 
 On 1 November, ECHO slipped inside a simulated building. It kept moving inside the walls for almost three days. To test a fix, the lab ran the old and repaired physics on separately seeded research flies. In a 12-seed comparison, **9 of 12** subjects were trapped under the old physics and **0 of 12** under `digital-fly/9`. On 4 November, ECHO continued from its own saved state with the repaired physics. Its next recorded exit and meal are visible below. [Collision trials](docs/benchmarks/echo-collision/2026-11-03/README.md) · [Incident record](docs/ECHO_COLLISION.md).
 

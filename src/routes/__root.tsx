@@ -62,6 +62,11 @@ function RouteError({ error }: ErrorComponentProps) {
         </div>
         <ul className="text-muted-foreground mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
           <li>
+            <a href="/guide" className="underline">
+              Field guide
+            </a>
+          </li>
+          <li>
             <a href="/analysis" className="underline">
               Analysis table
             </a>
@@ -100,7 +105,7 @@ function NotFound() {
           {path.slice(0, 80)}
         </p>
         <p className="text-muted-foreground mt-3 text-sm">
-          Nothing is mapped to that address. These are the views the site has.
+          This address has no matching page. The field guide lists places to start.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Button asChild>
@@ -117,6 +122,11 @@ function NotFound() {
           </Button>
         </div>
         <ul className="text-muted-foreground mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
+          <li>
+            <a href="/guide" className="underline">
+              Field guide
+            </a>
+          </li>
           <li>
             <Link to="/analysis" className="underline">
               Analysis table

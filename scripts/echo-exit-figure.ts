@@ -32,11 +32,11 @@ export const EXIT_FIGURE = "docs/media/echo-collision/exit.svg";
 
 /** The `body-left-solid` record (checkpoint 2563), as docs/ECHO_COLLISION.md quotes it. */
 export const EXIT = { tick: 7_664_060, x: 476.336, z: 642.026 } as const;
-const BUILDING_ID = "1011267786";
+export const BUILDING_ID = "1011267786";
 /** Up to here the close-up runs: checkpoint 2569, the cutover record's "after" column. */
 const CLOSE_UP_UNTIL = "2026-11-04T12:16";
 /** A longer silence than this (ticks; 10 simulated minutes) breaks a line. */
-const BREAK_TICKS = 6_000;
+export const BREAK_TICKS = 6_000;
 
 export interface Sample {
   utc: string;

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useTwinStore } from "./store";
 import { resetKeyboardPan, stepKeyboardPan } from "./keyboardPan";
 
-/** Global hotkeys: 1/2/3 cameras, N day/night, I index, R research, M measure, L lens, H help. */
+/** Global hotkeys: 1/2/3 cameras, N day/night, I index, R research, M measure, V panels, L lens, H help. */
 export function useKeyboardShortcuts(): void {
   const keys = useRef<Set<string>>(new Set());
 
@@ -29,6 +29,9 @@ export function useKeyboardShortcuts(): void {
           break;
         case "3":
           s.setCameraMode("cinematic");
+          break;
+        case "v":
+          if (!e.repeat && !s.showHelp && !s.sceneUnavailable) s.toggleCompactHud();
           break;
         case "n":
           s.toggleNight();

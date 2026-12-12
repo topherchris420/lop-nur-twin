@@ -399,6 +399,12 @@ function AnalysisView() {
               <Download className="size-4" aria-hidden="true" />
               Download the model manifest (JSON)
             </a>
+            <Link
+              to="/guide"
+              className="border-border hover:bg-accent focus-visible:ring-ring inline-flex items-center rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
+            >
+              Field guide
+            </Link>
           </nav>
         </header>
 

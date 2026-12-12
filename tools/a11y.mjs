@@ -62,6 +62,16 @@ const NARROW_VIEWPORT = { width: 390, height: 844 };
 /** `gate: true` means axe violations fail the run, not just get printed. */
 const ROUTES = [
   {
+    path: "/guide?tick=7664060",
+    label: "Field guide with the exit checkpoint and sources open",
+    gate: true,
+    settle: 400,
+    prepare: async (page) => {
+      await page.waitForSelector(".fg-figure summary");
+      await page.click(".fg-figure summary");
+    },
+  },
+  {
     path: "/film/tour/",
     label: "Film player, chapters and transcript",
     gate: true,
@@ -92,6 +102,7 @@ const ROUTES = [
       const button = await page.locator("::-p-aria(Compare paired runs)").waitHandle();
       await button.click();
       await page.waitForSelector(".rr-result");
+      await page.click(".rr-groups summary");
     },
   },
   // Noeterra draws SVG, not a canvas: gated. The lobby, then a game of Loulan

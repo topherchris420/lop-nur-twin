@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { ReplayTools } from "./ReplayTools";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { benchmark, MODEL, TEST_SEEDS, type Frame } from "./model";
 import { makePairedReplay, type PulseRule } from "./pairedReplay";
@@ -54,6 +55,10 @@ function responseLabel(step: number | null) {
 }
 
 export default function ReadRespond() {
+  useEffect(() => {
+    document.title = "Read & Respond · Lop Nur Twin";
+  }, []);
+  const comparisonHeading = useRef<HTMLHeadingElement>(null);
   const [seed, setSeed] = useState(example);
   const [guess, setGuess] = useState<boolean | null>(null);
   const [mode, setMode] = useState<PulseRule>("pulse");
@@ -92,6 +97,7 @@ export default function ReadRespond() {
       <div className="rr-wrap">
         <nav aria-label="Exhibit navigation" className="rr-nav">
           <Link to="/">← Lop Nur Twin</Link>
+          <Link to="/guide">Field guide</Link>
           <span>R.A.I.N. LAB / SIGNAL BENCH</span>
         </nav>
         <header className="rr-header">
@@ -203,7 +209,10 @@ export default function ReadRespond() {
         </section>
         <section className="rr-panel" aria-labelledby="rr-respond">
           <p className="rr-kicker">02 / Intervene</p>
-          <h2 id="rr-respond">Run it twice</h2>
+          <h2 id="rr-respond" ref={comparisonHeading} tabIndex={-1}>
+            Run it twice
+          </h2>
+          <p className="rr-kicker">Trial {seed}</p>
           <p>
             Both runs branch from the same saved state and get the same noise. Only one
             can receive a virtual pulse. Compare when each crosses the model’s escape
@@ -297,6 +306,16 @@ export default function ReadRespond() {
           </p>
           <small>{MODEL}</small>
         </section>
+        <ReplayTools
+          threshold={stats.threshold}
+          open={(next, rule) => {
+            selectTrial(next);
+            setMode(rule);
+            setStage(3);
+            comparisonHeading.current?.focus();
+            comparisonHeading.current?.scrollIntoView({ block: "start" });
+          }}
+        />
       </div>
     </main>
   );
