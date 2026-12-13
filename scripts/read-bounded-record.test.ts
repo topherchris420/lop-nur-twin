@@ -13,7 +13,8 @@ describe("offline observation-audit file loader", () => {
       expect(readBoundedRecord(record)).toBe('{"observation":"φ"}');
 
       writeFileSync(record, Buffer.alloc(MAX_RECORD_BYTES, 0x78));
-      expect(Buffer.byteLength(readBoundedRecord(record))).toBe(MAX_RECORD_BYTES);
+      const readBytes = Buffer.byteLength(readBoundedRecord(record));
+      expect(readBytes).toBe(MAX_RECORD_BYTES);
       writeFileSync(record, Buffer.alloc(MAX_RECORD_BYTES + 1, 0x78));
       expect(() => readBoundedRecord(record)).toThrow(
         "Expected a record of at most 8 MiB",
@@ -23,7 +24,7 @@ describe("offline observation-audit file loader", () => {
     }
   });
 
-  it("requires a regular file while retaining existing symlink input support", () => {
+  it("accepts regular files and symlinks, but not directories", () => {
     const dir = mkdtempSync(join(tmpdir(), "lnt-audit-"));
     try {
       const record = join(dir, "record.json");
