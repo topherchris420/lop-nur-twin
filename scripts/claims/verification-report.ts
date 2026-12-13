@@ -29,15 +29,18 @@ export function renderVerification(report: VerificationReport): string {
   );
   say(
     "Scientific outcomes are separate from these kinds. A script-derived negative result stays negative. A source-locked claim can remain unresolved. A resolved verification means that the documented consistency check is satisfied, not that a hypothesis is true.",
-    "The unit is an occurrence, not a unique number: a quantity repeated in a summary and an entry counts twice. Binding IDs are stable computational routes; quantity IDs name a section and its ordinal. Value and context guards reject silent reassignment of annotated occurrences. Entry kind lists are derived from their quantities, so mixed evidence stays visible. Narrative hypotheses and interpretations have their own prose-only reason and do not inflate the numeric counts.",
+    "The unit is an occurrence, not a unique number: a quantity repeated in a summary and an entry counts twice. Binding IDs are stable computational routes; quantity IDs name a section and its ordinal. Value and context guards reject silent reassignment of annotated occurrences. Every entry has one scalar verification_kind for its numeric results, parameters and thresholds. Any source-locked value makes the entry external-source-locked; otherwise all research values must be script-derived. An entry is prose-only only when it has no research values beyond contextual identifiers or narrative. The verification_kinds list and counts retain mixed evidence, including contextual identifiers without letting them lower the scalar entry kind. Narrative hypotheses and interpretations have their own prose-only reason and do not inflate the numeric counts.",
   );
   say("## Every register entry");
   say(
-    "| Entry | Script-derived | Source-locked | Prose-only | Unresolved | Reported outcome, unchanged |",
-    "| :-- | --: | --: | --: | --: | :-- |",
+    `The **${report.entries_total} entry classifications** are ${VERIFICATION_KINDS.map((kind) => `${report.entry_counts[kind]} ${kind}`).join(", ")}. These count whole entries, separately from the ${report.quantities_total} numeric occurrences above.`,
+  );
+  say(
+    "| Entry | verification_kind | Script-derived | Source-locked | Contextual identifiers | Unresolved | Reported outcome, unchanged |",
+    "| :-- | :-- | --: | --: | --: | --: | :-- |",
     ...report.entries.map(
       (e) =>
-        `| ${e.id}. ${cell(e.title)} | ${e.counts["script-derived"]} | ${e.counts["external-source-locked"]} | ${e.counts["prose-only"]} | ${e.unresolved_quantities} | ${cell(e.reported_outcome ?? "missing")} |`,
+        `| ${e.id}. ${cell(e.title)} | ${code(e.verification_kind)} | ${e.counts["script-derived"]} | ${e.counts["external-source-locked"]} | ${e.counts["prose-only"]} | ${e.unresolved_quantities} | ${cell(e.reported_outcome ?? "missing")} |`,
     ),
   );
   const summary = report.quantities.filter((q) => q.section === "summary");
