@@ -72,8 +72,13 @@ what was incorporated, what was left behind and against which commit.
 
 ## Discovery (spoiler)
 
-The lab is inside Bethesda, so first find Bethesda (see
-[the anomaly guide](BETHESDA_ANOMALY.md#discovery-spoiler)). Then either:
+Choose **Worlds → R.A.I.N. Lab** in the analytical twin at `/` to enter directly.
+This opens a city session and then the lab inside it. Browser Back returns to
+that same city; a second Back returns to Lop Nur. Opening the Worlds menu starts
+no research workflow and loads neither the city nor the lab.
+
+The original entrances also remain available. First enter Bethesda (see
+[the anomaly guide](BETHESDA_ANOMALY.md#discovery-spoiler)), then either:
 
 1. **On foot.** On the rear wall of an unnamed building (OSM way
    `117424685`), about 150 m from where Bethesda begins, is a dark service door
@@ -84,10 +89,10 @@ The lab is inside Bethesda, so first find Bethesda (see
 2. **By telemetry.** In the city's console (backtick or `~ telemetry`), type
    `resolve r.a.i.n.` (or `resolve rain lab`), or the door's own coordinates,
    `38.98025, -77.09627`. In the desert those coordinates resolve Bethesda
-   itself; the lab opens only from inside the city. The phrase is not a
+   itself; the console phrase opens the lab only from inside the city. The phrase is not a
    scenario: the city's compiler produces no event from it.
 
-The lab's code (`LabApp`) loads the first time the door opens. Nothing contacts
+The lab's code (`LabApp`) loads the first time the lab opens. Nothing contacts
 the research runtime before then. Leave by the door behind the threshold (E),
 **Return to Bethesda** or the browser's Back, which steps out of the lab into the
 same city run.

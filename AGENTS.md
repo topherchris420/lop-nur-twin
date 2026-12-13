@@ -535,10 +535,10 @@ do not read a single seed as a result.
 
 ## The Bethesda anomaly (`src/bethesda/`)
 
-A hidden second environment, lazily loaded from `src/components/AnomalyGate.tsx`
-(backtick resolver, or Bethesda's coordinates typed into the Site Index). Read
+A second environment, lazily loaded from `src/components/AnomalyGate.tsx`
+(the Worlds menu, the backtick resolver, or Bethesda's coordinates typed into the Site Index). Read
 `docs/BETHESDA_ANOMALY.md` before changing it. It must stay removable: outside
-`src/bethesda/`, only the gate, the Site Index row, `server/jev/city.ts` (with
+`src/bethesda/`, only the gate, the `WorldSwitcher` navigation, the Site Index row, `server/jev/city.ts` (with
 its test and the city branch of `server/jev/handler.ts`),
 `scripts/validate-bethesda.ts` and the `build`/
 `test:bethesda`/`verify:bethesda` scripts reference it. The R.A.I.N. Lab inside
@@ -1319,7 +1319,7 @@ pattern in `firstContact/isolation.test.ts`.
 
 ### The R.A.I.N. Lab (`src/bethesda/rain/`) and its runtime (`src/rain/`)
 
-A hidden lab behind a door in the city, where R.A.I.N.'s four perspectives meet
+A lab behind a door in the city, also reachable from the twin's Worlds menu, where R.A.I.N.'s four perspectives meet
 and their hypotheses become experiments. Its research runtime lives in
 `src/rain/` — the citation corpus and the bundled papers (`data/`), the offline
 meeting engine and model meetings (`meeting/`), the bounded decision router

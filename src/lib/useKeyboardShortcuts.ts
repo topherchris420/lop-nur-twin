@@ -71,6 +71,15 @@ export function useKeyboardShortcuts(): void {
     // another app, a hidden tab) never delivers its keyup here, so the held
     // set is dropped whenever focus or visibility goes.
     const releaseAll = () => keys.current.clear();
+    const releaseForNavigation = (event: FocusEvent) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest("[data-world-navigation]")
+      ) {
+        releaseAll();
+        resetKeyboardPan();
+      }
+    };
     const onVisibilityChange = () => {
       if (document.visibilityState === "hidden") releaseAll();
     };
@@ -88,6 +97,7 @@ export function useKeyboardShortcuts(): void {
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
     window.addEventListener("blur", releaseAll);
+    document.addEventListener("focusin", releaseForNavigation);
     document.addEventListener("visibilitychange", onVisibilityChange);
 
     const interval = setInterval(updateKeys, 16);
@@ -96,6 +106,7 @@ export function useKeyboardShortcuts(): void {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", releaseAll);
+      document.removeEventListener("focusin", releaseForNavigation);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       clearInterval(interval);
       releaseAll();

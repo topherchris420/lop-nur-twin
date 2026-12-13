@@ -34,6 +34,8 @@ Two text views work without WebGL. **Analysis** links a claim to its sources and
 
 ## 02. Explore the worlds
 
+Use **Worlds** in the twin's top toolbar to open Lop Nur, Bethesda, R.A.I.N. Lab, Noeterra, Blacksite, Eva's garden or ECHO. The field guide is at the bottom of the list. [Navigation controls](docs/CONTROLS.md#worlds-navigation) cover keyboard access, panel hiding and browser Back.
+
 | Experience                                | Try this first                                                                                                                                                                                                                                                                                                                                                                                   |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | <a id="bethesda"></a>**Bethesda**         | Walk from Bethesda Lane toward the Metro, then switch to **Survey** to follow the buses from above. The geography draws on OpenStreetMap and Montgomery Planning. The people, traffic and disruptions are simulated. [City guide and map credits](docs/BETHESDA_ANOMALY.md)                                                                                                                      |
@@ -45,7 +47,7 @@ Two text views work without WebGL. **Analysis** links a claim to its sources and
 **Read & Respond:** [try the neural interface exhibit](https://lop-nur-twin.vercel.app/read-respond). Predict a toy fly’s escape from a trace, then compare a virtual pulse with an untreated replay from the same checkpoint. Explore the whole held-out set by outcome or reopen a downloaded pair to check every sample in the browser. [Methods and limits](docs/READ_AND_RESPOND.md).
 
 <details>
-<summary>Find the hidden entrances to Bethesda and R.A.I.N. Lab</summary>
+<summary>Use the resolver and coordinate shortcuts</summary>
 
 1. Open the [3D twin](https://lop-nur-twin.vercel.app/), press the **backtick** key and enter `resolve bethesda`. You can also enter `38.9847,-77.0947` in the **Site Index** and select the result.
 2. Inside Bethesda, open **~ telemetry** and enter `resolve r.a.i.n.` to visit the lab.

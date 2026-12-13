@@ -11,6 +11,7 @@ import { resolvesBethesda } from "../bethesda/discovery";
 import { isChunkLoadError, reloadPage, STALE_BUILD_NOTICE } from "@/lib/staleBuild";
 import { closeLayer, forgetLayers, onLayersChange, pushLayer } from "@/lib/historyLayers";
 import { useNavigate } from "@tanstack/react-router";
+import { WORLD_RESOLVE_EVENT } from "./WorldSwitcher";
 const Bethesda = lazy(() => import("../bethesda/App"));
 class Boundary extends Component<
   { children: ReactNode; onReturn: () => void },
@@ -134,6 +135,7 @@ export function AnomalyGate({ children }: { children: ReactNode }) {
     ),
     [text, setText] = useState(""),
     [error, setError] = useState("");
+  const [openLabOnArrival, setOpenLabOnArrival] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -155,8 +157,9 @@ export function AnomalyGate({ children }: { children: ReactNode }) {
   // leaving the site; "Return to the desert" goes back through the same entry.
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
-  const enter = useRef(() => {
+  const enter = useRef((lab = false) => {
     if (phaseRef.current === "transition" || phaseRef.current === "city") return;
+    setOpenLabOnArrival(lab);
     setError("");
     pushLayer(LAYER);
     setPhase("transition");
@@ -179,8 +182,17 @@ export function AnomalyGate({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => {
     const resolve = () => enter.current();
+    const choose = (event: Event) => {
+      const world: unknown = (event as CustomEvent<unknown>).detail;
+      if (world === "bethesda" || world === "rain-lab")
+        enter.current(world === "rain-lab");
+    };
     window.addEventListener(ANOMALY_EVENT, resolve);
-    return () => window.removeEventListener(ANOMALY_EVENT, resolve);
+    window.addEventListener(WORLD_RESOLVE_EVENT, choose);
+    return () => {
+      window.removeEventListener(ANOMALY_EVENT, resolve);
+      window.removeEventListener(WORLD_RESOLVE_EVENT, choose);
+    };
   }, []);
   useEffect(() => {
     if (phase === "resolver") ref.current?.focus();
@@ -194,6 +206,7 @@ export function AnomalyGate({ children }: { children: ReactNode }) {
       <Boundary onReturn={() => leave.current()}>
         <Suspense fallback={<Resolution />}>
           <Bethesda
+            openLabOnArrival={openLabOnArrival}
             onReturn={() => leave.current()}
             onOpenWorlds={() => {
               // Leave the city's history layer behind, so Back does not reopen it.
