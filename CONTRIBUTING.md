@@ -6,13 +6,19 @@ why the build enforces so many of them.
 
 ## Setup
 
-**Requirements:** [Bun](https://bun.sh) 1.3+, or **Node ≥ 22.18**. Both are
-supported and both must produce byte-identical manifests. `bun.lock` is the
-committed lockfile CI installs from; `package-lock.json` is kept for the npm
-path and should be refreshed alongside it when dependencies change.
+**Primary workflow:** **Node ≥ 22.18** and the exact [Bun](https://bun.sh)
+release in `package.json`'s `packageManager` field. The CI installers read that
+same field. `bun run toolchain:check` checks the installed runtimes and the
+single-lockfile boundary. Both runtimes must produce
+byte-identical manifests.
+
+`bun.lock` is the sole current JavaScript installation lockfile, including Docker
+and SBOM generation. [TOOLCHAIN.md](docs/TOOLCHAIN.md) documents the retained Node
+runtime and historical releases that still install from their own npm lockfiles.
+Dependency changes update `package.json` and `bun.lock` together.
 
 ```sh
-bun install
+bun install --frozen-lockfile
 bun run dev      # :5173, regenerates the manifest first
 bun run build    # the authoritative gate
 bun run preview  # :4173, with the deployed security headers

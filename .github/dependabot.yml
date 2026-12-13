@@ -2,15 +2,15 @@ version: 2
 
 # The dependency-update policy SECURITY.md describes, expressed so it actually
 # happens. Grouped updates keep the review burden proportional to a repository
-# this size: one pull request a week for routine bumps, and security updates
-# arrive on their own as soon as an advisory lands.
+# this size: grouped weekly version updates for the Bun dependency tree.
 #
 # A group lands whole or not at all, so packages tied by a peer range belong in
 # one group, and an upgrade nothing can satisfy yet is ignored by name. Otherwise
-# it blocks everything grouped with it, indefinitely. Dependabot does not update
-# bun.lock; .github/workflows/dependabot-lockfile.yml does.
+# it blocks everything grouped with it, indefinitely. Native Bun version updates
+# update bun.lock directly. Bun security-update PRs are not supported; bun audit
+# and Trivy gate known vulnerabilities from the resolved Bun tree (SECURITY.md).
 updates:
-  - package-ecosystem: npm
+  - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly

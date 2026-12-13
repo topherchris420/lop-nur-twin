@@ -155,18 +155,35 @@ build_release() {
     say "release: $commit (already built)"
     return
   fi
+  # Select from HEAD, never a dirty working tree. Historical revisions often
+  # contain both lockfiles; their existing npm installation takes precedence.
+  local lockfile
+  if git_ cat-file -e HEAD:package-lock.json 2>/dev/null; then
+    lockfile=package-lock.json
+  elif git_ cat-file -e HEAD:bun.lock 2>/dev/null; then
+    lockfile=bun.lock
+  else
+    die "HEAD $commit has neither package-lock.json nor bun.lock"
+  fi
   local tmp=$PREFIX/releases/.building-$commit
   rm -rf "$tmp"
   mkdir -p "$tmp"
-  git_ archive --format=tar HEAD package.json package-lock.json scripts/run-ts.mjs \
+  git_ archive --format=tar HEAD package.json "$lockfile" scripts/run-ts.mjs \
     scripts/ts-hooks.mjs scripts/bethesda-life-headless.ts scripts/bethesda-life-observer.ts \
     scripts/bethesda-life-upgrade-echo.ts scripts/bethesda-life-continue-echo.ts \
     scripts/bethesda-life-continue-organism.ts scripts/bethesda-life-continue-habits.ts \
     scripts/bethesda-life-continue-physics.ts scripts/bethesda-life-continue-plasticity.ts \
     scripts/bethesda-life-plasticity-policy.ts src | tar -x -C "$tmp"
   say "release: $commit (installing its production dependencies)"
-  (cd "$tmp" && PATH=$node_dir/bin:$PATH PUPPETEER_SKIP_DOWNLOAD=1 npm ci --omit=dev \
-    --ignore-scripts --no-audit --no-fund --loglevel=error)
+  if [ "$lockfile" = package-lock.json ]; then
+    (cd "$tmp" && PATH=$node_dir/bin:$PATH PUPPETEER_SKIP_DOWNLOAD=1 npm ci --omit=dev \
+      --ignore-scripts --no-audit --no-fund --loglevel=error)
+  else
+    # The helper reads only this extracted release's packageManager pin. The
+    # fixed Node directory remains first on PATH for installation and runtime.
+    (cd "$tmp" && PATH=$node_dir/bin:$PATH PUPPETEER_SKIP_DOWNLOAD=1 \
+      bash "$repo/scripts/run-pinned-bun.sh" install --frozen-lockfile --production --ignore-scripts)
+  fi
   printf 'commit %s\nnode %s\nbuilt %s\n' "$commit" "$NODE_VERSION" "$(date -u +%FT%TZ)" >"$tmp/RELEASE"
   mv "$tmp" "$release"
 }

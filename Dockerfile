@@ -4,8 +4,9 @@
 #   docker run --rm -p 8080:8080 lop-nur-twin
 #   curl -f http://localhost:8080/healthz
 #
-# Two stages: a Node builder that runs the same validate → manifest → build →
-# typecheck pipeline as CI, and a static runtime that contains only `dist/`.
+# A pinned Bun binary supplies installation to the Node builder, which runs the
+# same validate → manifest → build → typecheck pipeline as CI. The static runtime
+# contains only `dist/`.
 # The runtime image has no Node, no npm, no source and no development
 # dependencies — nothing to execute beyond nginx serving files.
 #
@@ -14,29 +15,34 @@
 # that requires a reproducible supply chain.
 
 # ---------------------------------------------------------------- build stage
+ARG BUN_VERSION=1.3.11
+FROM oven/bun:${BUN_VERSION}-alpine AS bun
 FROM node:26.13-alpine AS build
+
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 
 WORKDIR /app
 
-# Install from the committed lockfile only. `npm ci` fails rather than
-# silently resolving a different tree, which is the property that makes the
-# build reproducible. Scripts are disabled so no dependency's postinstall runs
+# Install from the single committed JavaScript lockfile. The version assertion
+# keeps the Docker build argument in step with package.json. Scripts are disabled
+# so no dependency's postinstall runs
 # during the image build; Puppeteer's browser download is skipped for the same
 # reason — the browser is only needed by the test tools, never by the build.
-COPY package.json package-lock.json ./
+COPY package.json bun.lock ./
 ENV PUPPETEER_SKIP_DOWNLOAD=1
-RUN npm ci --ignore-scripts
+RUN test "$(bun --version)" = "$(node -p 'require("./package.json").packageManager.slice(4)')" \
+    && bun install --frozen-lockfile --ignore-scripts
 
 COPY . .
 
-# Data validation and manifest generation run inside `npm run build`, so a
+# Data validation and manifest generation still invoke Node inside `bun run build`, so a
 # container image can never be produced from data that does not validate.
 # SOURCE_DATE_EPOCH, if supplied, pins the manifest timestamp and makes the
 # whole artifact byte-reproducible:
 #   docker build --build-arg SOURCE_DATE_EPOCH=1700000000 .
 ARG SOURCE_DATE_EPOCH
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
-RUN npm run build
+RUN bun run build
 
 # -------------------------------------------------------------- runtime stage
 # nginx-unprivileged runs as uid 101 and listens on 8080 without root.

@@ -135,6 +135,8 @@ the store's commit cost ([`life-store/`](research/life-store/README.md)).
 
 - **Method:** [evaluation philosophy](EVALUATION_PHILOSOPHY.md),
   [validation](VALIDATION.md), [government evaluation](GOVERNMENT_EVALUATION.md).
+- **Engineering:** [toolchain and installation boundaries](TOOLCHAIN.md),
+  [component interfaces and checksum-pinning plan](architecture-workspaces.md).
 - **Ethics:** [moral status](MORAL_STATUS.md): what evidence would count as
   experience in a simulated being, and what we commit to at each level.
 - **Security:** [threat model](THREAT_MODEL.md), [SECURITY.md](../SECURITY.md).

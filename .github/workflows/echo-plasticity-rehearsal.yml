@@ -49,8 +49,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
       - name: Install this commit's production dependencies
-        run: PUPPETEER_SKIP_DOWNLOAD=1 npm ci --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error
+        run: PUPPETEER_SKIP_DOWNLOAD=1 bun install --frozen-lockfile --production --ignore-scripts
       - name: Check out the source release
         run: |
           git worktree add --quiet --detach "$RUNNER_TEMP/release" "$SOURCE_RELEASE"
