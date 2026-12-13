@@ -66,7 +66,7 @@ const LOOK = {
     // Sunlit sand (~0.42 scene-linear) lands near 0.5 display; shade (~0.08)
     // near 40 of 255; the darkest crevices and dark paint reach single
     // digits; the slope above 1 lets the sun and its corona clip to white.
-    exposure: 0.4,
+    exposure: 0.445,
     slope: 1.18,
     offset: 0,
     power: 1.1,
@@ -81,15 +81,15 @@ const LOOK = {
     streakThreshold: 8.0,
     sunFlareIntensity: 0.12,
     dirtIntensity: 0.12,
-    grain: 0.035,
-    aberration: 0.0006,
-    radialBlur: 0.0008,
+    grain: 0.018,
+    aberration: 0.00035,
+    radialBlur: 0.00045,
     aoRadius: 1.1,
     aoIntensity: 3.0,
     aoFalloff: 2.0,
     vignette: 0.5,
-    motionBlurIntensity: 0.75,
-    fogDensity: 0.00022,
+    motionBlurIntensity: 0.42,
+    fogDensity: 0.000178,
     fogFalloff: 1 / 900,
     fogStart: 160,
     shafts: 0.5,
@@ -98,12 +98,12 @@ const LOOK = {
     // Moonlit sand is ~0.027 scene-linear; this lifts it to a dim, readable
     // ~30 of 255 with the sky darker still and the moon clipping to white.
     // Low saturation stands in for the eye's night vision.
-    exposure: 0.85,
-    slope: 1.18,
-    offset: 0,
-    power: 1.08,
+    exposure: 0.9,
+    slope: 1.14,
+    offset: 0.048,
+    power: 1.06,
     saturation: 0.7,
-    logContrast: 1.1,
+    logContrast: 1.035,
     shadowTint: new THREE.Color(0.9, 0.98, 1.12),
     highlightTint: new THREE.Color(1.0, 1.0, 1.02),
     bloomIntensity: 0.8,
@@ -112,7 +112,7 @@ const LOOK = {
     streakThreshold: 1.6,
     sunFlareIntensity: 0,
     dirtIntensity: 0.25,
-    grain: 0.03,
+    grain: 0.018,
     aberration: 0.0009,
     radialBlur: 0.0012,
     aoRadius: 1.1,
@@ -167,6 +167,9 @@ export function CombatEffects() {
   const [minimal] = useState(minimalPost);
   const [showAo] = useState(aoView);
   const [stage] = useState(stageLimit);
+  const inMatch = useGameStore((s) => s.screen === "playing");
+  const blur = useGameStore((s) => s.motionBlur);
+  const reduced = useTwinStore((s) => s.reducedMotion);
   const filmGrain = useGameStore((s) => s.filmGrain);
   const look = night ? LOOK.night : LOOK.day;
 
@@ -278,12 +281,24 @@ export function CombatEffects() {
     opticalFlare.sunFlareIntensity = look.sunFlareIntensity;
     opticalFlare.dirtIntensity = look.dirtIntensity;
 
-    motionBlur.intensity = look.motionBlurIntensity;
+    motionBlur.intensity = inMatch && blur && !reduced ? look.motionBlurIntensity : 0;
 
     lens.grainIntensity = filmGrain ? look.grain : 0;
     lens.aberration = look.aberration;
     lens.blurStrength = look.radialBlur;
-  }, [agx, aerial, lens, streaks, opticalFlare, motionBlur, look, filmGrain]);
+  }, [
+    agx,
+    aerial,
+    lens,
+    streaks,
+    opticalFlare,
+    motionBlur,
+    look,
+    filmGrain,
+    blur,
+    reduced,
+    inMatch,
+  ]);
 
   // Track previous camera angles for velocity motion blur
   const lastState = useRef({
@@ -291,6 +306,7 @@ export function CombatEffects() {
     pitch: 0,
     roll: 0,
     initialized: false,
+    playing: false,
   });
 
   useFrame((_state, delta) => {
@@ -318,12 +334,13 @@ export function CombatEffects() {
     const curPitch = _prevEuler.x;
     const curRoll = _prevEuler.z;
 
-    if (!lastState.current.initialized) {
+    if (!lastState.current.initialized || lastState.current.playing !== inMatch) {
       lastState.current = {
         yaw: curYaw,
         pitch: curPitch,
         roll: curRoll,
         initialized: true,
+        playing: inMatch,
       };
     }
 

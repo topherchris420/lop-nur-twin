@@ -7,8 +7,11 @@ import { APRONS, STRUCTURES, type StructureDef } from "@/lib/layout";
 import { useSceneDressingVisible, useSubjectFilter } from "@/lib/sceneVisibility";
 import { useTwinStore } from "@/lib/store";
 import { sunState } from "@/lib/sunState";
+import { makeWindsock } from "./windsock";
+import { TowerFinish } from "./TowerFinish";
 import { makeDoorCoating, makeStandMarkings } from "./flightlinePaint";
 
+const TOWER = STRUCTURES.find((s) => s.type === "tower");
 const HALLS = STRUCTURES.filter((s) => s.type === "hangar-monolith");
 const MAIN_APRON = APRONS.find((s) => s.id === "apron-main");
 const DRESSING = { noCollide: true };
@@ -56,7 +59,7 @@ function buildHangarSkin(hall: StructureDef, number: string, detailed: boolean) 
   const tint = new THREE.Color();
 
   // Position vertices in building-local space. Both ends and both long sides
-  // share four material batches, independent of the number of ribs or lights.
+  // share four static material batches, independent of the number of ribs or lights.
   function steel(
     target: THREE.BufferGeometry[],
     color: string,
@@ -67,8 +70,10 @@ function buildHangarSkin(hall: StructureDef, number: string, detailed: boolean) 
     height: number,
     depth: number,
     facing = 1,
+    pitch = 0,
   ) {
     const g = new THREE.BoxGeometry(width, height, depth);
+    if (pitch) g.rotateX(pitch);
     g.translate(x, y, z);
     if (facing < 0) g.rotateY(Math.PI);
     tint.set(color);
@@ -99,8 +104,9 @@ function buildHangarSkin(hall: StructureDef, number: string, detailed: boolean) 
       sx: number,
       sy: number,
       sz: number,
+      pitch = 0,
     ) {
-      steel(target, color, center + x, y, z + dz, sx, sy, sz, face);
+      steel(target, color, center + x, y, z + dz, sx, sy, sz, face, pitch);
     }
     for (let i = 0; i < 6; i++) {
       const x = leaf * (i - 2.5);
@@ -151,11 +157,52 @@ function buildHangarSkin(hall: StructureDef, number: string, detailed: boolean) 
           0.04,
         );
       }
+      if (detailed) {
+        // Recessed lower kick plate, projecting sill and two lifting grips.
+        // All hardware joins the existing steel batch.
+        box(
+          frame,
+          "#454d49",
+          x,
+          windowY - height * 0.069,
+          offset + 0.2,
+          leaf * 0.95,
+          0.075,
+          0.34,
+        );
+        box(frame, "#3f4542", x, sill + 0.43, offset + 0.04, leaf * 0.985, 0.68, 0.065);
+        for (const end of [-1, 1]) {
+          const grip = x + end * (leaf * 0.5 - 0.34);
+          box(frame, "#2e3432", grip, sill + 0.98, offset + 0.07, 0.17, 0.54, 0.12);
+          box(frame, "#aba392", grip, sill + 0.98, offset + 0.15, 0.05, 0.39, 0.07);
+        }
+      }
       if (i % 2 === 0) {
         const lampX = x + leaf * 0.5;
         box(frame, "#464842", lampX, head + 0.04, 0.55, 1.65, 0.29, 0.65);
         box(lenses, "#fff1dc", lampX, head - 0.11, 0.7, 1.38, 0.12, 0.4);
       }
+    }
+    if (detailed) {
+      // Painted guards flank the tracks. Paired braces carry the canopy.
+      for (const sign of [-1, 1]) {
+        const jamb = sign * (width / 2 + 0.24);
+        box(frame, "#414843", jamb, head / 2, 0.11, 0.48, head, 0.34);
+        box(frame, "#b35a32", jamb, 1.03, 0.31, 0.42, 1.9, 0.09);
+        for (let j = 0; j < 3; j++)
+          box(frame, "#e5bb6d", jamb, 0.52 + 0.48 * j, 0.36, 0.42, 0.16, 0.018);
+      }
+      for (let i = 0; i < 6; i++) {
+        const anchor = (i - 2.5) * leaf;
+        for (const end of [-1, 1]) {
+          const x = anchor + end * leaf * 0.36;
+          box(frame, "#52554e", x, head + 0.98, 0.02, 0.15, 1.45, 0.19);
+          box(frame, "#75766b", x, head + 0.77, 0.66, 0.16, 0.13, 1.45);
+          box(frame, "#464b47", x, head + 1.16, 0.68, 0.11, 0.11, 1.45, 0.53);
+        }
+      }
+      box(frame, "#8f9286", 0, head + 0.87, 1.29, width + 0.7, 0.35, 0.13);
+      box(frame, "#6e7163", 0, head + 1.03, 0.46, width + 0.7, 0.065, 1.65);
     }
     box(frame, "#4a4c46", 0, head + 0.32, 0.18, width + 1.3, 0.46, 1.02);
     box(frame, "#85867a", 0, head + 0.57, 0.35, width + 1.54, 0.09, 1.45);
@@ -211,7 +258,31 @@ function buildHangarSkin(hall: StructureDef, number: string, detailed: boolean) 
       }
     }
   }
-  const coating = makeDoorCoating(number, detailed ? 1024 : 512);
+  // Rooftop plant is part of the same static batch as the framing.
+  const sleeve = detailed ? makeWindsock(Number(number)) : null;
+  if (sleeve) {
+    const x = -w * 0.34,
+      z = d * 0.38;
+    steel(frame, "#434a46", x, h + 0.12, z, 0.86, 0.62, 0.86);
+    steel(frame, "#8c8a7a", x, h + 2.44, z, 0.094, 4.9, 0.094);
+    steel(frame, "#676b64", x - 0.46, h + 4.44, z, 1, 0.08, 0.08);
+    steel(frame, "#676b64", x - 0.96, h + 4.44, z, 0.034, 1.04, 0.034);
+    sleeve.mesh.position.set(x - 0.96, h + 4.44, z);
+    sleeve.mesh.rotation.y = Math.PI - 0.28 - hall.rotation;
+    root.add(sleeve.mesh);
+    for (const side of [-1, 1]) {
+      for (const fraction of [-0.32, 0, 0.32]) {
+        const a = w * fraction,
+          b = side * d * 0.27;
+        steel(frame, "#626960", a, h - 0.13, b, 4.2, 1.35, 2.5);
+        steel(frame, "#38413f", a, h + 0.4, b, 3.9, 1.05, 2.33);
+        for (let j = 0; j < 6; j++)
+          steel(frame, "#92958a", a, h + 0.13 + j * 0.15, b, 4, 0.065, 2.45);
+        steel(frame, "#aca999", a, h + 1.02, b, 4.28, 0.13, 2.58);
+      }
+    }
+  }
+  const coating = makeDoorCoating(number, detailed ? 2048 : 512);
   const spill = makeDoorLightMap(coating);
   const painted = new THREE.MeshStandardMaterial({
     map: coating,
@@ -242,8 +313,9 @@ function buildHangarSkin(hall: StructureDef, number: string, detailed: boolean) 
   });
   const glass = new THREE.MeshStandardMaterial({
     vertexColors: true,
-    roughness: 0.23,
-    metalness: 0.21,
+    roughness: 0.135,
+    metalness: 0,
+    envMapIntensity: 1.65,
   });
   const fixtures = new THREE.MeshStandardMaterial({
     vertexColors: true,
@@ -275,7 +347,9 @@ function buildHangarSkin(hall: StructureDef, number: string, detailed: boolean) 
     root,
     painted,
     fixtures,
+    sleeve,
     dispose() {
+      sleeve?.dispose();
       for (const resource of [
         ...buffers,
         painted,
@@ -304,10 +378,12 @@ function HangarSkin({
     [hall, number, detailed],
   );
   useEffect(() => () => skin.dispose(), [skin]);
-  useFrame(() => {
+  const reduced = useTwinStore((s) => s.reducedMotion);
+  useFrame(({ clock }) => {
+    skin.sleeve?.update(reduced ? 0 : clock.elapsedTime);
     const dark = 1 - THREE.MathUtils.smoothstep(sunState.dayFactor, 0.14, 0.7);
     skin.fixtures.emissiveIntensity = 0.09 + 4.6 * dark;
-    skin.painted.emissiveIntensity = 0.85 * dark;
+    skin.painted.emissiveIntensity = 1.15 * dark;
   });
   return (
     <primitive
@@ -360,6 +436,7 @@ export function Flightline() {
   if (!visible) return null;
   return (
     <>
+      {TOWER && isDrawn(TOWER) && detailed && <TowerFinish tower={TOWER} />}
       {HALLS.map(
         (hall, i) =>
           isDrawn(hall) && (

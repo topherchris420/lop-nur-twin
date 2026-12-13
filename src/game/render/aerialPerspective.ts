@@ -71,6 +71,19 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
     // ranges stand darker than the sky instead of melting into it.
     vec3 haze = skyHorizonHaze(dir) * mix(0.45, 1.0, skyDay);
     color = color * transmittance + haze * (1.0 - transmittance);
+
+    // Fine mineral dust moves across the surface in uneven, shallow sheets.
+    // Sample a short section of the view ray in world space so these stay on
+    // the ground during camera turns and never veil the immediate foreground.
+    if (dist > 22.0 && dir.y < .19 && skyDay > .01) {
+      float reach = min(dist * .69, 135.);
+      vec3 at = apCameraPosition + dir * reach;
+      float low = exp(-.55 * abs(at.y - apGroundY - .68));
+      vec2 drift = (at.xz + skyTime * vec2(3.8,1.04)) * vec2(.035,.16);
+      float gust = skyNoise(drift) + .41 * skyNoise(drift * 2.31 + skyTime * .19);
+      float dust = smoothstep(.04,.66,gust) * low * smoothstep(22.,98.,dist);
+      color = mix(color, vec3(.83,.59,.36) * skySunColor, .22 * skyDay * dust);
+    }
   }
 
   // Sun shafts: march toward the sun on screen and count open sky.

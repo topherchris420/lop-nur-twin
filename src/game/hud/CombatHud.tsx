@@ -1,6 +1,7 @@
 import { HEARING_RANGE_M, RADAR_RANGE_M } from "../pilot/observation";
 import { useEffect, useRef } from "react";
 import { game } from "../core/gameState";
+import { MODE_RULES } from "../modes/match";
 import { useGameStore } from "../core/gameStore";
 import { COMBAT, hostileTo } from "../core/combat";
 import { damageArcRotation } from "./damageDirection";
@@ -872,22 +873,36 @@ function paintAmmo(ctx: CanvasRenderingContext2D, w: number, h: number): void {
 function paintScore(ctx: CanvasRenderingContext2D, w: number): void {
   const hud = game.hud;
   const cx = w / 2;
-  const y = 66;
-  const minutes = Math.floor(Math.max(0, hud.timeRemaining) / 60);
-  const seconds = Math.floor(Math.max(0, hud.timeRemaining) % 60);
+  const y = 62;
+  const remaining = Math.max(0, Math.floor(hud.timeRemaining));
+  const limit = MODE_RULES[useGameStore.getState().mode].scoreLimit;
+  const wing = w < 640 ? 43 : 60;
+  const half = wing + 36;
   ctx.save();
+  ctx.fillStyle = "rgba(8,13,18,.83)";
+  chamferPath(ctx, cx - half, y, half * 2, 29, 4);
+  ctx.fill();
   ctx.textAlign = "center";
-  ctx.textBaseline = "top";
-  ctx.font = "600 15px ui-monospace, monospace";
-  ctx.fillStyle = "rgba(226,232,240,0.9)";
-  ctx.fillText(`${minutes}:${String(seconds).padStart(2, "0")}`, cx, y);
-  ctx.font = "700 22px ui-monospace, monospace";
-  ctx.textAlign = "right";
-  ctx.fillStyle = BLUE;
-  ctx.fillText(String(hud.scoreBlue), cx - 46, y - 4);
-  ctx.textAlign = "left";
-  ctx.fillStyle = RED;
-  ctx.fillText(String(hud.scoreRed), cx + 46, y - 4);
+  ctx.textBaseline = "middle";
+  ctx.font = "700 15px ui-monospace, monospace";
+  ctx.fillStyle = remaining <= 30 ? AMBER : "#fffaf1";
+  ctx.fillText(
+    `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`,
+    cx,
+    y + 14,
+  );
+  ctx.font = "800 19px ui-monospace, monospace";
+  for (const side of [-1, 1]) {
+    const score = side < 0 ? hud.scoreBlue : hud.scoreRed;
+    const left = cx + (side < 0 ? -half : 36);
+    ctx.fillStyle = side < 0 ? "#91d1ff" : "#ff9c8d";
+    ctx.fillText(String(score), left + wing / 2, y + 14);
+    ctx.fillStyle = "rgba(255,255,255,.2)";
+    ctx.fillRect(left + 3, y + 26, wing - 6, 3);
+    const progress = Math.min(1, Math.max(0, score / limit));
+    ctx.fillStyle = side < 0 ? BLUE : RED;
+    ctx.fillRect(cx + side * 39, y + 26, (wing - 6) * progress * side, 3);
+  }
   ctx.restore();
 }
 
@@ -897,7 +912,7 @@ function paintObjectives(ctx: CanvasRenderingContext2D, w: number): void {
   if (zones.length === 0) return;
 
   const cx = w / 2;
-  const baseY = 94;
+  const baseY = 98;
   const chipW = 56;
   const chipH = 26;
   const gap = 8;
@@ -1039,7 +1054,12 @@ export function CombatHud() {
       paintHealth(ctx, w, h);
       paintCrosshair(ctx, w, h, styleRef.current);
       paintDamageDirs(ctx, w, h);
+      // Fit the existing map and score on narrow screens without overlap.
+      ctx.save();
+      const scale = Math.min(1, w / 880, h / 575);
+      ctx.scale(scale, scale);
       paintRadarMinimap(ctx);
+      ctx.restore();
       paintCompass(ctx, w);
       paintScore(ctx, w);
       paintObjectives(ctx, w);

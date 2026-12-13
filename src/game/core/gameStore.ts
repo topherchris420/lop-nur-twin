@@ -50,7 +50,7 @@ export type PlayerProfile = "standard" | "elite";
 export const PLAYER_PROFILES: readonly PlayerProfile[] = ["standard", "elite"];
 
 export type GameScreen =
-  "boot" | "menu" | "loadout" | "briefing" | "playing" | "paused" | "killcam" | "results";
+  "menu" | "loadout" | "briefing" | "playing" | "paused" | "killcam" | "results";
 
 export interface Loadout {
   primaryId: string;
@@ -107,7 +107,11 @@ export interface ScoreRow {
 
 interface GameStoreState {
   screen: GameScreen;
+  loadoutOrigin: "menu" | "paused";
   setScreen: (screen: GameScreen) => void;
+
+  menuView: number;
+  setMenuView: (view: number) => void;
 
   mode: GameModeId;
   setMode: (mode: GameModeId) => void;
@@ -256,7 +260,7 @@ const TOAST_TTL = 3.4;
 
 /** `?autoplay=1` boots straight into a match; handy for the visual probe. */
 function initialScreen(): GameScreen {
-  return readFlag("autoplay") ? "playing" : "boot";
+  return readFlag("autoplay") ? "playing" : "menu";
 }
 
 const GAME_MODE_IDS = ["tdm", "domination", "ffa", "hardpoint", "gunfight"] as const;
@@ -281,7 +285,16 @@ const SEED_PARAM = readIntParam("seed", 0, 0x7fffffff);
 
 export const useGameStore = create<GameStoreState>()((set) => ({
   screen: initialScreen(),
-  setScreen: (screen) => set({ screen }),
+  loadoutOrigin: "menu",
+  setScreen: (screen) =>
+    set((state): Partial<GameStoreState> =>
+      screen === "loadout"
+        ? { screen, loadoutOrigin: state.screen === "paused" ? "paused" : "menu" }
+        : { screen },
+    ),
+
+  menuView: 0,
+  setMenuView: (menuView) => set({ menuView }),
 
   mode: initialMode(),
   setMode: (mode) => set({ mode }),

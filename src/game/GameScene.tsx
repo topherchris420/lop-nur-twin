@@ -33,7 +33,8 @@ import { SpawnSelector } from "./modes/spawns";
 import { WEAPONS } from "./weapons/arsenal";
 import { createAudio, disposeAudio, getAudio } from "./audio";
 import { forwardToYaw, type SurfaceType } from "./core/types";
-import { sunState } from "@/lib/sunState";
+import { groundLight } from "./render/skyModel";
+import { MenuCamera } from "./render/MenuCamera";
 import {
   EnvironmentLighting as EnvironmentLightingRig,
   SUN,
@@ -196,8 +197,11 @@ function Combatants({ world }: { world: CollisionWorld }) {
   useFrame((_state, rawDelta) => {
     const held = managers.current;
     if (!held) return;
+    const screen = useGameStore.getState().screen;
+    held.characters.group.visible = screen !== "menu";
+    if (screen === "menu") return;
     const dt = Math.min(0.05, rawDelta);
-    if (useGameStore.getState().screen === "playing") {
+    if (screen === "playing") {
       // The player is where the match is. Zone selection and spawn scoring are
       // relative to this, which is what keeps the two forces fighting each
       // other in front of you rather than somewhere over the horizon.
@@ -441,6 +445,7 @@ function EnvironmentLighting({ onReady }: { onReady: (texture: THREE.Texture) =>
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const night = useTwinStore((s) => s.night);
+  const volume = useTwinStore((s) => s.qualityTier >= 2);
 
   useEffect(() => {
     const sun = {
@@ -448,21 +453,21 @@ function EnvironmentLighting({ onReady }: { onReady: (texture: THREE.Texture) =>
       azimuthRad: (SUN.azimuthDeg * Math.PI) / 180,
       dayFactor: night ? 0 : 1,
     };
-    const lighting = new EnvironmentLightingRig(gl);
+    const lighting = new EnvironmentLightingRig(gl, { volume });
     scene.environment = lighting.get(sun);
     // Daytime IBL sits under unity so sunlit concrete does not double the
     // key. Night is a separate, dimmer authoring.
     scene.environmentIntensity = night ? 0.22 : 0.68;
     // The weapon reflects the same sky with a horizon in it (see
     // `EnvironmentLighting`'s `structured`); it has its own pass and scene.
-    const weaponLighting = new EnvironmentLightingRig(gl, { structured: true });
+    const weaponLighting = new EnvironmentLightingRig(gl, { structured: true, volume });
     onReady(weaponLighting.get(sun));
     return () => {
       scene.environment = null;
       lighting.dispose();
       weaponLighting.dispose();
     };
-  }, [gl, scene, night, onReady]);
+  }, [gl, scene, night, onReady, volume]);
 
   return null;
 }
@@ -504,7 +509,10 @@ function ShadowCascade() {
   }, [scene, cascade]);
 
   useFrame((state) => {
-    cascade?.update(state.camera, sunState.direction);
+    // The lobby looks across the apron. Spend the same shadow map on the
+    // subject in the middle distance, then return it to the player on deploy.
+    const lobby = useGameStore.getState().screen === "menu";
+    cascade?.update(state.camera, groundLight.keyDirection, lobby ? 80 : undefined);
   });
 
   return null;
@@ -567,14 +575,18 @@ function placeOpeningSpawn(world: CollisionWorld): void {
   placePlayer(world, ax, az, yaw);
 }
 
-function CombatWorld() {
+function CombatWorld({ onReady }: { onReady: () => void }) {
   const [world, setWorld] = useState<CollisionWorld | null>(null);
   const [fx, setFx] = useState<FxManager | null>(null);
   const [environment, setEnvironment] = useState<THREE.Texture | null>(null);
-  const handleBaked = useCallback((baked: CollisionWorld) => {
-    placeOpeningSpawn(baked);
-    setWorld(baked);
-  }, []);
+  const handleBaked = useCallback(
+    (baked: CollisionWorld) => {
+      placeOpeningSpawn(baked);
+      setWorld(baked);
+      onReady();
+    },
+    [onReady],
+  );
   const handleFx = useCallback((manager: FxManager) => setFx(manager), []);
   const handleEnvironment = useCallback(
     (texture: THREE.Texture) => setEnvironment(texture),
@@ -586,7 +598,6 @@ function CombatWorld() {
   return (
     <>
       <Atmosphere groundLevel />
-      <ShadowCascade />
       <CombatExposure postEnabled={post} />
       <Terrain />
       <Pavements />
@@ -595,12 +606,15 @@ function CombatWorld() {
       <Flightline />
       <DistantRelief />
       <EnvironmentLighting onReady={handleEnvironment} />
-      <CollisionBaker onBaked={handleBaked} />
+      {/* A quality change rebuilds the seeded clutter, including solid props. */}
+      <CollisionBaker key={qualityTier} onBaked={handleBaked} />
       <FxHost onReady={handleFx} />
       <AudioHost world={world} />
       <MirageByDaylight />
       <SeatRulesHost />
       <PlayerRig world={world} fx={fx} postEnabled={post} environment={environment} />
+      <MenuCamera />
+      <ShadowCascade />
       {world ? <Combatants world={world} /> : null}
       <Simulation world={world} fx={fx} />
       {post && (
@@ -619,7 +633,7 @@ function nearOverride(): number {
   return readFloatParam("near", 0.001, 100) ?? 0.12;
 }
 
-export function GameScene() {
+export function GameScene({ onReady }: { onReady: () => void }) {
   const qualityTier = useTwinStore((s) => s.qualityTier);
   const profile = getQualityProfile(qualityTier);
   const fov = useGameStore((s) => s.fov);
@@ -647,7 +661,7 @@ export function GameScene() {
       }}
     >
       <Suspense fallback={null}>
-        <CombatWorld />
+        <CombatWorld onReady={onReady} />
       </Suspense>
     </Canvas>
   );

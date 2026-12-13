@@ -1,8 +1,8 @@
-import { useEffect } from "react";
-import { useThree } from "@react-three/fiber";
+import { useEffect, useRef } from "react";
+import { useThree, useFrame } from "@react-three/fiber";
 import { useTwinStore } from "@/lib/store";
 import { game } from "../core/gameState";
-import { buildGroundClutter } from "./clutter";
+import { buildGroundClutter, type ClutterResult } from "./clutter";
 
 /**
  * Mounts the ground clutter.
@@ -15,15 +15,20 @@ export function GroundClutter() {
   const scene = useThree((s) => s.scene);
   const qualityTier = useTwinStore((s) => s.qualityTier);
 
+  const active = useRef<ClutterResult | null>(null);
+  useFrame(({ camera }) => active.current?.updateDetail(camera.position));
+
   useEffect(() => {
     const density =
       qualityTier >= 3 ? 1 : qualityTier >= 2 ? 0.82 : qualityTier >= 1 ? 0.58 : 0.34;
     // Full prop detail and surface shading on the top tier only; the lower
     // tiers keep the lighter builds so they do not get heavier.
     const clutter = buildGroundClutter({ density, detailed: qualityTier >= 3 });
+    active.current = clutter;
     scene.add(clutter.group);
     game.stats.clutter = clutter.instances;
     return () => {
+      active.current = null;
       scene.remove(clutter.group);
       clutter.dispose();
       game.stats.clutter = 0;

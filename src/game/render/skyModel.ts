@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { VOLUME_GLSL } from "./cloudVolume";
 
 /**
  * One sky for the ground-level view: the dome you look at, the haze distant
@@ -37,6 +38,8 @@ export interface SkyUniforms {
   skyHaze: THREE.IUniform<number>;
 }
 
+export const CLOUD_COVER = 0.455;
+
 /**
  * The live values. Shared objects, not copies: a ShaderMaterial or an Effect
  * that lists these uniforms reads the same `.value` the atmosphere writes once
@@ -48,7 +51,7 @@ export const skyUniforms: SkyUniforms = {
   skyDay: { value: 1 },
   skySunColor: { value: new THREE.Color(1, 0.95, 0.86) },
   skyTime: { value: 0 },
-  skyCloudCover: { value: 0.36 },
+  skyCloudCover: { value: CLOUD_COVER },
   skyHaze: { value: 0.5 },
 };
 
@@ -121,7 +124,7 @@ export function updateSkyUniforms(
  *   vec4 skyClouds(vec3 dir, vec3 behind)  premultiplied cloud colour + alpha
  *   vec3 skySunDisc(vec3 dir)        the solar and lunar discs
  *
- * `SKY_CLOUD_TAPS` (0..3) sets how many self-shadow samples a cloud takes.
+ * `SKY_CLOUD_TAPS` (0..3) controls the analytic fallback. CLOUD_STEPS selects the 3D deck.
  */
 export const SKY_MODEL_GLSL = /* glsl */ `
 uniform vec3 skySunDir;
@@ -181,9 +184,9 @@ float skyFbm5(vec2 p) {
 
 // Day and night palettes, scene-linear.
 const vec3 SKY_ZENITH_DAY = vec3(0.052, 0.135, 0.42);
-const vec3 SKY_MID_DAY = vec3(0.16, 0.30, 0.62);
-const vec3 SKY_HORIZON_DAY = vec3(0.68, 0.76, 0.84);
-const vec3 SKY_DUST_DAY = vec3(0.84, 0.76, 0.62);
+const vec3 SKY_MID_DAY = vec3(0.112, 0.282, 0.585);
+const vec3 SKY_HORIZON_DAY = vec3(0.74, 0.85, 0.95);
+const vec3 SKY_DUST_DAY = vec3(1.04, 0.84, 0.63);
 const vec3 SKY_ZENITH_NIGHT = vec3(0.0032, 0.0058, 0.0135);
 const vec3 SKY_HORIZON_NIGHT = vec3(0.0105, 0.0135, 0.0205);
 
@@ -197,7 +200,7 @@ vec3 skyClear(vec3 dir) {
   // brighter band; the last few degrees are dust, warm and thick.
   float band = exp(-h * mix(5.5, 4.0, skyHaze));
   float dust = exp(-h * 18.0);
-  vec3 dayCol = mix(SKY_ZENITH_DAY, SKY_MID_DAY, smoothstep(0.98, 0.25, h));
+  vec3 dayCol = mix(SKY_ZENITH_DAY, SKY_MID_DAY, 1.0 - smoothstep(0.25, 0.98, h));
   dayCol = mix(dayCol, SKY_HORIZON_DAY, band);
   dayCol = mix(dayCol, SKY_DUST_DAY, dust * (0.45 + 0.35 * skyHaze));
 
@@ -224,7 +227,7 @@ vec3 skyClear(vec3 dir) {
 
   // Below the horizon: the haze continues down, a little darker, so the gap
   // between the last terrain and the dome is never a hard line.
-  if (dir.y < 0.0) col *= mix(1.0, 0.82, smoothstep(0.0, -0.2, dir.y));
+  if (dir.y < 0.0) col *= mix(1.0, 0.82, smoothstep(0.0, 0.2, -dir.y));
   return col;
 }
 
@@ -234,14 +237,22 @@ vec3 skyHorizonHaze(vec3 dir) {
   return skyClear(level);
 }
 
-float skyCumulusDensity(vec2 p, float cover) {
+float skyCumulusDensity(vec2 p, float cover, out vec2 cell) {
   vec2 warp = vec2(skyFbm3(p * 0.55 + 1.7), skyFbm3(p * 0.55 - 4.3));
-  float n = skyFbm5(p + warp * 0.9);
+  cell = p + warp * 0.75;
+  float n = skyFbm5(cell);
+  #if SKY_CLOUD_TAPS > 0
+    // Wind tears at the outer edge. Stop these octaves before they can
+    // sparkle in the last few rows of cloud above the horizon.
+    float span = max(length(dFdx(cell)), length(dFdy(cell)));
+    float fine = 1.0 - smoothstep(0.009, 0.04, span);
+    n += fine * (0.065 * skyNoise(cell * 27.0) + 0.035 * skyNoise(cell * 48.0));
+  #endif
   // Large-scale coverage drift: banks and clear gaps, not a uniform field.
   float region = skyNoise(p * 0.11 + 9.1) * 0.5;
   float c = clamp(cover + region * 0.45, 0.0, 1.0);
   float threshold = 1.0 - c;
-  return smoothstep(threshold - 0.06, threshold + 0.42, n * 0.5 + 0.5);
+  return smoothstep(threshold - 0.035, threshold + 0.32, n * 0.5 + 0.5);
 }
 
 float skyCumulusShadowDensity(vec2 p, float cover) {
@@ -251,18 +262,24 @@ float skyCumulusShadowDensity(vec2 p, float cover) {
   return smoothstep(1.0 - c - 0.06, 1.0 - c + 0.42, n * 0.5 + 0.5);
 }
 
+${VOLUME_GLSL}
+
 /** Premultiplied cloud radiance and coverage for a view direction. */
 vec4 skyClouds(vec3 dir, vec3 behind) {
   if (dir.y < 0.004 || skyCloudCover <= 0.0) return vec4(0.0);
+  #ifdef CLOUD_STEPS
+  return cumulusVolume(dir, behind);
+  #else
   // A curved-earth stand-in: the + 0.06 keeps the deck from stretching to
   // infinity at the horizon, where it should compress into a thin band.
   float rayLen = 1.0 / (dir.y + 0.06);
   vec2 wind = vec2(0.6, 0.22) * skyTime * 0.0035;
   // Fewer, larger cells: a few heavy cumulus with clear blue between them,
   // not a field of small white flecks.
-  vec2 p = dir.xz * rayLen * 1.15 + wind;
+  vec2 p = dir.xz * rayLen * 1.48 + wind;
 
-  float d = skyCumulusDensity(p, skyCloudCover);
+  vec2 cell;
+  float d = skyCumulusDensity(p, skyCloudCover, cell);
   float cirrusLayer = 0.0;
   // Cirrus: high, thin, a little combed along the wind, and only in patches.
   // Streaks stretched hard along one world axis all converge on that axis's
@@ -285,13 +302,15 @@ vec4 skyClouds(vec3 dir, vec3 behind) {
   float shade = 0.0;
   #if SKY_CLOUD_TAPS > 0
   for (int i = 1; i <= SKY_CLOUD_TAPS; i++) {
-    shade += skyCumulusShadowDensity(p + toSun * float(i), skyCloudCover);
+    shade += skyCumulusShadowDensity(cell + toSun * float(i), skyCloudCover);
   }
   shade /= float(SKY_CLOUD_TAPS);
   #else
   shade = d * 0.7;
   #endif
-  float thickness = d * 0.9 + shade * 1.1;
+  // The bank towards the light attenuates the key. Keep some scattered
+  // daylight in thicker banks so the base has volume even away from the sun.
+  float thickness = d * 0.53 + shade * 1.24;
   float beer = exp(-thickness * 2.6);
   float powder = 1.0 - exp(-d * 6.0);
   float silver = skyHg(cosSun, 0.62) * 2.4 + skyHg(cosSun, -0.2) * 0.6;
@@ -306,10 +325,11 @@ vec4 skyClouds(vec3 dir, vec3 behind) {
   vec3 ground = vec3(0.42, 0.33, 0.22) * sunUp + vec3(0.002, 0.0025, 0.0035);
   // Undersides: lit by the ground's bounce and the sky around them. Dark
   // enough that a thick cloud has a grey belly and a white crown.
-  vec3 ambient = mix(ground, zenith * 1.1, 0.55 + 0.45 * (1.0 - d)) * 0.62;
+  vec3 ambient = mix(ground, zenith * 1.1, 0.55 + 0.45 * (1.0 - d)) * 0.93;
   vec3 lit = sunCol * (beer * (0.55 + 0.45 * powder) + silver * edge * beer * 0.55);
   lit *= 1.0 - 0.6 * base;
-  vec3 cloud = ambient * (0.5 + 0.5 * (1.0 - shade)) * (1.0 - 0.35 * base) + lit;
+  vec3 cloud = ambient * (1.0 - 0.36 * shade) * (1.0 - 0.25 * base) + lit;
+  cloud += vec3(0.31, 0.38, 0.49) * sunUp * (1.0 - beer);
 
   // Night: moonlit, dim, with a faint silver edge toward the moon.
   float cosMoon = dot(dir, skyMoonDir);
@@ -326,6 +346,7 @@ vec4 skyClouds(vec3 dir, vec3 behind) {
   float far = 1.0 - exp(-rayLen * 0.075);
   vec3 col = mix(cloud, behind, far * 0.78) * alpha + mix(cirrusCol, behind, far * 0.6) * cirrusA;
   return vec4(col, alpha + cirrusA);
+  #endif
 }
 
 /** Solar disc with limb darkening, and the moon. */

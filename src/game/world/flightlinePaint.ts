@@ -29,7 +29,8 @@ export function makeStandMarkings(width: number, depth: number, pixels: number) 
   c.lineCap = "butt";
   c.fillStyle = "#bc924bcc";
   c.fillRect(0, roadY - 0.12, width, 0.24);
-  for (const [index, fraction] of [0.17, 0.39, 0.64, 0.85].entries()) {
+  const stands = [0.17, 0.39, 0.64, 0.85];
+  for (const [index, fraction] of stands.entries()) {
     const x = width * fraction;
     const stopY = depth * (index % 2 ? 0.72 : 0.66);
     for (let pass = 0; pass < 22; pass++) {
@@ -70,6 +71,47 @@ export function makeStandMarkings(width: number, depth: number, pixels: number) 
     c.restore();
   }
 
+  // The ground below a parked vehicle wears differently from the approach.
+  // Layer translucent, ragged stains and droplets at the four existing stops.
+  // A separate stream keeps the paint chips stable when this pass changes.
+  // Worn bay numbers and angled boxes remain visible down the approach.
+  for (const [index, fraction] of stands.entries()) {
+    const x = width * fraction,
+      stop = depth * (index % 2 ? 0.72 : 0.66);
+    c.save();
+    c.translate(x, stop + 4);
+    c.fillStyle = "#302d2780";
+    c.fillRect(-3.7, -3, 7.4, 6);
+    c.strokeStyle = "#e0c691ca";
+    c.lineWidth = 0.19;
+    c.strokeRect(-3.55, -2.85, 7.1, 5.7);
+    c.font = "900 5.3px sans-serif";
+    c.fillStyle = "#edd8a7ce";
+    c.textAlign = "center";
+    c.fillText(String(index + 1).padStart(2, "0"), 0, 1.77);
+    c.restore();
+  }
+  const spill = mulberry32(SITE_SEED + 1841);
+  for (const [index, fraction] of stands.entries()) {
+    const x = fraction * width;
+    const y = depth * (index % 2 ? 0.72 : 0.66);
+    for (let drop = 0; drop < 86; drop++) {
+      const radius = drop < 7 ? 0.55 + spill() * 0.94 : 0.045 + spill() ** 3 * 0.28;
+      const spread = drop < 7 ? 2 : 5;
+      const dx = x + (spill() - 0.5) * spread;
+      const dy = y - 4 + (spill() - 0.5) * spread * 1.7;
+      c.beginPath();
+      for (let j = 0; j < 23; j++) {
+        const angle = (j / 23) * Math.PI * 2;
+        const r = radius * (0.52 + spill() * 0.48);
+        c.lineTo(dx + Math.cos(angle) * r, dy + Math.sin(angle) * r * 1.32);
+      }
+      c.closePath();
+      c.fillStyle = `rgba(43,36,31,${0.07 + spill() * 0.21})`;
+      c.fill();
+    }
+  }
+
   // Chips remove pigment instead of drawing sand-coloured dots over the slab.
   c.globalCompositeOperation = "destination-out";
   c.fillStyle = "#000";
@@ -102,8 +144,31 @@ export function makeDoorCoating(number: string, pixels: number) {
     c.fillStyle = paint;
     c.fillRect((1024 * i) / 6, 0, 172, 256);
   });
-  c.fillStyle = "#b5a06b";
-  c.fillRect(0, 191, 1024, 4);
+  c.fillStyle = "#894832";
+  c.fillRect(0, 203, 1024, 26);
+  c.fillStyle = "#deaf63";
+  c.fillRect(0, 191, 1024, 5);
+  c.fillStyle = "#b69e72";
+  c.fillRect(0, 199, 1024, 1);
+  // Paired arrows at the meeting rail. Allow the paint and runoff to erode
+  // the shapes with the rest of the panel instead of floating clean decals.
+  for (const sign of [-1, 1]) {
+    c.save();
+    c.translate(512, 0);
+    c.scale(sign, 1);
+    c.fillStyle = "#e5cf9f";
+    for (const x of [10, 23, 36]) {
+      c.beginPath();
+      c.moveTo(x, 208);
+      c.lineTo(x + 6, 208);
+      c.lineTo(x + 14, 216);
+      c.lineTo(x + 6, 224);
+      c.lineTo(x, 224);
+      c.lineTo(x + 8, 216);
+      c.fill();
+    }
+    c.restore();
+  }
   c.fillStyle = "#424b47";
   c.fillRect(0, 227, 1024, 29);
   c.fillStyle = "#c9c6af";
@@ -122,6 +187,50 @@ export function makeDoorCoating(number: string, pixels: number) {
     stain.addColorStop(1, "rgba(40,36,28,0)");
     c.fillStyle = stain;
     c.fillRect(x, 0, 1 + random() ** 2 * 6, height);
+  }
+  // Grime collects in the lee of the pelmet and runs down from the glazing.
+  const cap = c.createLinearGradient(0, 0, 0, 27);
+  cap.addColorStop(0, "rgba(16,18,19,.67)");
+  cap.addColorStop(1, "rgba(16,18,19,0)");
+  c.fillStyle = cap;
+  c.fillRect(0, 0, 1024, 27);
+  const runoff = mulberry32(SITE_SEED + 1850 + Number(number));
+  for (let pane = 0; pane < 18; pane++) {
+    const x = ((pane + 0.5) * 1024) / 18;
+    for (let j = 0; j < 16; j++) {
+      const fall = 9 + runoff() ** 2 * 118;
+      const stain = c.createLinearGradient(0, 68, 0, 68 + fall);
+      stain.addColorStop(0, "rgba(42,32,23,.29)");
+      stain.addColorStop(1, "rgba(42,32,23,0)");
+      c.fillStyle = stain;
+      const offset = (j % 2 ? 1 : -1) * (23 - runoff() ** 2 * 20);
+      c.fillRect(x + offset, 68, 0.35 + runoff() * 1.5, fall);
+    }
+  }
+  const wear = mulberry32(SITE_SEED + 1801 + Number(number));
+  for (let line = 0; line <= 30; line++) {
+    const x = (line * 1024) / 30;
+    // Occlusion on the edge of the rail, with iron oxide and water tracks
+    // spreading out at the bottom of the seam.
+    const shadow = c.createLinearGradient(x - 6, 0, x + 5, 0);
+    shadow.addColorStop(0, "#151d1900");
+    shadow.addColorStop(0.47, "#151d1991");
+    shadow.addColorStop(1, "#151d1900");
+    c.fillStyle = shadow;
+    c.fillRect(x - 6, 0, 11, 256);
+    for (let drip = 0; drip < 17; drip++) {
+      const y = drip < 10 ? 228 : 74 + wear() * 146;
+      const length = 5 + wear() ** 3 * 59;
+      const rust = c.createLinearGradient(0, y, 0, y + length);
+      rust.addColorStop(0, "#5b281694");
+      rust.addColorStop(1, "#b65c2c00");
+      c.fillStyle = rust;
+      c.fillRect(x + (wear() - 0.5) * 11, y, 0.4 + wear() * 1.35, length);
+    }
+  }
+  for (let i = 0; i < 3400; i++) {
+    c.fillStyle = i % 3 ? "#31332b59" : "#bea67f40";
+    c.fillRect(wear() * 1024, 187 + wear() * 48, 0.2 + wear() * 1.8, 0.3 + wear() * 0.8);
   }
   const dust = c.createLinearGradient(0, 189, 0, 256);
   dust.addColorStop(0, "rgba(168,151,122,0)");

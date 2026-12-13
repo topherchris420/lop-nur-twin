@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { makeContactShade } from "./contactShade";
+import { splitPropDetail } from "./propDetail";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import {
   mergeGeometries,
@@ -1328,10 +1330,44 @@ const FINISH_PBR: Record<HardSurfacePreset, readonly [number, number]> = {
   propRubber: [0.82, 0],
 };
 
+// Sub-pixel features (wire, treads, plank gaps, seams) can dominate an
+// entire shadow pass. Use the same palette and a simpler outline far away.
+function distantProp(id: string): THREE.BufferGeometry | undefined {
+  switch (id) {
+    case "crate":
+      return crate(mulberry32(0), false);
+    case "drum":
+      return cyl(0.286, 0.286, 0.872, 10, 0, 0.436, 0, PAINT);
+    case "hesco":
+      return box(1.12, 1.05, 1.12, 0, 0.525, 0, 0xa19577);
+    case "sandbags":
+      return mergeParts(
+        [0, 1, 2, 3].map((i) =>
+          box(1.55 - i * 0.04, 0.12, 0.59 - i * 0.018, 0, 0.05 + i * 0.117, 0, SAND_BAG),
+        ),
+      );
+    case "tyres":
+      return cyl(0.35, 0.35, 0.5, 10, 0, 0.25, 0, RUBBER);
+    case "jersey":
+      return jerseyBarrier(mulberry32(0), false);
+    case "pallets":
+      return mergeParts(
+        [0, 1, 2].map((i) => box(1.16, 0.095, 0.8, 0, 0.064 + i * 0.126, 0, WOOD)),
+      );
+    case "cone":
+      return mergeParts([
+        box(0.36, 0.035, 0.36, 0, 0.0175, 0, RUBBER),
+        cyl(0.026, 0.15, 0.625, 7, 0, 0.3475, 0, 0xd2501c),
+        cyl(0.06, 0.08, 0.09, 7, 0, 0.445, 0, 0xeee9d8),
+      ]);
+  }
+}
+
 export interface ClutterResult {
   group: THREE.Group;
   instances: number;
   triangles: number;
+  updateDetail(eye: THREE.Vector3): void;
   dispose(): void;
 }
 
@@ -1635,6 +1671,9 @@ export function buildGroundClutter(options: ClutterOptions = {}): ClutterResult 
   const materials: THREE.Material[] = [];
   const geometries: THREE.BufferGeometry[] = [];
   const meshes: THREE.InstancedMesh[] = [];
+  const contacts: THREE.InstancedMesh[] = [];
+  const detail: ReturnType<typeof splitPropDetail>[] = [];
+  const lastEye = new THREE.Vector3(Infinity, Infinity, Infinity);
   let instances = 0;
   let triangles = 0;
 
@@ -1708,19 +1747,37 @@ export function buildGroundClutter(options: ClutterOptions = {}): ClutterResult 
 
     group.add(mesh);
     meshes.push(mesh);
+    if (detailed && def.material !== "organic") contacts.push(mesh);
+    const proxy = detailed && distantProp(def.id);
+    if (proxy) {
+      weather(proxy, dust, def.height);
+      const lod = splitPropDetail(mesh, proxy, def.height > 0.7 ? 90 : 68);
+      detail.push(lod);
+      geometries.push(proxy);
+      meshes.push(lod.near, lod.far);
+      group.add(lod.near, lod.far);
+    }
     instances += list.length;
     const index = geometry.getIndex();
     const tris = index ? index.count / 3 : geometry.attributes["position"]!.count / 3;
     triangles += tris * list.length;
   }
 
+  const shade = contacts.length ? makeContactShade(contacts) : null;
+  if (shade) group.add(shade.mesh);
   return {
     group,
     instances,
     triangles,
+    updateDetail(eye) {
+      if (!detail.length || lastEye.distanceToSquared(eye) < 4) return;
+      lastEye.copy(eye);
+      for (const batch of detail) batch.update(eye);
+    },
     dispose(): void {
       // InstancedMesh.dispose() is what releases the GPU buffers behind
       // instanceMatrix and instanceColor; disposing the geometry does not.
+      shade?.dispose();
       for (const mesh of meshes) mesh.dispose();
       for (const geometry of geometries) geometry.dispose();
       for (const material of materials) material.dispose();

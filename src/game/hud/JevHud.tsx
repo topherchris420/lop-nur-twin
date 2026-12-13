@@ -352,7 +352,7 @@ export function JevHud() {
 /* Menu selector                                                       */
 /* ------------------------------------------------------------------ */
 
-const CHOICES: { id: BrainKind; name: string }[] = [
+export const CHOICES: { id: BrainKind; name: string }[] = [
   { id: "human", name: "Human" },
   { id: "jev", name: "Jev" },
   { id: "glide", name: "Glide" },
@@ -453,7 +453,7 @@ export function PlayerControlSelector() {
       <div
         role="group"
         aria-labelledby="player-control-label"
-        className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5"
+        className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"
       >
         {CHOICES.map((choice) => (
           <button
@@ -462,7 +462,7 @@ export function PlayerControlSelector() {
             aria-pressed={brain === choice.id}
             onClick={() => setBrain(choice.id)}
             className={cn(
-              "border-l-2 px-3 py-2 text-left text-[12px] font-semibold tracking-[0.16em] uppercase transition-colors focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none",
+              "border-l-2 px-2 py-2.5 text-left text-xs font-semibold tracking-[0.08em] uppercase transition-colors focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none",
               brain === choice.id
                 ? "border-[#4da3ff] bg-white/[0.1] text-slate-100"
                 : "border-transparent bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]",
