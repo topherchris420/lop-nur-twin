@@ -1,0 +1,28 @@
+# Lets GitHub show "Cite this repository" and gives citation managers one
+# canonical record. Version and licence follow package.json and LICENSE.
+# Add a DOI and a release date here only once a release has been archived.
+cff-version: 1.2.0
+message: >-
+  If you use Lop Nur Twin or its recorded experiments in your research,
+  please cite this software. Cite the specific commit you used, because
+  results are bound to committed records.
+type: software
+title: "Lop Nur Twin"
+abstract: >-
+  An open-source laboratory for experiments in simulated worlds. Claims in
+  its research register are bound to committed records and can be replayed
+  from the same seeds.
+authors:
+  - family-names: "Woodyard"
+    given-names: "Christopher"
+    affiliation: "Vers3Dynamics"
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/topherchris420/lop-nur-twin"
+url: "https://lop-nur-twin.vercel.app/"
+keywords:
+  - digital twin
+  - simulation
+  - reproducibility
+  - Drosophila
+  - connectome
