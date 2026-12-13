@@ -265,6 +265,9 @@ jobs:
       - name: Worlds navigation, input isolation and legacy discovery
         run: bun run verify:worlds
 
+      - name: Recorded decision highlights and keyboard context
+        run: bun run verify:decision-highlights
+
       # Direct loads, refreshes, hostile query parameters, keyboard order,
       # evidence filtering, deep links and a 390 px viewport.
       - name: Route, parameter and interaction checks
@@ -280,6 +283,7 @@ jobs:
             /tmp/preview-server.log
             shots/world-navigation/results.json
             shots/world-navigation/server.log
+            shots/decision-highlights/
           if-no-files-found: ignore
 
   # The hidden city and its lab, in a job of their own. They are the longest
