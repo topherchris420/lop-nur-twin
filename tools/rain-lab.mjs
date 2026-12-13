@@ -1328,6 +1328,9 @@ try {
           ),
           query,
         );
+        // The live handler enforces 2 s between math searches per session.
+        // Fast browsers can finish the previous inspection inside that window.
+        await delay(2100);
         await c.click("Search the substrate");
         await c.waitFor(
           (family) =>
