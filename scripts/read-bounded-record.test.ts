@@ -32,9 +32,7 @@ describe("offline observation-audit file loader", () => {
       writeFileSync(record, '{"ok":true}');
       symlinkSync(record, shortcut);
       expect(readBoundedRecord(shortcut)).toBe('{"ok":true}');
-      expect(() => readBoundedRecord(dir)).toThrow(
-        "Expected a record of at most 8 MiB",
-      );
+      expect(() => readBoundedRecord(dir)).toThrow("Expected a record of at most 8 MiB");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
