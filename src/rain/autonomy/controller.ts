@@ -34,6 +34,7 @@
  *
  * Server only.
  */
+import { recommend, assess, type Recommendation } from "./planner.js";
 import { labRevision } from "../../bethesda/rain/provenance.js";
 import {
   admitStanding,
@@ -128,6 +129,8 @@ export interface SessionInput {
   randomHex?: (bytes: number) => string;
   /** Read-only tool calls the researcher may make per iteration (default 2). */
   toolCalls?: number;
+  /** Optional host screen, measured in paired probes per panel and forward simulation ticks per session. */
+  planning?: { readings: number; ticks: number };
 }
 
 export interface SessionSummary {
@@ -261,7 +264,9 @@ async function runSessionUnlocked(input: SessionInput): Promise<SessionSummary> 
     }),
   );
   const limitations = sample.ok ? sample.value.definition.limitations.slice(0, 4) : [];
-  const designIds = charter.designs.map((d) => d.design_id);
+  let selection: Recommendation["selected"] = null;
+  let forwardTicks = 0;
+  const allIds = charter.designs.map((d) => d.design_id);
   const identity = live && input.runtime ? input.runtime.identity() : null;
   const origin: Origin = {
     rain: identity?.rain ?? null,
@@ -511,34 +516,45 @@ async function runSessionUnlocked(input: SessionInput): Promise<SessionSummary> 
     for (;;) {
       checkBudgets();
       const experimentIds = state.experiments.map((x) => x.experiment_id);
-      const designs = designLines(state);
+      const designs = designLines(state).filter(
+        (d) => !selection || d.id === selection.design,
+      );
+      const designIds = selection ? [selection.design] : allIds;
       const answer = await ask(
         model,
         {
           seat: "researcher",
           system: RESEARCHER_SYSTEM,
-          user: researcherPrompt({
-            sessionId,
-            iteration: iteration!,
-            iterations: budgets.iterations,
-            experimentsRun,
-            experimentsBudget: budgets.experiments,
-            modelCalls,
-            modelCallsBudget: budgets.model_calls,
-            secondsLeft: Math.max(0, Math.round((deadline - monotonic()) / 1000)),
-            toolsLeft,
-            dryRun: !live,
-            currentQuestion,
-            hypotheses: state.hypotheses,
-            results: state.experiments.slice(-30),
-            analyses: state.analyses,
-            questions: state.questions.slice(-8).map((q) => q.text),
-            refusals: refusalLines.slice(-8),
-            designs,
-            limitations,
-            toolResults,
-            previousRefusal,
-          }),
+          user:
+            (selection
+              ? "Host screen: " +
+                selection.reason +
+                " " +
+                JSON.stringify(selection.frozen?.choice.probes ?? []) +
+                " Only the listed design can proceed. You may stop.\n"
+              : "") +
+            researcherPrompt({
+              sessionId,
+              iteration: iteration!,
+              iterations: budgets.iterations,
+              experimentsRun,
+              experimentsBudget: budgets.experiments,
+              modelCalls,
+              modelCallsBudget: budgets.model_calls,
+              secondsLeft: Math.max(0, Math.round((deadline - monotonic()) / 1000)),
+              toolsLeft,
+              dryRun: !live,
+              currentQuestion,
+              hypotheses: state.hypotheses,
+              results: state.experiments.slice(-30),
+              analyses: state.analyses,
+              questions: state.questions.slice(-8).map((q) => q.text),
+              refusals: refusalLines.slice(-8),
+              designs,
+              limitations,
+              toolResults,
+              previousRefusal,
+            }),
           schemaName: "rain_research_action",
           schema: researchActionSchema(designIds, experimentIds),
         },
@@ -991,6 +1007,16 @@ async function runSessionUnlocked(input: SessionInput): Promise<SessionSummary> 
       );
     }
     const path = writeRecord(record, designId)!;
+    if (selection?.frozen && !failure && !replayFailed && rainRunId) {
+      if (record.outcome.state === "COMPLETED")
+        emit({ kind: "screen-result", result: assess(selection.frozen, record) });
+      else
+        emit({
+          kind: "screen-inconclusive",
+          digest: selection.frozen.digest,
+          reason: record.outcome.summary,
+        });
+    }
     results.push({
       run_id: record.run_id,
       experiment_id: v.experimentId,
@@ -1047,7 +1073,10 @@ async function runSessionUnlocked(input: SessionInput): Promise<SessionSummary> 
       charter_authorization_sha256: input.authorization?.authorization_sha256 ?? null,
       budgets: { ...budgets },
       roles: Object.fromEntries(
-        Object.entries(SEATS).map(([role, seat]) => [role, seat.by]),
+        Object.entries(SEATS).map(([role, seat]) => [
+          role,
+          input.planning && role === "planner" ? "host" : seat.by,
+        ]),
       ),
       research_dir: store.root,
       records_before: store.records().length,
@@ -1090,6 +1119,30 @@ async function runSessionUnlocked(input: SessionInput): Promise<SessionSummary> 
           "no_design",
           "every design's seeds are measured, planned or refused",
         );
+      if (input.planning) {
+        if (charter.family || store.traces().skipped)
+          throw new Stop("no_design", "Planner requires an intact fixed-charter history");
+        const plan = recommend(
+          charter.designs,
+          new Set(open.map((d) => d.id)),
+          state,
+          store.records(),
+          {
+            readings: input.planning.readings,
+            ticks: input.planning.ticks - forwardTicks,
+            milliseconds: deadline - monotonic(),
+            experiments: budgets.experiments - experimentsRun,
+            calls: budgets.model_calls - modelCalls,
+          },
+        );
+        selection = structuredClone(plan.selected);
+        emit({ kind: "screen-plan", plan });
+        if (!selection)
+          throw new Stop(
+            "no_design",
+            "No fresh, affordable design with sufficient evidence",
+          );
+      }
       const calls = { latency: [] as number[] };
       const asked = await research(state, calls);
       if (!asked) continue;
@@ -1107,6 +1160,14 @@ async function runSessionUnlocked(input: SessionInput): Promise<SessionSummary> 
         generation: "model",
         model: model.model,
       });
+      if (selection) {
+        if (action.design !== selection.design || action.ranking.length)
+          throw new Stop("no_design", "Proposal differs from the frozen design");
+        if (budgets.model_calls - modelCalls < 1)
+          throw new Stop("model_calls", "No analyst call remains");
+        checkBudgets();
+        forwardTicks += selection.ticks;
+      }
       currentQuestion = action.question;
       const earlier = refusedDesigns.get(action.design);
       if (earlier)

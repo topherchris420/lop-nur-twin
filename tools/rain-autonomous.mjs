@@ -30,9 +30,10 @@ import { execFileSync } from "node:child_process";
 import "../scripts/ts-hooks.mjs";
 
 const USAGE =
-  "usage: node tools/rain-autonomous.mjs [--dry-run] [--iterations N] [--charter] [--authorize PREFIX --reviewed] [--status] [--verify] [--dir PATH] [--json]";
+  "usage: node tools/rain-autonomous.mjs [--dry-run] [--evidence] [--iterations N] [--charter] [--authorize PREFIX --reviewed] [--status] [--verify] [--dir PATH] [--json]";
 const FLAGS = new Set([
   "--dry-run",
+  "--evidence",
   "--charter",
   "--reviewed",
   "--status",
@@ -364,6 +365,12 @@ const render = (e) => {
       );
     case "model-check":
       return say(`Model check: ${e.ok ? "OK — " : "FAILED — "}${e.detail}`);
+    case "screen-plan":
+      return say("Evidence design", JSON.stringify(e.plan));
+    case "screen-result":
+      return say("Held-out screen", JSON.stringify(e.result));
+    case "screen-inconclusive":
+      return say("Unresolved screen", e.digest, e.reason);
     case "observation":
       return say(
         `Observed:  ${e.experiments_recorded} experiment(s) recorded · ${e.hypotheses_tested} hypothesis(es) tested · ${e.designs_open} design(s) with fresh seeds · ${e.open_questions} open question(s)`,
@@ -457,6 +464,7 @@ const render = (e) => {
 
 header();
 const summary = await runSession({
+  planning: opt.evidence ? { readings: 2, ticks: 9000 * budgets.experiments } : undefined,
   mode: live ? "live" : "dry-run",
   charter,
   authorization,
