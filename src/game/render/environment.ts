@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createCloudVolume } from "./cloudVolume";
 import {
   CLOUD_COVER,
   GROUND_MOON_DIRECTION,
@@ -165,7 +166,10 @@ export class EnvironmentLighting {
    * haze band, a ridge line and the near ground darkened, so a metal face has
    * a horizon to reflect.
    */
-  constructor(renderer: THREE.WebGLRenderer, { structured = false } = {}) {
+  constructor(
+    renderer: THREE.WebGLRenderer,
+    { structured = false, volume = false } = {},
+  ) {
     this.pmrem = new THREE.PMREMGenerator(renderer);
     this.structured = structured;
 
@@ -183,15 +187,17 @@ export class EnvironmentLighting {
       uSkyScale: { value: DAY_SKY_SCALE },
       uStructure: { value: structured ? 1 : 0 },
     };
+    const deck = volume ? createCloudVolume(SUN.azimuthDeg, SUN.dayElevationDeg) : null;
     this.material = new THREE.ShaderMaterial({
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
       side: THREE.BackSide,
       depthWrite: false,
       toneMapped: false,
-      defines: { SKY_CLOUD_TAPS: 0 },
-      uniforms: this.uniforms,
+      defines: { SKY_CLOUD_TAPS: 0, ...(deck ? { CLOUD_STEPS: 8 } : {}) },
+      uniforms: deck ? { ...this.uniforms, cloudDeck: { value: deck } } : this.uniforms,
     });
+    if (deck) this.material.addEventListener("dispose", () => deck.dispose());
     const dome = new THREE.Mesh(new THREE.SphereGeometry(50, 48, 32), this.material);
     dome.frustumCulled = false;
     this.scene.add(dome);

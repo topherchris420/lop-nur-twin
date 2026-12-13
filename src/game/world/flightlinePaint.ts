@@ -74,6 +74,23 @@ export function makeStandMarkings(width: number, depth: number, pixels: number) 
   // The ground below a parked vehicle wears differently from the approach.
   // Layer translucent, ragged stains and droplets at the four existing stops.
   // A separate stream keeps the paint chips stable when this pass changes.
+  // Worn bay numbers and angled boxes remain visible down the approach.
+  for (const [index, fraction] of stands.entries()) {
+    const x = width * fraction,
+      stop = depth * (index % 2 ? 0.72 : 0.66);
+    c.save();
+    c.translate(x, stop + 4);
+    c.fillStyle = "#302d2780";
+    c.fillRect(-3.7, -3, 7.4, 6);
+    c.strokeStyle = "#e0c691ca";
+    c.lineWidth = 0.19;
+    c.strokeRect(-3.55, -2.85, 7.1, 5.7);
+    c.font = "900 5.3px sans-serif";
+    c.fillStyle = "#edd8a7ce";
+    c.textAlign = "center";
+    c.fillText(String(index + 1).padStart(2, "0"), 0, 1.77);
+    c.restore();
+  }
   const spill = mulberry32(SITE_SEED + 1841);
   for (const [index, fraction] of stands.entries()) {
     const x = fraction * width;
@@ -127,8 +144,31 @@ export function makeDoorCoating(number: string, pixels: number) {
     c.fillStyle = paint;
     c.fillRect((1024 * i) / 6, 0, 172, 256);
   });
-  c.fillStyle = "#b5a06b";
-  c.fillRect(0, 191, 1024, 4);
+  c.fillStyle = "#894832";
+  c.fillRect(0, 203, 1024, 26);
+  c.fillStyle = "#deaf63";
+  c.fillRect(0, 191, 1024, 5);
+  c.fillStyle = "#b69e72";
+  c.fillRect(0, 199, 1024, 1);
+  // Paired arrows at the meeting rail. Allow the paint and runoff to erode
+  // the shapes with the rest of the panel instead of floating clean decals.
+  for (const sign of [-1, 1]) {
+    c.save();
+    c.translate(512, 0);
+    c.scale(sign, 1);
+    c.fillStyle = "#e5cf9f";
+    for (const x of [10, 23, 36]) {
+      c.beginPath();
+      c.moveTo(x, 208);
+      c.lineTo(x + 6, 208);
+      c.lineTo(x + 14, 216);
+      c.lineTo(x + 6, 224);
+      c.lineTo(x, 224);
+      c.lineTo(x + 8, 216);
+      c.fill();
+    }
+    c.restore();
+  }
   c.fillStyle = "#424b47";
   c.fillRect(0, 227, 1024, 29);
   c.fillStyle = "#c9c6af";
@@ -166,6 +206,31 @@ export function makeDoorCoating(number: string, pixels: number) {
       const offset = (j % 2 ? 1 : -1) * (23 - runoff() ** 2 * 20);
       c.fillRect(x + offset, 68, 0.35 + runoff() * 1.5, fall);
     }
+  }
+  const wear = mulberry32(SITE_SEED + 1801 + Number(number));
+  for (let line = 0; line <= 30; line++) {
+    const x = (line * 1024) / 30;
+    // Occlusion on the edge of the rail, with iron oxide and water tracks
+    // spreading out at the bottom of the seam.
+    const shadow = c.createLinearGradient(x - 6, 0, x + 5, 0);
+    shadow.addColorStop(0, "#151d1900");
+    shadow.addColorStop(0.47, "#151d1991");
+    shadow.addColorStop(1, "#151d1900");
+    c.fillStyle = shadow;
+    c.fillRect(x - 6, 0, 11, 256);
+    for (let drip = 0; drip < 17; drip++) {
+      const y = drip < 10 ? 228 : 74 + wear() * 146;
+      const length = 5 + wear() ** 3 * 59;
+      const rust = c.createLinearGradient(0, y, 0, y + length);
+      rust.addColorStop(0, "#5b281694");
+      rust.addColorStop(1, "#b65c2c00");
+      c.fillStyle = rust;
+      c.fillRect(x + (wear() - 0.5) * 11, y, 0.4 + wear() * 1.35, length);
+    }
+  }
+  for (let i = 0; i < 3400; i++) {
+    c.fillStyle = i % 3 ? "#31332b59" : "#bea67f40";
+    c.fillRect(wear() * 1024, 187 + wear() * 48, 0.2 + wear() * 1.8, 0.3 + wear() * 0.8);
   }
   const dust = c.createLinearGradient(0, 189, 0, 256);
   dust.addColorStop(0, "rgba(168,151,122,0)");

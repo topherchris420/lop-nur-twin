@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react";
-import { BlacksiteMenu, enterPlay } from "./BlacksiteMenu";
+import { BlacksiteMenu, enterPlay, PauseMenu } from "./BlacksiteMenu";
 import { cn } from "@/lib/utils";
 import { useGameStore, type GameScreen } from "../core/gameStore";
 import { game } from "../core/gameState";
 import { WEAPON_LIST, getWeapon } from "../weapons/arsenal";
 import { CombatHud } from "./CombatHud";
 import { PlacesHud } from "./PlacesHud";
-import { JevHud, PlayerControlSelector } from "./JevHud";
+import { JevHud } from "./JevHud";
 import { PilotHost } from "../pilot/PilotHost";
 import { pilot } from "../pilot/pilot";
 import { DEATH_CLASS_TEXT } from "../pilot/debrief";
@@ -58,76 +58,6 @@ function TacticalButton({
   return (
     <button type="button" onClick={onClick} className={tacticalClass(primary, className)}>
       <span className="relative z-10">{children}</span>
-    </button>
-  );
-}
-
-function Slider({
-  label,
-  value,
-  min,
-  max,
-  step,
-  onChange,
-  format,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  onChange: (value: number) => void;
-  format?: (value: number) => string;
-}) {
-  return (
-    <label className="flex items-center gap-2 text-[11px] uppercase tracking-[0.09em] text-slate-300">
-      <span className="w-28 shrink-0 sm:w-40">{label}</span>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="h-6 min-w-0 flex-1 cursor-pointer accent-[#ffac60]"
-      />
-      <span className="w-14 shrink-0 text-right font-mono text-slate-200">
-        {format ? format(value) : value.toFixed(2)}
-      </span>
-    </label>
-  );
-}
-
-function Toggle({
-  label,
-  value,
-  onChange,
-}: {
-  label: string;
-  value: boolean;
-  onChange: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onChange}
-      aria-pressed={value}
-      className="flex items-center gap-4 text-[11px] uppercase tracking-[0.18em] text-slate-400 hover:text-slate-200"
-    >
-      <span className="w-40 shrink-0 text-left">{label}</span>
-      <span
-        className={cn(
-          "flex h-4 w-9 items-center rounded-full p-0.5 transition-colors",
-          value ? "bg-[#ffac60]" : "bg-white/15",
-        )}
-      >
-        <span
-          className={cn(
-            "h-3 w-3 rounded-full bg-white transition-transform",
-            value && "translate-x-5",
-          )}
-        />
-      </span>
     </button>
   );
 }
@@ -278,6 +208,7 @@ function StatBar({ label, value }: { label: string; value: number }) {
 }
 
 function LoadoutScreen() {
+  const origin = useGameStore((s) => s.loadoutOrigin);
   const setScreen = useGameStore((s) => s.setScreen);
   const loadout = useGameStore((s) => s.loadout);
   const setPrimary = useGameStore((s) => s.setPrimary);
@@ -393,99 +324,10 @@ function LoadoutScreen() {
           </div>
           <div className="mt-8 flex gap-3">
             <TacticalButton primary onClick={enterPlay}>
-              Deploy
+              {origin === "paused" ? "Resume" : "Deploy"}
             </TacticalButton>
-            <TacticalButton onClick={() => setScreen("menu")}>Back</TacticalButton>
+            <TacticalButton onClick={() => setScreen(origin)}>Back</TacticalButton>
           </div>
-        </div>
-      </div>
-    </Scrim>
-  );
-}
-
-function PauseMenu() {
-  const setScreen = useGameStore((s) => s.setScreen);
-  const store = useGameStore();
-
-  return (
-    <Scrim>
-      <div className="w-full max-w-lg px-5 sm:px-8">
-        <h2 className="text-[11px] font-semibold uppercase tracking-[0.4em] text-slate-500">
-          Paused
-        </h2>
-        <div className="mt-5 space-y-2">
-          <TacticalButton primary onClick={enterPlay}>
-            Resume
-          </TacticalButton>
-          <TacticalButton onClick={() => setScreen("loadout")}>Loadout</TacticalButton>
-          <TacticalButton onClick={() => setScreen("menu")}>Leave match</TacticalButton>
-        </div>
-        <PlayerControlSelector />
-        <div className="mt-8 space-y-3 border-t border-white/10 pt-6">
-          <Slider
-            label="Sensitivity"
-            value={store.sensitivity}
-            min={0.1}
-            max={3}
-            step={0.05}
-            onChange={store.setSensitivity}
-          />
-          <Slider
-            label="ADS sensitivity"
-            value={store.adsSensitivity}
-            min={0.2}
-            max={1.5}
-            step={0.05}
-            onChange={store.setAdsSensitivity}
-          />
-          <Slider
-            label="Field of view"
-            value={store.fov}
-            min={70}
-            max={120}
-            step={1}
-            onChange={store.setFov}
-            format={(v) => `${v.toFixed(0)}°`}
-          />
-          <Slider
-            label="Master volume"
-            value={store.masterVolume}
-            min={0}
-            max={1}
-            step={0.05}
-            onChange={store.setMasterVolume}
-          />
-          <Toggle
-            label="Elite Operator aim"
-            value={store.playerProfile === "elite"}
-            onChange={() =>
-              store.setPlayerProfile(
-                store.playerProfile === "elite" ? "standard" : "elite",
-              )
-            }
-          />
-          {store.playerProfile === "elite" && (
-            <Toggle
-              label="Elite recoil help"
-              value={store.eliteRecoilAssist}
-              onChange={store.toggleEliteRecoilAssist}
-            />
-          )}
-          <Toggle
-            label="Invert look"
-            value={store.invertY}
-            onChange={store.toggleInvertY}
-          />
-          <Toggle
-            label="Film grain"
-            value={store.filmGrain}
-            onChange={store.toggleFilmGrain}
-          />
-          <Toggle
-            label="Show statistics"
-            value={store.showFps}
-            onChange={store.toggleShowFps}
-          />
         </div>
       </div>
     </Scrim>
@@ -679,7 +521,7 @@ function Killfeed() {
 /* Root                                                               */
 /* ------------------------------------------------------------------ */
 
-const IN_MATCH: GameScreen[] = ["playing", "paused", "killcam"];
+const IN_MATCH: GameScreen[] = ["playing", "killcam"];
 
 export function GameHud({ ready }: { ready: boolean }) {
   const screen = useGameStore((s) => s.screen);

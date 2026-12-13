@@ -1,9 +1,11 @@
 import * as THREE from "three";
+import { createCloudVolume } from "./cloudVolume";
+import { SUN } from "./environment";
 import { SKY_MODEL_GLSL, skyUniforms } from "./skyModel";
 
 /**
  * The ground-level sky dome: `skyModel.ts`'s clear sky, the sun and moon
- * discs, a lit cumulus deck with cirrus above it, and at night the Milky Way.
+ * discs, a tiered cloud deck, and at night the Milky Way.
  *
  * It replaces three's Preetham `Sky` for the first-person view only; the
  * twin's aerial camera keeps the sky it was tuned under. The dome is drawn at
@@ -100,25 +102,31 @@ void main() {
 `;
 
 /**
- * `cloudTaps` is the cloud self-shadow sample count (0 to 3): the dome is the
- * most expensive pixel on screen, so the lower tiers take fewer.
+ * Low and medium retain the analytic sky. The high tiers sample a volume
+ * with precomputed sunlight to avoid marching a second ray per sample.
  */
 export function createSkyDome(cloudTaps: number): THREE.Mesh {
+  const volume =
+    cloudTaps > 0 ? createCloudVolume(SUN.azimuthDeg, SUN.dayElevationDeg) : null;
   const material = new THREE.ShaderMaterial({
     name: "BlacksiteSky",
     vertexShader: VERTEX,
     fragmentShader: FRAGMENT,
-    uniforms: skyUniforms,
-    defines: { SKY_CLOUD_TAPS: Math.max(0, Math.min(3, Math.round(cloudTaps))) },
+    uniforms: volume ? { ...skyUniforms, cloudDeck: { value: volume } } : skyUniforms,
+    defines: {
+      ...(volume ? { CLOUD_STEPS: cloudTaps >= 3 ? 18 : 12 } : {}),
+      SKY_CLOUD_TAPS: Math.max(0, Math.min(3, Math.round(cloudTaps))),
+    },
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
   });
+  if (volume) material.addEventListener("dispose", () => volume.dispose());
   // Inside the 26 km far plane wherever the player stands on the 6.8 km map.
   const dome = new THREE.Mesh(new THREE.SphereGeometry(16000, 48, 24), material);
   dome.name = "blacksite-sky";
   dome.frustumCulled = false;
-  dome.renderOrder = -2;
+  dome.renderOrder = 10;
   dome.userData["noCollide"] = true;
   return dome;
 }

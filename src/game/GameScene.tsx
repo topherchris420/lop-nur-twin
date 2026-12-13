@@ -445,6 +445,7 @@ function EnvironmentLighting({ onReady }: { onReady: (texture: THREE.Texture) =>
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const night = useTwinStore((s) => s.night);
+  const volume = useTwinStore((s) => s.qualityTier >= 2);
 
   useEffect(() => {
     const sun = {
@@ -452,21 +453,21 @@ function EnvironmentLighting({ onReady }: { onReady: (texture: THREE.Texture) =>
       azimuthRad: (SUN.azimuthDeg * Math.PI) / 180,
       dayFactor: night ? 0 : 1,
     };
-    const lighting = new EnvironmentLightingRig(gl);
+    const lighting = new EnvironmentLightingRig(gl, { volume });
     scene.environment = lighting.get(sun);
     // Daytime IBL sits under unity so sunlit concrete does not double the
     // key. Night is a separate, dimmer authoring.
     scene.environmentIntensity = night ? 0.22 : 0.68;
     // The weapon reflects the same sky with a horizon in it (see
     // `EnvironmentLighting`'s `structured`); it has its own pass and scene.
-    const weaponLighting = new EnvironmentLightingRig(gl, { structured: true });
+    const weaponLighting = new EnvironmentLightingRig(gl, { structured: true, volume });
     onReady(weaponLighting.get(sun));
     return () => {
       scene.environment = null;
       lighting.dispose();
       weaponLighting.dispose();
     };
-  }, [gl, scene, night, onReady]);
+  }, [gl, scene, night, onReady, volume]);
 
   return null;
 }

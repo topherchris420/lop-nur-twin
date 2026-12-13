@@ -550,3 +550,133 @@
     transition: none;
   }
 }
+
+.bs-menu.bs-pause {
+  padding-block: 62px 48px;
+  cursor: auto;
+  background: linear-gradient(
+    90deg,
+    #070b0ffc,
+    #0b1016ec calc(var(--inset) + var(--column)),
+    #0b101646 86%
+  );
+}
+.bs-break {
+  width: min(100%, var(--column));
+  margin-block: auto;
+}
+.bs-break h2 {
+  font-weight: 850;
+  font-size: clamp(42px, 8vh, 80px);
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-block: 12px 24px;
+}
+.bs-standing {
+  display: grid;
+  grid-template-columns: 1fr 1.22fr 1fr;
+  border-top: 1px solid var(--rule);
+  padding: 14px 0 17px;
+}
+.bs-standing div {
+  display: grid;
+  gap: 3px;
+}
+.bs-standing div:nth-child(2) {
+  text-align: center;
+}
+.bs-standing div:last-child {
+  text-align: right;
+}
+.bs-standing span {
+  font: 650 11px var(--mono);
+  color: #ced1cf;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.bs-standing strong,
+.bs-standing time {
+  font: 700 25px var(--mono);
+}
+.bs-standing div:first-child strong {
+  color: #8bcaff;
+}
+.bs-standing div:last-child strong {
+  color: #ff8878;
+}
+.bs-options {
+  margin-top: 20px;
+}
+.bs-options button,
+.bs-dialog .bs-switch {
+  padding: 0 4px;
+  min-height: 46px;
+  width: 100%;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  font-weight: 550;
+}
+.bs-options button:hover,
+.bs-menu .bs-leave:hover,
+.bs-dialog .bs-switch:hover,
+.bs-confirm button:hover {
+  color: var(--signal);
+  background: #ffffff0e;
+}
+.bs-options span,
+.bs-switch span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--signal);
+}
+.bs-dialog .bs-switch[aria-pressed="true"] {
+  background: none;
+  color: var(--paper);
+  border-color: var(--rule);
+}
+.bs-switch[aria-pressed="false"] span {
+  color: #bcc5c9;
+}
+.bs-menu .bs-leave,
+.bs-confirm button {
+  gap: 9px;
+  padding: 0 6px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.bs-confirm {
+  padding-top: 12px;
+}
+.bs-confirm button {
+  padding-inline: 16px;
+  border: 1px solid var(--rule);
+  margin-right: 8px;
+}
+@media (max-width: 760px) {
+  .bs-menu.bs-pause {
+    background: #060a0eea;
+    align-items: center;
+  }
+}
+@media (max-height: 620px) and (min-width: 761px) {
+  .bs-menu.bs-pause {
+    background: #060a0ed9;
+  }
+  .bs-break {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+  }
+  .bs-options {
+    grid-column: 2;
+    grid-row: 1/5;
+    margin: 0;
+  }
+  .bs-break h2 {
+    margin-bottom: 14px;
+  }
+}

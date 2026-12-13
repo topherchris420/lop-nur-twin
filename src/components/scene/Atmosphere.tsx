@@ -264,7 +264,7 @@ export function Atmosphere({ groundLevel = false }: AtmosphereProps = {}) {
         sunDir,
         GROUND_MOON_DIRECTION,
         next,
-        clock.elapsedTime,
+        reducedMotion ? 0 : clock.elapsedTime,
         dustFactor,
       );
     }

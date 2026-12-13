@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { VOLUME_GLSL } from "./cloudVolume";
 
 /**
  * One sky for the ground-level view: the dome you look at, the haze distant
@@ -123,7 +124,7 @@ export function updateSkyUniforms(
  *   vec4 skyClouds(vec3 dir, vec3 behind)  premultiplied cloud colour + alpha
  *   vec3 skySunDisc(vec3 dir)        the solar and lunar discs
  *
- * `SKY_CLOUD_TAPS` (0..3) sets how many self-shadow samples a cloud takes.
+ * `SKY_CLOUD_TAPS` (0..3) controls the analytic fallback. CLOUD_STEPS selects the 3D deck.
  */
 export const SKY_MODEL_GLSL = /* glsl */ `
 uniform vec3 skySunDir;
@@ -261,9 +262,14 @@ float skyCumulusShadowDensity(vec2 p, float cover) {
   return smoothstep(1.0 - c - 0.06, 1.0 - c + 0.42, n * 0.5 + 0.5);
 }
 
+${VOLUME_GLSL}
+
 /** Premultiplied cloud radiance and coverage for a view direction. */
 vec4 skyClouds(vec3 dir, vec3 behind) {
   if (dir.y < 0.004 || skyCloudCover <= 0.0) return vec4(0.0);
+  #ifdef CLOUD_STEPS
+  return cumulusVolume(dir, behind);
+  #else
   // A curved-earth stand-in: the + 0.06 keeps the deck from stretching to
   // infinity at the horizon, where it should compress into a thin band.
   float rayLen = 1.0 / (dir.y + 0.06);
@@ -340,6 +346,7 @@ vec4 skyClouds(vec3 dir, vec3 behind) {
   float far = 1.0 - exp(-rayLen * 0.075);
   vec3 col = mix(cloud, behind, far * 0.78) * alpha + mix(cirrusCol, behind, far * 0.6) * cirrusA;
   return vec4(col, alpha + cirrusA);
+  #endif
 }
 
 /** Solar disc with limb darkening, and the moon. */

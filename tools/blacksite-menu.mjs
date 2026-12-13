@@ -165,6 +165,40 @@ try {
     "paused",
   );
   console.log("PASS quality changes, deploy and pause");
+  assert.equal(
+    await p.evaluate(() => document.activeElement?.innerText.toLowerCase()),
+    "resume",
+  );
+  await checkLayout();
+  for (const n of [1, 2, 3, 4]) {
+    const button = ".bs-options button:nth-child(" + n + ")";
+    await p.locator(button).click();
+    await p.waitForSelector("dialog[open]");
+    await checkLayout();
+    await p.keyboard.press("Escape");
+    await p.waitForSelector("dialog", { hidden: true });
+    assert.equal(
+      await p.evaluate(
+        (sel) => document.activeElement === document.querySelector(sel),
+        button,
+      ),
+      true,
+    );
+  }
+  await p.locator(".bs-start button:last-child").click();
+  await p.waitForSelector(".bs-overlay:not(.bs-pause)");
+  await p.locator("::-p-text(Back)").click();
+  await p.waitForSelector(".bs-pause");
+  await size(320, 640);
+  await checkLayout();
+  await p.locator(".bs-leave").click();
+  await p.locator(".bs-confirm button:first-of-type").click();
+  await p.waitForSelector(".bs-leave");
+  await p.locator(".bs-deploy").click();
+  await p.waitForFunction(
+    () => globalThis.__combat.store.getState().screen === "playing",
+  );
+  console.log("PASS pause dialogs, return path, leave cancellation and resume");
   await p.evaluateOnNewDocument(() => {
     const get = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, ...args) {

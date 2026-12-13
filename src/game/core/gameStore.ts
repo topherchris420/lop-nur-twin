@@ -107,6 +107,7 @@ export interface ScoreRow {
 
 interface GameStoreState {
   screen: GameScreen;
+  loadoutOrigin: "menu" | "paused";
   setScreen: (screen: GameScreen) => void;
 
   menuView: number;
@@ -284,7 +285,13 @@ const SEED_PARAM = readIntParam("seed", 0, 0x7fffffff);
 
 export const useGameStore = create<GameStoreState>()((set) => ({
   screen: initialScreen(),
-  setScreen: (screen) => set({ screen }),
+  loadoutOrigin: "menu",
+  setScreen: (screen) =>
+    set((state): Partial<GameStoreState> =>
+      screen === "loadout"
+        ? { screen, loadoutOrigin: state.screen === "paused" ? "paused" : "menu" }
+        : { screen },
+    ),
 
   menuView: 0,
   setMenuView: (menuView) => set({ menuView }),

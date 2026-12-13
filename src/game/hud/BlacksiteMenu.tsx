@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { useTwinStore, type QualityTier } from "@/lib/store";
+import { game } from "../core/gameState";
 import { useGameStore } from "../core/gameStore";
 import { MODE_RULES } from "../modes/match";
 import { MENU_VIEWS } from "../render/MenuCamera";
@@ -37,6 +38,7 @@ const PANELS = {
   player: "Player control",
   display: "Display & audio",
   keys: "Keyboard controls",
+  input: "Control settings",
 };
 type Panel = keyof typeof PANELS;
 
@@ -68,6 +70,7 @@ function Title() {
 }
 
 function DisplayOptions() {
+  const lobby = useGameStore((s) => s.screen === "menu");
   const quality = useTwinStore((s) => s.qualityTier);
   const setQuality = useTwinStore((s) => s.setQualityTier);
   const reduced = useTwinStore((s) => s.reducedMotion);
@@ -81,29 +84,33 @@ function DisplayOptions() {
   const setFov = useGameStore((s) => s.setFov);
   return (
     <>
-      <p className="bs-small">Graphics quality</p>
-      <div role="group" aria-label="Graphics quality" className="bs-levels">
-        {QUALITY.map((name, i) => (
-          <button
-            key={name}
-            type="button"
-            aria-pressed={i === quality}
-            onClick={() => setQuality(i as QualityTier)}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
-      <p className="bs-hint">
-        {
-          [
-            "Minimal detail and no dynamic shadows.",
-            "Ground texture and soft shadows for smaller screens.",
-            "Detailed materials, reflections and high resolution shadows.",
-            "Adds contact shading, atmospheric haze and cinematic color. Best on a dedicated GPU.",
-          ][quality]
-        }
-      </p>
+      {lobby && (
+        <>
+          <p className="bs-small">Graphics quality</p>
+          <div role="group" aria-label="Graphics quality" className="bs-levels">
+            {QUALITY.map((name, i) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={i === quality}
+                onClick={() => setQuality(i as QualityTier)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <p className="bs-hint">
+            {
+              [
+                "Minimal detail and no dynamic shadows.",
+                "Ground texture and soft shadows for smaller screens.",
+                "Volumetric clouds, reflections and high resolution shadows.",
+                "Adds contact shading, atmospheric haze and cinematic color. Best on a dedicated GPU.",
+              ][quality]
+            }
+          </p>
+        </>
+      )}
       {quality === 3 && (
         <div className="bs-levels">
           <button type="button" aria-pressed={grain} onClick={toggleGrain}>
@@ -177,6 +184,69 @@ function Range({
   );
 }
 
+function Toggle({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: boolean;
+  onChange: () => void;
+}) {
+  return (
+    <button className="bs-switch" type="button" aria-pressed={value} onClick={onChange}>
+      {label}
+      <span aria-hidden="true">{value ? "On" : "Off"}</span>
+    </button>
+  );
+}
+
+function InputOptions() {
+  const store = useGameStore();
+  return (
+    <>
+      <Range
+        label="Sensitivity"
+        text={store.sensitivity.toFixed(2)}
+        value={store.sensitivity}
+        min={0.1}
+        max={3}
+        step={0.05}
+        onChange={store.setSensitivity}
+      />
+      <Range
+        label="ADS sensitivity"
+        text={store.adsSensitivity.toFixed(2)}
+        value={store.adsSensitivity}
+        min={0.2}
+        max={1.5}
+        step={0.05}
+        onChange={store.setAdsSensitivity}
+      />
+      <Toggle
+        label="Elite Operator aim"
+        value={store.playerProfile === "elite"}
+        onChange={() =>
+          store.setPlayerProfile(store.playerProfile === "elite" ? "standard" : "elite")
+        }
+      />
+      {store.playerProfile === "elite" && (
+        <Toggle
+          label="Elite recoil help"
+          value={store.eliteRecoilAssist}
+          onChange={store.toggleEliteRecoilAssist}
+        />
+      )}
+      <Toggle label="Invert look" value={store.invertY} onChange={store.toggleInvertY} />
+      <Toggle
+        label="Show statistics"
+        value={store.showFps}
+        onChange={store.toggleShowFps}
+      />
+    </>
+  );
+}
+
 function Settings({ panel, onDismiss }: { panel: Panel; onDismiss: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   // Close while attached so the browser can return focus to the opener.
@@ -202,6 +272,8 @@ function Settings({ panel, onDismiss }: { panel: Panel; onDismiss: () => void })
       </header>
       {panel === "player" ? (
         <PlayerControlSelector />
+      ) : panel === "input" ? (
+        <InputOptions />
       ) : panel === "display" ? (
         <DisplayOptions />
       ) : (
@@ -402,5 +474,88 @@ export function BlacksiteMenu({ ready }: { ready: boolean }) {
       </footer>
       {panel && <Settings panel={panel} onDismiss={() => setPanel(null)} />}
     </div>
+  );
+}
+
+export function PauseMenu() {
+  const setScreen = useGameStore((s) => s.setScreen);
+  const mode = useGameStore((s) => s.mode);
+  const brain = useGameStore((s) => s.brain);
+  const rules = MODE_RULES[mode];
+  const [panel, setPanel] = useState<Panel | null>(null);
+  const [leaving, setLeaving] = useState(false);
+  const resume = useRef<HTMLButtonElement>(null);
+  const player = CHOICES.find((choice) => choice.id === brain)?.name;
+  const remaining = Math.max(0, Math.floor(game.hud.timeRemaining));
+  useLayoutEffect(() => {
+    resume.current?.focus({ preventScroll: true });
+  }, []);
+  return (
+    <section className="bs-menu bs-overlay bs-pause" aria-labelledby="bs-paused">
+      <div className="bs-break">
+        <p className="bs-brand">
+          <i aria-hidden="true" />
+          Blacksite <b>/</b> {rules.name}
+        </p>
+        <h2 id="bs-paused">Paused</h2>
+        <div className="bs-standing">
+          <div>
+            <span>{rules.freeForAll ? "You" : "Blue"}</span>
+            <strong>{game.hud.scoreBlue}</strong>
+          </div>
+          <div>
+            <span>{rules.scoreLimit} pts</span>
+            <time>
+              {Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, "0")}
+            </time>
+          </div>
+          <div>
+            <span>{rules.freeForAll ? "Rival" : "Red"}</span>
+            <strong>{game.hud.scoreRed}</strong>
+          </div>
+        </div>
+        <div className="bs-start">
+          <button className="bs-deploy" type="button" ref={resume} onClick={enterPlay}>
+            Resume <ArrowRight size={18} />
+          </button>
+          <button type="button" onClick={() => setScreen("loadout")}>
+            Loadout
+          </button>
+        </div>
+        <div className="bs-options">
+          {(["display", "input", "player", "keys"] as const).map((id) => (
+            <button
+              type="button"
+              key={id}
+              aria-haspopup="dialog"
+              onClick={() => setPanel(id)}
+            >
+              {PANELS[id]}{" "}
+              <span>
+                {id === "player" && player}
+                <ChevronRight size={16} />
+              </span>
+            </button>
+          ))}
+        </div>
+        {leaving ? (
+          <div className="bs-confirm">
+            <p role="status">Leave this match and return to the lobby?</p>
+            <button type="button" onClick={() => setLeaving(false)}>
+              Stay
+            </button>
+            <button type="button" onClick={() => setScreen("menu")}>
+              Leave match
+            </button>
+          </div>
+        ) : (
+          <button type="button" className="bs-leave" onClick={() => setLeaving(true)}>
+            <ArrowLeft size={16} />
+            Leave match
+          </button>
+        )}
+      </div>
+      {panel && <Settings panel={panel} onDismiss={() => setPanel(null)} />}
+    </section>
   );
 }
