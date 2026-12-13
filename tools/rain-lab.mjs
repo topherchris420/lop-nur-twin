@@ -638,10 +638,22 @@ try {
       "Verified: every arm re-simulated identically; no model was contacted.",
     ) && a.rain().length === beforeVerify,
   );
+  await a.page.click("[data-observation-audit] summary");
   await a.axe("registry with a verified record");
+  await a.click("Export observation audit");
+  const audit = JSON.parse(await a.saved("rain-observation-audit"));
+
   await a.click("Export record");
   const recordText = await a.saved("bethesda-rain-record-");
   const record = JSON.parse(recordText);
+  check(
+    "the retrospective audit is replay-bound, agrees at the planned window and contacts nothing",
+    audit.record_sha256 === record.record_sha256 &&
+      audit.horizons.at(-1).status === record.run.status &&
+      audit.horizons.at(-1).elapsed === record.definition.window_ticks &&
+      audit.plan.folds.length === record.definition.seeds.length &&
+      a.rain().length === beforeVerify,
+  );
   check(
     "the exported record carries its definition, authorization, arms, outcome and provenance",
     record.schema === "bethesda-rain-experiment-record/v3" &&

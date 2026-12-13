@@ -9,6 +9,7 @@ import { sha256Json } from "../../rain/sha256";
 import { evaluate } from "../../rain/experiments/evaluate";
 import { cohortAt, observeWorld, verifyObservation } from "./observations";
 import { regionOf, runToCompletion, type RunResult } from "./runner";
+import { observationAudit } from "./observationAudit";
 import { armTrace, verifyRecordSync } from "./replay";
 import { attachmentErrors, seal, type ExperimentRecord } from "./record";
 import { rainSubmission } from "./submission";
@@ -206,6 +207,26 @@ describe("replay", () => {
     expect(v.ok).toBe(true);
     expect(spy).not.toHaveBeenCalled();
     spy.mockRestore();
+  });
+  it("audits all eligible cutoffs without changing the record or its adjudication", () => {
+    const { record: r } = run({ ...quick, observation_window_ticks: 500 });
+    const before = JSON.stringify(r);
+    expect(verifyRecordSync(r).ok).toBe(true);
+    const report = observationAudit(r)!;
+    expect(report.horizons.map((h) => h.elapsed)).toEqual([300, 400, 500]);
+    expect(report.horizons.at(-1)).toMatchObject({
+      status: r.run!.status,
+      mean: r.run!.measurements.primary_delta_mean,
+      deltas: r.run!.per_seed.map((s) => s.delta),
+    });
+    expect(report.record_sha256).toBe(r.record_sha256);
+    expect(report.candidates).toHaveLength(35);
+    expect(report.plan.folds).toHaveLength(2);
+    expect(JSON.stringify(r)).toEqual(before);
+    expect(observationAudit({ ...r, run: null })).toBeNull();
+    const bad = structuredClone(r);
+    bad.run!.arms[0]!.observations[1]!.tick++;
+    expect(() => observationAudit(bad)).toThrow("Unaligned");
   });
   it("exports each arm as a standard city replay that the city's verifier accepts", () => {
     const trace = armTrace(record.run!.arms[1]!);
