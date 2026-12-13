@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "id": "progress-debt-demo",
+  "mechanism": "debt",
+  "patience": 8,
+  "minGain": 0.01
+}
