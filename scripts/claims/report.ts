@@ -94,16 +94,18 @@ export function renderReport(
   );
   say(
     `The [claims register](${UP}/${REGISTER}) and the [README](${UP}/README.md) state numbers`,
-    "that were copied from records. A copied number can drift from its record and nothing",
-    `fails. The ${held.length} sentences on this page cannot: each is rebuilt from committed`,
+    "that were copied from records. Each now has an explicit classification in the register's",
+    `[verification audit](verification.md). The ${held.length} sentences on this page are rebuilt from committed`,
     `records by a function in [\`scripts/claims/\`](${UP}/scripts/claims/), and the test suite`,
     "fails when a document and its records disagree.",
   );
   say(
     "This holds a number in a document to the number in its record. It does not show that",
     "the record is right, that the experiment was sound, or that a claim follows from its",
-    "numbers. The quantities not listed here are still copied by hand: nothing says they are",
-    "wrong, and nothing checks them.",
+    "numbers. The register's remaining quantities have a locked citation or an explicit",
+    "contextual-identifier reason. Citation integrity and unresolved evidential support are",
+    "reported separately; they never increase the recomputed count. README quantities outside",
+    "the bound sentences are outside the register classification contract.",
   );
 
   say("## How much is recomputed");

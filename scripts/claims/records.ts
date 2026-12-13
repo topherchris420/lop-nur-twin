@@ -14,6 +14,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
 
 const ROOT = process.cwd();
 
@@ -49,6 +50,11 @@ export function traced<T>(fn: () => T): { value: T; files: string[] } {
 
 export function readText(path: string): string {
   return bytes(path).toString("utf8");
+}
+
+/** Read a committed compressed record while retaining the archive's byte digest. */
+export function readGzipText(path: string): string {
+  return gunzipSync(bytes(path)).toString("utf8");
 }
 
 export function readJson(path: string): unknown {

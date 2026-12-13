@@ -1,0 +1,631 @@
+{
+  "schema": "claim-coverage-baseline/v1",
+  "base_commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "document": "docs/RESEARCH_CLAIMS.md",
+  "document_sha256": "466b147db3f038714a9682646edfeb0a17d8d7a8eec31a8d6aea2e6ca4b03c7d",
+  "bindings_report_sha256": "a7da54a6447c1519e2229ae368ab03be44d768bf2da1a0de2f96defebc0ed676",
+  "quantities": 349,
+  "recomputed": 246,
+  "unrecomputed": 103,
+  "note": "Audit captured before new bindings. Original numeral counting is unchanged. IDs identify occurrences, not distinct numeric values. This receipt is immutable; current resolution is generated in verification.json.",
+  "occurrences": [
+    {
+      "id": "summary.q1",
+      "section": "summary",
+      "value": "361",
+      "context": "can-be-recomputed-independently) | Observation of the original | 361 of 361 seals, #2,566–#2,927 | | - | [Engine changes reached ECHO without replacing i"
+    },
+    {
+      "id": "summary.q2",
+      "section": "summary",
+      "value": "361",
+      "context": "recomputed-independently) | Observation of the original | 361 of 361 seals, #2,566–#2,927 | | - | [Engine changes reached ECHO without replacing it](#2-e"
+    },
+    {
+      "id": "summary.q3",
+      "section": "summary",
+      "value": "2,566",
+      "context": "ndependently) | Observation of the original | 361 of 361 seals, #2,566–#2,927 | | - | [Engine changes reached ECHO without replacing it](#2-engine-changes-"
+    },
+    {
+      "id": "summary.q4",
+      "section": "summary",
+      "value": "2,927",
+      "context": "ently) | Observation of the original | 361 of 361 seals, #2,566–#2,927 | | - | [Engine changes reached ECHO without replacing it](#2-engine-changes-reached"
+    },
+    {
+      "id": "summary.q5",
+      "section": "summary",
+      "value": "4",
+      "context": "cho-without-replacing-it) | Observation of the original; tests | 4 recorded continuations | | - | [The old physics trapped flies in buildings; `digital"
+    },
+    {
+      "id": "summary.q10",
+      "section": "summary",
+      "value": "8",
+      "context": "loyed-echo-out) | Observation of the original | Left; first meal 8 h later | | - | [The self-model compensates for a hidden impairment (ECHO-01)](#5-th"
+    },
+    {
+      "id": "1.q1",
+      "section": "1",
+      "value": "162",
+      "context": "chain failed at their first seal, and the cause was found (issue 162) and fixed. The adaptation suite's benchmark O2 (0 of 2 sealed replays) was measured"
+    },
+    {
+      "id": "1.q2",
+      "section": "1",
+      "value": "0",
+      "context": "ound (issue 162) and fixed. The adaptation suite's benchmark O2 (0 of 2 sealed replays) was measured on that chain, before the fix was deployed; it sta"
+    },
+    {
+      "id": "1.q3",
+      "section": "1",
+      "value": "2",
+      "context": "(issue 162) and fixed. The adaptation suite's benchmark O2 (0 of 2 sealed replays) was measured on that chain, before the fix was deployed; it stands a"
+    },
+    {
+      "id": "1.q4",
+      "section": "1",
+      "value": "2,566",
+      "context": "**Result.** Four consecutive replays, each continuing the last: #2,566 to #2,927, 1,083,003 ticks (about 30 simulated hours), 361 of 361 seals, 19 public l"
+    },
+    {
+      "id": "1.q5",
+      "section": "1",
+      "value": "2,927",
+      "context": "* Four consecutive replays, each continuing the last: #2,566 to #2,927, 1,083,003 ticks (about 30 simulated hours), 361 of 361 seals, 19 public ledger anch"
+    },
+    {
+      "id": "1.q6",
+      "section": "1",
+      "value": "1,083,003",
+      "context": "consecutive replays, each continuing the last: #2,566 to #2,927, 1,083,003 ticks (about 30 simulated hours), 361 of 361 seals, 19 public ledger anchors checked"
+    },
+    {
+      "id": "1.q7",
+      "section": "1",
+      "value": "30",
+      "context": "ch continuing the last: #2,566 to #2,927, 1,083,003 ticks (about 30 simulated hours), 361 of 361 seals, 19 public ledger anchors checked and none contra"
+    },
+    {
+      "id": "1.q8",
+      "section": "1",
+      "value": "361",
+      "context": "t: #2,566 to #2,927, 1,083,003 ticks (about 30 simulated hours), 361 of 361 seals, 19 public ledger anchors checked and none contradicted. - **Limitation"
+    },
+    {
+      "id": "1.q9",
+      "section": "1",
+      "value": "361",
+      "context": "66 to #2,927, 1,083,003 ticks (about 30 simulated hours), 361 of 361 seals, 19 public ledger anchors checked and none contradicted. - **Limitations.** It"
+    },
+    {
+      "id": "1.q10",
+      "section": "1",
+      "value": "19",
+      "context": "7, 1,083,003 ticks (about 30 simulated hours), 361 of 361 seals, 19 public ledger anchors checked and none contradicted. - **Limitations.** It takes its"
+    },
+    {
+      "id": "1.q11",
+      "section": "1",
+      "value": "2,554",
+      "context": " comparable on Linux arm64 with the release's Node. Seals up to #2,554 can never be reproduced, and no replay passed between #1,993 and #2,566. - **Records"
+    },
+    {
+      "id": "1.q12",
+      "section": "1",
+      "value": "1,993",
+      "context": "to #2,554 can never be reproduced, and no replay passed between #1,993 and #2,566. - **Records.** `replays.jsonl` on the `live-fly-ledger` branch; [Replayi"
+    },
+    {
+      "id": "1.q13",
+      "section": "1",
+      "value": "2,566",
+      "context": "an never be reproduced, and no replay passed between #1,993 and #2,566. - **Records.** `replays.jsonl` on the `live-fly-ledger` branch; [Replaying it](BETH"
+    },
+    {
+      "id": "2.q1",
+      "section": "2",
+      "value": "270",
+      "context": "r's approval. - **Result.** ECHO v2 (2026-10-27), v3 (checkpoint 270), the organism (checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,5"
+    },
+    {
+      "id": "2.q2",
+      "section": "2",
+      "value": "421",
+      "context": "O v2 (2026-10-27), v3 (checkpoint 270), the organism (checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,555, 2026-11-04). The whole chai"
+    },
+    {
+      "id": "2.q3",
+      "section": "2",
+      "value": "2,555",
+      "context": "checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,555, 2026-11-04). The whole chain verifies under each era's exact versions. - **Limitati"
+    },
+    {
+      "id": "3.q9",
+      "section": "3",
+      "value": "96",
+      "context": "ew (and 0 of 12 on each of two further seed sets). Mean meals in 96 h: 83.5 → 120.0; fewest 17 → 83. - **Uncertainty** (computed for this register from "
+    },
+    {
+      "id": "3.q29",
+      "section": "3",
+      "value": "12",
+      "context": "e on the repaired physics. - **Limitations.** Not preregistered; 12 seeds; one map. A repaired fly can still go hungry: 3 of 144 fly-days held no meal. "
+    },
+    {
+      "id": "4.q1",
+      "section": "4",
+      "value": "0",
+      "context": "y, carried it to its first meal; remembered food places stood at 0, so that meal was not memory-guided. - **Result.** `body-left-solid` at tick 7,664,0"
+    },
+    {
+      "id": "4.q2",
+      "section": "4",
+      "value": "7,664,060",
+      "context": "l was not memory-guided. - **Result.** `body-left-solid` at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19"
+    },
+    {
+      "id": "4.q3",
+      "section": "4",
+      "value": "2,563",
+      "context": "d. - **Result.** `body-left-solid` at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19:27 UTC, about 8 h"
+    },
+    {
+      "id": "4.q4",
+      "section": "4",
+      "value": "2,143",
+      "context": "esult.** `body-left-solid` at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19:27 UTC, about 8 hours lat"
+    },
+    {
+      "id": "4.q5",
+      "section": "4",
+      "value": "8",
+      "context": "d seconds after the repair; first meal at about 19:27 UTC, about 8 hours later, its first since 2026-11-01. - **Limitations.** One individual, no contr"
+    },
+    {
+      "id": "8.q7",
+      "section": "8",
+      "value": "0",
+      "context": "d site 0.28 [0.14, 0.45], against −0.01 [−0.05, 0.01] erased and 0 for the copy. Stored, restored and replayed minds were byte-identical in 24 of 24. -"
+    },
+    {
+      "id": "8.q10",
+      "section": "8",
+      "value": "16",
+      "context": " byte-identical in 24 of 24. - **Limitations.** One genesis, one 16 m yard; in 69% of probes the fly reached no site in 300 s. Not preregistered. - **Re"
+    },
+    {
+      "id": "9.q4",
+      "section": "9",
+      "value": "0.04",
+      "context": "In the adaptation suite, benchmark B2 failed in all three runs (+0.04 development, −0.13 and −0.58 held out). Latency did not improve with experience: no "
+    },
+    {
+      "id": "9.q5",
+      "section": "9",
+      "value": "0.13",
+      "context": "uite, benchmark B2 failed in all three runs (+0.04 development, −0.13 and −0.58 held out). Latency did not improve with experience: no learning to learn. "
+    },
+    {
+      "id": "9.q6",
+      "section": "9",
+      "value": "0.58",
+      "context": "hmark B2 failed in all three runs (+0.04 development, −0.13 and −0.58 held out). Latency did not improve with experience: no learning to learn. - **Why.**"
+    },
+    {
+      "id": "10.q10",
+      "section": "10",
+      "value": "7",
+      "context": "oop, not a fact about flies. The deployed organism's circuit had 7 trials and formed no new memory of food in the first 14 meals after the repair. - **"
+    },
+    {
+      "id": "10.q11",
+      "section": "10",
+      "value": "14",
+      "context": "rcuit had 7 trials and formed no new memory of food in the first 14 meals after the repair. - **Record.** [Study C](INDIVIDUAL_CONTINUITY.md#study-c-lea"
+    },
+    {
+      "id": "11.q11",
+      "section": "11",
+      "value": "8",
+      "context": "*not shown** on the sealed test (first meal −9 s [−174, 155]; an 8 h stay +0.00 J [−0.17, 0.19]). In the city, in development: −1.0 meals [−9.5, +6.4]."
+    },
+    {
+      "id": "11.q18",
+      "section": "11",
+      "value": "5",
+      "context": "ch could trap flies in buildings, and recorded no measure of it; 5 of 24 lives end with 30–36 h without a meal. Their \"not shown\" cannot tell no benefi"
+    },
+    {
+      "id": "11.q19",
+      "section": "11",
+      "value": "24",
+      "context": "uld trap flies in buildings, and recorded no measure of it; 5 of 24 lives end with 30–36 h without a meal. Their \"not shown\" cannot tell no benefit from"
+    },
+    {
+      "id": "11.q20",
+      "section": "11",
+      "value": "30",
+      "context": "buildings, and recorded no measure of it; 5 of 24 lives end with 30–36 h without a meal. Their \"not shown\" cannot tell no benefit from a masked one. - *"
+    },
+    {
+      "id": "11.q21",
+      "section": "11",
+      "value": "36",
+      "context": "ldings, and recorded no measure of it; 5 of 24 lives end with 30–36 h without a meal. Their \"not shown\" cannot tell no benefit from a masked one. - **Re"
+    },
+    {
+      "id": "13.q4",
+      "section": "13",
+      "value": "2",
+      "context": "ithin the flies' spread on 4 of 6 observations with an interval (2 of 6 for v1 and the reduced-order controller); median relative error 0.30 against 0."
+    },
+    {
+      "id": "13.q5",
+      "section": "13",
+      "value": "6",
+      "context": " the flies' spread on 4 of 6 observations with an interval (2 of 6 for v1 and the reduced-order controller); median relative error 0.30 against 0.56 on"
+    },
+    {
+      "id": "13.q6",
+      "section": "13",
+      "value": "0.30",
+      "context": " for v1 and the reduced-order controller); median relative error 0.30 against 0.56 on the other ten. Both gains come from one paper and one mechanism; wit"
+    },
+    {
+      "id": "13.q7",
+      "section": "13",
+      "value": "0.56",
+      "context": "he reduced-order controller); median relative error 0.30 against 0.56 on the other ten. Both gains come from one paper and one mechanism; without it, 2 of"
+    },
+    {
+      "id": "14.q1",
+      "section": "14",
+      "value": "1",
+      "context": "the physical simulation gate - **Gate.** Five plans (straight at 1, 2 and 3 cm/s, turning, walking while turning) within engineering tolerances in FlyB"
+    },
+    {
+      "id": "14.q2",
+      "section": "14",
+      "value": "2",
+      "context": " physical simulation gate - **Gate.** Five plans (straight at 1, 2 and 3 cm/s, turning, walking while turning) within engineering tolerances in FlyBody"
+    },
+    {
+      "id": "14.q3",
+      "section": "14",
+      "value": "3",
+      "context": "cal simulation gate - **Gate.** Five plans (straight at 1, 2 and 3 cm/s, turning, walking while turning) within engineering tolerances in FlyBody's MuJ"
+    },
+    {
+      "id": "14.q4",
+      "section": "14",
+      "value": "2",
+      "context": "dy's MuJoCo model. - **Result. Failed**, on `digital-fly/4`: the 2 cm/s plan achieved 0.3791 of its forward progress with −20.46° heading drift; turnin"
+    },
+    {
+      "id": "15.q1",
+      "section": "15",
+      "value": "2024",
+      "context": " predictions reproduce (FAFB v783) - **Hypothesis.** Shiu et al. 2024's leaky integrate-and-fire model on FlyWire v783 reproduces the paper's sensorimotor"
+    },
+    {
+      "id": "15.q2",
+      "section": "15",
+      "value": "2",
+      "context": "out seeds once from a clean commit. The integrator matches Brian 2 on the authors' code (MN9 62.1 against 62.5 Hz). - **Result.** 10 of 12 criteria pas"
+    },
+    {
+      "id": "15.q3",
+      "section": "15",
+      "value": "62.1",
+      "context": "commit. The integrator matches Brian 2 on the authors' code (MN9 62.1 against 62.5 Hz). - **Result.** 10 of 12 criteria pass on both seed sets. Water inpu"
+    },
+    {
+      "id": "15.q4",
+      "section": "15",
+      "value": "62.5",
+      "context": "ntegrator matches Brian 2 on the authors' code (MN9 62.1 against 62.5 Hz). - **Result.** 10 of 12 criteria pass on both seed sets. Water input drives MN9 "
+    },
+    {
+      "id": "15.q7",
+      "section": "15",
+      "value": "30.3",
+      "context": "of 12 criteria pass on both seed sets. Water input drives MN9 to 30.3 Hz, not 40, and the sign-shuffle control causes runaway excitation instead of abolis"
+    },
+    {
+      "id": "15.q8",
+      "section": "15",
+      "value": "40",
+      "context": "a pass on both seed sets. Water input drives MN9 to 30.3 Hz, not 40, and the sign-shuffle control causes runaway excitation instead of abolishing activi"
+    },
+    {
+      "id": "16.q1",
+      "section": "16",
+      "value": "4",
+      "context": "---------------- | | Does BANC v888's pathway leave the brain? | 4 of 10 criteria at the published weight; 9 of 10 with it scaled to BANC's density, wh"
+    },
+    {
+      "id": "16.q2",
+      "section": "16",
+      "value": "10",
+      "context": "----------- | | Does BANC v888's pathway leave the brain? | 4 of 10 criteria at the published weight; 9 of 10 with it scaled to BANC's density, which fa"
+    },
+    {
+      "id": "16.q3",
+      "section": "16",
+      "value": "9",
+      "context": "way leave the brain? | 4 of 10 criteria at the published weight; 9 of 10 with it scaled to BANC's density, which fails a control | Mixed | [BANC](ECHO_"
+    },
+    {
+      "id": "16.q4",
+      "section": "16",
+      "value": "10",
+      "context": "eave the brain? | 4 of 10 criteria at the published weight; 9 of 10 with it scaled to BANC's density, which fails a control | Mixed | [BANC](ECHO_CONNEC"
+    },
+    {
+      "id": "16.q5",
+      "section": "16",
+      "value": "0",
+      "context": " Depresses paired and unpaired odours alike; learning index near 0 | Negative | [Plasticity](ECHO_CONNECTOME.md#plasticity-a-dopamine-gated-rule-on-the"
+    },
+    {
+      "id": "16.q6",
+      "section": "16",
+      "value": "12",
+      "context": "-controls) | | Does a three-factor rule on a sparse code (v2)? | 12 of 22 criteria fail; no mechanism shown to matter for specificity | Negative | [Plas"
+    },
+    {
+      "id": "16.q7",
+      "section": "16",
+      "value": "22",
+      "context": "ols) | | Does a three-factor rule on a sparse code (v2)? | 12 of 22 criteria fail; no mechanism shown to matter for specificity | Negative | [Plasticity"
+    },
+    {
+      "id": "16.q8",
+      "section": "16",
+      "value": "0.625",
+      "context": " Does a looming readout discriminate threats, held out? | Recall 0.625; false alarms down only 11%; worse than a time-to-collision rule and than ECHO | Neg"
+    },
+    {
+      "id": "16.q9",
+      "section": "16",
+      "value": "11",
+      "context": "minate threats, held out? | Recall 0.625; false alarms down only 11%; worse than a time-to-collision rule and than ECHO | Negative (4 of 6 fail) | [Thre"
+    },
+    {
+      "id": "16.q10",
+      "section": "16",
+      "value": "4",
+      "context": "%; worse than a time-to-collision rule and than ECHO | Negative (4 of 6 fail) | [Threats](ECHO_ADAPTIVE_INTELLIGENCE.md#3-threat-discrimination-limitat"
+    },
+    {
+      "id": "16.q11",
+      "section": "16",
+      "value": "6",
+      "context": "rse than a time-to-collision rule and than ECHO | Negative (4 of 6 fail) | [Threats](ECHO_ADAPTIVE_INTELLIGENCE.md#3-threat-discrimination-limitation-b"
+    },
+    {
+      "id": "16.q12",
+      "section": "16",
+      "value": "4.5",
+      "context": "n a connectome forager relocate food and keep it? | Relocated in 4.5 visits (never without learning); persisted exactly through 12 restores; ECHO's own c"
+    },
+    {
+      "id": "16.q13",
+      "section": "16",
+      "value": "12",
+      "context": "n 4.5 visits (never without learning); persisted exactly through 12 restores; ECHO's own circuit adapts faster | 11 of 14 criteria pass | [Adaptive life"
+    },
+    {
+      "id": "16.q14",
+      "section": "16",
+      "value": "11",
+      "context": " exactly through 12 restores; ECHO's own circuit adapts faster | 11 of 14 criteria pass | [Adaptive life](ECHO_ADAPTIVE_INTELLIGENCE.md#adaptive-life-ex"
+    },
+    {
+      "id": "16.q15",
+      "section": "16",
+      "value": "14",
+      "context": "ly through 12 restores; ECHO's own circuit adapts faster | 11 of 14 criteria pass | [Adaptive life](ECHO_ADAPTIVE_INTELLIGENCE.md#adaptive-life-experime"
+    },
+    {
+      "id": "16.q16",
+      "section": "16",
+      "value": "7",
+      "context": "outs drive the body safely in closed loop? | Escapes and feeding 7/7 and 368/368; escaped 6 of 10 threats; 25–45× slower than real time | 5 of 6 criter"
+    },
+    {
+      "id": "16.q17",
+      "section": "16",
+      "value": "7",
+      "context": "ts drive the body safely in closed loop? | Escapes and feeding 7/7 and 368/368; escaped 6 of 10 threats; 25–45× slower than real time | 5 of 6 criteria"
+    },
+    {
+      "id": "16.q18",
+      "section": "16",
+      "value": "368",
+      "context": "ve the body safely in closed loop? | Escapes and feeding 7/7 and 368/368; escaped 6 of 10 threats; 25–45× slower than real time | 5 of 6 criteria pass | "
+    },
+    {
+      "id": "16.q19",
+      "section": "16",
+      "value": "368",
+      "context": "he body safely in closed loop? | Escapes and feeding 7/7 and 368/368; escaped 6 of 10 threats; 25–45× slower than real time | 5 of 6 criteria pass | [Clo"
+    },
+    {
+      "id": "16.q20",
+      "section": "16",
+      "value": "6",
+      "context": "y in closed loop? | Escapes and feeding 7/7 and 368/368; escaped 6 of 10 threats; 25–45× slower than real time | 5 of 6 criteria pass | [Closed loop](E"
+    },
+    {
+      "id": "16.q21",
+      "section": "16",
+      "value": "10",
+      "context": "closed loop? | Escapes and feeding 7/7 and 368/368; escaped 6 of 10 threats; 25–45× slower than real time | 5 of 6 criteria pass | [Closed loop](ECHO_AD"
+    },
+    {
+      "id": "16.q22",
+      "section": "16",
+      "value": "25",
+      "context": " | Escapes and feeding 7/7 and 368/368; escaped 6 of 10 threats; 25–45× slower than real time | 5 of 6 criteria pass | [Closed loop](ECHO_ADAPTIVE_INTEL"
+    },
+    {
+      "id": "16.q23",
+      "section": "16",
+      "value": "45",
+      "context": "Escapes and feeding 7/7 and 368/368; escaped 6 of 10 threats; 25–45× slower than real time | 5 of 6 criteria pass | [Closed loop](ECHO_ADAPTIVE_INTELLIG"
+    },
+    {
+      "id": "16.q24",
+      "section": "16",
+      "value": "5",
+      "context": "368/368; escaped 6 of 10 threats; 25–45× slower than real time | 5 of 6 criteria pass | [Closed loop](ECHO_ADAPTIVE_INTELLIGENCE.md#6-closed-loop-neura"
+    },
+    {
+      "id": "16.q25",
+      "section": "16",
+      "value": "6",
+      "context": "68; escaped 6 of 10 threats; 25–45× slower than real time | 5 of 6 criteria pass | [Closed loop](ECHO_ADAPTIVE_INTELLIGENCE.md#6-closed-loop-neural-con"
+    },
+    {
+      "id": "17.q4",
+      "section": "17",
+      "value": "300",
+      "context": "**negative**. No partner-specific response, no change outlasting 300 s, no habituation clearing its criterion; this fly has no channel or memory that cou"
+    },
+    {
+      "id": "20.q20",
+      "section": "20",
+      "value": "0",
+      "context": " shuffled retinotopy each cost 0.21–0.35 F1 with intervals above 0, and a 110 ms median lead against 38 ms in v2. A τ rule on the deployed senses score"
+    },
+    {
+      "id": "20.q25",
+      "section": "20",
+      "value": "50",
+      "context": "only; a reduced rate model; every constant a model choice; about 50 times the deployed fly's compute. - **Record.** [Research compound eye](FLY_VISION.m"
+    },
+    {
+      "id": "22.q4",
+      "section": "22",
+      "value": "8",
+      "context": "both, heat only, thirst only, and both with displaced humidity), 8 hours each. Six criteria; H1, hydrated share of full − none with its interval above "
+    },
+    {
+      "id": "22.q5",
+      "section": "22",
+      "value": "0",
+      "context": "teria; H1, hydrated share of full − none with its interval above 0, is primary. - **Outcome.** **The primary criterion failed:** +0.07 [−0.05, +0.16]. "
+    },
+    {
+      "id": "22.q16",
+      "section": "22",
+      "value": "0.20",
+      "context": "loratory, not pre-registered: the heat policy raised hours hot (+0.20 [+0.05, +0.43] over none), and thirst alone kept 15 of 16 flies alive against 10 of "
+    },
+    {
+      "id": "22.q17",
+      "section": "22",
+      "value": "0.05",
+      "context": "y, not pre-registered: the heat policy raised hours hot (+0.20 [+0.05, +0.43] over none), and thirst alone kept 15 of 16 flies alive against 10 of 16 with"
+    },
+    {
+      "id": "22.q18",
+      "section": "22",
+      "value": "0.43",
+      "context": "pre-registered: the heat policy raised hours hot (+0.20 [+0.05, +0.43] over none), and thirst alone kept 15 of 16 flies alive against 10 of 16 with none. "
+    },
+    {
+      "id": "22.q23",
+      "section": "22",
+      "value": "16",
+      "context": " on development settings so that water binds first; one climate; 16 flies per arm. Mortal bodies exist only for research subjects: Eva and ECHO cannot d"
+    },
+    {
+      "id": "23.q1",
+      "section": "23",
+      "value": "496",
+      "context": "n FAFB v783, the neurons retained by the sugar-driven reduction, 496 of 139,255, reproduce the whole brain's sugar → MN9 mean-rate response within tolera"
+    },
+    {
+      "id": "23.q3",
+      "section": "23",
+      "value": "20",
+      "context": "lerance on new sugar input. They run in a research fly's loop at 20–28 times faster than real time. - **Test.** `fly-neural/experiments/feeding-reduced-"
+    },
+    {
+      "id": "23.q4",
+      "section": "23",
+      "value": "28",
+      "context": "ance on new sugar input. They run in a research fly's loop at 20–28 times faster than real time. - **Test.** `fly-neural/experiments/feeding-reduced-v78"
+    },
+    {
+      "id": "23.q5",
+      "section": "23",
+      "value": "10",
+      "context": "v783.json`: - The circuit was cut on development input: sugar at 10–300 Hz and in pulses, 20 trials each. - The cut and the whole brain then ran side by"
+    },
+    {
+      "id": "23.q6",
+      "section": "23",
+      "value": "300",
+      "context": "3.json`: - The circuit was cut on development input: sugar at 10–300 Hz and in pulses, 20 trials each. - The cut and the whole brain then ran side by sid"
+    },
+    {
+      "id": "23.q7",
+      "section": "23",
+      "value": "20",
+      "context": " was cut on development input: sugar at 10–300 Hz and in pulses, 20 trials each. - The cut and the whole brain then ran side by side with the same rando"
+    },
+    {
+      "id": "24.q4",
+      "section": "24",
+      "value": "2",
+      "context": "dow, active, fixed-slow ablation) × 5 conditions plus a restart, 2 simulated hours each, in the individuality yard. - Eva: 12 seeds × 4 arms (original,"
+    },
+    {
+      "id": "24.q8",
+      "section": "24",
+      "value": "48",
+      "context": "ow, active, no-learning ablation) × 5 conditions plus a restart, 48 simulated hours each, in research gardens born by her original service. - **Outcome."
+    },
+    {
+      "id": "24.q15",
+      "section": "24",
+      "value": "36",
+      "context": " 72. - Restart exact: ECHO 96 of 96 (learning kept in all). Eva: 36 of 36 for the original, shadow and active arms; 45 of 48 overall, where the three fa"
+    },
+    {
+      "id": "24.q16",
+      "section": "24",
+      "value": "36",
+      "context": " Restart exact: ECHO 96 of 96 (learning kept in all). Eva: 36 of 36 for the original, shadow and active arms; 45 of 48 overall, where the three failures"
+    },
+    {
+      "id": "24.q20",
+      "section": "24",
+      "value": "95",
+      "context": ", ECHO (weak legs, meals): **no difference established**, +0.17 (95% CI −1.00 to 1.33). Primary, Eva (weak wings, journeys): **no difference established"
+    },
+    {
+      "id": "24.q24",
+      "section": "24",
+      "value": "2",
+      "context": "e active mode never acted. - **Limitations.** - Short runs (ECHO 2 h) in simplified worlds (a yard, a toy garden). - The active policies are deliberate"
+    },
+    {
+      "id": "25.q26",
+      "section": "25",
+      "value": "24",
+      "context": " passed, and 12 of 12 replayed runs were byte-identical. - Claim 24's held-out runs reproduced byte for byte (96 of 96), with the same primary result. -"
+    },
+    {
+      "id": "25.q33",
+      "section": "25",
+      "value": "2",
+      "context": "ing measurable, which leaves little room to show compensation. - 2-hour runs in the individuality yard; one narrow policy (slow a walk). - Byte-exact r"
+    }
+  ]
+}
