@@ -1,0 +1,11 @@
+{
+  "source_commit": "af7af0a91bb4af6229924c04620cdc6783725cd8",
+  "source_tree": "5689a014d1b75388910c31a11d462b437f430778",
+  "outcome": "interrupted_to_prioritize_exact_published_source",
+  "outer_command_exit_code": 130,
+  "observed_passed_checks": 12,
+  "full_gate_pass": false,
+  "ended_at": "2026-12-13T20:07:17.489480+00:00",
+  "reason": "No progress after second disclosure open; root requested exact published c737 tablet and minimal menu verification instead of extending superseded-source full suite. The process was interrupted with Ctrl-C; no underlying failure cause established.",
+  "log": "tablet-fix-worlds.log"
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "node",
+    "scripts/run-ts.mjs",
+    "scripts/echo-calibration.ts",
+    "--verify",
+    "docs/benchmarks/fly-echo-calibration-v2"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-calibration",
+  "commit": "ef545b555a156a26da898128d866bc9aa2e929b6",
+  "started": "2026-12-13T18:18:14.396767+00:00",
+  "elapsed_seconds": 0.6162720750003245,
+  "exit_code": 1,
+  "max_rss_kib": 119056,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

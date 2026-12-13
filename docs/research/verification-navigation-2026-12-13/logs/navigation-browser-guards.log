@@ -1,0 +1,79 @@
+PASS twin starts without city or lab chunks
+PASS twin starts without research runtime requests
+PASS Play Blacksite remains a direct toolbar link
+Opening Worlds
+PASS disclosure contains all seven destinations: ["Lop Nur","Bethesda","R.A.I.N. Lab","Noeterra","Blacksite","Eva's garden","ECHO"]
+PASS open disclosure still leaves city and lab lazy
+PASS opening moves keyboard focus to the current world
+PASS world disclosure passes serious/critical axe checks: []
+PASS Shift+Tab from the first choice returns to the trigger
+PASS Tab from the open trigger returns to the first choice
+PASS Tab reaches the field guide footer
+PASS Tab after the portal continues to Play Blacksite
+PASS Tab departure closes the disclosure
+Opening Worlds
+PASS Escape closes and restores the trigger
+Opening Worlds
+PASS outside canvas click closes without lost focus
+Opening Worlds
+PASS opening clears an already held camera key
+PASS list keyboard input leaves camera and mode unchanged
+PASS V hides both the menu and its trigger
+PASS V moves focus to Show panels
+PASS restoring panels keeps the menu closed
+Opening Worlds
+PASS opening Worlds in first-person mode does not capture the pointer
+PASS world choices stop held and new first-person movement keys
+Opening Worlds
+PASS menu and toolbar fit 390×844: {"menu":{"x":58,"y":64,"right":378,"bottom":534,"width":320},"toolbar":{"x":11.984375,"y":8,"right":382,"bottom":54,"width":370.015625},"overflow":false,"overlaps":false}
+Opening Worlds
+PASS menu and toolbar fit 320×568: {"menu":{"x":12,"y":64,"right":308,"bottom":534,"width":296},"toolbar":{"x":8,"y":8,"right":312,"bottom":54,"width":304},"overflow":false,"overlaps":false}
+Opening Worlds
+PASS menu and toolbar fit 844×390: {"menu":{"x":508,"y":64,"right":828,"bottom":374,"width":320},"toolbar":{"x":283.75,"y":16,"right":828,"bottom":62,"width":544.25},"overflow":false,"overlaps":false}
+Opening Worlds
+PASS current-world action leaves the twin and history unchanged
+Opening Worlds
+FAIL garden opens its external observer in a new tab: chrome-error://chromewebdata/
+Error: garden opens its external observer in a new tab: chrome-error://chromewebdata/
+    at check (file:///workspace/scratch/960aa8b09a65/lop-nur-navigation/tools/world-navigation.mjs:42:22)
+    at file:///workspace/scratch/960aa8b09a65/lop-nur-navigation/tools/world-navigation.mjs:355:3
+{
+  url: 'http://127.0.0.1:4194/?quality=0',
+  active: '<button type="button" class="world-switcher-trigger flex h-8 items-center gap-1.5 rounded-md bg-white/10 px-2 font-mono text-[10px] tracking-[.1em] uppercase hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-teal-300" aria-expanded="false" aria-controls="_r_0_"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass" aria-hidden="',
+  visibility: 'visible',
+  text: 'Lop Nur Twin: the evidence-linked 3D reconstruction\n' +
+    'HIDE PANELS\n' +
+    'EASTING\n' +
+    '692986\n' +
+    'NORTHING\n' +
+    '4515297\n' +
+    'ALT AMSL\n' +
+    '993 m\n' +
+    'HEADING\n' +
+    '319° NW\n' +
+    'FPS\n' +
+    '12\n' +
+    '1 · FREE-FLY ORBIT\n' +
+    'Q:MIN\n' +
+    'WORLDS\n' +
+    'PLAY BLACKSITE\n' +
+    'SITE MAP\n' +
+    'Measure\n' +
+    'EVIDENCE TIMELINE\n' +
+    'Now\n' +
+    'ALL CLAIMS\n' +
+    'MODEL TODAY\n' +
+    'Evidence timeline position\n' +
+    '2021\n' +
+    'now\n' +
+    '\n' +
+    'Every claim the model holds today. Step back to see what public sources could support on a given date.\n' +
+    '\n' +
+    'EVIDENCE STATUS\n' +
+    '\n' +
+    '101 records · EPSG:32645\n' +
+    '\n' +
+    '○ Full simulation. Reconstruction, not operational data.\n' +
+    '\n' +
+    'Show'
+}

@@ -1,0 +1,161 @@
+{
+  "source_commit": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+  "source_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+  "viewport": {
+    "width": 768,
+    "height": 1024,
+    "touch": true
+  },
+  "rendering": "software WebGL, quality 0",
+  "scope": "original HUD overlap predicate and focused keyboard/V menu regression; not the full 48-check Worlds suite",
+  "checks": [
+    {
+      "name": "tablet: no HUD panel covers another",
+      "pass": true,
+      "detail": {
+        "boxes": [
+          {
+            "name": "top bar",
+            "l": 381.984375,
+            "t": 16,
+            "r": 752,
+            "b": 62
+          },
+          {
+            "name": "telemetry",
+            "l": 16,
+            "t": 16,
+            "r": 224,
+            "b": 200.328125
+          },
+          {
+            "name": "legend",
+            "l": 448,
+            "t": 913.5,
+            "r": 752,
+            "b": 1008
+          },
+          {
+            "name": "timeline",
+            "l": 16,
+            "t": 575.125,
+            "r": 304,
+            "b": 723
+          },
+          {
+            "name": "site map",
+            "l": 16,
+            "t": 731,
+            "r": 270,
+            "b": 1008
+          },
+          {
+            "name": "pan-stick",
+            "l": 640,
+            "t": 772.5,
+            "r": 752,
+            "b": 905.5
+          }
+        ],
+        "overlaps": [],
+        "outside": [],
+        "stick": true
+      }
+    },
+    {
+      "name": "tablet: the pan-stick is offered",
+      "pass": true
+    },
+    {
+      "name": "keyboard opening focuses current world",
+      "pass": true
+    },
+    {
+      "name": "menu offers all seven destinations",
+      "pass": true,
+      "detail": [
+        "Lop Nur",
+        "Bethesda",
+        "R.A.I.N. Lab",
+        "Noeterra",
+        "Blacksite",
+        "Eva's garden",
+        "ECHO"
+      ]
+    },
+    {
+      "name": "V hides trigger and open menu",
+      "pass": true
+    },
+    {
+      "name": "hiding returns focus to Show panels",
+      "pass": true
+    },
+    {
+      "name": "V restores trigger with menu closed",
+      "pass": true
+    },
+    {
+      "name": "no research writes attempted",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no uncaught browser errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "bounds": {
+    "boxes": [
+      {
+        "name": "top bar",
+        "l": 381.984375,
+        "t": 16,
+        "r": 752,
+        "b": 62
+      },
+      {
+        "name": "telemetry",
+        "l": 16,
+        "t": 16,
+        "r": 224,
+        "b": 200.328125
+      },
+      {
+        "name": "legend",
+        "l": 448,
+        "t": 913.5,
+        "r": 752,
+        "b": 1008
+      },
+      {
+        "name": "timeline",
+        "l": 16,
+        "t": 575.125,
+        "r": 304,
+        "b": 723
+      },
+      {
+        "name": "site map",
+        "l": 16,
+        "t": 731,
+        "r": 270,
+        "b": 1008
+      },
+      {
+        "name": "pan-stick",
+        "l": 640,
+        "t": 772.5,
+        "r": 752,
+        "b": 905.5
+      }
+    ],
+    "overlaps": [],
+    "outside": [],
+    "stick": true
+  },
+  "errors": [],
+  "writes": [],
+  "failure": null
+}

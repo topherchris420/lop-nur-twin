@@ -1,0 +1,17 @@
+{
+  "command": [
+    "bun",
+    "run",
+    "lint"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-baseline",
+  "commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "started": "2026-12-13T18:13:33.756425+00:00",
+  "elapsed_seconds": 55.575595556999815,
+  "exit_code": -6,
+  "max_rss_kib": 2308444,
+  "environment": {
+    "NODE_OPTIONS": "--max-old-space-size=2048",
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

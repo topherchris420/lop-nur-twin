@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--check",
+    "scripts/claims",
+    "scripts/claim-bindings.ts",
+    "README.md",
+    "docs/RESEARCH_CLAIMS.md"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-claims",
+  "commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "started": "2026-12-13T18:09:06.237987+00:00",
+  "elapsed_seconds": 1.8356393690000914,
+  "exit_code": 0
+}

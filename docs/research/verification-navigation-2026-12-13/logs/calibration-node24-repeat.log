@@ -1,0 +1,6 @@
+{"runtime":"v24.24.0","platform":"linux","arch":"x64","trials":4}
+{"cell":"development","arm":"full","seed":2657626517,"stateMatches":true,"metricsMatch":true,"eventsMatch":true,"metricsMutatedState":false,"recordedHash":"704307bd70261ebc","currentHash":"704307bd70261ebc","eventDifferences":[]}
+{"cell":"development","arm":"full","seed":1475451779,"stateMatches":true,"metricsMatch":true,"eventsMatch":true,"metricsMutatedState":false,"recordedHash":"01179c2663e35d35","currentHash":"01179c2663e35d35","eventDifferences":[]}
+{"cell":"development","arm":"full","seed":1010057471,"stateMatches":true,"metricsMatch":true,"eventsMatch":true,"metricsMutatedState":false,"recordedHash":"c72a0398a9a4a39b","currentHash":"c72a0398a9a4a39b","eventDifferences":[]}
+{"cell":"development","arm":"full","seed":1246883805,"stateMatches":true,"metricsMatch":true,"eventsMatch":true,"metricsMutatedState":false,"recordedHash":"2a3d83bde8ac51fb","currentHash":"2a3d83bde8ac51fb","eventDifferences":[]}
+{"trials":4,"matchingStates":4,"matchingMetrics":4,"matchingEvents":4}

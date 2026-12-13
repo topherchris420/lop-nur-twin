@@ -1,0 +1,22 @@
+{
+  "command": [
+    "bun",
+    "run",
+    "echo:calibration",
+    "--",
+    "--replay",
+    "--output",
+    "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-smoke",
+    "--cells",
+    "development",
+    "--arms",
+    "full",
+    "--seeds",
+    "1"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-calibration",
+  "commit": "b99a08e36eb16296112daa1f1495727d6dffb787",
+  "started": "2026-12-13T18:05:37.226003+00:00",
+  "elapsed_seconds": 0.35055080500023905,
+  "exit_code": 2
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "bun",
+    "run",
+    "model:verify"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "ce9816d65e7a454204bcab4c31b0a62ac537daec",
+  "started": "2026-12-13T18:27:52.248667+00:00",
+  "elapsed_seconds": 5.381857473999844,
+  "exit_code": 0,
+  "max_rss_kib": 131360,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

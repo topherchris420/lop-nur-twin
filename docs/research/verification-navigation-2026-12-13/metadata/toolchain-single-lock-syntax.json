@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python",
+    "/workspace/scratch/960aa8b09a65/lop-nur-verification/verify-single-lock-migration.py"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "6f5b03885dbf58c5808a9346394ee6ccb3430879",
+  "started": "2026-12-13T19:06:37.908745+00:00",
+  "elapsed_seconds": 0.4159894799995527,
+  "exit_code": 0,
+  "max_rss_kib": 51208,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

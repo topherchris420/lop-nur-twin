@@ -1,0 +1,48 @@
+{
+  "schema": "claim-schema-v2-tamper/v1",
+  "command": [
+    "bun",
+    "run",
+    "claims:check"
+  ],
+  "execution_head": "2bd8d51fbb1003159229a82ff14d42aaf1f49ec7",
+  "restored_sha256": "7e7e836fe7e10ee5e0bff511161da0a1b5ec22e13282e50d6cf13cf92ad56257",
+  "cases": [
+    {
+      "case": "missing scalar",
+      "entry_id": "16",
+      "exit_code": 1,
+      "expected_rejection": true
+    },
+    {
+      "case": "invalid scalar string",
+      "entry_id": "16",
+      "exit_code": 1,
+      "expected_rejection": true
+    },
+    {
+      "case": "old array in scalar field",
+      "entry_id": "16",
+      "exit_code": 1,
+      "expected_rejection": true
+    },
+    {
+      "case": "unsupported empirical quantity hidden as prose",
+      "entry_id": "16",
+      "exit_code": 1,
+      "expected_rejection": true
+    },
+    {
+      "case": "mixed source lock falsely presented as fully derived",
+      "entry_id": "16",
+      "exit_code": 1,
+      "expected_rejection": true
+    },
+    {
+      "case": "contextual identifier wrongly downgrades a derived entry",
+      "entry_id": "15",
+      "exit_code": 1,
+      "expected_rejection": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python",
+    "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-v2-tamper-check.py"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-calibration",
+  "commit": "ef545b555a156a26da898128d866bc9aa2e929b6",
+  "started": "2026-12-13T18:18:14.395079+00:00",
+  "elapsed_seconds": 0.7871719810000286,
+  "exit_code": 0,
+  "max_rss_kib": 94512,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

@@ -1,0 +1,39 @@
+$ node scripts/run-ts.mjs scripts/test-evidence-validation.ts
+ok    confidence above the valid range is rejected
+ok    negative confidence is rejected
+ok    non-finite confidence is rejected
+ok    unknown subject is rejected
+ok    missing geometry id is rejected
+ok    invalid classification is rejected
+ok    observed claim without a source URL is rejected
+ok    reported claim citing no register entry is rejected
+ok    unknown source id is rejected
+ok    unsupported coordinate reference system is rejected
+ok    measurement without a CRS is rejected
+ok    illustrative feature labelled observed is rejected
+ok    interpreted feature labelled observed is rejected
+ok    simulation element not labelled illustrative is rejected
+ok    interpreted claim asserting verification is rejected
+ok    duplicate record id is rejected
+ok    non-HTTPS source URL is rejected
+ok    malformed source date is rejected
+ok    fabricated-looking source hash is rejected
+ok    supersedes pointing at nothing is rejected
+ok    a claim about the site with no uncertainty envelope is rejected
+ok    negative uncertainty is rejected
+ok    non-finite uncertainty is rejected
+ok    an orientation tolerance larger than a full turn is rejected
+ok    a precise uncertainty with no documented method is rejected
+ok    a precise uncertainty with no declared basis is rejected
+ok    an unknown uncertainty basis is rejected
+ok    a source-stated uncertainty citing no source is rejected
+ok    a reversed temporal range is rejected
+ok    a malformed uncertainty date is rejected
+ok    an invalid uncertainty level is rejected
+ok    an interpreted feature claiming a known identification is rejected
+ok    an interpreted feature claiming a known function is rejected
+ok    an observed claim that bounds no position is rejected
+ok    an observed claim with an unknown identification is rejected
+ok    a source published before the observation it attests is rejected
+ok    a method reference missing from the source register is rejected
+[test:evidence] OK: 37 validator rules fire as documented

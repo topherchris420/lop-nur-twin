@@ -1,0 +1,1253 @@
+﻿2026-12-13T19:35:07.6877123Z Current runner version: '2.338.2'
+2026-12-13T19:35:07.6895623Z ##[group]Runner Image Provisioner
+2026-12-13T19:35:07.6896339Z Hosted Compute Agent
+2026-12-13T19:35:07.6896751Z Version: 20261111.635
+2026-12-13T19:35:07.6897230Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T19:35:07.6897748Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T19:35:07.6898266Z Worker ID: {55ad507f-7fdf-46af-8277-fc26d0c7b027}
+2026-12-13T19:35:07.6898785Z Region: us-west-2
+2026-12-13T19:35:07.6899165Z Cloud: AWS
+2026-12-13T19:35:07.6899554Z ##[endgroup]
+2026-12-13T19:35:07.6900404Z ##[group]Operating System
+2026-12-13T19:35:07.6900829Z Ubuntu
+2026-12-13T19:35:07.6901228Z 24.04.5
+2026-12-13T19:35:07.6901590Z LTS
+2026-12-13T19:35:07.6902225Z ##[endgroup]
+2026-12-13T19:35:07.6902653Z ##[group]Runner Image
+2026-12-13T19:35:07.6903070Z Image: ubuntu-24.04
+2026-12-13T19:35:07.6903496Z Version: 20261129.29.1
+2026-12-13T19:35:07.6904409Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T19:35:07.6905518Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T19:35:07.6906192Z ##[endgroup]
+2026-12-13T19:35:07.6906987Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T19:35:07.6908657Z Contents: read
+2026-12-13T19:35:07.6909074Z Metadata: read
+2026-12-13T19:35:07.6909455Z ##[endgroup]
+2026-12-13T19:35:07.6910877Z Secret source: Actions
+2026-12-13T19:35:07.6911547Z Cache mode: write
+2026-12-13T19:35:07.6912398Z Prepare workflow directory
+2026-12-13T19:35:07.7138245Z Prepare all required actions
+2026-12-13T19:35:07.7189197Z Getting action download info
+2026-12-13T19:35:08.1837418Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-13T19:35:08.6949859Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+2026-12-13T19:35:08.9926052Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T19:35:09.2610815Z Complete job name: Simulation, gait, audio, accessibility and route checks
+2026-12-13T19:35:09.3408149Z ##[group]Run actions/checkout@v4
+2026-12-13T19:35:09.3409185Z with:
+2026-12-13T19:35:09.3409905Z   repository: topherchris420/lop-nur-twin
+2026-12-13T19:35:09.3416173Z   token: ***
+2026-12-13T19:35:09.3416881Z   ssh-strict: true
+2026-12-13T19:35:09.3417563Z   ssh-user: git
+2026-12-13T19:35:09.3418323Z   persist-credentials: true
+2026-12-13T19:35:09.3419109Z   clean: true
+2026-12-13T19:35:09.3419849Z   sparse-checkout-cone-mode: true
+2026-12-13T19:35:09.3420663Z   fetch-depth: 1
+2026-12-13T19:35:09.3421337Z   fetch-tags: false
+2026-12-13T19:35:09.3422214Z   show-progress: true
+2026-12-13T19:35:09.3422933Z   lfs: false
+2026-12-13T19:35:09.3423609Z   submodules: false
+2026-12-13T19:35:09.3424334Z   set-safe-directory: true
+2026-12-13T19:35:09.3425127Z   allow-unsafe-pr-checkout: false
+2026-12-13T19:35:09.3426162Z ##[endgroup]
+2026-12-13T19:35:10.8511014Z Syncing repository: topherchris420/lop-nur-twin
+2026-12-13T19:35:10.8513005Z ##[group]Getting Git version info
+2026-12-13T19:35:10.8513643Z Working directory is '/home/runner/work/lop-nur-twin/lop-nur-twin'
+2026-12-13T19:35:10.8514234Z [command]/usr/bin/git version
+2026-12-13T19:35:10.9256375Z git version 2.56.1
+2026-12-13T19:35:10.9271737Z ##[endgroup]
+2026-12-13T19:35:10.9285088Z Temporarily overriding HOME='/home/runner/work/_temp/10282bec-c004-46d2-83a5-6061efcab3b5' before making global git config changes
+2026-12-13T19:35:10.9286136Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T19:35:10.9289401Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin
+2026-12-13T19:35:10.9339166Z Deleting the contents of '/home/runner/work/lop-nur-twin/lop-nur-twin'
+2026-12-13T19:35:10.9342364Z ##[group]Initializing the repository
+2026-12-13T19:35:10.9346111Z [command]/usr/bin/git init /home/runner/work/lop-nur-twin/lop-nur-twin
+2026-12-13T19:35:11.0204991Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T19:35:11.0205914Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T19:35:11.0206627Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T19:35:11.0207068Z hint: call:
+2026-12-13T19:35:11.0207323Z hint:
+2026-12-13T19:35:11.0207692Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T19:35:11.0208007Z hint:
+2026-12-13T19:35:11.0208370Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T19:35:11.0208884Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T19:35:11.0209234Z hint:
+2026-12-13T19:35:11.0209521Z hint: 	git branch -m <name>
+2026-12-13T19:35:11.0209796Z hint:
+2026-12-13T19:35:11.0210201Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T19:35:11.0215509Z Initialized empty Git repository in /home/runner/work/lop-nur-twin/lop-nur-twin/.git/
+2026-12-13T19:35:11.0225345Z [command]/usr/bin/git remote add origin https://github.com/topherchris420/lop-nur-twin
+2026-12-13T19:35:11.0269796Z ##[endgroup]
+2026-12-13T19:35:11.0270293Z ##[group]Disabling automatic garbage collection
+2026-12-13T19:35:11.0273204Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T19:35:11.0296478Z ##[endgroup]
+2026-12-13T19:35:11.0297089Z ##[group]Setting up auth
+2026-12-13T19:35:11.0302069Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:35:11.0329215Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:35:11.1598018Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:35:11.1623033Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:35:11.1772461Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:35:11.1796953Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:35:11.1946848Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T19:35:11.1973996Z ##[endgroup]
+2026-12-13T19:35:11.1974722Z ##[group]Fetching the repository
+2026-12-13T19:35:11.1984878Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b361f370f69bf0f82c1d6919c3d44843243d3b66:refs/remotes/pull/262/merge
+2026-12-13T19:35:14.6533003Z From https://github.com/topherchris420/lop-nur-twin
+2026-12-13T19:35:14.6533683Z  * [new ref]         b361f370f69bf0f82c1d6919c3d44843243d3b66 -> pull/262/merge
+2026-12-13T19:35:14.6542751Z ##[endgroup]
+2026-12-13T19:35:14.6543540Z ##[group]Determining the checkout info
+2026-12-13T19:35:14.6544040Z ##[endgroup]
+2026-12-13T19:35:14.6545237Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T19:35:14.6606080Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T19:35:14.6638599Z ##[group]Checking out the ref
+2026-12-13T19:35:14.6641202Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/262/merge
+2026-12-13T19:35:15.2150957Z Note: switching to 'refs/remotes/pull/262/merge'.
+2026-12-13T19:35:15.2151325Z 
+2026-12-13T19:35:15.2151551Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T19:35:15.2152480Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T19:35:15.2153073Z state without impacting any branches by switching back to a branch.
+2026-12-13T19:35:15.2153420Z 
+2026-12-13T19:35:15.2153648Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T19:35:15.2154418Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T19:35:15.2154724Z 
+2026-12-13T19:35:15.2154856Z   git switch -c <new-branch-name>
+2026-12-13T19:35:15.2155084Z 
+2026-12-13T19:35:15.2155282Z Or undo this operation with:
+2026-12-13T19:35:15.2155508Z 
+2026-12-13T19:35:15.2155652Z   git switch -
+2026-12-13T19:35:15.2155806Z 
+2026-12-13T19:35:15.2156071Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T19:35:15.2156431Z 
+2026-12-13T19:35:15.2156818Z HEAD is now at b361f37 Merge f729dd4756e1df4b838713767477fab157c66859 into 5a494da4e5851b31307401c0f796fb62b3281896
+2026-12-13T19:35:15.2184262Z ##[endgroup]
+2026-12-13T19:35:15.2227838Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T19:35:15.2249053Z b361f370f69bf0f82c1d6919c3d44843243d3b66
+2026-12-13T19:35:15.2468774Z ##[group]Run oven-sh/setup-bun@v2
+2026-12-13T19:35:15.2469060Z with:
+2026-12-13T19:35:15.2469311Z   bun-version-file: package.json
+2026-12-13T19:35:15.2469575Z   no-cache: false
+2026-12-13T19:35:15.2471355Z   token: ***
+2026-12-13T19:35:15.2471565Z ##[endgroup]
+2026-12-13T19:35:15.3710424Z Obtained version 1.3.11 from package.json
+2026-12-13T19:35:15.6843378Z Cache hit for: bun-7/QmryP/e10nHn0ivgSAK3UdqOg=
+2026-12-13T19:35:17.0303006Z Received 0 of 35349282 (0.0%), 0.0 MBs/sec
+2026-12-13T19:35:17.9300095Z Received 35349282 of 35349282 (100.0%), 17.7 MBs/sec
+2026-12-13T19:35:17.9301020Z Cache Size: ~34 MB (35349282 B)
+2026-12-13T19:35:17.9408159Z [command]/usr/bin/tar -xf /home/runner/work/_temp/540ef4ff-cc8d-4f37-a48c-aeaa3958d76f/cache.tzst -P -C /home/runner/work/lop-nur-twin/lop-nur-twin --use-compress-program unzstd
+2026-12-13T19:35:18.0509114Z Cache restored successfully
+2026-12-13T19:35:18.0526672Z [command]/home/runner/.bun/bin/bun --revision
+2026-12-13T19:35:18.0562523Z 1.3.11+af24e281e
+2026-12-13T19:35:18.0566375Z Using a cached version of Bun: 1.3.11+af24e281e
+2026-12-13T19:35:18.0659346Z ##[group]Run bun install --frozen-lockfile
+2026-12-13T19:35:18.0659750Z [36;1mbun install --frozen-lockfile[0m
+2026-12-13T19:35:18.3393679Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:35:18.3394134Z ##[endgroup]
+2026-12-13T19:35:18.3489408Z bun install v1.3.11 (af24e281)
+2026-12-13T19:35:24.6376934Z 
+2026-12-13T19:35:24.6377610Z + @eslint/js@9.39.5
+2026-12-13T19:35:24.6377968Z + @tailwindcss/vite@4.3.5
+2026-12-13T19:35:24.6378329Z + @tanstack/router-plugin@1.169.0
+2026-12-13T19:35:24.6378609Z + @types/node@26.6.6
+2026-12-13T19:35:24.6378845Z + @types/react@19.3.0
+2026-12-13T19:35:24.6379137Z + @types/react-dom@19.3.0
+2026-12-13T19:35:24.6379377Z + @types/three@0.187.0
+2026-12-13T19:35:24.6379620Z + @vitejs/plugin-react@6.3.0
+2026-12-13T19:35:24.6379888Z + @vitest/coverage-v8@5.1.1
+2026-12-13T19:35:24.6380162Z + axe-core@4.14.1
+2026-12-13T19:35:24.6380404Z + eslint@9.39.5
+2026-12-13T19:35:24.6380644Z + eslint-plugin-jsx-a11y@6.10.2
+2026-12-13T19:35:24.6381050Z + eslint-plugin-react-hooks@7.1.1
+2026-12-13T19:35:24.6381309Z + globals@17.14.0
+2026-12-13T19:35:24.6381598Z + prettier@3.10.1
+2026-12-13T19:35:24.6381831Z + puppeteer@25.18.1
+2026-12-13T19:35:24.6382197Z + tailwindcss@4.3.5
+2026-12-13T19:35:24.6382451Z + typescript@6.0.3
+2026-12-13T19:35:24.6382688Z + typescript-eslint@8.73.0
+2026-12-13T19:35:24.6383000Z + vite@8.3.8
+2026-12-13T19:35:24.6383222Z + vitest@5.1.0
+2026-12-13T19:35:24.6383441Z + @anthropic-ai/sdk@1.12.0
+2026-12-13T19:35:24.6383715Z + @radix-ui/react-separator@1.2.0
+2026-12-13T19:35:24.6384034Z + @radix-ui/react-slot@1.3.3
+2026-12-13T19:35:24.6384294Z + @react-three/drei@10.7.9
+2026-12-13T19:35:24.6384541Z + @react-three/fiber@9.8.2
+2026-12-13T19:35:24.6384784Z + @react-three/postprocessing@3.2.2
+2026-12-13T19:35:24.6385105Z + @tanstack/react-router@1.170.46
+2026-12-13T19:35:24.6385402Z + class-variance-authority@0.7.1
+2026-12-13T19:35:24.6385670Z + clsx@2.1.1
+2026-12-13T19:35:24.6385886Z + lucide-react@1.78.0
+2026-12-13T19:35:24.6386149Z + postprocessing@6.39.6
+2026-12-13T19:35:24.6386400Z + react@19.3.1
+2026-12-13T19:35:24.6387075Z + react-dom@19.3.1
+2026-12-13T19:35:24.6387372Z + simplex-noise@4.0.3
+2026-12-13T19:35:24.6387602Z + tailwind-merge@3.7.1
+2026-12-13T19:35:24.6387830Z + three@0.187.0
+2026-12-13T19:35:24.6388072Z + zustand@5.1.0
+2026-12-13T19:35:24.6388210Z 
+2026-12-13T19:35:24.6388322Z 444 packages installed [6.29s]
+2026-12-13T19:35:24.6495727Z ##[group]Run rustup target add wasm32-unknown-unknown
+2026-12-13T19:35:24.6496160Z [36;1mrustup target add wasm32-unknown-unknown[0m
+2026-12-13T19:35:24.6496484Z [36;1mbun run noeterra:wasm[0m
+2026-12-13T19:35:24.6527948Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:35:24.6528274Z ##[endgroup]
+2026-12-13T19:35:25.0949726Z info: downloading component rust-std
+2026-12-13T19:35:27.0584405Z $ cargo build --manifest-path noeterra/Cargo.toml --release --lib --no-default-features --target wasm32-unknown-unknown
+2026-12-13T19:35:31.6912998Z     Updating crates.io index
+2026-12-13T19:35:31.9206065Z  Downloading crates ...
+2026-12-13T19:35:31.9564882Z   Downloaded generic-array v0.14.7
+2026-12-13T19:35:31.9672347Z   Downloaded typenum v1.20.1
+2026-12-13T19:35:31.9761063Z   Downloaded serde_json v1.0.154
+2026-12-13T19:35:31.9791698Z   Downloaded sha2 v0.10.9
+2026-12-13T19:35:31.9803459Z   Downloaded block-buffer v0.10.4
+2026-12-13T19:35:31.9816060Z   Downloaded serde_derive v1.0.229
+2026-12-13T19:35:31.9845348Z   Downloaded cfg-if v1.0.5
+2026-12-13T19:35:31.9850551Z   Downloaded digest v0.10.7
+2026-12-13T19:35:31.9858698Z   Downloaded itoa v1.0.18
+2026-12-13T19:35:31.9865515Z   Downloaded zmij v1.0.23
+2026-12-13T19:35:31.9873364Z   Downloaded crypto-common v0.1.7
+2026-12-13T19:35:31.9878575Z   Downloaded version_check v0.9.5
+2026-12-13T19:35:31.9884146Z   Downloaded proc-macro2 v1.0.107
+2026-12-13T19:35:31.9898290Z   Downloaded cpufeatures v0.2.17
+2026-12-13T19:35:31.9904314Z   Downloaded serde v1.0.229
+2026-12-13T19:35:31.9921677Z   Downloaded serde_core v1.0.229
+2026-12-13T19:35:31.9935780Z   Downloaded memchr v2.8.3
+2026-12-13T19:35:31.9958766Z   Downloaded quote v1.0.47
+2026-12-13T19:35:31.9969367Z   Downloaded unicode-ident v1.0.27
+2026-12-13T19:35:31.9981622Z   Downloaded syn v3.0.9
+2026-12-13T19:35:32.0505016Z    Compiling version_check v0.9.5
+2026-12-13T19:35:32.0513168Z    Compiling proc-macro2 v1.0.107
+2026-12-13T19:35:32.0513660Z    Compiling unicode-ident v1.0.27
+2026-12-13T19:35:32.0514252Z    Compiling typenum v1.20.1
+2026-12-13T19:35:33.8363106Z    Compiling quote v1.0.47
+2026-12-13T19:35:33.8833316Z    Compiling generic-array v0.14.7
+2026-12-13T19:35:34.6744822Z    Compiling serde_core v1.0.229
+2026-12-13T19:35:35.0463618Z    Compiling zmij v1.0.23
+2026-12-13T19:35:35.1164164Z    Compiling serde_json v1.0.154
+2026-12-13T19:35:35.1578116Z    Compiling serde v1.0.229
+2026-12-13T19:35:35.4683023Z    Compiling block-buffer v0.10.4
+2026-12-13T19:35:35.5254776Z    Compiling crypto-common v0.1.7
+2026-12-13T19:35:35.5666079Z    Compiling digest v0.10.7
+2026-12-13T19:35:35.6535149Z    Compiling itoa v1.0.18
+2026-12-13T19:35:35.6983595Z    Compiling memchr v2.8.3
+2026-12-13T19:35:35.7834293Z    Compiling cfg-if v1.0.5
+2026-12-13T19:35:35.8073237Z    Compiling sha2 v0.10.9
+2026-12-13T19:35:36.1167018Z    Compiling syn v3.0.9
+2026-12-13T19:35:37.3077610Z    Compiling serde_derive v1.0.229
+2026-12-13T19:35:38.8809218Z    Compiling noeterra v0.1.0 (/home/runner/work/lop-nur-twin/lop-nur-twin/noeterra)
+2026-12-13T19:35:47.3990321Z     Finished `release` profile [optimized] target(s) in 19.84s
+2026-12-13T19:35:47.4188635Z ##[group]Run bun run build
+2026-12-13T19:35:47.4188951Z [36;1mbun run build[0m
+2026-12-13T19:35:47.4217144Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:35:47.4217442Z ##[endgroup]
+2026-12-13T19:35:47.4278348Z $ node scripts/copy-noeterra-wasm.mjs && node scripts/run-ts.mjs scripts/validate-data.ts && node scripts/run-ts.mjs scripts/validate-bethesda.ts && node scripts/run-ts.mjs scripts/generate-manifest.ts && node scripts/run-ts.mjs scripts/validate-model-history.ts && vite build && node scripts/copy-fly-film.mjs && tsc --noEmit && node tools/jev-secret-scan.mjs dist && node tools/front-door.mjs dist
+2026-12-13T19:35:47.4513787Z noeterra: noeterra/target/wasm32-unknown-unknown/release/noeterra.wasm -> public/noeterra/noeterra.wasm
+2026-12-13T19:35:47.7479039Z [validate:data] OK: 20 segments, 3 aprons, 45 structures, 12 sources, 89 snap targets, 101 evidence records, 68 spatial subjects
+2026-12-13T19:35:48.8469169Z [validate:bethesda] digital fly: FlyBody d015e9bfe441 (67 bodies, lod0 39965, lod1 5161 triangles) and VFB reference (35 terms, retrieved 2026-10-22T23:24:04.044Z) and grooming ethograms (44 + 55 flies, retrieved 2026-10-24T14:34:28.248Z) verified; experiment source digest 3a440f60616f current
+2026-12-13T19:35:48.8470890Z [validate:bethesda] 3017 real OSM features, 597 streetscape features and 4225 real DTM samples; bounds, license and checksums verified; R.A.I.N. corpus 17 papers 054dbede8114 verified; demo recording rain-offline-181233e31d4835780967 at topherchris420/lop-nur-twin 8cbb172def9f verified; mathematical substrate openai/math 3344da59991e (375 families, index 19dff915bbc6) verified
+2026-12-13T19:35:48.9479306Z [manifest] public/model-manifest.json — 45 structures, 101 evidence records, 12 sources
+2026-12-13T19:35:48.9480951Z [manifest] geometry  sha256:d3025b45f8f81f6c9ced000988f4902d6ac37bef04b9d75a3bc359837293e78e
+2026-12-13T19:35:48.9481722Z [manifest] evidence  sha256:05065bf363e1ef8d3246b25d632bf1de2a31ecf80b077b6b08d78137c3cd9140
+2026-12-13T19:35:49.0473020Z [validate:model-history] OK: 5 revisions, 68 subjects, current model is r5
+2026-12-13T19:35:50.8643723Z [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+2026-12-13T19:35:50.8644612Z   - import "../lib/noise" without a file extension (src/bethesda/model.ts:3:28). Add the file extension
+2026-12-13T19:35:50.8645416Z   - import "../simulation" without a file extension (src/bethesda/rain/replay.ts:22:44). Add the file extension
+2026-12-13T19:35:50.8646129Z   - import "./contracts" without a file extension (src/bethesda/rain/standing.ts:55:8). Add the file extension
+2026-12-13T19:35:50.8646864Z   - import "./contracts" without a file extension (src/bethesda/rain/record.ts:26:8). Add the file extension
+2026-12-13T19:35:50.8647618Z   - import "./contracts" without a file extension (src/bethesda/rain/authorization.ts:17:56). Add the file extension
+2026-12-13T19:35:50.8648445Z   - import "../../game/pilot/hash" without a file extension (src/bethesda/rain/replay.ts:23:31). Add the file extension
+2026-12-13T19:35:50.8649813Z   - import "./experiments" without a file extension (src/bethesda/rain/standing.ts:61:8). Add the file extension
+2026-12-13T19:35:50.8650545Z   - import "../scenarios" without a file extension (src/bethesda/rain/experiments.ts:31:8). Add the file extension
+2026-12-13T19:35:50.8651170Z   - import "./contracts" without a file extension (src/bethesda/rain/cases.ts:21:8). Add the file extension
+2026-12-13T19:35:50.8652054Z   - import "../simulation" without a file extension (src/bethesda/rain/runner.ts:20:59). Add the file extension
+2026-12-13T19:35:50.8657709Z   - import "../simulation" without a file extension (src/bethesda/rain/submission.ts:22:44). Add the file extension
+2026-12-13T19:35:50.8658526Z   - import "../../rain/sha256" without a file extension (src/bethesda/rain/record.ts:27:51). Add the file extension
+2026-12-13T19:35:50.8659739Z   - import "../../rain/sha256" without a file extension (src/bethesda/rain/authorization.ts:18:28). Add the file extension
+2026-12-13T19:35:50.8660429Z   - import "./contracts" without a file extension (src/bethesda/rain/replay.ts:24:31). Add the file extension
+2026-12-13T19:35:50.8661012Z   - import "./session" without a file extension (src/bethesda/rain/standing.ts:62:57). Add the file extension
+2026-12-13T19:35:50.8661540Z   - import "../model" without a file extension (src/bethesda/rain/experiments.ts:32:42). Add the file extension
+2026-12-13T19:35:50.8662286Z   - import "./experiments" without a file extension (src/bethesda/rain/cases.ts:22:70). Add the file extension
+2026-12-13T19:35:50.8663020Z   - import "../../game/pilot/hash" without a file extension (src/bethesda/rain/runner.ts:21:31). Add the file extension
+2026-12-13T19:35:50.8663570Z   - import "./contracts" without a file extension (src/bethesda/rain/submission.ts:33:8). Add the file extension
+2026-12-13T19:35:50.8664117Z   - import "./validation" without a file extension (src/bethesda/rain/record.ts:28:60). Add the file extension
+2026-12-13T19:35:50.8664644Z   - import "./experiments" without a file extension (src/bethesda/rain/replay.ts:31:8). Add the file extension
+2026-12-13T19:35:50.8665262Z   - import "./authorization" without a file extension (src/bethesda/rain/standing.ts:63:37). Add the file extension
+2026-12-13T19:35:50.8665845Z   - import "../simulation" without a file extension (src/bethesda/rain/experiments.ts:33:67). Add the file extension
+2026-12-13T19:35:50.8666396Z   - import "./authorization" without a file extension (src/bethesda/rain/cases.ts:23:47). Add the file extension
+2026-12-13T19:35:50.8666966Z   - import "./contracts" without a file extension (src/bethesda/rain/runner.ts:22:43). Add the file extension
+2026-12-13T19:35:50.8667480Z   - import "./record" without a file extension (src/bethesda/rain/submission.ts:35:75). Add the file extension
+2026-12-13T19:35:50.8668015Z   - import "./authorization" without a file extension (src/bethesda/rain/replay.ts:32:37). Add the file extension
+2026-12-13T19:35:50.8668624Z   - import "../../rain/sha256" without a file extension (src/bethesda/rain/standing.ts:64:43). Add the file extension
+2026-12-13T19:35:50.8669152Z   - import "../terrain" without a file extension (src/bethesda/rain/experiments.ts:34:33). Add the file extension
+2026-12-13T19:35:50.8669707Z   - import "./experiments" without a file extension (src/bethesda/rain/runner.ts:23:61). Add the file extension
+2026-12-13T19:35:50.8670226Z   - import "./lifecycle" without a file extension (src/bethesda/rain/cases.ts:24:40). Add the file extension
+2026-12-13T19:35:50.8670840Z   - import "./validation" without a file extension (src/bethesda/rain/submission.ts:36:42). Add the file extension
+2026-12-13T19:35:50.8671370Z   - import "./standing" without a file extension (src/bethesda/rain/replay.ts:33:32). Add the file extension
+2026-12-13T19:35:50.8672037Z   - import "../streetscape" without a file extension (src/bethesda/rain/experiments.ts:35:33). Add the file extension
+2026-12-13T19:35:50.8672651Z   - import "./provenance" without a file extension (src/bethesda/rain/cases.ts:25:63). Add the file extension
+2026-12-13T19:35:50.8673178Z   - import "./authorization" without a file extension (src/bethesda/rain/runner.ts:24:57). Add the file extension
+2026-12-13T19:35:50.8673744Z   - import "./observations" without a file extension (src/bethesda/rain/replay.ts:34:51). Add the file extension
+2026-12-13T19:35:50.8674305Z   - import "./contracts" without a file extension (src/bethesda/rain/experiments.ts:55:8). Add the file extension
+2026-12-13T19:35:50.8674820Z   - import "./record" without a file extension (src/bethesda/rain/cases.ts:34:8). Add the file extension
+2026-12-13T19:35:50.8675381Z   - import "./standing" without a file extension (src/bethesda/rain/runner.ts:25:68). Add the file extension
+2026-12-13T19:35:50.8675887Z   - import "./runner" without a file extension (src/bethesda/rain/replay.ts:42:8). Add the file extension
+2026-12-13T19:35:50.8676568Z   - import "./validation" without a file extension (src/bethesda/rain/experiments.ts:56:53). Add the file extension
+2026-12-13T19:35:50.8677099Z   - import "./runner" without a file extension (src/bethesda/rain/cases.ts:35:43). Add the file extension
+2026-12-13T19:35:50.8677615Z   - import "./observations" without a file extension (src/bethesda/rain/runner.ts:32:8). Add the file extension
+2026-12-13T19:35:50.8678162Z   - import "./record" without a file extension (src/bethesda/rain/replay.ts:48:8). Add the file extension
+2026-12-13T19:35:50.8678699Z   - import "../../rain/sha256" without a file extension (src/bethesda/rain/experiments.ts:57:43). Add the file extension
+2026-12-13T19:35:50.8679305Z   - import "./standing" without a file extension (src/bethesda/rain/cases.ts:41:8). Add the file extension
+2026-12-13T19:35:50.8679898Z   - import "../../rain/experiments/evaluate" without a file extension (src/bethesda/rain/runner.ts:33:26). Add the file extension
+2026-12-13T19:35:50.8680478Z   - import "../../rain/sha256" without a file extension (src/bethesda/rain/replay.ts:49:31). Add the file extension
+2026-12-13T19:35:50.8681071Z   - import "../../rain/mathematics/contracts" without a file extension (src/bethesda/rain/experiments.ts:63:8). Add the file extension
+2026-12-13T19:35:50.8681672Z   - import "./lifecycle" without a file extension (src/bethesda/rain/replay.ts:50:40). Add the file extension
+2026-12-13T19:35:50.8682358Z   - import "./mathematics" without a file extension (src/bethesda/rain/experiments.ts:64:33). Add the file extension
+2026-12-13T19:35:50.8682903Z   - import "../lib/noise" without a file extension (src/bethesda/simulation.ts:18:28). Add the file extension
+2026-12-13T19:35:50.8683439Z   - import "../model" without a file extension (src/bethesda/rain/provenance.ts:13:30). Add the file extension
+2026-12-13T19:35:50.8684005Z   - import "./contracts" without a file extension (src/bethesda/rain/session.ts:25:8). Add the file extension
+2026-12-13T19:35:50.8684534Z   - import "../model" without a file extension (src/bethesda/rain/observations.ts:12:52). Add the file extension
+2026-12-13T19:35:50.8685076Z   - import "../game/pilot/hash" without a file extension (src/bethesda/simulation.ts:19:31). Add the file extension
+2026-12-13T19:35:50.8685636Z   - import "../simulation" without a file extension (src/bethesda/rain/provenance.ts:14:44). Add the file extension
+2026-12-13T19:35:50.8686214Z   - import "../simulation" without a file extension (src/bethesda/rain/observations.ts:13:50). Add the file extension
+2026-12-13T19:35:50.8686760Z   - import "./model" without a file extension (src/bethesda/simulation.ts:35:8). Add the file extension
+2026-12-13T19:35:50.8687368Z   - import "../terrain" without a file extension (src/bethesda/rain/provenance.ts:15:33). Add the file extension
+2026-12-13T19:35:50.8687903Z   - import "./contracts" without a file extension (src/bethesda/rain/observations.ts:20:8). Add the file extension
+2026-12-13T19:35:50.8688420Z   - import "./network" without a file extension (src/bethesda/simulation.ts:45:8). Add the file extension
+2026-12-13T19:35:50.8689016Z   - import "../streetscape" without a file extension (src/bethesda/rain/provenance.ts:16:33). Add the file extension
+2026-12-13T19:35:50.8689626Z   - import "../../rain/sha256" without a file extension (src/bethesda/rain/observations.ts:21:31). Add the file extension
+2026-12-13T19:35:50.8690183Z   - import "./contract" without a file extension (src/bethesda/simulation.ts:57:8). Add the file extension
+2026-12-13T19:35:50.8690729Z   - import "./contracts" without a file extension (src/bethesda/rain/provenance.ts:24:8). Add the file extension
+2026-12-13T19:35:50.8691256Z   - import "./scenarios" without a file extension (src/bethesda/simulation.ts:64:8). Add the file extension
+2026-12-13T19:35:50.8691826Z   - import "./streetscape" without a file extension (src/bethesda/simulation.ts:71:8). Add the file extension
+2026-12-13T19:35:50.8692500Z   - import "./terrain" without a file extension (src/bethesda/simulation.ts:72:43). Add the file extension
+2026-12-13T19:35:50.8693117Z   - import "./model" without a file extension (src/bethesda/streetscape.ts:19:8). Add the file extension
+2026-12-13T19:35:50.8693703Z   - import "./model" without a file extension (src/bethesda/terrain.ts:4:40). Add the file extension
+2026-12-13T19:35:50.8694280Z   - import "./contract" without a file extension (src/bethesda/scenarios.ts:15:45). Add the file extension
+2026-12-13T19:35:50.8694868Z   - import "../../rain/mathematics/contracts" without a file extension (src/bethesda/rain/mathematics.ts:26:8). Add the file extension
+2026-12-13T19:35:50.8695459Z   - import "./network" without a file extension (src/bethesda/streetscape.ts:20:43). Add the file extension
+2026-12-13T19:35:50.8696028Z   - import "./model" without a file extension (src/bethesda/network.ts:13:8). Add the file extension
+2026-12-13T19:35:50.8696535Z   - import "./model" without a file extension (src/bethesda/scenarios.ts:29:8). Add the file extension
+2026-12-13T19:35:50.8697061Z   - import "./network" without a file extension (src/bethesda/scenarios.ts:30:23). Add the file extension
+2026-12-13T19:35:50.8697567Z   - import "./streetscape" without a file extension (src/bethesda/scenarios.ts:31:54). Add the file extension
+2026-12-13T19:35:50.8698108Z   - import "./terrain" without a file extension (src/bethesda/scenarios.ts:32:26). Add the file extension
+2026-12-13T19:35:50.8698763Z Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+2026-12-13T19:35:51.1690120Z [36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+2026-12-13T19:35:51.1778748Z transforming...
+2026-12-13T19:35:53.1998873Z ✓ 3358 modules transformed.
+2026-12-13T19:35:53.3610524Z rendering chunks...
+2026-12-13T19:35:53.5966709Z computing gzip size...
+2026-12-13T19:35:53.6530023Z dist/assets/captions-BCYcCM91.vtt                                  3.14 kB
+2026-12-13T19:35:53.6531153Z dist/index.html                                                    3.69 kB │ gzip:   1.56 kB
+2026-12-13T19:35:53.6532213Z dist/film/tour/index.html                                          6.97 kB │ gzip:   2.42 kB
+2026-12-13T19:35:53.6532851Z dist/assets/glide.seed42.eval.json-n4mDIMYG.gz                    17.41 kB
+2026-12-13T19:35:53.6533483Z dist/assets/glide.seed47.eval.json-2QyrkZ5c.gz                    18.65 kB
+2026-12-13T19:35:53.6534012Z dist/assets/glide.seed43.eval.json-C5e3xG4U.gz                    20.03 kB
+2026-12-13T19:35:53.6534466Z dist/assets/poster-DOQeX5pX.webp                                  21.42 kB
+2026-12-13T19:35:53.6534869Z dist/assets/glide.seed42.eval.json-0G_LOhX0.gz                    22.89 kB
+2026-12-13T19:35:53.6535276Z dist/assets/glide.seed50.eval.json-CxtqIzDW.gz                    23.35 kB
+2026-12-13T19:35:53.6535689Z dist/assets/glide.seed45.eval.json-D0ROJlJ_.gz                    23.83 kB
+2026-12-13T19:35:53.6536131Z dist/assets/glide.seed48.eval.json-BxVFfzim.gz                    24.09 kB
+2026-12-13T19:35:53.6536554Z dist/assets/glide.seed44.eval.json-B1uIG5ji.gz                    25.11 kB
+2026-12-13T19:35:53.6536961Z dist/assets/glide.seed49.eval.json-CknJIdJ4.gz                    25.97 kB
+2026-12-13T19:35:53.6537400Z dist/assets/glide.seed46.eval.json-CIoS10jA.gz                    27.10 kB
+2026-12-13T19:35:53.6537839Z dist/assets/glide.seed42.eval.json-sNDYhmYV.gz                    28.19 kB
+2026-12-13T19:35:53.6538280Z dist/assets/glide.seed43.eval.json-Br2BcDFT.gz                    28.35 kB
+2026-12-13T19:35:53.6538738Z dist/assets/glide.seed51.eval.json-B926NCll.gz                    30.40 kB
+2026-12-13T19:35:53.6539139Z dist/assets/glide.seed46.eval.json-BKQ5KPw5.gz                    30.66 kB
+2026-12-13T19:35:53.6539538Z dist/assets/glide.seed51.eval.json-DqebJVCz.gz                    30.75 kB
+2026-12-13T19:35:53.6539955Z dist/assets/glide.seed43.eval.json-CAEQ9syd.gz                    31.03 kB
+2026-12-13T19:35:53.6540370Z dist/assets/glide.seed49.eval.json-CCn_gBFC.gz                    31.50 kB
+2026-12-13T19:35:53.6540759Z dist/assets/glide.seed44.eval.json-DelbBviR.gz                    31.55 kB
+2026-12-13T19:35:53.6541485Z dist/assets/glide.seed48.eval.json-CCFpOEvX.gz                    31.97 kB
+2026-12-13T19:35:53.6542051Z dist/assets/skirmisher-steps.seed44.eval.json-Bte9JGZg.gz         32.05 kB
+2026-12-13T19:35:53.6542504Z dist/assets/skirmisher-steps.seed42.eval.json-C4qYsJfx.gz         33.66 kB
+2026-12-13T19:35:53.6542939Z dist/assets/glide.seed45.eval.json-DNCBCJbI.gz                    33.96 kB
+2026-12-13T19:35:53.6543365Z dist/assets/skirmisher-steps.seed42.eval.json-DnUvGppO.gz         34.54 kB
+2026-12-13T19:35:53.6543860Z dist/assets/skirmisher-places.seed43.eval.json-3tFNXS-K.gz        34.91 kB
+2026-12-13T19:35:53.6544353Z dist/assets/glide.seed50.eval.json-ebik5QSM.gz                    35.26 kB
+2026-12-13T19:35:53.6544815Z dist/assets/skirmisher-steps.seed44.eval.json-BcfjLbTw.gz         35.50 kB
+2026-12-13T19:35:53.6545235Z dist/assets/skirmisher-places.seed42.eval.json-BtB36TEI.gz        36.99 kB
+2026-12-13T19:35:53.6545646Z dist/assets/skirmisher-steps.seed43.eval.json-C76gm7ip.gz         37.18 kB
+2026-12-13T19:35:53.6546087Z dist/assets/skirmisher-places.seed42.eval.json-DLUx5Lhb.gz        37.35 kB
+2026-12-13T19:35:53.6546538Z dist/assets/glide.seed47.eval.json-DvnQFiTn.gz                    38.23 kB
+2026-12-13T19:35:53.6546956Z dist/assets/skirmisher-steps.seed43.eval.json-DFKsWrRt.gz         38.46 kB
+2026-12-13T19:35:53.6547375Z dist/assets/skirmisher-places.seed44.eval.json-D9duTwsv.gz        40.24 kB
+2026-12-13T19:35:53.6547820Z dist/assets/skirmisher-places.seed44.eval.json-DCj0U89d.gz        44.57 kB
+2026-12-13T19:35:53.6548240Z dist/assets/jev.seed42.eval.json-B71rccxo.gz                      45.59 kB
+2026-12-13T19:35:53.6548668Z dist/assets/skirmisher-places.seed43.eval.json-Cb5kFD_6.gz        46.50 kB
+2026-12-13T19:35:53.6549091Z dist/assets/random.seed42.eval.json-54Zg3w6P.gz                   47.64 kB
+2026-12-13T19:35:53.6549511Z dist/assets/random.seed43.eval.json-BPKV0JAC.gz                   50.41 kB
+2026-12-13T19:35:53.6549913Z dist/assets/jev.seed43.eval.json-CleCA-Vl.gz                      51.75 kB
+2026-12-13T19:35:53.6550318Z dist/assets/marksman.seed44.eval.json-Bj_VpN9V.gz                 59.31 kB
+2026-12-13T19:35:53.6550731Z dist/assets/jev.seed42.eval.json-D4Jk8-ME.gz                      60.81 kB
+2026-12-13T19:35:53.6551176Z dist/assets/skirmisher-precision.seed43.eval.json-T14DIWLZ.gz     63.90 kB
+2026-12-13T19:35:53.6551592Z dist/assets/skirmisher.seed42.eval.json-Dw8nu1pH.gz               63.96 kB
+2026-12-13T19:35:53.6552285Z dist/assets/marksman.seed47.eval.json-B0EStGIU.gz                 64.02 kB
+2026-12-13T19:35:53.6552747Z dist/assets/skirmisher-direct.seed44.eval.json-BVs-vUnw.gz        67.04 kB
+2026-12-13T19:35:53.6553176Z dist/assets/marksman.seed42.eval.json-Ce1Srihv.gz                 67.62 kB
+2026-12-13T19:35:53.6553605Z dist/assets/marksman.seed49.eval.json-CNzNzgnb.gz                 67.91 kB
+2026-12-13T19:35:53.6554009Z dist/assets/marksman.seed51.eval.json-DcUNxie4.gz                 68.92 kB
+2026-12-13T19:35:53.6554458Z dist/assets/marksman.seed48.eval.json-DzTHll9S.gz                 68.96 kB
+2026-12-13T19:35:53.6554873Z dist/assets/marksman.seed43.eval.json-EZ8F06Pk.gz                 69.58 kB
+2026-12-13T19:35:53.6555265Z dist/assets/marksman.seed45.eval.json-ioY0nNMC.gz                 70.57 kB
+2026-12-13T19:35:53.6555704Z dist/assets/skirmisher-precision.seed42.eval.json-BRFWm_1C.gz     70.61 kB
+2026-12-13T19:35:53.6556153Z dist/assets/skirmisher-degraded.seed42.eval.json-ChOK9eFl.gz      72.17 kB
+2026-12-13T19:35:53.6556575Z dist/assets/skirmisher-degraded.seed43.eval.json-5RvaVA2_.gz      72.74 kB
+2026-12-13T19:35:53.6556998Z dist/assets/marksman.seed50.eval.json-B7tspJtw.gz                 73.18 kB
+2026-12-13T19:35:53.6557439Z dist/assets/marksman.seed46.eval.json-Qcti-HpE.gz                 74.14 kB
+2026-12-13T19:35:53.6557857Z dist/assets/random-direct.seed42.eval.json-BbGmatWw.gz            74.42 kB
+2026-12-13T19:35:53.6558275Z dist/assets/skirmisher.seed44.eval.json-CiMgqOsC.gz               75.49 kB
+2026-12-13T19:35:53.6558769Z dist/assets/jev.seed43.eval.json-DGR3hXWn.gz                      76.75 kB
+2026-12-13T19:35:53.6559228Z dist/assets/skirmisher-direct.seed42.eval.json-1n9j08oQ.gz        76.95 kB
+2026-12-13T19:35:53.6559654Z dist/assets/random.seed45.eval.json-CgL6VQeG.gz                   78.05 kB
+2026-12-13T19:35:53.6560067Z dist/assets/skirmisher.seed43.eval.json-71GRmeuz.gz               78.23 kB
+2026-12-13T19:35:53.6560490Z dist/assets/skirmisher-degraded.seed44.eval.json-CbT9DeSG.gz      83.06 kB
+2026-12-13T19:35:53.6561084Z dist/assets/skirmisher-direct.seed43.eval.json-B5QK2RMm.gz        84.22 kB
+2026-12-13T19:35:53.6561501Z dist/assets/jev.seed48.eval.json-zjkpegVQ.gz                      84.59 kB
+2026-12-13T19:35:53.6562121Z dist/assets/skirmisher-precision.seed44.eval.json-5AcVm0lP.gz     86.63 kB
+2026-12-13T19:35:53.6562583Z dist/assets/random.seed51.eval.json-D1rK0yS3.gz                   87.69 kB
+2026-12-13T19:35:53.6563161Z dist/assets/flybody-lod1-CkalxyAp.json                            89.54 kB │ gzip:  31.46 kB
+2026-12-13T19:35:53.6563650Z dist/assets/jev.seed50.eval.json-DV4z1E99.gz                      90.72 kB
+2026-12-13T19:35:53.6564061Z dist/assets/random-degraded.seed42.eval.json-BJb1UoXB.gz          92.10 kB
+2026-12-13T19:35:53.6564507Z dist/assets/jev.seed46.eval.json-CgK0DheA.gz                      92.39 kB
+2026-12-13T19:35:53.6564899Z dist/assets/jev.seed46.eval.json-BZeUYfsw.gz                      92.44 kB
+2026-12-13T19:35:53.6565285Z dist/assets/random.seed42.eval.json-DxNLdKUz.gz                   92.93 kB
+2026-12-13T19:35:53.6565746Z dist/assets/jev.seed51.eval.json-BM1YsQw9.gz                      94.21 kB
+2026-12-13T19:35:53.6566146Z dist/assets/jev.seed44.eval.json-Dlro1fXp.gz                      94.32 kB
+2026-12-13T19:35:53.6566548Z dist/assets/jev.seed47.eval.json-DzAKQpOc.gz                      94.38 kB
+2026-12-13T19:35:53.6566943Z dist/assets/random.seed42.eval.json-CyGr1MSC.gz                   94.45 kB
+2026-12-13T19:35:53.6567385Z dist/assets/jev.seed45.eval.json-oGLP4Wa5.gz                      94.51 kB
+2026-12-13T19:35:53.6567795Z dist/assets/jev.seed47.eval.json-BQHtNu9Z.gz                      94.88 kB
+2026-12-13T19:35:53.6568184Z dist/assets/jev.seed49.eval.json-CY5eArh6.gz                      95.23 kB
+2026-12-13T19:35:53.6568608Z dist/assets/jev.seed49.eval.json-BtTuOgKP.gz                      95.64 kB
+2026-12-13T19:35:53.6569007Z dist/assets/random.seed42.eval.json-CosxucQi.gz                   96.12 kB
+2026-12-13T19:35:53.6569425Z dist/assets/random.seed49.eval.json-DAWhVeAP.gz                   96.13 kB
+2026-12-13T19:35:53.6569834Z dist/assets/random.seed47.eval.json-Bx5-9gng.gz                   96.14 kB
+2026-12-13T19:35:53.6570289Z dist/assets/jev.seed42.eval.json-ghaNrh-r.gz                      97.20 kB
+2026-12-13T19:35:53.6570710Z dist/assets/random.seed44.eval.json-BjOTpiqd.gz                   97.44 kB
+2026-12-13T19:35:53.6571112Z dist/assets/random.seed49.eval.json-BbwI0tdB.gz                   97.56 kB
+2026-12-13T19:35:53.6571529Z dist/assets/random.seed51.eval.json-Bhc8Dc6o.gz                   97.61 kB
+2026-12-13T19:35:53.6572183Z dist/assets/random.seed50.eval.json-DnPXD7b7.gz                   97.70 kB
+2026-12-13T19:35:53.6572579Z dist/assets/random.seed44.eval.json-BiXgIZ3f.gz                   98.03 kB
+2026-12-13T19:35:53.6573012Z dist/assets/random-direct.seed44.eval.json-CyvtNBKN.gz            98.18 kB
+2026-12-13T19:35:53.6573552Z dist/assets/random.seed43.eval.json-CaBm_Oxc.gz                   98.26 kB
+2026-12-13T19:35:53.6573977Z dist/assets/random.seed43.eval.json-Sr7eP40j.gz                   98.43 kB
+2026-12-13T19:35:53.6574388Z dist/assets/random.seed47.eval.json-DelWRBL6.gz                   98.53 kB
+2026-12-13T19:35:53.6574822Z dist/assets/jev.seed45.eval.json-YzJo0I9C.gz                      99.12 kB
+2026-12-13T19:35:53.6575392Z dist/assets/jev.seed48.eval.json-C5HWXlZ_.gz                      99.68 kB
+2026-12-13T19:35:53.6575865Z dist/assets/jev.seed51.eval.json-DuHrLrtV.gz                     100.19 kB
+2026-12-13T19:35:53.6576432Z dist/assets/random-direct.seed43.eval.json-BUCkM9Fa.gz           100.39 kB
+2026-12-13T19:35:53.6576891Z dist/assets/jev.seed50.eval.json-YZgMqz2a.gz                     100.73 kB
+2026-12-13T19:35:53.6577298Z dist/assets/random.seed43.eval.json-BweMpopu.gz                  100.82 kB
+2026-12-13T19:35:53.6577707Z dist/assets/random.seed48.eval.json-zDpy153E.gz                  102.27 kB
+2026-12-13T19:35:53.6578152Z dist/assets/random-degraded.seed43.eval.json-BV-hbu3T.gz         102.64 kB
+2026-12-13T19:35:53.6578596Z dist/assets/random.seed46.eval.json-BhxesR_i.gz                  103.29 kB
+2026-12-13T19:35:53.6578995Z dist/assets/jev.seed44.eval.json-T-tW-iXm.gz                     103.86 kB
+2026-12-13T19:35:53.6579451Z dist/assets/random.seed45.eval.json-DUna-rJp.gz                  104.20 kB
+2026-12-13T19:35:53.6579895Z dist/assets/random-precision.seed42.eval.json-B4yOgWU5.gz        106.43 kB
+2026-12-13T19:35:53.6580320Z dist/assets/random.seed48.eval.json-CmofNtiA.gz                  106.50 kB
+2026-12-13T19:35:53.6580750Z dist/assets/random-degraded.seed44.eval.json-B26FDbR4.gz         106.93 kB
+2026-12-13T19:35:53.6581148Z dist/assets/jev.seed43.eval.json-u6ok6P50.gz                     106.97 kB
+2026-12-13T19:35:53.6581575Z dist/assets/random.seed46.eval.json-Deo_sUXP.gz                  107.87 kB
+2026-12-13T19:35:53.6582133Z dist/assets/random.seed50.eval.json-ErcEqswB.gz                  107.92 kB
+2026-12-13T19:35:53.6582541Z dist/assets/random-precision.seed44.eval.json-oos75nHD.gz        114.77 kB
+2026-12-13T19:35:53.6582983Z dist/assets/random-precision.seed43.eval.json-CaSjGH9Z.gz        115.13 kB
+2026-12-13T19:35:53.6583423Z dist/assets/random.seed44.eval.json-Dus0ZytX.gz                  115.95 kB
+2026-12-13T19:35:53.6584006Z dist/assets/flybody-lod0-Bo4lM7L6.json                           547.14 kB │ gzip: 193.53 kB
+2026-12-13T19:35:53.6584443Z dist/assets/experimentWorker-Cus35WRO.js                       1,345.28 kB
+2026-12-13T19:35:53.6584982Z dist/assets/Lop-Nur-Twin-Film-BxiEU1ny.mp4                     9,121.29 kB
+2026-12-13T19:35:53.6585926Z dist/assets/index-HQNp6U4V.css                                     1.05 kB │ gzip:   0.58 kB
+2026-12-13T19:35:53.6586570Z dist/assets/read-respond-oXXV4-TC.css                              2.91 kB │ gzip:   1.18 kB
+2026-12-13T19:35:53.6587249Z dist/assets/guide-D86ucWsA.css                                     6.23 kB │ gzip:   2.05 kB
+2026-12-13T19:35:53.6587913Z dist/assets/play-BF6NGjR0.css                                     10.30 kB │ gzip:   3.18 kB
+2026-12-13T19:35:53.6588595Z dist/assets/index-BgGSYSrQ.css                                   100.87 kB │ gzip:  18.62 kB
+2026-12-13T19:35:53.6589268Z dist/assets/safeUrl-CsuL9jES.js                                    0.18 kB │ gzip:   0.16 kB
+2026-12-13T19:35:53.6589854Z dist/assets/x-U4oi-KIB.js                                          0.18 kB │ gzip:   0.16 kB
+2026-12-13T19:35:53.6590495Z dist/assets/play-PmtsCKHe.js                                       0.21 kB │ gzip:   0.19 kB
+2026-12-13T19:35:53.6591172Z dist/assets/ScrollRegion-DYsX8CzM.js                               0.23 kB │ gzip:   0.19 kB
+2026-12-13T19:35:53.6591823Z dist/assets/table-2-C0RLzdLz.js                                    0.24 kB │ gzip:   0.20 kB
+2026-12-13T19:35:53.6592661Z dist/assets/upload-BwhAitym.js                                     0.25 kB │ gzip:   0.21 kB
+2026-12-13T19:35:53.6593316Z dist/assets/download-B2fsC9a1.js                                   0.26 kB │ gzip:   0.21 kB
+2026-12-13T19:35:53.6593900Z dist/assets/check-DAt-OrsB.js                                      0.29 kB │ gzip:   0.21 kB
+2026-12-13T19:35:53.6594464Z dist/assets/book-open-CtjU6swW.js                                  0.31 kB │ gzip:   0.24 kB
+2026-12-13T19:35:53.6595110Z dist/assets/box-DVgJoCCv.js                                        0.33 kB │ gzip:   0.24 kB
+2026-12-13T19:35:53.6595688Z dist/assets/units-CD-I9qhb.js                                      0.34 kB │ gzip:   0.21 kB
+2026-12-13T19:35:53.6596450Z dist/assets/shaderPatch-DmH9P7tA.js                                0.34 kB │ gzip:   0.26 kB
+2026-12-13T19:35:53.6597063Z dist/assets/earth-DJGkJBgc.js                                      0.44 kB │ gzip:   0.30 kB
+2026-12-13T19:35:53.6597742Z dist/assets/canonicalJson-Cw1cCvzv.js                              0.53 kB │ gzip:   0.33 kB
+2026-12-13T19:35:53.6598436Z dist/assets/index-Rbo3Wk7A.js                                      0.57 kB │ gzip:   0.38 kB
+2026-12-13T19:35:53.6599138Z dist/assets/FallbackPlan-B7pwO47n.js                               0.63 kB │ gzip:   0.39 kB
+2026-12-13T19:35:53.6599818Z dist/assets/modulepreload-polyfill-P2Xu9kJm.js                     0.67 kB │ gzip:   0.38 kB
+2026-12-13T19:35:53.6600520Z dist/assets/manifest-D6W_bnLz.js                                   0.68 kB │ gzip:   0.44 kB
+2026-12-13T19:35:53.6601012Z dist/assets/manifest-Cmjohwsx.js                                   0.69 kB │ gzip:   0.45 kB
+2026-12-13T19:35:53.6601503Z dist/assets/scan-B5zwbTi1.js                                       0.69 kB │ gzip:   0.37 kB
+2026-12-13T19:35:53.6602221Z dist/assets/rolldown-runtime-XKyaHtl9.js                           0.72 kB │ gzip:   0.42 kB
+2026-12-13T19:35:53.6602822Z dist/assets/metrology-BZvAKp5k.js                                  0.76 kB │ gzip:   0.44 kB
+2026-12-13T19:35:53.6603290Z dist/assets/live-DfZHnIKO.js                                       0.87 kB │ gzip:   0.50 kB
+2026-12-13T19:35:53.6603750Z dist/assets/CinematicRig-BsBl7nd2.js                               0.90 kB │ gzip:   0.50 kB
+2026-12-13T19:35:53.6604258Z dist/assets/gait-D8W7V5Ri.js                                       0.94 kB │ gzip:   0.49 kB
+2026-12-13T19:35:53.6604748Z dist/assets/manifestSchema-DHIYYbi5.js                             1.46 kB │ gzip:   0.73 kB
+2026-12-13T19:35:53.6605265Z dist/assets/programWarmup-BK3mYbyg.js                              1.52 kB │ gzip:   0.78 kB
+2026-12-13T19:35:53.6605774Z dist/assets/Effects-4NUfxWT6.js                                    1.91 kB │ gzip:   0.90 kB
+2026-12-13T19:35:53.6606246Z dist/assets/sha256-DpdXisJ3.js                                     2.11 kB │ gzip:   1.27 kB
+2026-12-13T19:35:53.6606746Z dist/assets/verification-cOXjfy8U.js                               2.49 kB │ gzip:   0.91 kB
+2026-12-13T19:35:53.6607235Z dist/assets/verification-CyOTNN3R.js                               2.51 kB │ gzip:   0.96 kB
+2026-12-13T19:35:53.6607749Z dist/assets/noise-C9mQe6by.js                                      2.54 kB │ gzip:   1.31 kB
+2026-12-13T19:35:53.6608204Z dist/assets/webgl-DVAkoiZH.js                                      3.66 kB │ gzip:   1.77 kB
+2026-12-13T19:35:53.6608674Z dist/assets/drawState-Cs8MKTn8.js                                  3.73 kB │ gzip:   1.52 kB
+2026-12-13T19:35:53.6609206Z dist/assets/neural-C7MjlN21.js                                     4.97 kB │ gzip:   1.81 kB
+2026-12-13T19:35:53.6609646Z dist/assets/ik-CTUIYV0C.js                                         6.24 kB │ gzip:   2.34 kB
+2026-12-13T19:35:53.6610119Z dist/assets/pose-BHbVrZ9z.js                                       6.60 kB │ gzip:   2.92 kB
+2026-12-13T19:35:53.6610582Z dist/assets/shadow-fuC67nh8.js                                     7.92 kB │ gzip:   1.29 kB
+2026-12-13T19:35:53.6611150Z dist/assets/FlyView-CVPuLoLn.js                                    8.11 kB │ gzip:   3.73 kB
+2026-12-13T19:35:53.6611639Z dist/assets/shadow-BxtMoa1k.js                                     9.68 kB │ gzip:   1.64 kB
+2026-12-13T19:35:53.6612254Z dist/assets/SitePlan-CsN9dVZY.js                                  12.24 kB │ gzip:   4.91 kB
+2026-12-13T19:35:53.6612790Z dist/assets/protocol-D-H8IgJs.js                                  13.41 kB │ gzip:   3.79 kB
+2026-12-13T19:35:53.6613346Z dist/assets/protocol-DKTmpZZK.js                                  13.41 kB │ gzip:   3.79 kB
+2026-12-13T19:35:53.6613872Z dist/assets/plate-math-CpyZ2wic.js                                13.72 kB │ gzip:   5.45 kB
+2026-12-13T19:35:53.6614417Z dist/assets/read-respond-DZHlz0vF.js                              14.11 kB │ gzip:   5.20 kB
+2026-12-13T19:35:53.6614993Z dist/assets/figureMotion-DlrO8DLn.js                              14.12 kB │ gzip:   5.86 kB
+2026-12-13T19:35:53.6615509Z dist/assets/modelHistory-By_MVnxT.js                              14.17 kB │ gzip:   3.24 kB
+2026-12-13T19:35:53.6616014Z dist/assets/CombatEffects-C6e8gkYB.js                             14.19 kB │ gzip:   5.68 kB
+2026-12-13T19:35:53.6616552Z dist/assets/shadow-DV_-Hhm-.js                                    14.38 kB │ gzip:   2.32 kB
+2026-12-13T19:35:53.6617018Z dist/assets/cityFly-Cf1Fdrl2.js                                   15.68 kB │ gzip:   6.78 kB
+2026-12-13T19:35:53.6617492Z dist/assets/params-BYpx8vCa.js                                    19.14 kB │ gzip:   7.76 kB
+2026-12-13T19:35:53.6618052Z dist/assets/MetrologyView-B_Y7Bmgi.js                             19.44 kB │ gzip:   6.47 kB
+2026-12-13T19:35:53.6618533Z dist/assets/skeleton-D4g_7Ou1.js                                  21.47 kB │ gzip:   5.87 kB
+2026-12-13T19:35:53.6619026Z dist/assets/records-DQrK4bJE.js                                   23.54 kB │ gzip:   8.06 kB
+2026-12-13T19:35:53.6619505Z dist/assets/evaluation-DX7S7B5D.js                                24.21 kB │ gzip:   5.97 kB
+2026-12-13T19:35:53.6620205Z dist/assets/evaluation-DgGMjL0f.js                                24.93 kB │ gzip:   6.16 kB
+2026-12-13T19:35:53.6620703Z dist/assets/TwinCanvas-C5npUzFn.js                                28.43 kB │ gzip:   9.78 kB
+2026-12-13T19:35:53.6621195Z dist/assets/compare-Dg2IjDQs.js                                   30.90 kB │ gzip:   8.72 kB
+2026-12-13T19:35:53.6621783Z dist/assets/params-CSvXIukj.js                                    31.47 kB │ gzip:  11.17 kB
+2026-12-13T19:35:53.6622426Z dist/assets/evidenceMode-CXq_fWAi.js                              33.56 kB │ gzip:  10.50 kB
+2026-12-13T19:35:53.6622930Z dist/assets/ClaimInspector-BtPjc0tG.js                            35.30 kB │ gzip:  11.35 kB
+2026-12-13T19:35:53.6623416Z dist/assets/evaluation-OzduHxs_.js                                36.86 kB │ gzip:   8.27 kB
+2026-12-13T19:35:53.6623942Z dist/assets/figures-DeH95hr6.js                                   41.10 kB │ gzip:  16.16 kB
+2026-12-13T19:35:53.6624421Z dist/assets/LiveFly-BF2ivi-o.js                                   41.65 kB │ gzip:  14.87 kB
+2026-12-13T19:35:53.6624895Z dist/assets/evaluation-A6pnPB-0.js                                43.53 kB │ gzip:   9.28 kB
+2026-12-13T19:35:53.6625398Z dist/assets/r4-CIMJyJQx.js                                        46.00 kB │ gzip:  14.06 kB
+2026-12-13T19:35:53.6625863Z dist/assets/r3-CX3EoH4L.js                                        46.03 kB │ gzip:  14.08 kB
+2026-12-13T19:35:53.6626312Z dist/assets/r5-DMKwc5kH.js                                        46.03 kB │ gzip:  14.07 kB
+2026-12-13T19:35:53.6626769Z dist/assets/r2-uHoJLGBs.js                                        46.15 kB │ gzip:  14.13 kB
+2026-12-13T19:35:53.6627224Z dist/assets/r1-Cminieix.js                                        46.17 kB │ gzip:  14.15 kB
+2026-12-13T19:35:53.6627711Z dist/assets/Atmosphere-D6LisRSh.js                                62.72 kB │ gzip:  22.23 kB
+2026-12-13T19:35:53.6628204Z dist/assets/noeterra-DKUu8T_0.js                                  64.78 kB │ gzip:  20.09 kB
+2026-12-13T19:35:53.6628709Z dist/assets/FlyPanel-C4BpH1qx.js                                  65.96 kB │ gzip:  22.57 kB
+2026-12-13T19:35:53.6629173Z dist/assets/analysis-BNHqT_wl.js                                  67.76 kB │ gzip:  15.68 kB
+2026-12-13T19:35:53.6629626Z dist/assets/Diorama-C2PsrUxx.js                                   75.11 kB │ gzip:  28.63 kB
+2026-12-13T19:35:53.6630117Z dist/assets/evaluation-Cw7Lf_1U.js                                76.79 kB │ gzip:  17.36 kB
+2026-12-13T19:35:53.6631590Z dist/assets/evaluation-CikEh5Q-.js                                77.78 kB │ gzip:  13.08 kB
+2026-12-13T19:35:53.6632326Z dist/assets/routes-FZXkSn48.js                                    88.95 kB │ gzip:  26.80 kB
+2026-12-13T19:35:53.6632850Z dist/assets/flybody-lod1-BnTvx0e9.js                              89.57 kB │ gzip:  31.50 kB
+2026-12-13T19:35:53.6633466Z dist/assets/evaluation-DSUKRIsF.js                               106.22 kB │ gzip:  23.30 kB
+2026-12-13T19:35:53.6633977Z dist/assets/guide-CvJVF0ZP.js                                    108.67 kB │ gzip:  31.76 kB
+2026-12-13T19:35:53.6634450Z dist/assets/evaluation-RqMdRVHC.js                               114.64 kB │ gzip:  31.01 kB
+2026-12-13T19:35:53.6634942Z dist/assets/people-C8gMeTOw.js                                   115.67 kB │ gzip:  42.81 kB
+2026-12-13T19:35:53.6635452Z dist/assets/streetscape-BoQC9EBp.js                              115.79 kB │ gzip:  25.93 kB
+2026-12-13T19:35:53.6636012Z dist/assets/Structures-CWf-XJWY.js                               119.91 kB │ gzip:  34.09 kB
+2026-12-13T19:35:53.6636510Z dist/assets/index-DABrn6x5.js                                    136.48 kB │ gzip:  47.32 kB
+2026-12-13T19:35:53.6636989Z dist/assets/App-DhGjiop4.js                                      154.59 kB │ gzip:  56.56 kB
+2026-12-13T19:35:53.6637475Z dist/assets/build-D545AMes.js                                    158.44 kB │ gzip:  73.59 kB
+2026-12-13T19:35:53.6637945Z dist/assets/postfx-D2b5QUMX.js                                   186.97 kB │ gzip:  93.37 kB
+2026-12-13T19:35:53.6638469Z dist/assets/r3f-B-YuLPxA.js                                      201.89 kB │ gzip:  63.42 kB
+2026-12-13T19:35:53.6638940Z dist/assets/framework-D9bptsSY.js                                221.17 kB │ gzip:  69.16 kB
+2026-12-13T19:35:53.6639410Z dist/assets/LabApp-c6gH4SeS.js                                   389.33 kB │ gzip: 118.60 kB
+2026-12-13T19:35:53.6639911Z dist/assets/summary-CWhsFLR9.js                                  476.53 kB │ gzip:  44.91 kB
+2026-12-13T19:35:53.6640425Z dist/assets/flybody-lod0-BenTpDJf.js                             547.17 kB │ gzip: 193.58 kB
+2026-12-13T19:35:53.6640939Z dist/assets/summary-BX79k-Gx.js                                  574.36 kB │ gzip:  56.20 kB
+2026-12-13T19:35:53.6641409Z dist/assets/play-DkvA9nIs.js                                     578.79 kB │ gzip: 193.55 kB
+2026-12-13T19:35:53.6642139Z dist/assets/three-DPIm9hA-.js                                    762.84 kB │ gzip: 194.65 kB
+2026-12-13T19:35:53.6642683Z dist/assets/webgl-162dzMtY.js                                  1,116.75 kB │ gzip: 196.91 kB
+2026-12-13T19:35:53.6642944Z 
+2026-12-13T19:35:53.6643408Z [32m✓ built in 2.49s[39m
+2026-12-13T19:35:53.8083720Z fly-film: 16 static files published to /home/runner/work/lop-nur-twin/lop-nur-twin/dist/film/
+2026-12-13T19:36:17.3394059Z jev-secret-scan: 259 files in dist/ clean
+2026-12-13T19:36:17.3821213Z front-door: every route loads 7 scripts, 140.8 kB compressed (438.3 kB to compile)
+2026-12-13T19:36:17.3821822Z     68.4 kB  assets/framework-D9bptsSY.js
+2026-12-13T19:36:17.3822487Z     46.8 kB  assets/index-DABrn6x5.js
+2026-12-13T19:36:17.3822909Z     11.1 kB  assets/params-CSvXIukj.js
+2026-12-13T19:36:17.3823374Z     10.4 kB  assets/evidenceMode-CXq_fWAi.js
+2026-12-13T19:36:17.3824595Z      3.3 kB  assets/modelHistory-By_MVnxT.js
+2026-12-13T19:36:17.3825264Z      0.4 kB  assets/rolldown-runtime-XKyaHtl9.js
+2026-12-13T19:36:17.3825735Z      0.4 kB  assets/modulepreload-polyfill-P2Xu9kJm.js
+2026-12-13T19:36:17.3877335Z ##[group]Run bun run dev --port 5173 > /tmp/dev-server.log 2>&1 &
+2026-12-13T19:36:17.3877819Z [36;1mbun run dev --port 5173 > /tmp/dev-server.log 2>&1 &[0m
+2026-12-13T19:36:17.3878331Z [36;1mtimeout 180 bash -c 'until curl -sf http://localhost:5173/ > /dev/null; do sleep 2; done'[0m
+2026-12-13T19:36:17.3907397Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:36:17.3907735Z ##[endgroup]
+2026-12-13T19:36:21.4540787Z ##[group]Run bun run smoke
+2026-12-13T19:36:21.4541098Z [36;1mbun run smoke[0m
+2026-12-13T19:36:21.4571568Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:36:21.4572145Z ##[endgroup]
+2026-12-13T19:36:21.4633925Z $ node tools/smoke.mjs
+2026-12-13T19:36:48.1203651Z   ok   collision baked                    2238 colliders
+2026-12-13T19:36:48.1204221Z   ok   environment map bound              true
+2026-12-13T19:36:48.1204603Z   ok   player on the ground               y=0.00 ground=0.00
+2026-12-13T19:36:48.1205011Z   ok   player not inside geometry         capsule clear
+2026-12-13T19:36:48.1205357Z   ok   camera at the player's eye         1.62 m
+2026-12-13T19:36:48.1205676Z   ok   bots spawned                       11 bots
+2026-12-13T19:36:48.1205979Z   ok   bots alive                         11 alive
+2026-12-13T19:36:48.1206294Z   ok   bots standing on something         all planted
+2026-12-13T19:36:48.1206645Z   ok   bots not inside geometry           0 embedded
+2026-12-13T19:36:48.1207088Z   ok   bots not stacked                   min separation 1.63 m
+2026-12-13T19:36:48.1207787Z   ok   both teams present                 red/blue
+2026-12-13T19:36:48.1208156Z   ok   match director running             warmup
+2026-12-13T19:36:48.1208494Z   ok   warmup ends                        live
+2026-12-13T19:36:48.1208810Z   ok   match clock counts down            599 -> 589 s
+2026-12-13T19:36:48.1209205Z   ok   hud mirrors the clock              589 s
+2026-12-13T19:36:48.1209640Z   ok   bot hitboxes registered            7 colliders on the target
+2026-12-13T19:36:48.1210129Z   ok   bot hitbox is hittable             entity 2 region arm from 0deg
+2026-12-13T19:36:48.1210564Z   ok   hit resolves to a body region      arm
+2026-12-13T19:36:48.1210946Z   ok   lethal damage kills the target     alive=false health=0
+2026-12-13T19:36:48.1211346Z   ok   kill is credited to the attacker   0 -> 1
+2026-12-13T19:36:48.1211844Z   ok   camera and simulation share a heading 0 deg off the actor it was aimed at
+2026-12-13T19:36:48.1212537Z   ok   no console errors                  clean
+2026-12-13T19:36:48.1212813Z 
+2026-12-13T19:36:48.1212943Z 22/22 checks passed
+2026-12-13T19:36:48.1612535Z ##[group]Run bun run gait
+2026-12-13T19:36:48.1612848Z [36;1mbun run gait[0m
+2026-12-13T19:36:48.1641649Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:36:48.1642637Z ##[endgroup]
+2026-12-13T19:36:48.1703308Z $ node tools/gait.mjs
+2026-12-13T19:37:06.6157790Z   ok   walk: knee bends forward             worst offset -0.0504 m (negative = forward)
+2026-12-13T19:37:06.6163645Z   ok   walk: leg never locks out            98.5% of full reach
+2026-12-13T19:37:06.6183113Z   ok   walk: feet reach the ground          closest approach 0 mm
+2026-12-13T19:37:06.6196432Z   ok   walk: foot is down often enough      43% of samples planted
+2026-12-13T19:37:06.6196881Z   ok   walk: planted foot does not slide    0.0% of body travel
+2026-12-13T19:37:06.6197355Z   ok   jog: knee bends forward              worst offset -0.052 m (negative = forward)
+2026-12-13T19:37:06.6197791Z   ok   jog: leg never locks out             98.5% of full reach
+2026-12-13T19:37:06.6198829Z   ok   jog: feet reach the ground           closest approach 0 mm
+2026-12-13T19:37:06.6199235Z   ok   jog: foot is down often enough       26% of samples planted
+2026-12-13T19:37:06.6199570Z   ok   jog: planted foot does not slide     0.0% of body travel
+2026-12-13T19:37:06.6200108Z   ok   sprint: knee bends forward           worst offset -0.0489 m (negative = forward)
+2026-12-13T19:37:06.6200640Z   ok   sprint: leg never locks out          98.5% of full reach
+2026-12-13T19:37:06.6201098Z   ok   sprint: feet reach the ground        closest approach 0 mm
+2026-12-13T19:37:06.6201582Z   ok   sprint: foot is down often enough    27% of samples planted
+2026-12-13T19:37:06.6202324Z   ok   sprint: planted foot does not slide  0.0% of body travel
+2026-12-13T19:37:06.6202597Z 
+2026-12-13T19:37:06.6202738Z leg length 0.832 m
+2026-12-13T19:37:06.6203030Z 15/15 checks passed
+2026-12-13T19:37:06.6625169Z ##[group]Run bun run audio
+2026-12-13T19:37:06.6625499Z [36;1mbun run audio[0m
+2026-12-13T19:37:06.6653835Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:37:06.6654150Z ##[endgroup]
+2026-12-13T19:37:06.6714347Z $ node tools/audio.mjs
+2026-12-13T19:38:38.6660449Z   ok   fire         peak   1.182  rms  0.0465  crest  25.4
+2026-12-13T19:38:38.6673594Z   ok   impact       peak   0.108  rms  0.0024  crest  44.6
+2026-12-13T19:38:38.6674898Z   ok   whizz        peak   0.086  rms  0.0011  crest  75.5
+2026-12-13T19:38:38.6675489Z   ok   explosion    peak    1.24  rms  0.1121  crest  11.1
+2026-12-13T19:38:38.6676063Z   ok   footstep     peak   0.047  rms  0.0017  crest  28.3
+2026-12-13T19:38:38.6676704Z   ok   ricochet     peak   0.132  rms  0.0027  crest  48.5
+2026-12-13T19:38:38.6677235Z   ok   hitmarker    peak   0.685  rms  0.0106  crest  64.8
+2026-12-13T19:38:38.6677586Z 
+2026-12-13T19:38:38.6677795Z 7/7 sounds passed
+2026-12-13T19:38:38.9721604Z ##[group]Run bun run jev
+2026-12-13T19:38:38.9722450Z [36;1mbun run jev[0m
+2026-12-13T19:38:38.9750323Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:38:38.9750804Z ##[endgroup]
+2026-12-13T19:38:38.9812167Z $ node tools/jev.mjs
+2026-12-13T19:38:39.1927174Z 
+2026-12-13T19:38:39.1933310Z human (default)
+2026-12-13T19:38:56.2964106Z   ok   no ?brain means the human controls the player              HUMAN
+2026-12-13T19:38:56.2964657Z   ok   status is OFF for the human                                OFF
+2026-12-13T19:38:56.3026811Z   ok   no pilot panel is shown                                    absent
+2026-12-13T19:38:56.3027318Z   ok   loads without page errors                                  clean
+2026-12-13T19:38:56.3053763Z 
+2026-12-13T19:38:56.3054772Z random baseline
+2026-12-13T19:39:25.6676019Z   ok   RANDOM is labelled RANDOM, never LIVE JEV                  RANDOM
+2026-12-13T19:39:25.6799444Z   ok   HUD panel reports RANDOM                                   data-jev-label
+2026-12-13T19:39:25.6800091Z   ok   random decisions were executed                             68 decisions
+2026-12-13T19:39:25.6800566Z   ok   decisions stay under the cadence cap                       4.5/s
+2026-12-13T19:39:25.6800898Z   ok   the player moved                                           33.9 m
+2026-12-13T19:39:25.6801561Z   ok   the view turned                                            -560°
+2026-12-13T19:39:25.6802138Z   ok   the weapon fired through the weapon runtime                17 rounds
+2026-12-13T19:39:25.6802518Z   ok   no probabilities are shown for the random brain            random
+2026-12-13T19:39:25.6802819Z   ok   no page errors                                             clean
+2026-12-13T19:39:54.9044193Z   ok   seed 42 reproduces the same random action sequence         6/6 identical
+2026-12-13T19:39:54.9044763Z 
+2026-12-13T19:39:54.9045970Z Jev client against a fake endpoint (no TypeSafe call)
+2026-12-13T19:40:16.2134892Z   ok   every decision was answered by the test double, none by TypeSafe jev-test-double
+2026-12-13T19:40:16.2135453Z   ok   a TypeSafe-shaped answer is labelled LIVE JEV              LIVE JEV
+2026-12-13T19:40:16.2135800Z   ok   it executes                                                EXECUTING
+2026-12-13T19:40:20.2520240Z   ok   statistics resets mid-frame never produce an invalid observation 12 accepted since the last reset, 0 invalid (was 0)
+2026-12-13T19:40:20.2521187Z   ok   the reported model is carried through                      jev-test-double
+2026-12-13T19:40:22.7807025Z   ok   HTTP errors show ERROR                                     ERROR (http_error: upstream_error: test)
+2026-12-13T19:40:22.7807625Z   ok   the simulation keeps running through errors                2.5 s
+2026-12-13T19:40:22.7816727Z   ok   no input stays held after errors                           {"moveX":0,"moveY":0,"fire":false,"ads":false,"sprint":false,"leanLeft":false,"leanRight":false,"lookYaw":0,"lookPitch":0}
+2026-12-13T19:40:25.8113130Z   ok   a hung request becomes TIMEOUT                             1 timeouts, TIMEOUT
+2026-12-13T19:40:25.8117008Z   ok   no input stays held while timing out                       released
+2026-12-13T19:40:28.8165759Z   ok   an unconfigured service shows UNAVAILABLE                  1 unavailable, UNAVAILABLE
+2026-12-13T19:40:28.8310419Z   ok   the panel says JEV UNAVAILABLE                             panel text
+2026-12-13T19:40:38.3337658Z   ok   mismatched sequences and unknown controls are rejected     2 rejected
+2026-12-13T19:40:38.3338061Z   ok   nothing invalid was executed                               0 accepted
+2026-12-13T19:40:42.8348806Z   ok   control resumes when answers are valid again               EXECUTING
+2026-12-13T19:40:42.8349233Z   ok   no page errors on the Jev path                             clean
+2026-12-13T19:40:43.9658362Z   ok   H hands control to the human immediately                   human/OFF
+2026-12-13T19:40:43.9662928Z   ok   takeover releases every AI-held control                    released
+2026-12-13T19:40:43.9664239Z   ok   the match keeps running after takeover                     playing
+2026-12-13T19:40:43.9668365Z   ok   the store records the takeover                             human
+2026-12-13T19:40:43.9685633Z 
+2026-12-13T19:40:43.9686291Z precision control against a fake endpoint (no TypeSafe call)
+2026-12-13T19:41:01.1076480Z   ok   the seat reports precision control                         precision
+2026-12-13T19:41:27.5899523Z   ok   the tracking controller binds the enemy Jev named          28/70 samples bound
+2026-12-13T19:41:27.5900208Z   ok   it only ever binds living enemies                          alive, opposing; 0 caught in the kill frame, 0 released next step
+2026-12-13T19:41:27.5905379Z   ok   it never measures an enemy without a sight line in the same step 0 of 619 measured steps without sight
+2026-12-13T19:41:27.5906098Z   ok   tracking holds the crosshair on the chosen region          20/20 samples under 0.5°
+2026-12-13T19:41:27.5929757Z   ok   rounds leave through the weapon runtime and some land      10/150
+2026-12-13T19:41:27.5930158Z   ok   the episode is labelled with its controller                jev/precision
+2026-12-13T19:41:27.5930534Z   ok   the fire gate reports what it suppressed                   113/126
+2026-12-13T19:41:27.6016831Z   ok   the trace header names the controller                      precision blacksite-jev-trace/v3
+2026-12-13T19:41:27.6017848Z   ok   trace frames carry the target slot and aim region          TARGET_0 / UPPER_CHEST
+2026-12-13T19:41:29.6259256Z   ok   during an outage tracking releases and nothing fires       UNAVAILABLE, bound=false
+2026-12-13T19:41:32.9635368Z   ok   control resumes after the outage                           EXECUTING
+2026-12-13T19:41:34.0063119Z   ok   takeover releases the tracking controller too              human, bound=false
+2026-12-13T19:41:34.0082707Z   ok   no page errors under precision control                     clean
+2026-12-13T19:41:34.0143741Z 
+2026-12-13T19:41:34.0144464Z places navigation against a fake endpoint (no TypeSafe call)
+2026-12-13T19:42:31.1058460Z   ok   the seat reports places navigation                         places
+2026-12-13T19:42:31.1060115Z   ok   observations list places once there is something to place against 122 of 197 observations
+2026-12-13T19:42:31.1062304Z   ok   places are of the contract's kinds                         cover, advance, withdraw
+2026-12-13T19:42:31.1062936Z   ok   a place carries bearings and distances, never coordinates  six facts per place
+2026-12-13T19:42:31.1063970Z   ok   GO is offered for exactly the places listed                slots match
+2026-12-13T19:42:31.1084373Z   ok   the navigator took the body to chosen places               25 chosen, ended {"arrived":24}, moved 101 m
+2026-12-13T19:42:31.1085355Z   ok   every statistic names its interface                        precision · places · 200 ms
+2026-12-13T19:42:31.1218444Z   ok   the trace header records the negotiated interface          {"intervalMs":200,"injectedLatencyMs":0,"inference":"remote","requestTimeoutMs":2200,"maxDecisionAgeMs":1500,"notes":[]}
+2026-12-13T19:42:31.1219496Z   ok   the debrief is kept for the seat                           40 s alive, 3% in a sight line
+2026-12-13T19:42:31.1220111Z   ok   no page errors under places                                clean
+2026-12-13T19:42:54.2558553Z   ok   ?jevNav=steps lists no places and offers no destination    42 observations
+2026-12-13T19:42:54.2579011Z 
+2026-12-13T19:42:54.2582721Z Elite Operator (human)
+2026-12-13T19:43:12.9769771Z   ok   ?playerProfile=elite turns Elite Operator on, visibly      elite, HUD chip true
+2026-12-13T19:43:12.9770375Z   ok   a human episode is labelled with its profile               human/none/elite
+2026-12-13T19:43:13.4867481Z   ok   switching back to standard turns it off                    chip false
+2026-12-13T19:43:13.4867897Z   ok   no page errors with Elite Operator                         clean
+2026-12-13T19:43:13.4878167Z 
+2026-12-13T19:43:13.4883791Z fallback
+2026-12-13T19:43:33.8116528Z   ok   fallback frames are labelled FALLBACK, never LIVE JEV      FALLBACK/fallback-random
+2026-12-13T19:43:33.8117100Z   ok   the fallback keeps the player acting at the normal cadence 27 fallback frames
+2026-12-13T19:43:33.8122273Z   ok   the trace marks every fallback decision as fallback        27 records: fallback-random
+2026-12-13T19:43:33.8201558Z 
+2026-12-13T19:43:33.8205103Z switching, death and respawn
+2026-12-13T19:43:52.9247256Z   ok   switching to human releases the brain's controls           OFF
+2026-12-13T19:43:53.5549899Z   ok   switching to human releases the brain's controls           OFF
+2026-12-13T19:43:56.3757170Z   ok   the player can be killed while a brain plays               alive=false
+2026-12-13T19:43:56.3759365Z   ok   the pilot reports DEAD and holds nothing                   DEAD
+2026-12-13T19:44:03.4426470Z   ok   the normal match flow respawns the player                  alive=true
+2026-12-13T19:44:03.4426956Z   ok   decisions resume after respawn                             13 new
+2026-12-13T19:44:03.4427381Z   ok   the death is counted once                                  1
+2026-12-13T19:44:03.4427750Z   ok   no page errors through death and respawn                   clean
+2026-12-13T19:44:17.4556000Z   ok   a recorded trace loads for replay                          {"ok":true,"records":24}
+2026-12-13T19:44:24.3366102Z   ok   replay is labelled REPLAY, never LIVE JEV                  REPLAY
+2026-12-13T19:44:24.3366594Z   ok   replayed frames execute through the same controls          11 frames
+2026-12-13T19:44:24.3370910Z   ok   an incompatible trace is rejected cleanly                  Unsupported trace version blacksite-jev-trace/v0.
+2026-12-13T19:44:24.3371521Z   ok   no page errors on replay                                   clean
+2026-12-13T19:44:24.3385797Z 
+2026-12-13T19:44:24.3389816Z hostile parameters
+2026-12-13T19:44:40.4981762Z   ok   an unknown brain falls back to the human                   human
+2026-12-13T19:44:40.4982910Z   ok   a malformed seed falls back to the default                 388817
+2026-12-13T19:44:40.4983390Z   ok   an unknown fallback is ignored                             null
+2026-12-13T19:44:40.4983803Z   ok   no page errors from hostile parameters                     clean
+2026-12-13T19:44:40.5420055Z 
+2026-12-13T19:44:40.5420425Z 83/83 checks passed
+2026-12-13T19:44:40.5507338Z ##[group]Run bun run glide
+2026-12-13T19:44:40.5507760Z [36;1mbun run glide[0m
+2026-12-13T19:44:40.5548226Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:44:40.5548690Z ##[endgroup]
+2026-12-13T19:44:40.5616019Z $ node tools/glide.mjs
+2026-12-13T19:44:40.7465197Z 
+2026-12-13T19:44:40.7493952Z Glide client against a fake endpoint (no Fastino call)
+2026-12-13T19:45:03.5717620Z   ok   every decision came from the test double                   glide-test-double
+2026-12-13T19:45:03.5718183Z   ok   a Fastino answer is labelled LIVE GLIDE                    LIVE GLIDE
+2026-12-13T19:45:03.5719067Z   ok   the HUD panel says LIVE GLIDE under a GLIDE title          LIVE GLIDE · GLIDE player control status
+2026-12-13T19:45:03.5719579Z   ok   it executes                                                EXECUTING
+2026-12-13T19:45:03.5719962Z   ok   decisions were accepted                                    36 accepted
+2026-12-13T19:45:03.5720485Z   ok   the player moved under Glide's FORWARD                     21.9 m
+2026-12-13T19:45:03.5720902Z   ok   the weapon fired through the weapon runtime                30 rounds
+2026-12-13T19:45:03.5721387Z   ok   the seat negotiated Glide's declared limits                age 8000 ms, timeout 8000 ms
+2026-12-13T19:45:03.5721826Z   ok   the browser asked only Glide's endpoint                    none elsewhere
+2026-12-13T19:45:03.5724684Z   ok   decision records name Glide, Fastino and its probabilities {"brain":"glide","provider":"fastino","source":"provider-probability","moveP":0.7}
+2026-12-13T19:45:08.6327145Z   ok   a TypeSafe-sourced answer on Glide's endpoint is refused   3 wrong-provider requests · 0 accepted · ERROR · invalid: decision from typesafe, expected fastino
+2026-12-13T19:45:08.6327793Z   ok   and never labelled LIVE JEV                                GLIDE
+2026-12-13T19:45:08.6333137Z   ok   nothing stays held after refusals                          released
+2026-12-13T19:45:11.1645248Z   ok   a missing key shows UNAVAILABLE                            UNAVAILABLE (unavailable: not_configured: FASTINO_API_KEY is not configured.)
+2026-12-13T19:45:11.1646153Z   ok   the panel reads GLIDE UNAVAILABLE                          GLIDE UNAVAILABLE
+2026-12-13T19:45:11.1646729Z   ok   gameplay continues while unavailable                       2.5 s
+2026-12-13T19:45:12.0120467Z   ok   H returns the player to the human                          human
+2026-12-13T19:45:12.0680860Z   ok   takeover releases every AI-held control                    released
+2026-12-13T19:45:12.0693031Z   ok   no page errors                                             clean
+2026-12-13T19:45:12.1289079Z 
+2026-12-13T19:45:12.1289822Z Glide's answer age: three seconds late still acts; Jev's would not
+2026-12-13T19:45:41.2534026Z   ok   Glide: answers 3 s late are accepted and executed          5 accepted, 0 timeouts, 0 stale
+2026-12-13T19:45:41.2534496Z   ok   glide: no page errors                                      clean
+2026-12-13T19:46:10.2615553Z   ok   Jev, same delay: every request times out, none acts        0 accepted, 6 timeouts
+2026-12-13T19:46:10.2616794Z   ok   jev: no page errors                                        clean
+2026-12-13T19:46:10.2684623Z 
+2026-12-13T19:46:10.2685456Z the menu offers Glide
+2026-12-13T19:46:22.3102153Z   ok   a Glide choice, selected by ?brain=glide, reporting its service aria-pressed=true
+2026-12-13T19:46:22.3102699Z   ok   menu: no page errors                                       clean
+2026-12-13T19:46:22.3537514Z 
+2026-12-13T19:46:22.3538122Z 25/25 checks passed
+2026-12-13T19:46:22.3617353Z ##[group]Run bun run preview --port 4173 > /tmp/preview-server.log 2>&1 &
+2026-12-13T19:46:22.3617925Z [36;1mbun run preview --port 4173 > /tmp/preview-server.log 2>&1 &[0m
+2026-12-13T19:46:22.3618471Z [36;1mtimeout 180 bash -c 'until curl -sf http://localhost:4173/ > /dev/null; do sleep 2; done'[0m
+2026-12-13T19:46:22.3657611Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:46:22.3657946Z ##[endgroup]
+2026-12-13T19:46:24.3916466Z ##[group]Run bun run a11y
+2026-12-13T19:46:24.3916711Z [36;1mbun run a11y[0m
+2026-12-13T19:46:24.3944896Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:46:24.3945143Z ##[endgroup]
+2026-12-13T19:46:24.4003372Z $ node tools/a11y.mjs
+2026-12-13T19:46:25.7438406Z 
+2026-12-13T19:46:25.7439696Z === /guide?tick=7664060 — Field guide with the exit checkpoint and sources open ===
+2026-12-13T19:46:25.7440198Z   title: Field guide · Lop Nur Twin
+2026-12-13T19:46:25.7440462Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:25.7440750Z   csp:   0 violation(s)
+2026-12-13T19:46:25.7440977Z   errors: 0
+2026-12-13T19:46:26.5977367Z 
+2026-12-13T19:46:26.5985045Z === /film/tour/ — Film player, chapters and transcript ===
+2026-12-13T19:46:26.5986449Z   title: The World Kept the Record · Lop Nur Twin
+2026-12-13T19:46:26.5986948Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:26.5987327Z   csp:   0 violation(s)
+2026-12-13T19:46:26.5987679Z   errors: 0
+2026-12-13T19:46:29.8547989Z 
+2026-12-13T19:46:29.8548680Z === /analysis — Accessible analysis table ===
+2026-12-13T19:46:29.8549288Z   title: Structure analysis table — Lop Nur Twin (public-source model)
+2026-12-13T19:46:29.8549612Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:29.8549843Z   csp:   0 violation(s)
+2026-12-13T19:46:29.8550037Z   errors: 0
+2026-12-13T19:46:32.0311102Z 
+2026-12-13T19:46:32.0312267Z === /compare — Model manifest comparison ===
+2026-12-13T19:46:32.0312911Z   title: Model manifest comparison — Lop Nur Twin (public-source model)
+2026-12-13T19:46:32.0313308Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:32.0313582Z   csp:   0 violation(s)
+2026-12-13T19:46:32.0313790Z   errors: 0
+2026-12-13T19:46:32.9901703Z 
+2026-12-13T19:46:32.9902960Z === /read-respond — Read & Respond (paired result and numeric trace) ===
+2026-12-13T19:46:32.9903748Z   title: Read & Respond · Lop Nur Twin
+2026-12-13T19:46:32.9904456Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:32.9904838Z   csp:   0 violation(s)
+2026-12-13T19:46:32.9905125Z   errors: 0
+2026-12-13T19:46:36.8877878Z 
+2026-12-13T19:46:36.8879013Z === /noeterra — Noeterra worlds ===
+2026-12-13T19:46:36.8879733Z   title: Noeterra — autonomous civilizations · illustrative simulation
+2026-12-13T19:46:36.8880139Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:36.8880425Z   csp:   0 violation(s)
+2026-12-13T19:46:36.8880667Z   errors: 0
+2026-12-13T19:46:40.7543634Z 
+2026-12-13T19:46:40.7557353Z === /noeterra?scenario=tarim-77bc&play=loulan&seed=3 — Noeterra game (ruling Loulan, one season resolved) ===
+2026-12-13T19:46:40.7589718Z   title: Noeterra — autonomous civilizations · illustrative simulation
+2026-12-13T19:46:40.7590393Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:40.7590847Z   csp:   0 violation(s)
+2026-12-13T19:46:40.7591228Z   errors: 0
+2026-12-13T19:46:44.5870969Z 
+2026-12-13T19:46:44.5875330Z === /analysis?structure=hangar-main&claim=measurement-runway-length — Accessible analysis table (two claim inspectors open) ===
+2026-12-13T19:46:44.5876293Z   title: Structure analysis table — Lop Nur Twin (public-source model)
+2026-12-13T19:46:44.5876791Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:44.5877152Z   csp:   0 violation(s)
+2026-12-13T19:46:44.5877479Z   errors: 0
+2026-12-13T19:46:47.9464404Z 
+2026-12-13T19:46:47.9465312Z === /compare?before=r2&after=r3 — Model manifest comparison (two recorded revisions) ===
+2026-12-13T19:46:47.9465784Z   title: Model manifest comparison — Lop Nur Twin (public-source model)
+2026-12-13T19:46:47.9466087Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:47.9466307Z   csp:   0 violation(s)
+2026-12-13T19:46:47.9466490Z   errors: 0
+2026-12-13T19:46:50.0905774Z 
+2026-12-13T19:46:50.0906509Z === /evaluation — Blacksite evaluation (empty) ===
+2026-12-13T19:46:50.0906978Z   title: Blacksite evaluation — illustrative simulation
+2026-12-13T19:46:50.0907366Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:50.0910075Z   csp:   0 violation(s)
+2026-12-13T19:46:50.0910289Z   errors: 0
+2026-12-13T19:46:52.5818040Z 
+2026-12-13T19:46:52.5823121Z === /evaluation — Blacksite evaluation (an archived run open) ===
+2026-12-13T19:46:52.5836568Z   title: Blacksite evaluation — illustrative simulation
+2026-12-13T19:46:52.5836945Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:52.5837208Z   csp:   0 violation(s)
+2026-12-13T19:46:52.5837409Z   errors: 0
+2026-12-13T19:46:55.3518636Z 
+2026-12-13T19:46:55.3519830Z === /evaluation — Blacksite evaluation (a decision trace open) ===
+2026-12-13T19:46:55.3529224Z   title: Blacksite evaluation — illustrative simulation
+2026-12-13T19:46:55.3533459Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:55.3534568Z   csp:   0 violation(s)
+2026-12-13T19:46:55.3534913Z   errors: 0
+2026-12-13T19:46:58.2220384Z 
+2026-12-13T19:46:58.2221689Z === /evaluation — Blacksite evaluation (archived decisions opened in place, one inspected) ===
+2026-12-13T19:46:58.2222573Z   title: Blacksite evaluation — illustrative simulation
+2026-12-13T19:46:58.2222935Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:46:58.2223229Z   csp:   0 violation(s)
+2026-12-13T19:46:58.2223467Z   errors: 0
+2026-12-13T19:47:00.4918536Z 
+2026-12-13T19:47:00.4919801Z === /metrology — ECHO Intelligence Metrology Bench ===
+2026-12-13T19:47:00.4920440Z   title: ECHO intelligence metrology bench — research subjects only
+2026-12-13T19:47:00.4921178Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:47:00.4921543Z   csp:   0 violation(s)
+2026-12-13T19:47:00.4922202Z   errors: 0
+2026-12-13T19:47:14.6877230Z 
+2026-12-13T19:47:14.6878126Z === / — 3D analytical twin ===
+2026-12-13T19:47:14.6878611Z   title: Lop Nur Twin — public-source digital twin
+2026-12-13T19:47:14.6889024Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:47:14.6889947Z   csp:   0 violation(s)
+2026-12-13T19:47:14.6890249Z   errors: 0
+2026-12-13T19:47:45.1999131Z 
+2026-12-13T19:47:45.2053877Z === /play — Blacksite simulation menu ===
+2026-12-13T19:47:45.2063345Z   title: Blacksite — illustrative simulation on the Lop Nur public-source model
+2026-12-13T19:47:45.2063887Z   axe:   0 violation type(s), 0 serious/critical
+2026-12-13T19:47:45.2088821Z   csp:   0 violation(s)
+2026-12-13T19:47:45.2092293Z   errors: 0
+2026-12-13T19:47:45.2406681Z 
+2026-12-13T19:47:45.2407095Z --- summary ---
+2026-12-13T19:47:45.2407833Z /guide?tick=7664060 axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2408306Z /film/tour/ axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2408739Z /analysis  axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2409156Z /compare   axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2409613Z /read-respond axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2410089Z /noeterra  axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2410760Z /noeterra?scenario=tarim-77bc&play=loulan&seed=3 axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2411584Z /analysis?structure=hangar-main&claim=measurement-runway-length axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2412787Z /compare?before=r2&after=r3 axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2413305Z /evaluation axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2413839Z /evaluation axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2414242Z /evaluation axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2414630Z /evaluation axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2415071Z /metrology axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2415505Z /          axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2415936Z /play      axe  0 (serious/critical 0) · csp 0 · errors 0
+2026-12-13T19:47:45.2416162Z 
+2026-12-13T19:47:45.2417585Z Automated checks cover only part of WCAG 2.1 AA. Manual checks remain: screen-reader narration, keyboard-only task completion, zoom to 200%, and colour-contrast review of the WebGL canvas itself. See docs/ACCESSIBILITY.md — this repository makes no Section 508 conformance claim.
+2026-12-13T19:47:45.2418740Z 
+2026-12-13T19:47:45.2418827Z [a11y] OK
+2026-12-13T19:47:45.2515015Z ##[group]Run bun run verify:worlds
+2026-12-13T19:47:45.2515371Z [36;1mbun run verify:worlds[0m
+2026-12-13T19:47:45.2550246Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:47:45.2550487Z ##[endgroup]
+2026-12-13T19:47:45.2609075Z $ node tools/world-navigation.mjs
+2026-12-13T19:47:54.2026453Z PASS twin starts without city or lab chunks
+2026-12-13T19:47:54.2039163Z PASS twin starts without research runtime requests
+2026-12-13T19:47:54.2128923Z PASS Play Blacksite remains a direct toolbar link
+2026-12-13T19:47:54.2129335Z Opening Worlds
+2026-12-13T19:47:54.3378677Z PASS disclosure contains all seven destinations: ["Lop Nur","Bethesda","R.A.I.N. Lab","Noeterra","Blacksite","Eva's garden","ECHO"]
+2026-12-13T19:47:54.3379629Z PASS open disclosure still leaves city and lab lazy
+2026-12-13T19:47:54.3462726Z PASS opening moves keyboard focus to the current world
+2026-12-13T19:47:54.6052787Z PASS world disclosure passes serious/critical axe checks: []
+2026-12-13T19:47:54.6383416Z PASS Shift+Tab from the first choice returns to the trigger
+2026-12-13T19:47:54.6481731Z PASS Tab from the open trigger returns to the first choice
+2026-12-13T19:47:54.6802870Z PASS Tab reaches the field guide footer
+2026-12-13T19:47:54.6855978Z PASS Tab after the portal continues to Play Blacksite
+2026-12-13T19:47:54.6863399Z PASS Tab departure closes the disclosure
+2026-12-13T19:47:54.6863878Z Opening Worlds
+2026-12-13T19:47:56.0287727Z PASS Escape closes and restores the trigger
+2026-12-13T19:47:56.0288279Z Opening Worlds
+2026-12-13T19:47:56.8172164Z PASS outside canvas click closes without lost focus
+2026-12-13T19:47:57.0202883Z Opening Worlds
+2026-12-13T19:48:02.4227510Z PASS opening clears an already held camera key: {"before":"EASTING692987|NORTHING4515295|ALT AMSL1261 m|HEADING319° NW","after":"EASTING692987|NORTHING4515295|ALT AMSL1261 m|HEADING319° NW"}
+2026-12-13T19:48:03.4905489Z PASS list keyboard input leaves camera and mode unchanged
+2026-12-13T19:48:03.5403078Z PASS V hides both the menu and its trigger
+2026-12-13T19:48:03.5468659Z PASS V moves focus to Show panels
+2026-12-13T19:48:03.5743609Z PASS restoring panels keeps the menu closed
+2026-12-13T19:48:03.7822795Z Opening Worlds
+2026-12-13T19:48:03.9871593Z PASS opening Worlds in first-person mode does not capture the pointer
+2026-12-13T19:48:08.5218291Z PASS opening clears an already held first-person movement key: {"before":"EASTING692985|NORTHING4515298|ALT AMSL983 m|HEADING319° NW","after":"EASTING692985|NORTHING4515298|ALT AMSL983 m|HEADING319° NW"}
+2026-12-13T19:48:10.9777401Z PASS world choices stop new first-person movement keys: {"before":"EASTING692985|NORTHING4515298|ALT AMSL983 m|HEADING319° NW","after":"EASTING692985|NORTHING4515298|ALT AMSL983 m|HEADING319° NW"}
+2026-12-13T19:48:11.0096793Z Opening Worlds
+2026-12-13T19:48:13.3347443Z PASS menu and toolbar fit 390×844: {"menu":{"x":58,"y":64,"right":378,"bottom":534,"width":320},"toolbar":{"x":11.984375,"y":8,"right":382,"bottom":54,"width":370.015625},"overflow":false,"overlaps":false}
+2026-12-13T19:48:13.3500734Z Opening Worlds
+2026-12-13T19:48:15.9939083Z PASS menu and toolbar fit 320×568: {"menu":{"x":12,"y":64,"right":308,"bottom":534,"width":296},"toolbar":{"x":8,"y":8,"right":312,"bottom":54,"width":304},"overflow":false,"overlaps":false}
+2026-12-13T19:48:16.0075933Z Opening Worlds
+2026-12-13T19:48:18.3704185Z PASS menu and toolbar fit 844×390: {"menu":{"x":508,"y":64,"right":828,"bottom":374,"width":320},"toolbar":{"x":283.75,"y":16,"right":828,"bottom":62,"width":544.25},"overflow":false,"overlaps":false}
+2026-12-13T19:48:18.3805404Z Opening Worlds
+2026-12-13T19:48:22.0897212Z PASS current-world action leaves the twin and history unchanged
+2026-12-13T19:48:22.0898255Z Opening Worlds
+2026-12-13T19:48:22.2033485Z PASS garden link retains opener and referrer isolation
+2026-12-13T19:48:22.5435287Z PASS garden opens its external observer in a new tab: {"requested":"https://bethesda-garden-viewer.ciao-chris.chatgpt.site/","offlineResult":"chrome-error://chromewebdata/"}
+2026-12-13T19:48:27.7763501Z PASS garden activation leaves focus on Worlds
+2026-12-13T19:48:27.7783538Z Opening Worlds
+2026-12-13T19:48:27.9182398Z PASS modified internal link activation opens another tab
+2026-12-13T19:48:32.9812970Z PASS modified internal link leaves the twin with focus on Worlds
+2026-12-13T19:48:32.9882923Z Opening Worlds
+2026-12-13T19:48:36.5227967Z PASS Noeterra reaches its rendered destination
+2026-12-13T19:48:36.7698770Z Opening Worlds
+2026-12-13T19:48:39.5471456Z PASS Blacksite reaches its rendered destination
+2026-12-13T19:48:39.7464602Z Opening Worlds
+2026-12-13T19:48:41.0207962Z PASS ECHO reaches its rendered destination
+2026-12-13T19:48:42.4396942Z Opening Worlds
+2026-12-13T19:48:44.1836055Z PASS Bethesda menu entry adds only the city layer
+2026-12-13T19:48:44.1844421Z PASS Bethesda menu entry leaves the lab unmounted and unloaded
+2026-12-13T19:48:44.1845163Z PASS city entry starts no research runtime request
+2026-12-13T19:48:44.3987144Z Opening Worlds
+2026-12-13T19:48:46.2420532Z PASS lab entry creates both city and lab history layers: ["anomaly","rain-lab"]
+2026-12-13T19:48:46.3106069Z PASS Back leaves lab for its same city history entry
+2026-12-13T19:48:46.3109515Z PASS Back preserves the existing city instance when dev inspection is available
+2026-12-13T19:48:46.5195837Z PASS Forward does not reopen the closed city session
+2026-12-13T19:48:46.5241814Z PASS Forward does not reopen the closed lab session
+2026-12-13T19:48:49.7222087Z PASS resolve bethesda console shortcut remains available
+2026-12-13T19:49:24.7874779Z PASS resolve r.a.i.n. console shortcut remains available
+2026-12-13T19:49:26.9945959Z PASS Site Index coordinate entrance remains available
+2026-12-13T19:49:27.3060312Z PASS reload does not restore a city or lab session
+2026-12-13T19:49:27.3061076Z PASS navigation attempted no research writes: []
+2026-12-13T19:49:27.3061606Z PASS navigation produced no uncaught browser errors: []
+2026-12-13T19:49:27.4147626Z ##[group]Run bun run routes
+2026-12-13T19:49:27.4147870Z [36;1mbun run routes[0m
+2026-12-13T19:49:27.4178183Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:49:27.4178429Z ##[endgroup]
+2026-12-13T19:49:27.4236973Z $ node tools/routes.mjs
+2026-12-13T19:49:27.6980119Z 
+2026-12-13T19:49:27.6980776Z === direct load and refresh ===
+2026-12-13T19:49:33.8263568Z   ok   / direct load returns 200                            HTTP 200
+2026-12-13T19:49:34.3006920Z   ok   / sets a descriptive title                           Lop Nur Twin — public-source digital twin
+2026-12-13T19:49:34.3007849Z   ok   / loads without page errors                          clean
+2026-12-13T19:49:43.8635300Z   ok   / survives a refresh                                 Lop Nur Twin — public-source digital twin
+2026-12-13T19:49:47.0819577Z   ok   /analysis direct load returns 200                    HTTP 200
+2026-12-13T19:49:47.0832999Z   ok   /analysis sets a descriptive title                   Structure analysis table — Lop Nur Twin (public-source model
+2026-12-13T19:49:47.0833432Z   ok   /analysis loads without page errors                  clean
+2026-12-13T19:49:49.6121137Z   ok   /analysis survives a refresh                         Structure analysis table — Lop Nur Twin (public-source model
+2026-12-13T19:49:52.2113017Z   ok   /compare direct load returns 200                     HTTP 200
+2026-12-13T19:49:52.2125720Z   ok   /compare sets a descriptive title                    Model manifest comparison — Lop Nur Twin (public-source mode
+2026-12-13T19:49:52.2126172Z   ok   /compare loads without page errors                   clean
+2026-12-13T19:49:54.7361500Z   ok   /compare survives a refresh                          Model manifest comparison — Lop Nur Twin (public-source mode
+2026-12-13T19:49:57.3404659Z   ok   /evaluation direct load returns 200                  HTTP 200
+2026-12-13T19:49:57.3419651Z   ok   /evaluation sets a descriptive title                 Blacksite evaluation — illustrative simulation
+2026-12-13T19:49:57.3420086Z   ok   /evaluation loads without page errors                clean
+2026-12-13T19:49:59.8653167Z   ok   /evaluation survives a refresh                       Blacksite evaluation — illustrative simulation
+2026-12-13T19:50:05.9720189Z   ok   /play direct load returns 200                        HTTP 200
+2026-12-13T19:50:12.2372947Z   ok   /play sets a descriptive title                       Blacksite — illustrative simulation on the Lop Nur public-so
+2026-12-13T19:50:12.2373464Z   ok   /play loads without page errors                      clean
+2026-12-13T19:50:27.0119140Z   ok   /play survives a refresh                             Blacksite — illustrative simulation on the Lop Nur public-so
+2026-12-13T19:50:31.7003110Z   ok   /noeterra direct load returns 200                    HTTP 200
+2026-12-13T19:50:31.7017901Z   ok   /noeterra sets a descriptive title                   Noeterra — autonomous civilizations · illustrative simulatio
+2026-12-13T19:50:31.7018394Z   ok   /noeterra loads without page errors                  clean
+2026-12-13T19:50:35.7279455Z   ok   /noeterra survives a refresh                         Noeterra — autonomous civilizations · illustrative simulatio
+2026-12-13T19:50:36.5820227Z   ok   /guide direct load returns 200                       HTTP 200
+2026-12-13T19:50:36.5833139Z   ok   /guide sets a descriptive title                      Field guide · Lop Nur Twin
+2026-12-13T19:50:36.5833649Z   ok   /guide loads without page errors                     clean
+2026-12-13T19:50:37.3559870Z   ok   /guide survives a refresh                            Field guide · Lop Nur Twin
+2026-12-13T19:50:38.2192475Z   ok   /read-respond direct load returns 200                HTTP 200
+2026-12-13T19:50:38.2205668Z   ok   /read-respond sets a descriptive title               Read & Respond · Lop Nur Twin
+2026-12-13T19:50:38.2206811Z   ok   /read-respond loads without page errors              clean
+2026-12-13T19:50:38.9919306Z   ok   /read-respond survives a refresh                     Read & Respond · Lop Nur Twin
+2026-12-13T19:50:41.6003838Z   ok   /metrology direct load returns 200                   HTTP 200
+2026-12-13T19:50:41.6017601Z   ok   /metrology sets a descriptive title                  ECHO intelligence metrology bench — research subjects only
+2026-12-13T19:50:41.6018170Z   ok   /metrology loads without page errors                 clean
+2026-12-13T19:50:44.1252070Z   ok   /metrology survives a refresh                        ECHO intelligence metrology bench — research subjects only
+2026-12-13T19:50:44.1268287Z 
+2026-12-13T19:50:44.1268773Z === recorded moments and local verification ===
+2026-12-13T19:50:44.7408815Z   ok   a shared moment opens at the exact exit checkpoint   
+2026-12-13T19:50:44.7531176Z   ok   Copy moment has a usable accessible name             
+2026-12-13T19:50:44.8548557Z   ok   keyboard stepping and replay pause on the crossing   
+2026-12-13T19:50:44.8694503Z   ok   the gap is named and the trace lifts at the silence  
+2026-12-13T19:50:44.8850172Z   ok   the guide filters and stays within a phone           
+2026-12-13T19:50:44.8856478Z   ok   guide requests no third-party data or WebGL engine   
+2026-12-13T19:50:45.5390889Z   ok   reopen a verified synthetic pair                     
+2026-12-13T19:50:45.5637902Z   ok   a changed trace revokes the verified result          
+2026-12-13T19:50:45.5650596Z 
+2026-12-13T19:50:45.5651273Z === malformed and hostile query parameters ===
+2026-12-13T19:50:50.6700391Z   ok   renders normally: /guide?tick=1e309                  clean
+2026-12-13T19:50:55.7739120Z   ok   renders normally: /guide?tick[]=7664060&tick=-3      clean
+2026-12-13T19:51:05.3235825Z   ok   renders normally: /?quality=999999                   clean
+2026-12-13T19:51:12.3660210Z   ok   renders normally: /?quality=-1&month=99              clean
+2026-12-13T19:51:18.8037234Z   ok   renders normally: /?quality=1e309                    clean
+2026-12-13T19:51:25.6392309Z   ok   renders normally: /?structure=..%2F..%2Fetc%2Fpasswd clean
+2026-12-13T19:51:32.4465209Z   ok   renders normally: /?structure=%3Cscript%3Ealert(1)%3C%2Fscript%3E clean
+2026-12-13T19:51:39.3512857Z   ok   renders normally: /?structure=does-not-exist         clean
+2026-12-13T19:51:42.0573628Z   ok   renders normally: /analysis?structure='%3B%20DROP%20TABLE%20structures%3B-- clean
+2026-12-13T19:51:44.1789188Z   ok   renders normally: /analysis?structure=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa clean
+2026-12-13T19:51:49.5703680Z   ok   renders normally: /?evidence=not-a-mode&snapshot=2025-02-30 clean
+2026-12-13T19:51:56.3314203Z   ok   renders normally: /?evidence=observed&snapshot=9999-99-99 clean
+2026-12-13T19:52:02.8800547Z   ok   renders normally: /?snapshot=%3Cscript%3Ealert(1)%3C%2Fscript%3E clean
+2026-12-13T19:52:05.6092595Z   ok   renders normally: /analysis?kinds=structure,unknown&distance=1e309 clean
+2026-12-13T19:52:07.7184501Z   ok   renders normally: /analysis?anchor=%3Cscript%3Ealert(1)%3C%2Fscript%3E&dista clean
+2026-12-13T19:52:09.8269985Z   ok   renders normally: /analysis?anchor=rwy-05-23&distance=-1 clean
+2026-12-13T19:52:11.9344870Z   ok   renders normally: /analysis?spatialDate=2025-02-30&presence=established clean
+2026-12-13T19:52:14.0296984Z   ok   renders normally: /analysis?uncertainty=-1&includeUnknown=yes clean
+2026-12-13T19:52:16.1486928Z   ok   renders normally: /compare?anything=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb clean
+2026-12-13T19:52:18.2558170Z   ok   renders normally: /compare?before=r999&after=r0      clean
+2026-12-13T19:52:20.3574925Z   ok   renders normally: /compare?before=%3Cscript%3Ealert(1)%3C%2Fscript%3E&after= clean
+2026-12-13T19:52:22.4658494Z   ok   renders normally: /compare?before=r01&after=R2       clean
+2026-12-13T19:52:24.5668907Z   ok   renders normally: /compare?before=1e309              clean
+2026-12-13T19:52:26.6651478Z   ok   renders normally: /analysis?claim=1e309&structure=7  clean
+2026-12-13T19:52:32.0147549Z   ok   renders normally: /?structure=1e309                  clean
+2026-12-13T19:52:34.7577024Z   ok   renders normally: /evaluation?file=..%2F..%2Fetc%2Fpasswd&x=cccccccccccccccc clean
+2026-12-13T19:52:39.8702086Z   ok   renders normally: /noeterra?scenario=1e309&play=%3Cscript%3Ealert(1)%3C%2Fsc clean
+2026-12-13T19:52:44.9710731Z   ok   renders normally: /noeterra?scenario=tarim-77bc&play=atlantis&seed=999999999 clean
+2026-12-13T19:52:47.5765645Z   ok   /analysis is no wider than a 390 px phone            390 px
+2026-12-13T19:52:50.1871462Z   ok   /compare is no wider than a 390 px phone             390 px
+2026-12-13T19:52:52.7830229Z   ok   /noeterra is no wider than a 390 px phone            390 px
+2026-12-13T19:52:55.1939116Z   ok   /analysis measures between two points with each end's own stated error Distance2.37 kmGrid bearing057° ENEFrompositional error ±40 m (project-documented)Topositi
+2026-12-13T19:52:57.8054717Z   ok   /compare?before=r1&after=r2 compares two recorded revisions 3 differences across 2 categories: Evidence, Release metadata.
+2026-12-13T19:53:09.8428384Z   ok   /play survives hostile spawn, look, mode and near values clean
+2026-12-13T19:53:12.5873432Z   ok   /play?autoplay=yes does not start a match            banner present
+2026-12-13T19:53:13.0897221Z 
+2026-12-13T19:53:13.0898096Z === keyboard navigation on /analysis ===
+2026-12-13T19:53:15.3299758Z   ok   first Tab reaches the skip-navigation link           A: Skip to spatial query results
+2026-12-13T19:53:15.6493389Z   ok   activating the skip link moves focus to the table    focus: #spatial-query-results
+2026-12-13T19:53:17.9982946Z   ok   tabbing reaches the search field                     stop 80 of 130
+2026-12-13T19:53:17.9983416Z   ok   tabbing reaches spatial query controls               19 inputs
+2026-12-13T19:53:17.9984034Z   ok   tab order is header, then spatial controls, then structure controls skip link first, spatial support at 24, structure search at 80 of 130
+2026-12-13T19:53:17.9993577Z 
+2026-12-13T19:53:17.9998690Z === evidence filtering and search ===
+2026-12-13T19:53:20.1099834Z   ok   table lists every modeled structure                  45 rows
+2026-12-13T19:53:20.3277869Z   ok   unchecking a classification filters the table        45 → 35 rows
+2026-12-13T19:53:20.3293350Z   ok   the visible count is announced as text               Showing 35 of 45 modeled structures.
+2026-12-13T19:53:20.6858698Z   ok   search narrows the table                             4 rows
+2026-12-13T19:53:20.6859177Z   ok   filtering produced no page errors                    clean
+2026-12-13T19:53:20.6867054Z 
+2026-12-13T19:53:20.6867624Z === deterministic spatial query ===
+2026-12-13T19:53:23.2815593Z   ok   runway proximity deep link returns ordered results   27 rows · first North graded striptri-north
+2026-12-13T19:53:23.2816290Z   ok   spatial result count is announced as text            27 modeled spatial subjects match this query.
+2026-12-13T19:53:23.2816852Z   ok   valid spatial results enable all three exports       JSON, CSV, GeoJSON
+2026-12-13T19:53:23.2817294Z   ok   spatial query deep link has no page errors           clean
+2026-12-13T19:53:25.3070094Z   ok   spatial query ordering survives refresh              North graded striptri-north
+2026-12-13T19:53:27.4094699Z   ok   spatial filter works: without direct observation     45 rows
+2026-12-13T19:53:29.5034674Z   ok   spatial filter works: unknown uncertainty            68 rows
+2026-12-13T19:53:31.5961258Z   ok   spatial filter works: snapshot presence              12 rows
+2026-12-13T19:53:31.5974007Z 
+2026-12-13T19:53:31.5975768Z === deep links between the two views ===
+2026-12-13T19:53:33.7268313Z   ok   /analysis?structure=… highlights the row             row-hangar-main
+2026-12-13T19:53:33.7274775Z   ok   /analysis?structure=… opens the claim inspector beneath the row Claim inspector: Main assembly hangarThe same answers the 3D dossier gives, from
+2026-12-13T19:53:41.6080057Z   ok   /?structure=… opens that dossier                     dossier visible
+2026-12-13T19:53:41.6082181Z   ok   the dossier states a coordinate reference system     EPSG:32645
+2026-12-13T19:53:41.6082966Z   ok   deep link produced no page errors                    clean
+2026-12-13T19:53:42.1123962Z 
+2026-12-13T19:53:42.1194794Z === mobile viewport (390 x 844) ===
+2026-12-13T19:53:44.8433032Z   ok   /analysis lays out at a 390 px viewport              innerWidth 390
+2026-12-13T19:53:44.8433944Z   ok   /analysis keeps page content inside the viewport at 390 px body 390 · viewport 390
+2026-12-13T19:53:44.8434498Z   ok   /analysis scrolls the wide table inside its own container container 358 · content 1815
+2026-12-13T19:53:50.9911174Z   ok   / lays out at a 390 px viewport                      innerWidth 390
+2026-12-13T19:53:50.9912701Z   ok   / keeps page content inside the viewport at 390 px   body 390 · viewport 390
+2026-12-13T19:53:51.4833110Z 
+2026-12-13T19:53:51.4843631Z === HUD layout across screens ===
+2026-12-13T19:53:57.7513742Z   ok   phone: no HUD panel covers another                   clear
+2026-12-13T19:53:57.7514572Z   ok   phone: the pan-stick is offered                      
+2026-12-13T19:54:04.5472074Z   ok   phone: folded panels leave the evidence key and date visible 
+2026-12-13T19:54:06.4401408Z   ok   phone: measurement brings back the map and readout   
+2026-12-13T19:54:07.6283048Z   ok   phone: the opened legend stays on screen and clear of the top bar {"inside":true,"underBar":false}
+2026-12-13T19:54:14.2474019Z   ok   phone held sideways: no HUD panel covers another     clear
+2026-12-13T19:54:14.2474806Z   ok   phone held sideways: the pan-stick is offered        
+2026-12-13T19:54:15.4838031Z   ok   phone held sideways: the opened legend stays on screen and clear of the top bar {"inside":true,"underBar":false}
+2026-12-13T19:54:22.8859081Z   FAIL tablet: no HUD panel covers another                  top bar × telemetry
+2026-12-13T19:54:22.8859995Z   ok   tablet: the pan-stick is offered                     
+2026-12-13T19:54:25.6873799Z   ok   tablet: the opened legend stays on screen and clear of the top bar {"inside":true,"underBar":false}
+2026-12-13T19:54:32.6384017Z   ok   narrow window: no HUD panel covers another           clear
+2026-12-13T19:54:32.6403376Z   ok   narrow window: the pan-stick is left out             
+2026-12-13T19:54:33.9711640Z   ok   narrow window: the opened legend stays on screen and clear of the top bar {"inside":true,"underBar":false}
+2026-12-13T19:54:41.0058889Z   ok   laptop: no HUD panel covers another                  clear
+2026-12-13T19:54:41.0059679Z   ok   laptop: the pan-stick is left out                    
+2026-12-13T19:54:54.1090327Z   ok   laptop: folded panels leave the evidence key and date visible 
+2026-12-13T19:54:59.1294211Z   ok   laptop: measurement brings back the map and readout  
+2026-12-13T19:55:01.6411234Z   ok   laptop: the opened legend stays on screen and clear of the top bar {"inside":true,"underBar":false}
+2026-12-13T19:55:01.6470145Z 
+2026-12-13T19:55:01.6492936Z === reduced motion (dev build) ===
+2026-12-13T19:55:09.2480469Z   ok   prefers-reduced-motion sets the store flag           reducedMotion=true
+2026-12-13T19:55:09.2485610Z   ok   reduced motion disables adaptive quality promotion   autoQuality=false
+2026-12-13T19:55:20.0994069Z   ok   an out-of-range ?quality is clamped, not trusted     tier=3
+2026-12-13T19:55:20.6053104Z 
+2026-12-13T19:55:20.6058663Z === ?liveTraffic= stays opt-in ===
+2026-12-13T19:55:24.3278880Z   ok   ?liveTraffic=1 makes the ADS-B request (answered here) after 3551 ms
+2026-12-13T19:55:32.9723508Z   ok   ?liveTraffic=yes makes no third-party request        none
+2026-12-13T19:55:42.8901330Z   ok   ?liveTraffic=TRUE makes no third-party request       none
+2026-12-13T19:55:52.5452787Z   ok   ?liveTraffic=1e309 makes no third-party request      none
+2026-12-13T19:56:00.9931296Z   ok   ?liveTraffic=<script> makes no third-party request   none
+2026-12-13T19:56:10.8276992Z   ok   ?liveTraffic=(empty) makes no third-party request    none
+2026-12-13T19:56:20.6441074Z   ok   ?liveTraffic=yes, then 1 makes no third-party request none
+2026-12-13T19:56:21.1492188Z 
+2026-12-13T19:56:21.1594384Z === ?year=, ?compare=, ?night=, ?uncertainty=, ?lens=, ?at= (dev build) ===
+2026-12-13T19:56:23.6241272Z   ok   ?year=1e309&compare=2025-02-30&… loads cleanly       clean
+2026-12-13T19:56:23.6245048Z   ok     snapshotDate = null                                got null
+2026-12-13T19:56:23.6247593Z   ok     comparisonDate = null                              got null
+2026-12-13T19:56:23.6248019Z   ok     night = false                                      got false
+2026-12-13T19:56:23.6248308Z   ok     showUncertainty = false                            got false
+2026-12-13T19:56:23.6248588Z   ok     showLens = false                                   got false
+2026-12-13T19:56:23.6248867Z   ok     target = null                                      got null
+2026-12-13T19:56:25.3010632Z   ok   ?year=2021.5&compare=%3Cscript%… loads cleanly       clean
+2026-12-13T19:56:25.3011054Z   ok     snapshotDate = null                                got null
+2026-12-13T19:56:25.3011391Z   ok     comparisonDate = null                              got null
+2026-12-13T19:56:25.3011700Z   ok     night = false                                      got false
+2026-12-13T19:56:25.3012343Z   ok     showUncertainty = false                            got false
+2026-12-13T19:56:25.3012714Z   ok     showLens = false                                   got false
+2026-12-13T19:56:25.3013000Z   ok     target = null                                      got null
+2026-12-13T19:56:25.9718325Z   ok   ?year=-99999&compare=1999-01-01… loads cleanly       clean
+2026-12-13T19:56:25.9718829Z   ok     snapshotDate = "2021-06-30"                        got "2021-06-30"
+2026-12-13T19:56:25.9719233Z   ok     comparisonDate = null                              got null
+2026-12-13T19:56:25.9719631Z   ok     night = true                                       got true
+2026-12-13T19:56:25.9719973Z   ok     showUncertainty = true                             got true
+2026-12-13T19:56:25.9720368Z   ok     showLens = true                                    got true
+2026-12-13T19:56:25.9720715Z   ok     target = [3400,0,-3400]                            got [3400,0,-3400]
+2026-12-13T19:56:26.5585925Z   ok   ?year=99999&compare=2021-01-01 loads cleanly         clean
+2026-12-13T19:56:26.5586325Z   ok     snapshotDate = null                                got null
+2026-12-13T19:56:27.0755621Z   ok     comparisonDate = "2021-01-01"                      got "2021-01-01"
+2026-12-13T19:56:27.0756292Z   ok   ?snapshot=2025-02-30&year=2024&… loads cleanly       clean
+2026-12-13T19:56:27.0757057Z   ok     snapshotDate = "2024-07-01"                        got "2024-07-01"
+2026-12-13T19:56:27.0757542Z   ok     target = [100,0,-200]                              got [100,0,-200]
+2026-12-13T19:56:27.6549490Z   ok   ?snapshot=2021-01-01&year=1999&… loads cleanly       clean
+2026-12-13T19:56:27.6550587Z   ok     snapshotDate = "2021-01-01"                        got "2021-01-01"
+2026-12-13T19:56:27.6551189Z   ok     selectedId = "hangar-main"                         got "hangar-main"
+2026-12-13T19:56:27.6551668Z   ok     target = [100,0,-200]                              got [100,0,-200]
+2026-12-13T19:56:27.6571146Z 
+2026-12-13T19:56:27.6571432Z === without WebGL ===
+2026-12-13T19:56:30.7575769Z   ok   the plan downloads no 3D renderer                    
+2026-12-13T19:56:30.7803914Z   ok   / without WebGL: every Tab stop can be seen          8 stops
+2026-12-13T19:56:30.7804530Z   ok   / without WebGL: Tab reaches /analysis and /compare and /guide /analysis?structure=north-utility /analysis /compare /guide
+2026-12-13T19:56:30.7805065Z   ok   / without WebGL: no page errors                      clean
+2026-12-13T19:56:33.9011101Z   ok   /play without WebGL: every Tab stop can be seen      8 stops
+2026-12-13T19:56:33.9011578Z   ok   /play without WebGL: Tab reaches /evaluation and /analysis /evaluation /analysis /
+2026-12-13T19:56:33.9012223Z   ok   /play without WebGL: no page errors                  clean
+2026-12-13T19:56:33.9019956Z 
+2026-12-13T19:56:33.9026061Z === /live: the page outlives its picture ===
+2026-12-13T19:56:35.5103083Z   ok   /live direct load returns 200                        HTTP 200
+2026-12-13T19:56:50.0110752Z   ok   /live draws the clay model                           first picture shown
+2026-12-13T19:56:51.4523120Z   ok   /live has one main and its heading                   1 main, "The Bethesda fly, live"
+2026-12-13T19:56:51.4525521Z   ok   /live without a witness draws no fly of its own      the page's own words
+2026-12-13T19:56:51.4526116Z   ok   /live loads without page errors                      clean
+2026-12-13T19:56:58.2178739Z   ok   /live keeps its words when the model fails to load   1 main, "The Bethesda fly, live"
+2026-12-13T19:56:58.2179209Z   ok   /live shows the flat map when the model fails to load flat map
+2026-12-13T19:57:01.3339079Z   ok   /live without WebGL: the flat map and the words      flat map
+2026-12-13T19:57:01.3339554Z   ok   /live without WebGL: no page errors                  clean
+2026-12-13T19:57:01.3717396Z 
+2026-12-13T19:57:01.3717868Z 182/183 checks passed
+2026-12-13T19:57:01.3786622Z error: script "routes" exited with code 1
+2026-12-13T19:57:01.3801359Z ##[error]Process completed with exit code 1.
+2026-12-13T19:57:01.3859775Z ##[group]Run actions/upload-artifact@v4
+2026-12-13T19:57:01.3859997Z with:
+2026-12-13T19:57:01.3860154Z   name: server-logs
+2026-12-13T19:57:01.3860523Z   path: /tmp/dev-server.log
+/tmp/preview-server.log
+shots/world-navigation/results.json
+shots/world-navigation/server.log
+
+2026-12-13T19:57:01.3860927Z   if-no-files-found: ignore
+2026-12-13T19:57:01.3861116Z   compression-level: 6
+2026-12-13T19:57:01.3861290Z   overwrite: false
+2026-12-13T19:57:01.3861462Z   include-hidden-files: false
+2026-12-13T19:57:01.3861651Z ##[endgroup]
+2026-12-13T19:57:01.5105036Z (node:6609) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T19:57:01.5105614Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T19:57:01.5163772Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-13T19:57:01.5172713Z The least common ancestor is /. This will be the root directory of the artifact
+2026-12-13T19:57:01.5173336Z With the provided path, there will be 4 files uploaded
+2026-12-13T19:57:01.5174364Z Artifact name is valid!
+2026-12-13T19:57:01.5174684Z Root directory input is valid!
+2026-12-13T19:57:01.9189432Z Beginning upload of artifact content to blob storage
+2026-12-13T19:57:02.0143640Z (node:6609) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T19:57:02.3478854Z Uploaded bytes 7419
+2026-12-13T19:57:02.4402069Z Finished uploading artifact content to blob storage!
+2026-12-13T19:57:02.4402674Z SHA256 digest of uploaded artifact zip is ebe00a9d6d746ff81f2cde73cf7f572a6f2e57138f0929a34ded36cf48c06530
+2026-12-13T19:57:02.4403148Z Finalizing artifact upload
+2026-12-13T19:57:02.8433631Z Artifact server-logs.zip successfully finalized. Artifact ID 16694390247
+2026-12-13T19:57:02.8434158Z Artifact server-logs has been successfully uploaded! Final size is 7419 bytes. Artifact ID is 16694390247
+2026-12-13T19:57:02.8439563Z Artifact download URL: https://github.com/topherchris420/lop-nur-twin/actions/runs/49153739937/artifacts/16694390247
+2026-12-13T19:57:02.8604696Z Post job cleanup.
+2026-12-13T19:57:02.9312719Z [command]/usr/bin/git version
+2026-12-13T19:57:02.9342691Z git version 2.56.1
+2026-12-13T19:57:02.9366709Z Temporarily overriding HOME='/home/runner/work/_temp/613b4f11-f452-48d6-8a8b-a65d14973c2f' before making global git config changes
+2026-12-13T19:57:02.9367630Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T19:57:02.9369459Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin
+2026-12-13T19:57:02.9404011Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:57:02.9428744Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:57:02.9598214Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:57:02.9620203Z http.https://github.com/.extraheader
+2026-12-13T19:57:02.9628236Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T19:57:02.9665473Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:57:02.9829937Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:57:02.9851477Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:57:03.0149584Z Cleaning up orphan processes
+2026-12-13T19:57:03.0351709Z Terminate orphan process: pid (2745) (bun)
+2026-12-13T19:57:03.0369478Z Terminate orphan process: pid (2748) (node)
+2026-12-13T19:57:03.0409175Z Terminate orphan process: pid (3849) (bun)
+2026-12-13T19:57:03.0431290Z Terminate orphan process: pid (3852) (node)
+2026-12-13T19:57:03.0495149Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

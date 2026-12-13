@@ -1,0 +1,34 @@
+{
+  "command": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--check",
+    "AGENTS.md",
+    "docs/BETHESDA_ANOMALY.md",
+    "docs/CONTROLS.md",
+    "docs/RAIN_LAB_BETHESDA.md",
+    "docs/README.md",
+    "docs/VALIDATION.md",
+    "src/bethesda/App.tsx",
+    "src/components/AnomalyGate.tsx",
+    "src/components/WorldSwitcher.tsx",
+    "src/components/hud/HelpOverlay.tsx",
+    "src/components/hud/Hud.tsx",
+    "src/components/hud/TopBar.tsx",
+    "src/components/scene/CameraRigs.tsx",
+    "src/lib/useKeyboardShortcuts.ts",
+    "src/routes/live.tsx",
+    "src/styles.css",
+    "tools/world-navigation.mjs",
+    "package.json"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-navigation",
+  "commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "started": "2026-12-13T18:29:05.805852+00:00",
+  "elapsed_seconds": 2.3520522599992546,
+  "exit_code": 0,
+  "max_rss_kib": 269316,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

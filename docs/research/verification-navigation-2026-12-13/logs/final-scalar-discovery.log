@@ -1,0 +1,4 @@
+$ node tools/rain-discovery-demo.mjs --verify docs/benchmarks/rain-discovery-validation
+records/BX-86501be0327e-Rmv1ugddl1.json: PASS
+records/BX-994fb278fdd6-Rmv1ugfuo2.json: PASS
+Journal, artifact hashes and any manuscript evidence bindings: PASS

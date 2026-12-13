@@ -1,0 +1,4 @@
+$ node scripts/run-ts.mjs scripts/check-toolchain.ts
+toolchain: Bun 1.3.11 is pinned in package.json
+toolchain: bun.lock is the only current JavaScript lockfile; Node 22.18.0+ remains the script runtime
+toolchain: bun install --frozen-lockfile validates dependency resolution; historical release lockfiles remain in their own revisions

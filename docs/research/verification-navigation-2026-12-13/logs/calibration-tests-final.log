@@ -1,0 +1,9 @@
+
+ RUN  v5.1.0 /workspace/scratch/960aa8b09a65/lop-nur-calibration
+
+
+ Test Files  3 passed (3)
+      Tests  27 passed (27)
+   Start at  13:05:52
+   Duration  983ms (tests 78%, transform 14%, import 6%, worker 2%)
+

@@ -1,0 +1,26 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/workspace/scratch/960aa8b09a65/lop-nur-verification",
+    "-p",
+    "test_package_verification_receipts.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "8c01aaaf882979ceb2b6e18023d4c224c2f51f0e",
+  "started": "2026-12-13T19:16:46.567194+00:00",
+  "source_tree": "d7ce7e254a6ccb5773236803898661ab99bb6c7e",
+  "working_tree_at_execution": "clean",
+  "working_tree_status_before": "",
+  "working_tree_status_after": "",
+  "elapsed_seconds": 0.8703446179997627,
+  "exit_code": 0,
+  "max_rss_kib": 17148,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

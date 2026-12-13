@@ -1,0 +1,402 @@
+{
+  "scope": "all",
+  "mode": "preview",
+  "webgl": "software",
+  "limitations": [],
+  "completed": true,
+  "failure": null,
+  "checks": [
+    {
+      "name": "twin starts without city or lab chunks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "twin starts without research runtime requests",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Play Blacksite remains a direct toolbar link",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "disclosure contains all seven destinations",
+      "passed": true,
+      "detail": "[\"Lop Nur\",\"Bethesda\",\"R.A.I.N. Lab\",\"Noeterra\",\"Blacksite\",\"Eva's garden\",\"ECHO\"]"
+    },
+    {
+      "name": "open disclosure still leaves city and lab lazy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "opening moves keyboard focus to the current world",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "world disclosure passes serious/critical axe checks",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Shift+Tab from the first choice returns to the trigger",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab from the open trigger returns to the first choice",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab reaches the field guide footer",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab after the portal continues to Play Blacksite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab departure closes the disclosure",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape closes and restores the trigger",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "outside canvas click closes without lost focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "opening clears an already held camera key",
+      "passed": true,
+      "detail": "{\"before\":\"EASTING692972|NORTHING4515313|ALT AMSL1261 m|HEADING319° NW\",\"after\":\"EASTING692972|NORTHING4515313|ALT AMSL1261 m|HEADING319° NW\"}"
+    },
+    {
+      "name": "list keyboard input leaves camera and mode unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "V hides both the menu and its trigger",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "V moves focus to Show panels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "restoring panels keeps the menu closed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "opening Worlds in first-person mode does not capture the pointer",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "opening clears an already held first-person movement key",
+      "passed": true,
+      "detail": "{\"before\":\"EASTING692970|NORTHING4515314|ALT AMSL983 m|HEADING319° NW\",\"after\":\"EASTING692970|NORTHING4515314|ALT AMSL983 m|HEADING319° NW\"}"
+    },
+    {
+      "name": "world choices stop new first-person movement keys",
+      "passed": true,
+      "detail": "{\"before\":\"EASTING692970|NORTHING4515314|ALT AMSL983 m|HEADING319° NW\",\"after\":\"EASTING692970|NORTHING4515314|ALT AMSL983 m|HEADING319° NW\"}"
+    },
+    {
+      "name": "menu and toolbar fit 390×844",
+      "passed": true,
+      "detail": "{\"menu\":{\"x\":58,\"y\":64,\"right\":378,\"bottom\":534,\"width\":320},\"toolbar\":{\"x\":11.984375,\"y\":8,\"right\":382,\"bottom\":54,\"width\":370.015625},\"overflow\":false,\"overlaps\":false}"
+    },
+    {
+      "name": "menu and toolbar fit 320×568",
+      "passed": true,
+      "detail": "{\"menu\":{\"x\":12,\"y\":64,\"right\":308,\"bottom\":534,\"width\":296},\"toolbar\":{\"x\":8,\"y\":8,\"right\":312,\"bottom\":54,\"width\":304},\"overflow\":false,\"overlaps\":false}"
+    },
+    {
+      "name": "menu and toolbar fit 844×390",
+      "passed": true,
+      "detail": "{\"menu\":{\"x\":508,\"y\":64,\"right\":828,\"bottom\":374,\"width\":320},\"toolbar\":{\"x\":283.75,\"y\":16,\"right\":828,\"bottom\":62,\"width\":544.25},\"overflow\":false,\"overlaps\":false}"
+    },
+    {
+      "name": "current-world action leaves the twin and history unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "garden link retains opener and referrer isolation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "garden opens its external observer in a new tab",
+      "passed": true,
+      "detail": "{\"requested\":\"https://bethesda-garden-viewer.ciao-chris.chatgpt.site/\",\"offlineResult\":\"chrome-error://chromewebdata/\"}"
+    },
+    {
+      "name": "garden activation leaves focus on Worlds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "modified internal link activation opens another tab",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "modified internal link leaves the twin with focus on Worlds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Noeterra reaches its rendered destination",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Blacksite reaches its rendered destination",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ECHO reaches its rendered destination",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Bethesda menu entry adds only the city layer",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Bethesda menu entry leaves the lab unmounted and unloaded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "city entry starts no research runtime request",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "lab entry creates both city and lab history layers",
+      "passed": true,
+      "detail": "[\"anomaly\",\"rain-lab\"]"
+    },
+    {
+      "name": "Back leaves lab for its same city history entry",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Back preserves the existing city instance when dev inspection is available",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Forward does not reopen the closed city session",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Forward does not reopen the closed lab session",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "resolve bethesda console shortcut remains available",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "resolve r.a.i.n. console shortcut remains available",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Site Index coordinate entrance remains available",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reload does not restore a city or lab session",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "navigation attempted no research writes",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "navigation produced no uncaught browser errors",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "requests": [
+    "http://127.0.0.1:4194/?quality=0",
+    "http://127.0.0.1:4194/assets/index-BSrKyURr.js",
+    "http://127.0.0.1:4194/assets/rolldown-runtime-XKyaHtl9.js",
+    "http://127.0.0.1:4194/assets/modulepreload-polyfill-P2Xu9kJm.js",
+    "http://127.0.0.1:4194/assets/framework-D9bptsSY.js",
+    "http://127.0.0.1:4194/assets/params-CSvXIukj.js",
+    "http://127.0.0.1:4194/assets/evidenceMode-CXq_fWAi.js",
+    "http://127.0.0.1:4194/assets/modelHistory-By_MVnxT.js",
+    "http://127.0.0.1:4194/assets/index-BgGSYSrQ.css",
+    "http://127.0.0.1:4194/assets/routes-TXH7kBd5.js",
+    "http://127.0.0.1:4194/assets/check-BDcLJTeo.js",
+    "http://127.0.0.1:4194/assets/drawState-Cs8MKTn8.js",
+    "http://127.0.0.1:4194/assets/safeUrl-CsuL9jES.js",
+    "http://127.0.0.1:4194/assets/plate-math-CpyZ2wic.js",
+    "http://127.0.0.1:4194/assets/webgl-BaUidcu8.js",
+    "http://127.0.0.1:4194/assets/noise-C9mQe6by.js",
+    "http://127.0.0.1:4194/assets/ClaimInspector-y9S5zqqx.js",
+    "http://127.0.0.1:4194/assets/manifestSchema-DHIYYbi5.js",
+    "http://127.0.0.1:4194/assets/book-open-ev6_6y1u.js",
+    "http://127.0.0.1:4194/assets/table-2-f4d84kDL.js",
+    "http://127.0.0.1:4194/assets/x-C4b4KrDD.js",
+    "http://127.0.0.1:4194/assets/download-CsdI8wfs.js",
+    "http://127.0.0.1:4194/assets/TwinCanvas-2dz2TWGW.js",
+    "http://127.0.0.1:4194/assets/r3f-B-YuLPxA.js",
+    "http://127.0.0.1:4194/assets/three-DPIm9hA-.js",
+    "http://127.0.0.1:4194/assets/Structures-k6JwclTK.js",
+    "http://127.0.0.1:4194/assets/shaderPatch-DmH9P7tA.js",
+    "http://127.0.0.1:4194/assets/Atmosphere-BzM3jWQA.js",
+    "http://127.0.0.1:4194/assets/programWarmup-BK3mYbyg.js",
+    "http://127.0.0.1:4194/assets/noeterra-DfBs9FBK.js",
+    "http://127.0.0.1:4194/assets/scan-i8v6BAvt.js",
+    "http://127.0.0.1:4194/assets/upload-CAO3sm1m.js",
+    "http://127.0.0.1:4194/assets/play-B6WBCcMY.js",
+    "http://127.0.0.1:4194/noeterra/noeterra.wasm",
+    "http://127.0.0.1:4194/assets/play-Dq1NQZ-g.js",
+    "http://127.0.0.1:4194/assets/records-DQrK4bJE.js",
+    "http://127.0.0.1:4194/assets/build-D545AMes.js",
+    "http://127.0.0.1:4194/assets/ik-CTUIYV0C.js",
+    "http://127.0.0.1:4194/assets/canonicalJson-Cw1cCvzv.js",
+    "http://127.0.0.1:4194/assets/play-BF6NGjR0.css",
+    "http://127.0.0.1:4194/assets/live-D46YcSOy.js",
+    "http://127.0.0.1:4194/assets/LiveFly-Db6XzN_y.js",
+    "http://127.0.0.1:4194/assets/box-DjwszkWg.js",
+    "http://127.0.0.1:4194/assets/webgl-162dzMtY.js",
+    "http://127.0.0.1:4194/assets/neural-C7MjlN21.js",
+    "http://127.0.0.1:4194/assets/gait-D8W7V5Ri.js",
+    "http://127.0.0.1:4194/assets/Diorama-DfzgdHnF.js",
+    "http://127.0.0.1:4194/assets/skeleton-D4g_7Ou1.js",
+    "http://127.0.0.1:4194/assets/pose-BHbVrZ9z.js",
+    "http://127.0.0.1:4194/assets/params-BYpx8vCa.js",
+    "http://127.0.0.1:4194/assets/streetscape-BoQC9EBp.js",
+    "https://129-213-139-78.sslip.io/v1/stream",
+    "http://127.0.0.1:4194/assets/App-OMHt9R6b.js",
+    "http://127.0.0.1:4194/assets/cityFly-Co99Wm17.js",
+    "http://127.0.0.1:4194/assets/units-CD-I9qhb.js",
+    "http://127.0.0.1:4194/assets/people-C8gMeTOw.js",
+    "http://127.0.0.1:4194/assets/LabApp-2STYWGZm.js",
+    "http://127.0.0.1:4194/assets/sha256-DpdXisJ3.js",
+    "http://127.0.0.1:4194/assets/figures-D-id0BBk.js",
+    "http://127.0.0.1:4194/assets/figureMotion-DlrO8DLn.js",
+    "http://127.0.0.1:4194/api/rain/status",
+    "http://127.0.0.1:4194/?quality=0",
+    "http://127.0.0.1:4194/assets/index-BSrKyURr.js",
+    "http://127.0.0.1:4194/assets/rolldown-runtime-XKyaHtl9.js",
+    "http://127.0.0.1:4194/assets/modulepreload-polyfill-P2Xu9kJm.js",
+    "http://127.0.0.1:4194/assets/framework-D9bptsSY.js",
+    "http://127.0.0.1:4194/assets/params-CSvXIukj.js",
+    "http://127.0.0.1:4194/assets/evidenceMode-CXq_fWAi.js",
+    "http://127.0.0.1:4194/assets/modelHistory-By_MVnxT.js",
+    "http://127.0.0.1:4194/assets/index-BgGSYSrQ.css",
+    "http://127.0.0.1:4194/assets/routes-TXH7kBd5.js",
+    "http://127.0.0.1:4194/assets/check-BDcLJTeo.js",
+    "http://127.0.0.1:4194/assets/drawState-Cs8MKTn8.js",
+    "http://127.0.0.1:4194/assets/safeUrl-CsuL9jES.js",
+    "http://127.0.0.1:4194/assets/plate-math-CpyZ2wic.js",
+    "http://127.0.0.1:4194/assets/webgl-BaUidcu8.js",
+    "http://127.0.0.1:4194/assets/noise-C9mQe6by.js",
+    "http://127.0.0.1:4194/assets/ClaimInspector-y9S5zqqx.js",
+    "http://127.0.0.1:4194/assets/manifestSchema-DHIYYbi5.js",
+    "http://127.0.0.1:4194/assets/book-open-ev6_6y1u.js",
+    "http://127.0.0.1:4194/assets/table-2-f4d84kDL.js",
+    "http://127.0.0.1:4194/assets/x-C4b4KrDD.js",
+    "http://127.0.0.1:4194/assets/download-CsdI8wfs.js",
+    "http://127.0.0.1:4194/assets/TwinCanvas-2dz2TWGW.js",
+    "http://127.0.0.1:4194/assets/r3f-B-YuLPxA.js",
+    "http://127.0.0.1:4194/assets/three-DPIm9hA-.js",
+    "http://127.0.0.1:4194/assets/Structures-k6JwclTK.js",
+    "http://127.0.0.1:4194/assets/shaderPatch-DmH9P7tA.js",
+    "http://127.0.0.1:4194/assets/Atmosphere-BzM3jWQA.js",
+    "http://127.0.0.1:4194/assets/programWarmup-BK3mYbyg.js",
+    "http://127.0.0.1:4194/assets/App-OMHt9R6b.js",
+    "http://127.0.0.1:4194/assets/webgl-162dzMtY.js",
+    "http://127.0.0.1:4194/assets/streetscape-BoQC9EBp.js",
+    "http://127.0.0.1:4194/assets/ik-CTUIYV0C.js",
+    "http://127.0.0.1:4194/assets/canonicalJson-Cw1cCvzv.js",
+    "http://127.0.0.1:4194/assets/cityFly-Co99Wm17.js",
+    "http://127.0.0.1:4194/assets/neural-C7MjlN21.js",
+    "http://127.0.0.1:4194/assets/params-BYpx8vCa.js",
+    "http://127.0.0.1:4194/assets/units-CD-I9qhb.js",
+    "http://127.0.0.1:4194/assets/people-C8gMeTOw.js",
+    "http://127.0.0.1:4194/assets/skeleton-D4g_7Ou1.js",
+    "http://127.0.0.1:4194/assets/gait-D8W7V5Ri.js",
+    "http://127.0.0.1:4194/assets/FlyView-BuykYkGb.js",
+    "http://127.0.0.1:4194/assets/pose-BHbVrZ9z.js",
+    "http://127.0.0.1:4194/assets/LabApp-2STYWGZm.js",
+    "http://127.0.0.1:4194/assets/sha256-DpdXisJ3.js",
+    "http://127.0.0.1:4194/assets/figures-D-id0BBk.js",
+    "http://127.0.0.1:4194/assets/figureMotion-DlrO8DLn.js",
+    "http://127.0.0.1:4194/api/rain/status",
+    "http://127.0.0.1:4194/?quality=0",
+    "http://127.0.0.1:4194/assets/index-BSrKyURr.js",
+    "http://127.0.0.1:4194/assets/rolldown-runtime-XKyaHtl9.js",
+    "http://127.0.0.1:4194/assets/modulepreload-polyfill-P2Xu9kJm.js",
+    "http://127.0.0.1:4194/assets/framework-D9bptsSY.js",
+    "http://127.0.0.1:4194/assets/params-CSvXIukj.js",
+    "http://127.0.0.1:4194/assets/evidenceMode-CXq_fWAi.js",
+    "http://127.0.0.1:4194/assets/modelHistory-By_MVnxT.js",
+    "http://127.0.0.1:4194/assets/index-BgGSYSrQ.css",
+    "http://127.0.0.1:4194/assets/routes-TXH7kBd5.js",
+    "http://127.0.0.1:4194/assets/check-BDcLJTeo.js",
+    "http://127.0.0.1:4194/assets/drawState-Cs8MKTn8.js",
+    "http://127.0.0.1:4194/assets/safeUrl-CsuL9jES.js",
+    "http://127.0.0.1:4194/assets/plate-math-CpyZ2wic.js",
+    "http://127.0.0.1:4194/assets/webgl-BaUidcu8.js",
+    "http://127.0.0.1:4194/assets/noise-C9mQe6by.js",
+    "http://127.0.0.1:4194/assets/ClaimInspector-y9S5zqqx.js",
+    "http://127.0.0.1:4194/assets/manifestSchema-DHIYYbi5.js",
+    "http://127.0.0.1:4194/assets/book-open-ev6_6y1u.js",
+    "http://127.0.0.1:4194/assets/table-2-f4d84kDL.js",
+    "http://127.0.0.1:4194/assets/x-C4b4KrDD.js",
+    "http://127.0.0.1:4194/assets/download-CsdI8wfs.js",
+    "http://127.0.0.1:4194/assets/TwinCanvas-2dz2TWGW.js",
+    "http://127.0.0.1:4194/assets/r3f-B-YuLPxA.js",
+    "http://127.0.0.1:4194/assets/three-DPIm9hA-.js",
+    "http://127.0.0.1:4194/assets/Structures-k6JwclTK.js",
+    "http://127.0.0.1:4194/assets/shaderPatch-DmH9P7tA.js",
+    "http://127.0.0.1:4194/assets/Atmosphere-BzM3jWQA.js",
+    "http://127.0.0.1:4194/assets/programWarmup-BK3mYbyg.js"
+  ],
+  "browserStderr": [
+    {
+      "browser": 1,
+      "tail": "[1213/141521.224098:INFO:CONSOLE:1] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", source: http://127.0.0.1:4194/assets/three-DPIm9hA-.js (1)\n[1213/141600.956023:INFO:CONSOLE:1] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", source: http://127.0.0.1:4194/assets/three-DPIm9hA-.js (1)\n[1213/141601.567385:INFO:CONSOLE:1] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", source: http://127.0.0.1:4194/assets/three-DPIm9hA-.js (1)\n[1213/141603.164992:INFO:CONSOLE:1] \"THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.\", source: http://127.0.0.1:4194/assets/three-DPIm9hA-.js (1)\n"
+    },
+    {
+      "browser": 2,
+      "tail": "[1213/141610.037597:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1652] drmGetDevices2() has not found any devices\n[1213/141610.041466:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.\n[1213/141613.285641:INFO:CONSOLE:1] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", source: http://127.0.0.1:4194/assets/three-DPIm9hA-.js (1)\n[1213/141644.618570:INFO:CONSOLE:1] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\", source: http://127.0.0.1:4194/assets/three-DPIm9hA-.js (1)\n"
+    }
+  ]
+}

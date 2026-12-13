@@ -1,0 +1,7 @@
+$ node scripts/run-ts.mjs scripts/record-model-history.ts --verify
+[model-history] r1 088c729b567a reproduces
+[model-history] r2 7b53f51df97c reproduces
+[model-history] r3 be2978a6fddb reproduces
+[model-history] r4 ebf5b80f66c0 reproduces
+[model-history] r5 ae46ae68faa7 reproduces
+[model-history] every recorded manifest reproduces byte for byte

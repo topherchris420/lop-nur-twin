@@ -1,0 +1,22 @@
+{
+  "schema": "lop-nur-remote-ci-receipt/v1",
+  "repository": "topherchris420/lop-nur-twin",
+  "commit": "b361f370f69bf0f82c1d6919c3d44843243d3b66",
+  "run_id": 49153739937,
+  "job_id": 151207194412,
+  "conclusion": "success",
+  "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49153739937/job/151207194412",
+  "log": "toolchain-container-scalar-ci.log",
+  "observed_at_utc": "2026-12-13T19:39:23.891Z",
+  "scope": "Scalar-corrected source: frozen Bun container production build, static index and nginx configuration smoke check; image not published.",
+  "commit_role": "actual GitHub Actions pull-request merge checkout, captured by git log -1 in the exact job transcript",
+  "pull_request_head": "f729dd4756e1df4b838713767477fab157c66859",
+  "checkout_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+  "pull_request_head_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+  "local_source_commit": "f80bf2c352e471462d052c8e861d6f82801e879b",
+  "checkout_parents": [
+    "5a494da4e5851b31307401c0f796fb62b3281896",
+    "f729dd4756e1df4b838713767477fab157c66859"
+  ],
+  "source_equivalence_verification": "Fetched the exact merge object through Git and compared its tree with the published head and local implementation source; all three trees are identical."
+}

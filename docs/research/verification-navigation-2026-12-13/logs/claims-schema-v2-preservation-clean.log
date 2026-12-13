@@ -1,0 +1,7 @@
+PASS exact equality of all 349 atomic quantities, sources, initial audit, totals and unresolved metadata
+PASS all 25 entry IDs, titles, reported outcomes, counts, unresolved counts, quantity IDs, narrative metadata and mixed-kind sets preserved
+PASS scalar entry counts 16 / 9 / 0; quantity counts remain 309 / 36 / 4; unresolved remains 29
+PASS no remaining claim-verification/v1 consumers; all verification_kind consumers are listed in the result receipt
+PASS read-only integrated-tree consumer audit found no additional schema or entry-kind consumer
+PASS changed paths remain inside the nine-file claims schema/report scope; no calibration or ablation sources/exports changed
+Receipt: /workspace/scratch/960aa8b09a65/lop-nur-verification/claims-schema-v2-preservation-results.json

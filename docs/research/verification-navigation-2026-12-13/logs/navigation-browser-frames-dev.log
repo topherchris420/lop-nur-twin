@@ -1,0 +1,23 @@
+Error: Waiting failed
+    at <instance_members_initializer> (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/common/WaitTask.js:21:21)
+    at new WaitTask (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/common/WaitTask.js:27:16)
+    at IsolatedWorld.waitForFunction (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/api/Realm.js:49:26)
+    at CdpFrame.waitForFunction (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/api/Frame.js:585:43)
+    at CdpFrame.<anonymous> (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/util/decorators.js:101:27)
+    at CdpPage.waitForFunction (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:1547:37)
+    at wait (file:///workspace/scratch/960aa8b09a65/lop-nur-navigation/tools/world-navigation.mjs:113:10)
+    at file:///workspace/scratch/960aa8b09a65/lop-nur-navigation/tools/world-navigation.mjs:166:9
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9) {
+  cause: ProtocolError: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.
+      at <instance_members_initializer> (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:108:14)
+      at new Callback (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:112:16)
+      at CallbackRegistry.create (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:27:26)
+      at Connection._rawSend (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/Connection.js:125:26)
+      at CdpCDPSession.send (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/CdpSession.js:72:14)
+      at #evaluate (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/ExecutionContext.js:388:50)
+      at ExecutionContext.evaluateHandle (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/ExecutionContext.js:354:36)
+      at IsolatedWorld.evaluateHandle (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/IsolatedWorld.js:93:30)
+      at CdpJSHandle.evaluateHandle (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/api/JSHandle.js:162:37)
+      at WaitTask.rerun (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/common/WaitTask.js:113:47)
+}

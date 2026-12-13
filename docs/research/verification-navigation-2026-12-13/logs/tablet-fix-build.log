@@ -1,0 +1,95 @@
+$ node scripts/copy-noeterra-wasm.mjs && node scripts/run-ts.mjs scripts/validate-data.ts && node scripts/run-ts.mjs scripts/validate-bethesda.ts && node scripts/run-ts.mjs scripts/generate-manifest.ts && node scripts/run-ts.mjs scripts/validate-model-history.ts && vite build && node scripts/copy-fly-film.mjs && tsc --noEmit && node tools/jev-secret-scan.mjs dist && node tools/front-door.mjs dist
+noeterra: noeterra/target/wasm32-unknown-unknown/release/noeterra.wasm -> public/noeterra/noeterra.wasm
+[validate:data] OK: 20 segments, 3 aprons, 45 structures, 12 sources, 89 snap targets, 101 evidence records, 68 spatial subjects
+[validate:bethesda] digital fly: FlyBody d015e9bfe441 (67 bodies, lod0 39965, lod1 5161 triangles) and VFB reference (35 terms, retrieved 2026-10-22T23:24:04.044Z) and grooming ethograms (44 + 55 flies, retrieved 2026-10-24T14:34:28.248Z) verified; experiment source digest 3a440f60616f current
+[validate:bethesda] 3017 real OSM features, 597 streetscape features and 4225 real DTM samples; bounds, license and checksums verified; R.A.I.N. corpus 17 papers 054dbede8114 verified; demo recording rain-offline-181233e31d4835780967 at topherchris420/lop-nur-twin 8cbb172def9f verified; mathematical substrate openai/math 3344da59991e (375 families, index 19dff915bbc6) verified
+[manifest] public/model-manifest.json — 45 structures, 101 evidence records, 12 sources
+[manifest] geometry  sha256:d3025b45f8f81f6c9ced000988f4902d6ac37bef04b9d75a3bc359837293e78e
+[manifest] evidence  sha256:05065bf363e1ef8d3246b25d632bf1de2a31ecf80b077b6b08d78137c3cd9140
+[validate:model-history] OK: 5 revisions, 68 subjects, current model is r5
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "../lib/noise" without a file extension (src/bethesda/model.ts:3:28). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/standing.ts:55:8). Add the file extension
+  - import "../simulation" without a file extension (src/bethesda/rain/replay.ts:22:44). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/authorization.ts:17:56). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/record.ts:26:8). Add the file extension
+  - import "./experiments" without a file extension (src/bethesda/rain/standing.ts:61:8). Add the file extension
+  - import "../../game/pilot/hash" without a file extension (src/bethesda/rain/replay.ts:23:31). Add the file extension
+  - import "../scenarios" without a file extension (src/bethesda/rain/experiments.ts:31:8). Add the file extension
+  - import "../simulation" without a file extension (src/bethesda/rain/submission.ts:22:44). Add the file extension
+  - import "../simulation" without a file extension (src/bethesda/rain/runner.ts:20:59). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/cases.ts:21:8). Add the file extension
+  - import "../../rain/sha256" without a file extension (src/bethesda/rain/authorization.ts:18:28). Add the file extension
+  - import "../../rain/sha256" without a file extension (src/bethesda/rain/record.ts:27:51). Add the file extension
+  - import "./session" without a file extension (src/bethesda/rain/standing.ts:62:57). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/replay.ts:24:31). Add the file extension
+  - import "../model" without a file extension (src/bethesda/rain/experiments.ts:32:42). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/submission.ts:33:8). Add the file extension
+  - import "../../game/pilot/hash" without a file extension (src/bethesda/rain/runner.ts:21:31). Add the file extension
+  - import "./experiments" without a file extension (src/bethesda/rain/cases.ts:22:70). Add the file extension
+  - import "./validation" without a file extension (src/bethesda/rain/record.ts:28:60). Add the file extension
+  - import "./authorization" without a file extension (src/bethesda/rain/standing.ts:63:37). Add the file extension
+  - import "./experiments" without a file extension (src/bethesda/rain/replay.ts:31:8). Add the file extension
+  - import "../simulation" without a file extension (src/bethesda/rain/experiments.ts:33:67). Add the file extension
+  - import "./record" without a file extension (src/bethesda/rain/submission.ts:35:75). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/runner.ts:22:43). Add the file extension
+  - import "./authorization" without a file extension (src/bethesda/rain/cases.ts:23:47). Add the file extension
+  - import "../../rain/sha256" without a file extension (src/bethesda/rain/standing.ts:64:43). Add the file extension
+  - import "./authorization" without a file extension (src/bethesda/rain/replay.ts:32:37). Add the file extension
+  - import "../terrain" without a file extension (src/bethesda/rain/experiments.ts:34:33). Add the file extension
+  - import "./validation" without a file extension (src/bethesda/rain/submission.ts:36:42). Add the file extension
+  - import "./experiments" without a file extension (src/bethesda/rain/runner.ts:23:61). Add the file extension
+  - import "./lifecycle" without a file extension (src/bethesda/rain/cases.ts:24:40). Add the file extension
+  - import "./standing" without a file extension (src/bethesda/rain/replay.ts:33:32). Add the file extension
+  - import "../streetscape" without a file extension (src/bethesda/rain/experiments.ts:35:33). Add the file extension
+  - import "./authorization" without a file extension (src/bethesda/rain/runner.ts:24:57). Add the file extension
+  - import "./provenance" without a file extension (src/bethesda/rain/cases.ts:25:63). Add the file extension
+  - import "./observations" without a file extension (src/bethesda/rain/replay.ts:34:51). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/experiments.ts:55:8). Add the file extension
+  - import "./standing" without a file extension (src/bethesda/rain/runner.ts:25:68). Add the file extension
+  - import "./record" without a file extension (src/bethesda/rain/cases.ts:34:8). Add the file extension
+  - import "./runner" without a file extension (src/bethesda/rain/replay.ts:42:8). Add the file extension
+  - import "../lib/noise" without a file extension (src/bethesda/simulation.ts:18:28). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/session.ts:25:8). Add the file extension
+  - import "./validation" without a file extension (src/bethesda/rain/experiments.ts:56:53). Add the file extension
+  - import "./observations" without a file extension (src/bethesda/rain/runner.ts:32:8). Add the file extension
+  - import "./runner" without a file extension (src/bethesda/rain/cases.ts:35:43). Add the file extension
+  - import "./record" without a file extension (src/bethesda/rain/replay.ts:48:8). Add the file extension
+  - import "../game/pilot/hash" without a file extension (src/bethesda/simulation.ts:19:31). Add the file extension
+  - import "../../rain/sha256" without a file extension (src/bethesda/rain/experiments.ts:57:43). Add the file extension
+  - import "../../rain/experiments/evaluate" without a file extension (src/bethesda/rain/runner.ts:33:26). Add the file extension
+  - import "./standing" without a file extension (src/bethesda/rain/cases.ts:41:8). Add the file extension
+  - import "../../rain/sha256" without a file extension (src/bethesda/rain/replay.ts:49:31). Add the file extension
+  - import "./model" without a file extension (src/bethesda/simulation.ts:35:8). Add the file extension
+  - import "../../rain/mathematics/contracts" without a file extension (src/bethesda/rain/experiments.ts:63:8). Add the file extension
+  - import "./lifecycle" without a file extension (src/bethesda/rain/replay.ts:50:40). Add the file extension
+  - import "./network" without a file extension (src/bethesda/simulation.ts:45:8). Add the file extension
+  - import "./mathematics" without a file extension (src/bethesda/rain/experiments.ts:64:33). Add the file extension
+  - import "./contract" without a file extension (src/bethesda/simulation.ts:57:8). Add the file extension
+  - import "../model" without a file extension (src/bethesda/rain/observations.ts:12:52). Add the file extension
+  - import "../../rain/mathematics/contracts" without a file extension (src/bethesda/rain/mathematics.ts:26:8). Add the file extension
+  - import "./model" without a file extension (src/bethesda/streetscape.ts:19:8). Add the file extension
+  - import "../model" without a file extension (src/bethesda/rain/provenance.ts:13:30). Add the file extension
+  - import "./contract" without a file extension (src/bethesda/scenarios.ts:15:45). Add the file extension
+  - import "../simulation" without a file extension (src/bethesda/rain/observations.ts:13:50). Add the file extension
+  - import "./network" without a file extension (src/bethesda/streetscape.ts:20:43). Add the file extension
+  - import "../simulation" without a file extension (src/bethesda/rain/provenance.ts:14:44). Add the file extension
+  - import "./model" without a file extension (src/bethesda/scenarios.ts:29:8). Add the file extension
+  - import "./model" without a file extension (src/bethesda/terrain.ts:4:40). Add the file extension
+  - import "./scenarios" without a file extension (src/bethesda/simulation.ts:64:8). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/observations.ts:20:8). Add the file extension
+  - import "../terrain" without a file extension (src/bethesda/rain/provenance.ts:15:33). Add the file extension
+  - import "./network" without a file extension (src/bethesda/scenarios.ts:30:23). Add the file extension
+  - import "./streetscape" without a file extension (src/bethesda/simulation.ts:71:8). Add the file extension
+  - import "../../rain/sha256" without a file extension (src/bethesda/rain/observations.ts:21:31). Add the file extension
+  - import "../streetscape" without a file extension (src/bethesda/rain/provenance.ts:16:33). Add the file extension
+  - import "./streetscape" without a file extension (src/bethesda/scenarios.ts:31:54). Add the file extension
+  - import "./terrain" without a file extension (src/bethesda/simulation.ts:72:43). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/provenance.ts:24:8). Add the file extension
+  - import "./terrain" without a file extension (src/bethesda/scenarios.ts:32:26). Add the file extension
+  - import "./model" without a file extension (src/bethesda/network.ts:13:8). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.8 building client environment for production...
+transforming...
+/usr/bin/bash: line 1:    59 Killed                  vite build
+error: script "build" exited with code 137

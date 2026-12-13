@@ -1,0 +1,2582 @@
+{
+  "schema": "lop-nur-review-check-inventory/v1",
+  "generated_at": "2026-12-13T20:10:09.058501+00:00",
+  "integrated_snapshot": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+  "release_approval": false,
+  "recorded_head_note": "Recorded HEAD comes from the execution receipt. Phase-working-tree checks may include changes not yet committed at that HEAD; these are not substitutes for final integrated validation.",
+  "checks": [
+    {
+      "id": "integrated-exit",
+      "scope": "earlier-integrated-receipt",
+      "status": "passed",
+      "summary": "Exit figure reproduces byte for byte.",
+      "recorded_head": "ce9816d65e7a454204bcab4c31b0a62ac537daec",
+      "command": [
+        "node",
+        "scripts/run-ts.mjs",
+        "scripts/echo-exit-figure.ts",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-exit.log",
+      "log_sha256": "7d41e0701719278073c941e209f43265e4e101e380f677f72d536f16f8ef3dec",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-exit.json"
+    },
+    {
+      "id": "integrated-claims",
+      "scope": "earlier-integrated-receipt",
+      "status": "passed",
+      "summary": "120 bindings hold; numeric kinds are 309/36/4; 29 occurrences remain unresolved.",
+      "recorded_head": "ce9816d65e7a454204bcab4c31b0a62ac537daec",
+      "command": [
+        "bun",
+        "run",
+        "claims:check"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-claims.log",
+      "log_sha256": "eb8a43b4e4a3a7c95a550448d3fe2c40c313df435779a04833ddf9aa83855d34",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-claims.json"
+    },
+    {
+      "id": "integrated-discovery",
+      "scope": "earlier-integrated-receipt",
+      "status": "passed",
+      "summary": "Both discovery records, journal, artifact hashes and manuscript evidence bindings pass.",
+      "recorded_head": "ce9816d65e7a454204bcab4c31b0a62ac537daec",
+      "command": [
+        "bun",
+        "run",
+        "rain:discovery-demo",
+        "--",
+        "--verify",
+        "docs/benchmarks/rain-discovery-validation"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-discovery.log",
+      "log_sha256": "f5276d044190f1f581df70db3c1eefd049850bfe22a30e709885f3e931b7edd9",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-discovery.json"
+    },
+    {
+      "id": "integrated-model",
+      "scope": "earlier-integrated-receipt",
+      "status": "passed",
+      "summary": "All five historical model manifests reproduce byte for byte.",
+      "recorded_head": "ce9816d65e7a454204bcab4c31b0a62ac537daec",
+      "command": [
+        "bun",
+        "run",
+        "model:verify"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-model.log",
+      "log_sha256": "0faa1b99e1beb0259ad545144dc51c7ac7854239c19e2b1d86a7442ec8b3a6be",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-model.json"
+    },
+    {
+      "id": "integrated-noeterra",
+      "scope": "earlier-integrated-receipt",
+      "status": "passed",
+      "summary": "All 48 Rust tests pass; zero failed or ignored.",
+      "recorded_head": "ce9816d65e7a454204bcab4c31b0a62ac537daec",
+      "command": [
+        "bun",
+        "run",
+        "noeterra:test"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-noeterra.log",
+      "log_sha256": "e19ddb328414ab9b06bd84d2831cb364f3c82fdb0519138fd102906f11ec099c",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-noeterra.json"
+    },
+    {
+      "id": "claims-targeted-tests-final",
+      "scope": "phase-working-tree",
+      "status": "passed",
+      "summary": "28 claims, adversarial provenance and documentation tests pass.",
+      "recorded_head": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+      "command": [
+        "bun",
+        "x",
+        "vitest",
+        "run",
+        "scripts/claims/claims.test.ts",
+        "scripts/claims/verification.test.ts",
+        "scripts/docs-links.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-targeted-tests-final.log",
+      "log_sha256": "0bf7f3b439e93bc2e704b0a1d68ac12cccdc36a72b11888a9baba9d5e5aa8391",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-targeted-tests-final.json"
+    },
+    {
+      "id": "toolchain-check",
+      "scope": "superseded-toolchain-working-tree-receipt",
+      "status": "passed",
+      "summary": "Earlier two-lockfile guard receipt, superseded by the single-lock migration. Exact Bun pin and npm exception root declarations pass; no claim of transitive installed-tree equivalence.",
+      "recorded_head": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+      "command": [
+        "bun",
+        "run",
+        "toolchain:check"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-check.log",
+      "log_sha256": "b36bb951265d45862b65e1941db4eed52b0f25119a49c71d70d585c6b1f7338c",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-check.json"
+    },
+    {
+      "id": "toolchain-tests",
+      "scope": "superseded-toolchain-working-tree-receipt",
+      "status": "passed",
+      "summary": "Earlier two-lockfile guard receipt, superseded by the single-lock migration. Six toolchain contract tests pass.",
+      "recorded_head": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+      "command": [
+        "bun",
+        "x",
+        "vitest",
+        "run",
+        "scripts/toolchain.test.ts",
+        "--maxWorkers=2"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-tests.log",
+      "log_sha256": "6550721d586c135f22a60ea80002464bc4dcfd987bed21bd7701eb5d9fe06bc1",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-tests.json"
+    },
+    {
+      "id": "calibration-v2-targeted-tests",
+      "scope": "phase-working-tree",
+      "status": "passed",
+      "summary": "32 arithmetic, event-integrity and CLI tests pass.",
+      "recorded_head": "cd2417efee915bbac0b1dc3c8d536b5160e5aa17",
+      "command": [
+        "/tmp/lop-nur-tools/node_modules/.bin/bun",
+        "x",
+        "--no-install",
+        "vitest",
+        "run",
+        "src/rain/scientific/flyEchoCalibration.test.ts",
+        "scripts/echo-calibration/artifact.test.ts",
+        "scripts/echo-calibration/cli.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-v2-targeted-tests.log",
+      "log_sha256": "b5f2498c540847888eea48b24ca9e3d95e1afd00841ba7ccce71ae0c99a75f63",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-v2-targeted-tests.json"
+    },
+    {
+      "id": "calibration-v2-full",
+      "scope": "committed-research-producer",
+      "status": "negative_research_result",
+      "summary": "144 trials: 76 archive state hashes, 144 legacy metric sets, and six reliability groups match; exact archive agreement fails.",
+      "recorded_head": "ef545b555a156a26da898128d866bc9aa2e929b6",
+      "command": [
+        "node",
+        "scripts/run-ts.mjs",
+        "scripts/echo-calibration.ts",
+        "--replay",
+        "--output",
+        "docs/benchmarks/fly-echo-calibration-v2"
+      ],
+      "exit_code": 1,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-v2-full.log",
+      "log_sha256": "308e549a676797b69b090b04cd6243eaba1e6393ad1a5dc6a18febf1024947f6",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-v2-full.json"
+    },
+    {
+      "id": "calibration-v2-verify",
+      "scope": "committed-research-producer",
+      "status": "archive_gate_failed",
+      "summary": "Strict offline verification exits 1 on the retained historical state mismatch.",
+      "recorded_head": "ef545b555a156a26da898128d866bc9aa2e929b6",
+      "command": [
+        "node",
+        "scripts/run-ts.mjs",
+        "scripts/echo-calibration.ts",
+        "--verify",
+        "docs/benchmarks/fly-echo-calibration-v2"
+      ],
+      "exit_code": 1,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-v2-verify.log",
+      "log_sha256": "8312048f913c30bef7935eadabaf205ff4e07afce1f4499ba780c54ca7255129",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-v2-verify.json"
+    },
+    {
+      "id": "calibration-v2-replay-check",
+      "scope": "committed-research-producer",
+      "status": "archive_gate_failed",
+      "summary": "Strict replay check exits 1 at the historical archive gate before resimulation.",
+      "recorded_head": "ef545b555a156a26da898128d866bc9aa2e929b6",
+      "command": [
+        "node",
+        "scripts/run-ts.mjs",
+        "scripts/echo-calibration.ts",
+        "--replay-check",
+        "docs/benchmarks/fly-echo-calibration-v2"
+      ],
+      "exit_code": 1,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-v2-replay-check.log",
+      "log_sha256": "8312048f913c30bef7935eadabaf205ff4e07afce1f4499ba780c54ca7255129",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-v2-replay-check.json"
+    },
+    {
+      "id": "calibration-v2-tamper-check",
+      "scope": "committed-research-producer",
+      "status": "passed",
+      "summary": "Both altered-cause and duplicated-event exports are rejected despite refreshed manifest hashes.",
+      "recorded_head": "ef545b555a156a26da898128d866bc9aa2e929b6",
+      "command": [
+        "python",
+        "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-v2-tamper-check.py"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-v2-tamper-check.log",
+      "log_sha256": "83fd3a191a24df85b5f69fbf1808461a720b58894ae40cd675082c18a2de0cb1",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-v2-tamper-check.json"
+    },
+    {
+      "id": "calibration-independent-replay",
+      "scope": "retained-v1-investigation",
+      "status": "passed",
+      "summary": "All 144 fresh trial states, complete legacy metric sets and scored event arrays repeat; reading metrics does not mutate final state. Historical archive mismatch remains unresolved.",
+      "recorded_head": "35b8e8461370f0afcf2b88573e00e411ec781b5c",
+      "command": [
+        "node",
+        "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-replay-diagnostic.mjs",
+        "docs/benchmarks/fly-echo-calibration-v1/events.json"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-independent-replay.log",
+      "log_sha256": "81ceb9e6ee23800347cbab643a277eb70b94a17d24e4e80479d5e997df8718df",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-independent-replay.json"
+    },
+    {
+      "id": "ablation-unit-record",
+      "scope": "phase-working-tree",
+      "status": "passed",
+      "summary": "21 tests pass, including summary and native-threshold tampering with refreshed manifests.",
+      "recorded_head": "a9d7259bd22ec76595138d8474e3c85f8ae7f0c6",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "CIRCLE_CHECKOUT=/workspace/scratch/960aa8b09a65/circle",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/crosslab/component-ablation",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/ablation-unit-record.log",
+      "log_sha256": "a0039ea724d0fff8545834425cb2e5a4a5ef556d5a3b2ed3fc385b869dc2b47c",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/ablation-unit-record.json"
+    },
+    {
+      "id": "ablation-full-replay",
+      "scope": "committed-research-record",
+      "status": "passed",
+      "summary": "Full causal acquisition and factorial replay match all 2560 scheduled records and four native TRIAD receipts across ten test strata.",
+      "recorded_head": "5dc34312cba17b5ffdaf00e62574a2f6be20e717",
+      "command": [
+        "env",
+        "OPENBLAS_NUM_THREADS=1",
+        "python",
+        "experiments/crosslab/component-ablation/run.py",
+        "experiments/crosslab/component-ablation/record",
+        "--replay",
+        "--circle",
+        "/workspace/scratch/960aa8b09a65/circle",
+        "--triad",
+        "/workspace/scratch/960aa8b09a65/triad",
+        "--target",
+        "/tmp/lop-nur-triad-build"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/ablation-full-replay.log",
+      "log_sha256": "6b56c4b2764abd8b0692109e40bd3b42b8ecc46163d5c432daa25d60e7a0e509",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/ablation-full-replay.json"
+    },
+    {
+      "id": "source-history-portability",
+      "scope": "isolated-baseline-recovery",
+      "status": "passed",
+      "summary": "Both bundles recover exact original commit chains and source hashes from separate baseline-only object stores; eight new commits were absent before import.",
+      "recorded_head": "23daf0f0bf7161d06e203b6e7736d635998e9350",
+      "command": [
+        "python",
+        "/workspace/scratch/960aa8b09a65/lop-nur-verification/verify-source-history-portability.py"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/source-history-portability.log",
+      "log_sha256": "97e5cd667742af6cea3163aad53b4afd21ec797da26a23bb7d36503d81aafb61",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/source-history-portability.json"
+    },
+    {
+      "id": "baseline-check-retry",
+      "scope": "unchanged-baseline",
+      "status": "incomplete_sigkill",
+      "summary": "Full check terminated during ESLint with SIGKILL, exit 137. No successful full-suite result is established.",
+      "recorded_head": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+      "command": [
+        "bun",
+        "run",
+        "check"
+      ],
+      "exit_code": 137,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/baseline-check-retry.log",
+      "log_sha256": "1c55feb6890fc296585e990a192fca681ea5340250a89b812dace132f2e7df78",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/baseline-check-retry.json"
+    },
+    {
+      "id": "baseline-tests",
+      "scope": "unchanged-baseline",
+      "status": "incomplete_sigkill",
+      "summary": "252/258 files and 2843/2868 tests passed; six SIGKILL worker errors, no reported assertion failures, exit 1. Signal cause is not established.",
+      "recorded_head": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+      "command": [
+        "env",
+        "VITEST_MAX_WORKERS=2",
+        "NODE_OPTIONS=--max-old-space-size=2048",
+        "bun",
+        "run",
+        "test:run"
+      ],
+      "exit_code": 1,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/baseline-tests.log",
+      "log_sha256": "742f892f5fd879d482a96a1fdc0582a36c9b06d8848d22f97c4a476b6e15aa11",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/baseline-tests.json"
+    },
+    {
+      "id": "protected-archives",
+      "scope": "earlier-integrated-receipt",
+      "status": "passed",
+      "summary": "All 2000 baseline-inventoried files are byte-identical; repeat after navigation integration.",
+      "recorded_head": "ce9816d65e7a454204bcab4c31b0a62ac537daec",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/protected-archives.json",
+      "record_sha256": "cffafc2953afff939ba5ecba43ccc022fc0b8dd40515fc8955aae805df8bab23"
+    },
+    {
+      "id": "integrated-check",
+      "scope": "integrated-snapshot",
+      "status": "incomplete_sigkill",
+      "summary": "At 0a84e22, toolchain, claims and formatting pass, then ESLint is terminated by SIGKILL. Exit 137 after 58.630031062 seconds; peak RSS 3016136 KiB. Tests, evidence and build were not reached. Signal cause is not established.",
+      "recorded_head": "0a84e2294431978f3a83fa82adb094a9919ca1eb",
+      "command": [
+        "bun",
+        "run",
+        "check"
+      ],
+      "exit_code": 137,
+      "elapsed_seconds": 58.630031061999944,
+      "max_rss_kib": 3016136,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-check.log",
+      "log_sha256": "f89e2141e9223cf3d61002e8e05f1e8b48df5bafef6cfc0d704631a34c4a3e08",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-check.json",
+      "completed_steps": [
+        "toolchain:check",
+        "claims:check",
+        "format:check"
+      ],
+      "interrupted_step": "lint",
+      "not_reached_steps": [
+        "test:run",
+        "test:evidence",
+        "build"
+      ],
+      "environment": {
+        "NODE_OPTIONS": "--max-old-space-size=4096",
+        "VITEST_MAX_WORKERS": "1",
+        "CARGO_BUILD_JOBS": "2"
+      }
+    },
+    {
+      "id": "navigation-browser-serial-dev",
+      "scope": "phase-working-tree",
+      "status": "incomplete_cdp_timeout",
+      "summary": "43 assertions pass with zero recorded page errors and write attempts, then a Backquote CDP key dispatch times out in Bethesda. Exit 1. The R.A.I.N. shortcut and Site Index coordinate lookup did not complete. This precedes the final readiness wait.",
+      "recorded_head": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+      "command": [
+        "node",
+        "tools/world-navigation.mjs",
+        "--dev"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 148.0050095910001,
+      "max_rss_kib": 970844,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/navigation-browser-serial-dev.log",
+      "log_sha256": "da1c352031b7185e15bd76e946f3a04fd427632db794f69313fc19ed809b6cef",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/navigation-browser-serial-dev.json",
+      "partial_assertions_passed": 43,
+      "recorded_page_errors": 0,
+      "write_attempts": 0,
+      "results": "/workspace/scratch/960aa8b09a65/lop-nur-verification/navigation-browser-serial-dev.results.json",
+      "results_sha256": "36e056e8597bbffa55156f8f35631985889d8d0d684100f96542a834971a9d79",
+      "site_index_reached": false,
+      "final_readiness_wait_tested": false
+    },
+    {
+      "id": "navigation-browser-discovery-dev",
+      "scope": "phase-working-tree",
+      "status": "incomplete_cdp_timeout",
+      "summary": "The resolve bethesda shortcut passes, then Backquote CDP key dispatch times out in Bethesda. Exit 1 after 210.973920910 seconds. The R.A.I.N. shortcut did not complete and Site Index was not reached. This precedes the final readiness wait.",
+      "recorded_head": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+      "command": [
+        "node",
+        "tools/world-navigation.mjs",
+        "--dev",
+        "--discovery-only"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 210.97392090999983,
+      "max_rss_kib": 960168,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/navigation-browser-discovery-dev.log",
+      "log_sha256": "30a91fb9445edfbf7a4a31f8be51be1d146a490b04d6927f83d610edba2e3981",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/navigation-browser-discovery-dev.json",
+      "partial_assertions_passed": 1,
+      "site_index_reached": false,
+      "final_readiness_wait_tested": false
+    },
+    {
+      "id": "toolchain-single-lock-final-tests",
+      "scope": "single-lock-migration-working-tree",
+      "status": "passed",
+      "summary": "Six exact Bun and declared Node minimum tests pass, including higher major and patch minima.",
+      "recorded_head": "6f5b03885dbf58c5808a9346394ee6ccb3430879",
+      "command": [
+        "bun",
+        "x",
+        "--no-install",
+        "vitest",
+        "run",
+        "scripts/toolchain.test.ts",
+        "--maxWorkers=1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.6456390530001954,
+      "max_rss_kib": 103944,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-single-lock-final-tests.log",
+      "log_sha256": "cab0689e070fe7cb4582857af606c13b2259200511eb124094db64b5deb13d08",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-single-lock-final-tests.json"
+    },
+    {
+      "id": "toolchain-single-lock-final-metadata",
+      "scope": "single-lock-migration-working-tree",
+      "status": "passed",
+      "summary": "Pinned Bun 1.3.11, Node minimum and sole root bun.lock metadata guard pass.",
+      "recorded_head": "6f5b03885dbf58c5808a9346394ee6ccb3430879",
+      "command": [
+        "bun",
+        "run",
+        "toolchain:check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.11867397099922528,
+      "max_rss_kib": 56700,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-single-lock-final-metadata.log",
+      "log_sha256": "6b64dd9e07b940b9af88ad81a5c55059bf6df56325ef45dd7b404e6c9d29fa8e",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-single-lock-final-metadata.json"
+    },
+    {
+      "id": "toolchain-single-lock-final-syntax",
+      "scope": "single-lock-migration-working-tree",
+      "status": "passed",
+      "summary": "Seven YAML files and 63 shell steps parse; four shell scripts pass syntax; SBOM omission fixtures are rejected. Fixture coverage is distinct from actual Syft generation.",
+      "recorded_head": "6f5b03885dbf58c5808a9346394ee6ccb3430879",
+      "command": [
+        "python",
+        "/workspace/scratch/960aa8b09a65/lop-nur-verification/verify-single-lock-migration.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.46680947999993805,
+      "max_rss_kib": 51396,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-single-lock-final-syntax.log",
+      "log_sha256": "a1bc11354ea72e97a8d20712e348e161eb77943d3aa009e69e5ea823aaf7a8c3",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-single-lock-final-syntax.json"
+    },
+    {
+      "id": "toolchain-single-lock-release-selection",
+      "scope": "single-lock-migration-working-tree",
+      "status": "passed",
+      "summary": "Isolated source-extracted fixtures preserve historical npm/fixed Node and select each Bun-only release pin; no full installer, replay, service or VM execution.",
+      "recorded_head": "6f5b03885dbf58c5808a9346394ee6ccb3430879",
+      "command": [
+        "python",
+        "/workspace/scratch/960aa8b09a65/lop-nur-verification/verify-release-installer-selection.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.7522087850002208,
+      "max_rss_kib": 38344,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-single-lock-release-selection.log",
+      "log_sha256": "d0321e63d95ca8caeff43808e6e49433f5aa46b80a7b16c3d8301631a2356c30",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-single-lock-release-selection.json"
+    },
+    {
+      "id": "toolchain-single-lock-syft",
+      "scope": "single-lock-migration-working-tree",
+      "status": "passed",
+      "summary": "Actual pinned Syft 1.57.2 generation emits CycloneDX and SPDX; a directory-source name/version warning is retained.",
+      "recorded_head": "6f5b03885dbf58c5808a9346394ee6ccb3430879",
+      "command": [
+        "env",
+        "SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES=true",
+        "SYFT_CHECK_FOR_APP_UPDATE=false",
+        "SYFT_JAVASCRIPT_SEARCH_REMOTE_LICENSES=false",
+        "SYFT_PARALLELISM=2",
+        "SYFT_CACHE_DIR=/tmp/lop-nur-syft-1.57.2/cache",
+        "/tmp/lop-nur-syft-1.57.2/syft",
+        "scan",
+        "dir:.",
+        "-o",
+        "cyclonedx-json=/workspace/scratch/960aa8b09a65/lop-nur-verification/single-lock-sbom.cyclonedx.json",
+        "-o",
+        "spdx-json=/workspace/scratch/960aa8b09a65/lop-nur-verification/single-lock-sbom.spdx.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.4658048760002202,
+      "max_rss_kib": 217472,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-single-lock-syft.log",
+      "log_sha256": "d099d170723bfedbe19305be6d7c33f292791663a2291826925ae43c74ba9fdc",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-single-lock-syft.json"
+    },
+    {
+      "id": "toolchain-single-lock-syft-coverage",
+      "scope": "single-lock-migration-working-tree",
+      "status": "passed",
+      "summary": "The actual CI coverage command finds all 487 distinct locked npm package/version pairs in each real report.",
+      "recorded_head": "6f5b03885dbf58c5808a9346394ee6ccb3430879",
+      "command": [
+        "python",
+        "/workspace/scratch/960aa8b09a65/lop-nur-verification/verify-single-lock-syft.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.1565165000001798,
+      "max_rss_kib": 57540,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-single-lock-syft-coverage.log",
+      "log_sha256": "59ac393b33b8543605784d187e0910488bc1b6eee1e4e30f6932a85f189e6b36",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-single-lock-syft-coverage.json"
+    },
+    {
+      "id": "lint-batches-unit-child",
+      "scope": "lint-working-tree",
+      "status": "passed",
+      "summary": "Fourteen focused tests across batching and prior toolchain guard pass.",
+      "recorded_head": "edaa68ca28ba50eb569a0b124c68636ef25bebd5",
+      "command": [
+        "env",
+        "VITEST_MAX_WORKERS=1",
+        "NODE_OPTIONS=--max-old-space-size=1024",
+        "bun",
+        "run",
+        "test:run",
+        "--",
+        "scripts/lint-batches.test.ts",
+        "scripts/toolchain.test.ts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.9357294610008466,
+      "max_rss_kib": 106132,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-batches-unit-child.log",
+      "log_sha256": "562cae5674d7f57671e3db23e543950b05e7c359466d431b02b6de535313f5f7",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-batches-unit-child.json"
+    },
+    {
+      "id": "lint-child-scope-audit",
+      "scope": "lint-working-tree",
+      "status": "passed",
+      "summary": "Short-lived child discovery matches actual installed ESLint discovery for all 1157 selected paths.",
+      "recorded_head": "edaa68ca28ba50eb569a0b124c68636ef25bebd5",
+      "command": [
+        "env",
+        "NODE_OPTIONS=--max-old-space-size=1024",
+        "python",
+        "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-child-scope-proof.py",
+        "/workspace/scratch/960aa8b09a65/lop-nur-twin"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.761356371999682,
+      "max_rss_kib": 301448,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-child-scope-audit.log",
+      "log_sha256": "84737f9c3d07bf94fcb222e55daff91b4fa741a1056417b7799ea5ed0c67753e",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-child-scope-audit.json"
+    },
+    {
+      "id": "lint-type-aware-proof-lean",
+      "scope": "lint-working-tree",
+      "status": "passed",
+      "summary": "A deliberate floating-promise fixture is rejected by the configured type-aware rule and removed.",
+      "recorded_head": "edaa68ca28ba50eb569a0b124c68636ef25bebd5",
+      "command": [
+        "env",
+        "NODE_OPTIONS=--max-old-space-size=2048",
+        "python",
+        "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-diagnostic-proof.py",
+        "/workspace/scratch/960aa8b09a65/lop-nur-twin"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 10.829674412999339,
+      "max_rss_kib": 1182804,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-type-aware-proof-lean.log",
+      "log_sha256": "718f7fc4419579fd66d1b5da63c4dbab0a69d784afc594ca1aeb16c0106b90cc",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-type-aware-proof-lean.json"
+    },
+    {
+      "id": "lint-batch4-sixteen",
+      "scope": "lint-working-tree",
+      "status": "passed",
+      "summary": "The interrupted fourth 64-file scope passes four sequential 16-file children; this is not whole-project lint.",
+      "recorded_head": "edaa68ca28ba50eb569a0b124c68636ef25bebd5",
+      "command": [
+        "env",
+        "NODE_OPTIONS=--max-old-space-size=2048",
+        "node",
+        "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-batch4-proof.mjs",
+        "/workspace/scratch/960aa8b09a65/lop-nur-twin"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 37.4999557430001,
+      "max_rss_kib": 1402472,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-batch4-sixteen.log",
+      "log_sha256": "3d7b4158e38eb85771945558cbedc09df9439b276ca1f77e5840aa235476a0a7",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-batch4-sixteen.json"
+    },
+    {
+      "id": "lint-bounded-discovery-child",
+      "scope": "lint-working-tree",
+      "status": "incomplete_sigkill",
+      "summary": "Final child-discovery architecture stops on batch4/19 after SIGKILL, exit2; no whole-project pass.",
+      "recorded_head": "edaa68ca28ba50eb569a0b124c68636ef25bebd5",
+      "command": [
+        "env",
+        "NODE_OPTIONS=--max-old-space-size=2048",
+        "bun",
+        "run",
+        "lint"
+      ],
+      "exit_code": 2,
+      "elapsed_seconds": 60.380421432999356,
+      "max_rss_kib": 2160440,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-bounded-discovery-child.log",
+      "log_sha256": "6f1e2048aecb713e0c911d3bb67ef24850153d59403fafa4648b5761ea514d5e",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-bounded-discovery-child.json"
+    },
+    {
+      "id": "integrated-lint-bun",
+      "scope": "earlier-integrated-probe",
+      "status": "incomplete_sigkill",
+      "summary": "Native Bun ESLint probe killed with signal9; no runtime migration or lint pass inferred.",
+      "recorded_head": "0a84e2294431978f3a83fa82adb094a9919ca1eb",
+      "command": [
+        "bun",
+        "run",
+        "--bun",
+        "eslint",
+        "."
+      ],
+      "exit_code": -9,
+      "elapsed_seconds": 24.332097084999987,
+      "max_rss_kib": 3087104,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-lint-bun.log",
+      "log_sha256": "adc5f8610f626a16412fd4cdf2f61e9c79e3b98444b36a67b401415a32ca247e",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/integrated-lint-bun.json"
+    },
+    {
+      "id": "navigation-browser-production",
+      "scope": "earlier-integrated-production-browser",
+      "status": "incomplete_cdp_timeout",
+      "summary": "34 assertions pass, zero recorded page errors/writes, then Runtime.callFunctionOn timeout; no complete navigation pass.",
+      "recorded_head": "0a84e2294431978f3a83fa82adb094a9919ca1eb",
+      "command": [
+        "bun",
+        "run",
+        "verify:worlds"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 420.67515638700024,
+      "max_rss_kib": 509152,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/navigation-browser-production.log",
+      "log_sha256": "120c0db44222ea138a3e0850ca5ca6d56df265cd97733c635f1120e8fdbf20a0",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/navigation-browser-production.json"
+    },
+    {
+      "id": "navigation-fallback-production",
+      "scope": "supplemental-production-browser",
+      "status": "incomplete_browser_failure",
+      "summary": "Four no-WebGL assertions pass, then Bethesda selector wait fails after detached frame and GPU-process crashes; cannot replace normal browser gate.",
+      "recorded_head": "7977e2cbf4bd238769952094c3c24d992bd778bf",
+      "command": [
+        "timeout",
+        "--kill-after=10s",
+        "150s",
+        "bun",
+        "run",
+        "verify:worlds",
+        "--",
+        "--discovery-only",
+        "--no-webgl"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 59.835709966999275,
+      "max_rss_kib": 510188,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/navigation-fallback-production.log",
+      "log_sha256": "264d3095ee875eae6901dd43c9fd61636c489e9df2e282faa2404d9f118bddc3",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/navigation-fallback-production.json"
+    },
+    {
+      "id": "navigation-fallback-guard-rejection",
+      "scope": "navigation-working-tree-negative-test",
+      "status": "expected_rejection",
+      "summary": "Full-gate --no-webgl invocation is rejected unless --discovery-only is also supplied.",
+      "recorded_head": "bd702eb0e177bd13dd15c9913082e41d400cc804",
+      "command": [
+        "node",
+        "tools/world-navigation.mjs",
+        "--no-webgl"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.2876426419998097,
+      "max_rss_kib": 57060,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/navigation-fallback-guard-rejection.log",
+      "log_sha256": "cdd542fcd89729d6015574a41b231483852442abac0828761852f7098bf3f6a6",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/navigation-fallback-guard-rejection.json"
+    },
+    {
+      "id": "ablation-ci-complete",
+      "scope": "published-phase3-remote-ci",
+      "status": "passed",
+      "summary": "GitHub job verifies 2560 scheduled records, 4 native TRIAD receipts, 10 strata and full causal acquisition/factorial replay. Scientific coverage failure remains unchanged.",
+      "recorded_head": "09a1939410a48b328a4387f35964a11ed864cb16",
+      "run_id": 49150525366,
+      "job_id": 151196128292,
+      "conclusion": "success",
+      "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49150525366",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/ablation-ci-complete.log",
+      "log_sha256": "db1bba9ac472027458a7a535b70b791d24178a6431c8709aeff00180e49f3ab6",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/ablation-ci-complete.json"
+    },
+    {
+      "id": "final-build",
+      "scope": "clean-final-source-candidate",
+      "status": "passed",
+      "summary": "Full production build passes, including validators, manifest/model history, Vite, strict TypeScript, built-asset secret scan and front-door gate. This is not the aggregate check.",
+      "recorded_head": "8c01aaaf882979ceb2b6e18023d4c224c2f51f0e",
+      "command": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "source_tree": "d7ce7e254a6ccb5773236803898661ab99bb6c7e",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 46.0028803489995,
+      "max_rss_kib": 1948212,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-build.log",
+      "log_sha256": "700cf6e72a6d117ce8573964c09221ed20bd78e91feeaffb38558e4f6911850c",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-build.json"
+    },
+    {
+      "id": "final-navigation",
+      "scope": "clean-source-normal-production-browser",
+      "status": "passed",
+      "summary": "Normal software-WebGL production gate passes all 48 assertions, including both console shortcuts and Site Index coordinates; zero uncaught browser errors and write attempts.",
+      "recorded_head": "8c01aaaf882979ceb2b6e18023d4c224c2f51f0e",
+      "command": [
+        "timeout",
+        "--kill-after=10s",
+        "600s",
+        "bun",
+        "run",
+        "verify:worlds"
+      ],
+      "source_tree": "d7ce7e254a6ccb5773236803898661ab99bb6c7e",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 93.83941452100044,
+      "max_rss_kib": 520592,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-navigation.log",
+      "log_sha256": "2f1659429be40181c40e639039be94a5ba582b495e115cb107a063c4b18c38b7",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-navigation.json"
+    },
+    {
+      "id": "final-exit",
+      "scope": "clean-final-source-candidate",
+      "status": "passed",
+      "summary": "Exit figure reproduces byte for byte.",
+      "recorded_head": "aa0febb02232c59b3ca7d1c1637e9e1c4213db26",
+      "command": [
+        "node",
+        "scripts/run-ts.mjs",
+        "scripts/echo-exit-figure.ts",
+        "--check"
+      ],
+      "source_tree": "88fe35a7fc0583c553c33edd003c308877b4cc2f",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 0.36548620400026266,
+      "max_rss_kib": 86624,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-exit.log",
+      "log_sha256": "7d41e0701719278073c941e209f43265e4e101e380f677f72d536f16f8ef3dec",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-exit.json"
+    },
+    {
+      "id": "final-claims",
+      "scope": "clean-final-source-candidate",
+      "status": "passed",
+      "summary": "All 120 bindings hold; 309 script-derived/36 source-locked/4 prose-only occurrences, 29unresolved; 63 of 103 original gaps converted.",
+      "recorded_head": "aa0febb02232c59b3ca7d1c1637e9e1c4213db26",
+      "command": [
+        "bun",
+        "run",
+        "claims:check"
+      ],
+      "source_tree": "88fe35a7fc0583c553c33edd003c308877b4cc2f",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 3.271865792999961,
+      "max_rss_kib": 297952,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-claims.log",
+      "log_sha256": "eb8a43b4e4a3a7c95a550448d3fe2c40c313df435779a04833ddf9aa83855d34",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-claims.json"
+    },
+    {
+      "id": "final-discovery",
+      "scope": "clean-final-source-candidate",
+      "status": "passed",
+      "summary": "Both discovery records, journal, artifact hashes and manuscript evidence bindings pass.",
+      "recorded_head": "aa0febb02232c59b3ca7d1c1637e9e1c4213db26",
+      "command": [
+        "bun",
+        "run",
+        "rain:discovery-demo",
+        "--",
+        "--verify",
+        "docs/benchmarks/rain-discovery-validation"
+      ],
+      "source_tree": "88fe35a7fc0583c553c33edd003c308877b4cc2f",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 2.277785056000539,
+      "max_rss_kib": 286236,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-discovery.log",
+      "log_sha256": "f5276d044190f1f581df70db3c1eefd049850bfe22a30e709885f3e931b7edd9",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-discovery.json"
+    },
+    {
+      "id": "final-model",
+      "scope": "clean-final-source-candidate",
+      "status": "passed",
+      "summary": "All five recorded model manifests reproduce byte for byte.",
+      "recorded_head": "aa0febb02232c59b3ca7d1c1637e9e1c4213db26",
+      "command": [
+        "bun",
+        "run",
+        "model:verify"
+      ],
+      "source_tree": "88fe35a7fc0583c553c33edd003c308877b4cc2f",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 2.646321068999896,
+      "max_rss_kib": 154644,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-model.log",
+      "log_sha256": "0faa1b99e1beb0259ad545144dc51c7ac7854239c19e2b1d86a7442ec8b3a6be",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-model.json"
+    },
+    {
+      "id": "final-noeterra",
+      "scope": "clean-final-source-candidate",
+      "status": "passed",
+      "summary": "All 48 Rust tests pass across 16+10+8+14 nonempty groups.",
+      "recorded_head": "aa0febb02232c59b3ca7d1c1637e9e1c4213db26",
+      "command": [
+        "bun",
+        "run",
+        "noeterra:test"
+      ],
+      "source_tree": "88fe35a7fc0583c553c33edd003c308877b4cc2f",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 1.5544110860000728,
+      "max_rss_kib": 167856,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-noeterra.log",
+      "log_sha256": "7322d07189f4a9cee1ecdb4a7481867d4b5488852ac580893f08b54f4242298f",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-noeterra.json"
+    },
+    {
+      "id": "final-protected-archives",
+      "scope": "clean-source-preservation-before-container-context-fix",
+      "status": "passed",
+      "summary": "Earlier 8c01aaaf comparison preserved: all 2000 inventoried files were byte-identical. The later f80bf2c result is recorded separately.",
+      "recorded_head": "8c01aaaf882979ceb2b6e18023d4c224c2f51f0e",
+      "source_tree": "d7ce7e254a6ccb5773236803898661ab99bb6c7e",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-protected-archives.json",
+      "record_sha256": "f640b8c243292faa09cbdfd2ada49210e4f5ef50d51c371b6d3331912a042f4e"
+    },
+    {
+      "id": "toolchain-container-first-ci",
+      "scope": "remote-container-gate-before-context-fix",
+      "status": "failed",
+      "summary": "First Docker job failed because excluded docs/interop schema imports were absent from the context. Its two-line inclusion fix subsequently passes both phase4/5 container jobs; the original failure remains recorded.",
+      "job_id": 151200338527,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-container-first-ci.log",
+      "log_sha256": "401030d2617513b09194e9cdadb469f704e22008c6d0028ab714847708a11c7e",
+      "exit_code": null,
+      "local_execution_status": "not-recorded",
+      "remote_conclusion": "failure",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-container-first-ci.json",
+      "recorded_head": "79886b415e1f1d4c8ce453532d5b6224ef22beac"
+    },
+    {
+      "id": "claims-entry-scalar-check",
+      "scope": "isolated-claims-schema-v2-clean-commit",
+      "status": "passed",
+      "summary": "Clean 4277c29 claims:check passes. Entry counts 16/9/0 across 25 entries; atomic counts 309/36/4 across 349 quantities, 29 unresolved, and 63/103 converted gaps remain unchanged. Not an integrated aa0febb receipt.",
+      "recorded_head": "4277c29a1819faea9cef47c2eec68edd4910e8b7",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-entry-scalar-check.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-entry-scalar-check.log",
+      "log_sha256": "f5f117384befc4c9a5a8347990b19c8d2412dd79a6c832471fb956f4230139ba",
+      "command": [
+        "bun",
+        "run",
+        "claims:check"
+      ],
+      "source_tree": "ba0f14c16044e5e60748660df4ced957e5bca9ac",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 3.0932040919997235,
+      "max_rss_kib": 286756
+    },
+    {
+      "id": "claims-entry-scalar-tests",
+      "scope": "isolated-claims-schema-v2-working-tree",
+      "status": "passed",
+      "summary": "30 tests across three files pass in the working tree used to prepare 4277c29; receipt records parent HEAD 2bd8d51 and dirty state, not a clean committed-source full suite.",
+      "recorded_head": "2bd8d51fbb1003159229a82ff14d42aaf1f49ec7",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-entry-scalar-tests.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-entry-scalar-tests.log",
+      "log_sha256": "abf06f97955c0419ec1574a06fdd32a5edc39f8b5f13e7ce874881e1c4b942b1",
+      "command": [
+        "bun",
+        "x",
+        "--no-install",
+        "vitest",
+        "run",
+        "scripts/claims/claims.test.ts",
+        "scripts/claims/verification.test.ts",
+        "scripts/docs-links.test.ts",
+        "--maxWorkers=1"
+      ],
+      "source_tree": "4d930519b5989c77646cf5c7dd461fc302421753",
+      "working_tree_at_execution": "dirty",
+      "working_tree_status_before": " M docs/RESEARCH_CLAIMS.md\n M docs/claims/README.md\n M docs/claims/bindings.json\n M docs/claims/verification.json\n M docs/claims/verification.md\n M scripts/claim-bindings.ts\n M scripts/claims/verification-report.ts\n M scripts/claims/verification.test.ts\n M scripts/claims/verification.ts\n",
+      "working_tree_status_after": " M docs/RESEARCH_CLAIMS.md\n M docs/claims/README.md\n M docs/claims/bindings.json\n M docs/claims/verification.json\n M docs/claims/verification.md\n M scripts/claim-bindings.ts\n M scripts/claims/verification-report.ts\n M scripts/claims/verification.test.ts\n M scripts/claims/verification.ts\n",
+      "exit_code": 0,
+      "elapsed_seconds": 11.055738856999596,
+      "max_rss_kib": 443812
+    },
+    {
+      "id": "claims-schema-v2-tamper",
+      "scope": "isolated-claims-schema-v2-negative-cases",
+      "status": "passed",
+      "summary": "Six real CLI mutations are rejected, including missing/invalid/array scalar kinds, hidden empirical prose, overstated mixed evidence, and identifier-driven downgrading. Original generated bytes restored.",
+      "recorded_head": "2bd8d51fbb1003159229a82ff14d42aaf1f49ec7",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-schema-v2-tamper.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-schema-v2-tamper.log",
+      "log_sha256": "4453c31656e5db03a2da0cb5e3d1a9dc5e8225aad77fad391a138d4af711776f",
+      "command": [
+        "python",
+        "/workspace/scratch/960aa8b09a65/lop-nur-verification/verify-claims-schema-v2-tamper.py",
+        "/workspace/scratch/960aa8b09a65/lop-nur-claims"
+      ],
+      "source_tree": "4d930519b5989c77646cf5c7dd461fc302421753",
+      "working_tree_at_execution": "dirty",
+      "working_tree_status_before": " M docs/RESEARCH_CLAIMS.md\n M docs/claims/README.md\n M docs/claims/bindings.json\n M docs/claims/verification.json\n M docs/claims/verification.md\n M scripts/claim-bindings.ts\n M scripts/claims/verification-report.ts\n M scripts/claims/verification.test.ts\n M scripts/claims/verification.ts\n",
+      "working_tree_status_after": " M docs/RESEARCH_CLAIMS.md\n M docs/claims/README.md\n M docs/claims/bindings.json\n M docs/claims/verification.json\n M docs/claims/verification.md\n M scripts/claim-bindings.ts\n M scripts/claims/verification-report.ts\n M scripts/claims/verification.test.ts\n M scripts/claims/verification.ts\n",
+      "exit_code": 0,
+      "elapsed_seconds": 15.977618644999893,
+      "max_rss_kib": 293560
+    },
+    {
+      "id": "claims-schema-v2-preservation-clean",
+      "scope": "isolated-claims-schema-v2-clean-preservation",
+      "status": "passed",
+      "summary": "Exact preservation of atomic quantities, sources, initial audit and previous entry outcomes/IDs/counts/unresolved items/narrative/kind sets; nine-file schema/report scope; no calibration or ablation sources/exports changed.",
+      "recorded_head": "4277c29a1819faea9cef47c2eec68edd4910e8b7",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-schema-v2-preservation-clean.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-schema-v2-preservation-clean.log",
+      "log_sha256": "cd083f050062f20e4f861848b629dc9e447ca8078961333bc2950f22ec061061",
+      "command": [
+        "python",
+        "/workspace/scratch/960aa8b09a65/lop-nur-verification/verify-claims-schema-v2.py",
+        "/workspace/scratch/960aa8b09a65/lop-nur-claims"
+      ],
+      "source_tree": "ba0f14c16044e5e60748660df4ced957e5bca9ac",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 0.12865655699988565,
+      "max_rss_kib": 19200
+    },
+    {
+      "id": "toolchain-container-integrated-ci",
+      "scope": "published-phase5-container-gate",
+      "status": "remote_job_passed",
+      "summary": "Frozen Bun Docker build, static index and nginx configuration smoke check succeeded. Image not published. Separate from aggregate/browser jobs.",
+      "recorded_head": "197b033f185aab5b3129865abdcb0f23f372fd6a",
+      "run_id": 49152302520,
+      "job_id": 151201862250,
+      "remote_conclusion": "success",
+      "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49152302520/job/151201862250",
+      "exit_code": null,
+      "local_execution_status": "not-recorded",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-container-integrated-ci.log",
+      "log_sha256": "c72354f1b684131381687e759aa438856439a73a22469b6da8f35599400e5e5a",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-container-integrated-ci.json",
+      "observed_at_utc": "2026-12-13T19:23:22.101Z"
+    },
+    {
+      "id": "toolchain-ci-container-success",
+      "scope": "published-phase4-ci-snapshot",
+      "status": "partial_success_snapshot",
+      "summary": "Historical pre-scalar snapshot: 7 of 10 jobs succeeded and 3 were in progress at capture time. It is retained unchanged and does not describe the final scalar-corrected source.",
+      "observed_at_utc": "2026-12-13T19:23:05.116Z",
+      "run_id": 49152279756,
+      "repository": "topherchris420/lop-nur-twin",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-ci-container-success.json",
+      "record_sha256": "8c78fb81ee27d0ab5e4479cd3c020aca51b1f0d59f730cc3e1655faf9d676fe5",
+      "exit_code": null,
+      "jobs": [
+        {
+          "id": 151201765394,
+          "name": "Resolve default branch",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151201765752,
+          "name": "Dependency review",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151201795863,
+          "name": "Frozen Bun container build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151201795868,
+          "name": "Simulation, gait, audio, accessibility and route checks",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 151201795874,
+          "name": "Format, lint, test, validate, build",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 151201795894,
+          "name": "Secret scanning",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151201795912,
+          "name": "Noeterra engine (Rust)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151201795934,
+          "name": "Hidden Bethesda city and R.A.I.N. Lab checks",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 151201795940,
+          "name": "Dependency and filesystem vulnerability scan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151201796094,
+          "name": "Software bill of materials",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "snapshot_status_is_historical": true
+    },
+    {
+      "id": "worlds-ci-container-success",
+      "scope": "published-phase5-ci-snapshot",
+      "status": "partial_success_snapshot",
+      "summary": "Historical pre-scalar snapshot: 7 of 10 jobs succeeded and 3 were in progress at capture time. It is retained unchanged and does not describe the final scalar-corrected source.",
+      "observed_at_utc": "2026-12-13T19:23:05.216Z",
+      "run_id": 49152302520,
+      "repository": "topherchris420/lop-nur-twin",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/worlds-ci-container-success.json",
+      "record_sha256": "88c18772210f6a3aa574c242a622442ef58a6c290e4998f38998a448ab0894df",
+      "exit_code": null,
+      "jobs": [
+        {
+          "id": 151201838360,
+          "name": "Resolve default branch",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151201838542,
+          "name": "Dependency review",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151201862232,
+          "name": "Format, lint, test, validate, build",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 151201862250,
+          "name": "Frozen Bun container build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151201862253,
+          "name": "Hidden Bethesda city and R.A.I.N. Lab checks",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 151201862259,
+          "name": "Dependency and filesystem vulnerability scan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151201862276,
+          "name": "Noeterra engine (Rust)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151201862308,
+          "name": "Software bill of materials",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151201862468,
+          "name": "Simulation, gait, audio, accessibility and route checks",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 151201862484,
+          "name": "Secret scanning",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "snapshot_status_is_historical": true,
+      "superseded_by_source_commit": "f729dd4756e1df4b838713767477fab157c66859"
+    },
+    {
+      "id": "ablation-ci-full-success",
+      "scope": "published-phase3-main-ci-snapshot",
+      "status": "all_recorded_jobs_successful",
+      "summary": "9 of 9 recorded jobs completed successfully; 0 remain in progress in this dated snapshot. This is not a local execution receipt or a scientific usefulness finding.",
+      "observed_at_utc": "2026-12-13T19:23:05.287Z",
+      "run_id": 49150525421,
+      "repository": "topherchris420/lop-nur-twin",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/ablation-ci-full-success.json",
+      "record_sha256": "d862fd26cf09e0a6506083902cd52b6281150f98e5996298bf9c0be6496ac7c3",
+      "exit_code": null,
+      "jobs": [
+        {
+          "id": 151196225958,
+          "name": "Dependency review",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151196226504,
+          "name": "Resolve default branch",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151196270902,
+          "name": "Software bill of materials",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151196270926,
+          "name": "Simulation, gait, audio, accessibility and route checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151196270930,
+          "name": "Noeterra engine (Rust)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151196270957,
+          "name": "Dependency and filesystem vulnerability scan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151196270974,
+          "name": "Format, lint, test, validate, build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151196270978,
+          "name": "Hidden Bethesda city and R.A.I.N. Lab checks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151196271131,
+          "name": "Secret scanning",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "final-check-progress",
+      "scope": "historical-observation-within-now-completed-local-aggregate",
+      "status": "superseded_by_completed_receipt",
+      "summary": "Historical observation: formatting and all 19 lint batches over 1171 configured paths had completed and Vitest had begun. The later completed final-check receipt records exit 1 with one worker SIGKILL.",
+      "observed_at_utc": "2026-12-13T19:28:45.713421+00:00",
+      "launch_source_head": "aa0febb02232c59b3ca7d1c1637e9e1c4213db26",
+      "launch_source_tree": "88fe35a7fc0583c553c33edd003c308877b4cc2f",
+      "source_attribution": "The completed final-check execution metadata now confirms this aa0febb source and tree. This historical observation is not the final outcome.",
+      "command": [
+        "bun",
+        "run",
+        "check"
+      ],
+      "exit_code": null,
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-check.log",
+      "log_sha256_at_observation": "e6fb66a0ce2fdef27b43575e2bb612ad764366870c12155a4e445a899b4c01b3",
+      "log_is_mutable_until_completion": false,
+      "completed_stages": [
+        "claims",
+        "format",
+        "lint"
+      ],
+      "lint_configured_paths": 1171,
+      "lint_batches_completed": 19,
+      "superseded_by": "final-check",
+      "stage_at_observation": "vitest"
+    },
+    {
+      "id": "final-scalar-claims",
+      "scope": "clean-scalar-corrected-final-source",
+      "status": "passed",
+      "summary": "Clean final candidate f80bf2c: 120/120 bindings; 16/9/0 scalar entries, 309/36/4 quantities, 29 unresolved occurrences and 63/103 converted gaps.",
+      "recorded_head": "f80bf2c352e471462d052c8e861d6f82801e879b",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-claims.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-claims.log",
+      "log_sha256": "f5f117384befc4c9a5a8347990b19c8d2412dd79a6c832471fb956f4230139ba",
+      "command": [
+        "bun",
+        "run",
+        "claims:check"
+      ],
+      "source_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 2.762618272000509,
+      "max_rss_kib": 267920
+    },
+    {
+      "id": "final-scalar-exit",
+      "scope": "clean-scalar-corrected-final-source",
+      "status": "passed",
+      "summary": "Clean final candidate f80bf2c: ECHO exit figure reproduces byte for byte.",
+      "recorded_head": "f80bf2c352e471462d052c8e861d6f82801e879b",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-exit.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-exit.log",
+      "log_sha256": "7d41e0701719278073c941e209f43265e4e101e380f677f72d536f16f8ef3dec",
+      "command": [
+        "node",
+        "scripts/run-ts.mjs",
+        "scripts/echo-exit-figure.ts",
+        "--check"
+      ],
+      "source_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 0.33652493499994307,
+      "max_rss_kib": 86904
+    },
+    {
+      "id": "final-scalar-discovery",
+      "scope": "clean-scalar-corrected-final-source",
+      "status": "passed",
+      "summary": "Clean final candidate f80bf2c: committed discovery records, journal, artifact hashes and evidence bindings verify.",
+      "recorded_head": "f80bf2c352e471462d052c8e861d6f82801e879b",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-discovery.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-discovery.log",
+      "log_sha256": "f5276d044190f1f581df70db3c1eefd049850bfe22a30e709885f3e931b7edd9",
+      "command": [
+        "bun",
+        "run",
+        "rain:discovery-demo",
+        "--",
+        "--verify",
+        "docs/benchmarks/rain-discovery-validation"
+      ],
+      "source_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 2.6640524149997873,
+      "max_rss_kib": 286992
+    },
+    {
+      "id": "final-scalar-model",
+      "scope": "clean-scalar-corrected-final-source",
+      "status": "passed",
+      "summary": "Clean final candidate f80bf2c: all five historical manifests reproduce byte for byte.",
+      "recorded_head": "f80bf2c352e471462d052c8e861d6f82801e879b",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-model.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-model.log",
+      "log_sha256": "0faa1b99e1beb0259ad545144dc51c7ac7854239c19e2b1d86a7442ec8b3a6be",
+      "command": [
+        "bun",
+        "run",
+        "model:verify"
+      ],
+      "source_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 2.3601247560000047,
+      "max_rss_kib": 154688
+    },
+    {
+      "id": "final-scalar-noeterra",
+      "scope": "clean-scalar-corrected-final-source",
+      "status": "passed",
+      "summary": "Clean final candidate f80bf2c: all 48 Rust tests pass across four nonempty groups.",
+      "recorded_head": "f80bf2c352e471462d052c8e861d6f82801e879b",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-noeterra.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-noeterra.log",
+      "log_sha256": "630f4972d94202c417e916e516fd53f042cb7ccf62e8fc53dc82bbeb0653d4d9",
+      "command": [
+        "bun",
+        "run",
+        "noeterra:test"
+      ],
+      "source_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 124.150053888,
+      "max_rss_kib": 522756
+    },
+    {
+      "id": "claims-scalar-calibration-integration",
+      "scope": "clean-scalar-corrected-phase-source",
+      "status": "passed",
+      "summary": "Clean calibration phase source passes claims:check after scalar schema propagation; exact phase commit/tree remain in the execution metadata. This is not a full integrated-suite result.",
+      "recorded_head": "772850cc82ce69305281e4d9828c4f70b0dbb26d",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-scalar-calibration-integration.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-scalar-calibration-integration.log",
+      "log_sha256": "f5f117384befc4c9a5a8347990b19c8d2412dd79a6c832471fb956f4230139ba",
+      "command": [
+        "/tmp/lop-nur-tools/node_modules/.bin/bun",
+        "run",
+        "claims:check"
+      ],
+      "source_tree": "b550761b2915a0557327fdb6a81ea0e557aa1cf5",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 2.6883513410002706,
+      "max_rss_kib": 276492
+    },
+    {
+      "id": "claims-scalar-ablation-integration",
+      "scope": "clean-scalar-corrected-phase-source",
+      "status": "passed",
+      "summary": "Clean ablation phase source passes claims:check after scalar schema propagation; exact phase commit/tree remain in the execution metadata. This is not a full integrated-suite result.",
+      "recorded_head": "bdcd494b4150756cab170bd0daa44c04ec2d3d02",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-scalar-ablation-integration.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-scalar-ablation-integration.log",
+      "log_sha256": "f5f117384befc4c9a5a8347990b19c8d2412dd79a6c832471fb956f4230139ba",
+      "command": [
+        "/tmp/lop-nur-tools/node_modules/.bin/bun",
+        "run",
+        "claims:check"
+      ],
+      "source_tree": "70c40cd5f5ad43ba10493cb1f5cbb97485f8e5ec",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 2.52417698499994,
+      "max_rss_kib": 296520
+    },
+    {
+      "id": "claims-scalar-toolchain-integration",
+      "scope": "clean-scalar-corrected-phase-source",
+      "status": "passed",
+      "summary": "Clean toolchain phase source passes claims:check after scalar schema propagation; exact phase commit/tree remain in the execution metadata. This is not a full integrated-suite result.",
+      "recorded_head": "095fe1f6fafbd3aa3fd91813cf15bd8b1ae4b7ac",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-scalar-toolchain-integration.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/claims-scalar-toolchain-integration.log",
+      "log_sha256": "f5f117384befc4c9a5a8347990b19c8d2412dd79a6c832471fb956f4230139ba",
+      "command": [
+        "/tmp/lop-nur-tools/node_modules/.bin/bun",
+        "run",
+        "claims:check"
+      ],
+      "source_tree": "804da91a8d68c329efc259496531683b736b5a0e",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 2.5722396670007583,
+      "max_rss_kib": 266864
+    },
+    {
+      "id": "final-protected-archives-scalar",
+      "scope": "scalar-corrected-final-source-preservation",
+      "status": "passed",
+      "summary": "All 2000 baseline-inventoried files are byte-identical at f80bf2c/tree55caaefa, with zero changed or missing paths. Earlier preservation receipts remain separate.",
+      "recorded_head": "f80bf2c352e471462d052c8e861d6f82801e879b",
+      "source_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-protected-archives-scalar.json",
+      "record_sha256": "d0f7b8103033917b1c73992d4747589caebe8e664e112f311887bdfb7d1124fb",
+      "protected_files": 2000,
+      "changed_or_missing": []
+    },
+    {
+      "id": "final-source-publication-state",
+      "scope": "published-implementation-source-before-report-only-commit",
+      "status": "verified_source_and_draft_state_snapshot",
+      "summary": "Fresh readback records all five PRs open, draft and unmerged. Actual fetched remote Git trees equal exact local source trees; parent identities are retained. This establishes implementation-source publication identity, not completion of CI reruns.",
+      "observed_at_utc": "2026-12-13T19:33:32.458Z",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-source-publication-state.json",
+      "record_sha256": "18c40573f131ade5f391d3fbda103af64a02d1bd527fd4eb043d272009236d22",
+      "pull_request_count": 5,
+      "remote_tree_matches": 5,
+      "release_approval": false
+    },
+    {
+      "id": "toolchain-container-scalar-ci",
+      "scope": "published-final-source-production-and-type-build",
+      "status": "remote_job_passed",
+      "summary": "Actual Actions checkout b361f37 completes the frozen Bun production/type build and asset/nginx checks. Git readback proves its tree equals PR head f729dd4 and local candidate f80bf2c. Git identities remain distinct. Image not published; this is separate from aggregate/unit completion.",
+      "recorded_head": "b361f370f69bf0f82c1d6919c3d44843243d3b66",
+      "canonical_source_tree_from_publication_receipt": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "source_identity_receipt": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-source-publication-state.json",
+      "run_id": 49153739937,
+      "job_id": 151207194412,
+      "remote_conclusion": "success",
+      "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49153739937/job/151207194412",
+      "exit_code": null,
+      "local_execution_status": "not-recorded",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-container-scalar-ci.log",
+      "log_sha256": "3c1413bd30d28a11144ecfa4fc9aa398020494c69ab01da48b11e26231d7df9e",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-container-scalar-ci.json",
+      "observed_at_utc": "2026-12-13T19:39:23.891Z",
+      "completed_build_chain_steps": [
+        "vite build",
+        "tsc --noEmit",
+        "built-asset secret scan",
+        "front-door checks",
+        "container static-index check",
+        "nginx configuration check"
+      ],
+      "recorded_head_role": "actual GitHub Actions pull-request merge checkout, captured by git log -1 in the exact job transcript",
+      "pull_request_head": "f729dd4756e1df4b838713767477fab157c66859",
+      "checkout_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "checkout_parents": [
+        "5a494da4e5851b31307401c0f796fb62b3281896",
+        "f729dd4756e1df4b838713767477fab157c66859"
+      ],
+      "local_source_commit": "f80bf2c352e471462d052c8e861d6f82801e879b",
+      "source_equivalence_verification": "Fetched the exact merge object through Git and compared its tree with the published head and local implementation source; all three trees are identical."
+    },
+    {
+      "id": "final-source-ci-snapshot",
+      "scope": "published-final-source-main-ci-dated-snapshot",
+      "status": "historical_partial_success_snapshot",
+      "summary": "Historical 19:39 UTC observation: 7/10 jobs had succeeded and 3 were then in progress. Later main validation passed, but the broad route job failed with tablet top-bar/telemetry overlap. This earlier snapshot does not describe the completed failed workflow.",
+      "observed_at_utc": "2026-12-13T19:39:23.965Z",
+      "recorded_head": "f729dd4756e1df4b838713767477fab157c66859",
+      "canonical_source_tree_from_publication_receipt": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "run_id": 49153739937,
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-source-ci-snapshot.json",
+      "record_sha256": "842c47d0aa690b080e5496a3c1f824a0a97aad20b34ee27aac18e42fae456043",
+      "exit_code": null,
+      "successful_jobs": 7,
+      "total_jobs": 10,
+      "pending_jobs": 3,
+      "jobs": [
+        {
+          "id": 151206425698,
+          "name": "Dependency review",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151206425970,
+          "name": "Resolve default branch",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151207194283,
+          "name": "Noeterra engine (Rust)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151207194328,
+          "name": "Hidden Bethesda city and R.A.I.N. Lab checks",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 151207194335,
+          "name": "Simulation, gait, audio, accessibility and route checks",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 151207194351,
+          "name": "Format, lint, test, validate, build",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 151207194393,
+          "name": "Secret scanning",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151207194404,
+          "name": "Dependency and filesystem vulnerability scan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151207194412,
+          "name": "Frozen Bun container build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151207194413,
+          "name": "Software bill of materials",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "final-check",
+      "scope": "completed-clean-local-aggregate-before-scalar-correction",
+      "status": "failed",
+      "summary": "Exit 1 after claims, formatting, and all 19 lint batches passed. Vitest reports 263/264 files and 2917/2924 tests passed, with one unhandled worker SIGKILL in unchanged organism.test.ts. No assertion failure reported; cause unconfirmed. Evidence/build stages were not reached.",
+      "recorded_head": "aa0febb02232c59b3ca7d1c1637e9e1c4213db26",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-check.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-check.log",
+      "log_sha256": "02c77101f1bddd0ee3c80aad55c2080255f18dbb3ce2f11ea16b1c03205215b7",
+      "command": [
+        "bun",
+        "run",
+        "check"
+      ],
+      "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+      "started": "2026-12-13T19:18:16.165752+00:00",
+      "source_tree": "88fe35a7fc0583c553c33edd003c308877b4cc2f",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 1,
+      "elapsed_seconds": 2006.5844651460002,
+      "max_rss_kib": 2960752,
+      "environment": {
+        "NODE_OPTIONS": "--max-old-space-size=4096",
+        "VITEST_MAX_WORKERS": "1",
+        "CARGO_BUILD_JOBS": "2"
+      },
+      "completed_stages": [
+        "claims",
+        "format",
+        "lint"
+      ],
+      "lint_configured_paths": 1171,
+      "lint_batches_completed": 19,
+      "test_files_passed": 263,
+      "test_files_reported_total": 264,
+      "tests_passed": 2917,
+      "tests_reported_total": 2924,
+      "unhandled_errors": 1,
+      "unit_duration_seconds": 1744.63,
+      "worker_signal": "SIGKILL",
+      "affected_test_file": "src/bethesda/life/organism.test.ts",
+      "underlying_cause": "unconfirmed",
+      "assertion_failure_reported": false,
+      "evidence_and_build_reached": false,
+      "affected_test_file_unchanged_from_baseline": true,
+      "affected_test_also_killed_in_baseline": true
+    },
+    {
+      "id": "final-scalar-evidence",
+      "scope": "clean-final-source-standalone-evidence-validation",
+      "status": "passed",
+      "summary": "All 37 evidence validator rules fire as documented. This completed execution is separate from the failed aa0febb aggregate.",
+      "recorded_head": "f80bf2c352e471462d052c8e861d6f82801e879b",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-evidence.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-evidence.log",
+      "log_sha256": "57e77a39ed0be5f80052622064859df2d78a676f917c29006ed30bc31de85274",
+      "command": [
+        "bun",
+        "run",
+        "test:evidence"
+      ],
+      "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+      "started": "2026-12-13T19:52:19.831787+00:00",
+      "source_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 0.31096972600062145,
+      "max_rss_kib": 81172,
+      "environment": {
+        "CARGO_BUILD_JOBS": "2"
+      },
+      "validator_rules": 37
+    },
+    {
+      "id": "final-scalar-build",
+      "scope": "clean-final-source-standalone-production-and-type-build",
+      "status": "passed",
+      "summary": "Validators, model history, Vite, strict TypeScript, the 259-file built-asset secret scan, and the 140.8 kB compressed front-door check complete successfully. This separate final-source execution does not alter the earlier local aggregate failure.",
+      "recorded_head": "f80bf2c352e471462d052c8e861d6f82801e879b",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-build.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-scalar-build.log",
+      "log_sha256": "797c834bb38862987928bfbaa6013c575e39357cac6105cd6000e383b5e0a0ce",
+      "command": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+      "started": "2026-12-13T19:52:20.404162+00:00",
+      "source_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 45.804748631999246,
+      "max_rss_kib": 1892168,
+      "environment": {
+        "NODE_OPTIONS": "--max-old-space-size=4096",
+        "CARGO_BUILD_JOBS": "2"
+      },
+      "built_asset_files_scanned": 259,
+      "front_door_compressed_kb": 140.8,
+      "strict_typescript_completed": true
+    },
+    {
+      "id": "final-source-ci-validation",
+      "scope": "completed-final-source-remote-main-validation-job",
+      "status": "remote_job_passed",
+      "summary": "Actual Actions checkout b361f37, verified tree-identical to local f80bf2c and PR head f729dd4, passes all 264 test files and 2926 tests, 37 evidence rules, validators, model history, and production/type build. This independent remote success does not overwrite the failed local aa0febb execution.",
+      "recorded_head": "b361f370f69bf0f82c1d6919c3d44843243d3b66",
+      "recorded_head_role": "actual Actions PR merge checkout, identified in the job transcript",
+      "pull_request_head": "f729dd4756e1df4b838713767477fab157c66859",
+      "checkout_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "local_source_commit": "f80bf2c352e471462d052c8e861d6f82801e879b",
+      "source_equivalence_receipt": "/workspace/scratch/960aa8b09a65/lop-nur-verification/toolchain-container-scalar-ci.json",
+      "run_id": 49153739937,
+      "job_id": 151207194351,
+      "remote_conclusion": "success",
+      "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49153739937/job/151207194351",
+      "observed_at_utc": "2026-12-13T19:54:52.032Z",
+      "exit_code": null,
+      "local_execution_status": "not-recorded",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-source-ci-validation.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-source-ci-validation.log",
+      "log_sha256": "64ead903905f64e6b6ee91583c556a3baa6a931b8cd6ec4b8424566d6d67fb15",
+      "test_files_passed": 264,
+      "test_files_reported_total": 264,
+      "tests_passed": 2926,
+      "tests_reported_total": 2926,
+      "unit_duration_seconds": 746.81,
+      "validator_rules": 37,
+      "strict_typescript_completed": true,
+      "whole_workflow_outcome": "failure-recorded-separately-in-final-source-ci-routes"
+    },
+    {
+      "id": "final-source-ci-routes",
+      "scope": "completed-pre-correction-source-remote-broad-browser-route-job",
+      "status": "remote_job_failed",
+      "summary": "Worlds passes 48/48, but routes 182/183 fails for tablet top-bar/telemetry overlap at pre-concurrency f729/b361/tree55. Local af7 was not published. Current c737 independently includes responsive changes and has a different source scope.",
+      "recorded_head": "b361f370f69bf0f82c1d6919c3d44843243d3b66",
+      "recorded_head_role": "actual Actions pull-request merge checkout",
+      "pull_request_head": "f729dd4756e1df4b838713767477fab157c66859",
+      "local_source_commit": "f80bf2c352e471462d052c8e861d6f82801e879b",
+      "checkout_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "run_id": 49153739937,
+      "job_id": 151207194335,
+      "remote_conclusion": "failure",
+      "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49153739937/job/151207194335",
+      "observed_at_utc": "2026-12-13T19:59:34Z",
+      "exit_code": null,
+      "local_execution_status": "not-recorded",
+      "route_step_exit_code": 1,
+      "world_navigation_assertions_passed": 48,
+      "world_navigation_assertions_total": 48,
+      "routes_passed": 182,
+      "routes_total": 183,
+      "route_failure": "tablet: no HUD panel covers another; top bar \u00d7 telemetry",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-source-ci-routes.json",
+      "metadata_sha256": "286ad67784ce974f5c7f163ab43ebae99bb08aa581b6d339a76a3fb4e8b36355",
+      "metadata_schema": "lop-nur-ci-receipt/v1",
+      "metadata_packaging": "original bytes preserved as explicit evidence attachment",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-source-ci-routes.log",
+      "log_sha256": "7857fd7d6aea920e5a281b0b86271abc3430af13285dd69a34e46d53ddff1b71",
+      "correction_status": "concurrent current source independently includes responsive fix; exact-source browser validation pending",
+      "corrected_source_validation": "not_yet_recorded"
+    },
+    {
+      "id": "final-lower-phase-ci-status",
+      "scope": "dated-selected-lower-phase-workflow-snapshot",
+      "status": "historical_partial_success_snapshot",
+      "observed_at_utc": "2026-12-13T20:00:01.638Z",
+      "summary": "At 20:00 UTC, the ablation branch has 8/9 successful jobs and the toolchain branch has 8/10; the remaining city/lab and cleanup work is not a completed whole-workflow result. These lower-phase snapshots do not override the reviewed Worlds branch route failure.",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-lower-phase-ci-status.json",
+      "record_sha256": "24bcb1793801a07ca92a2a55591e9a0670428361d76b601a24194de5ea1fe7d3",
+      "source_snapshots": [
+        {
+          "phase": "ablation",
+          "pr": 259,
+          "source_commit": "9849a5c77f471461a2923908b2332398ec78dd19",
+          "run_id": 49153506403,
+          "status": "in_progress",
+          "conclusion": null,
+          "counts": {
+            "returned_jobs": 9,
+            "successful_jobs": 8,
+            "remaining_jobs": 1,
+            "failing_jobs": 0
+          }
+        },
+        {
+          "phase": "toolchain",
+          "pr": 261,
+          "source_commit": "5a494da4e5851b31307401c0f796fb62b3281896",
+          "run_id": 49153596282,
+          "status": "in_progress",
+          "conclusion": null,
+          "counts": {
+            "returned_jobs": 10,
+            "successful_jobs": 8,
+            "remaining_jobs": 2,
+            "failing_jobs": 0
+          }
+        }
+      ],
+      "exit_code": null
+    },
+    {
+      "id": "final-source-ci-completed",
+      "scope": "completed-pre-correction-source-whole-workflow-snapshot",
+      "status": "remote_workflow_failed",
+      "summary": "Run 49153739937 completed with 9 successful jobs and 1 failed broad browser/routes job. Main validation and Worlds succeed; the route failure is 182/183 with tablet top-bar/telemetry overlap.",
+      "observed_at_utc": "2026-12-13T19:59:34Z",
+      "recorded_head": "f729dd4756e1df4b838713767477fab157c66859",
+      "recorded_head_role": "published pull-request head",
+      "run_id": 49153739937,
+      "remote_conclusion": "failure",
+      "successful_jobs": 9,
+      "failed_jobs": 1,
+      "total_jobs": 10,
+      "exit_code": null,
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-source-ci-completed.json",
+      "record_sha256": "b5bf30c8bcf4350990e6e250772a122fd8d4141dbf2b02cfdc425f24e4d71462"
+    },
+    {
+      "id": "tablet-fix-build",
+      "scope": "unpublished-local-css-diagnostic-initial-build",
+      "status": "failed",
+      "summary": "Clean af7 build exits 137 after 9.266666304 seconds. A separate retry also exits 137. No cause or current-c737 verification inferred.",
+      "recorded_head": "af7af0a91bb4af6229924c04620cdc6783725cd8",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/tablet-fix-build.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/tablet-fix-build.log",
+      "log_sha256": "2a349316eee1745fb541504923ebc9a0bd01afe02cd97f8fb6f80c0bd05a0d79",
+      "command": [
+        "timeout",
+        "--kill-after=10s",
+        "300s",
+        "bun",
+        "run",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+      "started": "2026-12-13T20:01:56.477751+00:00",
+      "source_tree": "5689a014d1b75388910c31a11d462b437f430778",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 137,
+      "elapsed_seconds": 9.266666303999955,
+      "max_rss_kib": 1176908,
+      "environment": {
+        "CARGO_BUILD_JOBS": "2"
+      }
+    },
+    {
+      "id": "final-concurrent-publication-state",
+      "scope": "current-publication-state-snapshot",
+      "status": "observed_external_merges_and_open_draft",
+      "summary": "At 20:05:38 UTC four phase PRs are merged externally; #262 remains open/draft at c737a464. This task issued neither the merges nor concurrent Worlds commits.",
+      "recorded_head": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+      "source_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-concurrent-publication-state.json",
+      "record_sha256": "aaf98345dbc5cd5cc74e6345aa3b043adebf7a5103df1fe19cb1d1db670b36ea",
+      "exit_code": null
+    },
+    {
+      "id": "final-concurrent-source-delta",
+      "scope": "current-concurrent-source-inventory",
+      "status": "recorded_source_delta",
+      "summary": "12 paths changed from f729dd4 to c737a464, including concurrent decision-highlights and responsive toolbar changes. Baseline source inventory is 128 paths, before report packaging.",
+      "recorded_head": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+      "source_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-concurrent-source-delta.json",
+      "record_sha256": "6b72fe0476d45f2fcd13f9dfc1309a9bdf67c267fe528b2f6fd22cd6bce17a9a",
+      "exit_code": null
+    },
+    {
+      "id": "final-protected-archives-published",
+      "scope": "current-source-protected-file-comparison",
+      "status": "passed",
+      "summary": "At c737a464/tree8c50af41 all 2000 inventoried protected files match baseline, with zero changed or missing files.",
+      "recorded_head": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+      "source_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-protected-archives-published.json",
+      "record_sha256": "371e5775d1b93529abee51821a82594ebed1368ac6e379254da506a088fada65",
+      "exit_code": null
+    },
+    {
+      "id": "tablet-fix-build-bounded",
+      "scope": "unpublished-local-css-diagnostic-build-retry",
+      "status": "failed",
+      "summary": "Vite completes and emits the fresh CSS bundle, but tsc --noEmit is killed; complete build exits 137. This af7 diagnostic is not current c737 source verification.",
+      "recorded_head": "af7af0a91bb4af6229924c04620cdc6783725cd8",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/tablet-fix-build-bounded.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/tablet-fix-build-bounded.log",
+      "log_sha256": "6c27e5dcad27c636104ecf23c36257876b130d8ea79b107f8cc661e6c0626dd5",
+      "vite_completed": true,
+      "strict_typescript_completed": false,
+      "underlying_cause": "unconfirmed",
+      "command": [
+        "timeout",
+        "--kill-after=10s",
+        "300s",
+        "bun",
+        "run",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+      "started": "2026-12-13T20:02:16.882695+00:00",
+      "source_tree": "5689a014d1b75388910c31a11d462b437f430778",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 137,
+      "elapsed_seconds": 28.271569492000708,
+      "max_rss_kib": 1358436,
+      "environment": {
+        "NODE_OPTIONS": "--max-old-space-size=4096",
+        "CARGO_BUILD_JOBS": "2"
+      }
+    },
+    {
+      "id": "final-published-container-ci",
+      "scope": "current-concurrent-source-remote-production-and-type-build",
+      "status": "remote_job_passed",
+      "summary": "Current-source actual Actions checkout e5ac5e/tree8c50, verified identical to c737, passes frozen Bun production/type build, validators/scans/static index/nginx. Image not published. This independent success does not relabel either failed local af7 build.",
+      "recorded_head": "e5ac5ece7e20bf3b8a83c1b9892b4fc243bded51",
+      "recorded_head_role": "Actual GitHub Actions pull-request merge checkout captured in raw job transcript.",
+      "pull_request_head": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+      "checkout_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+      "local_source_commit": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+      "checkout_parents": [
+        "8d920b03fe738b9fbdb92d353cbf4f6e70a83ba1",
+        "c737a464c0e2f0330d3c3d44c9e8bb112775cab5"
+      ],
+      "source_equivalence_verification": "Fetched exact e5ac5e merge object through Git; its tree equals local and published c737a4.",
+      "run_id": 49157092164,
+      "job_id": 151217201170,
+      "remote_conclusion": "success",
+      "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49157092164/job/151217201170",
+      "observed_at_utc": "2026-12-13T20:07:00Z",
+      "exit_code": null,
+      "local_execution_status": "not-recorded",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-published-container-ci.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-published-container-ci.log",
+      "log_sha256": "32a993add6ee6d41203279e9002c62631384e84146b45d0d4c42b2540094a852",
+      "strict_typescript_completed": true,
+      "image_published": false,
+      "whole_workflow_outcome": "not established by this job"
+    },
+    {
+      "id": "final-published-ci-snapshot",
+      "scope": "current-source-dated-partial-ci-snapshot",
+      "status": "partial_success_snapshot",
+      "summary": "At 20:07 UTC, c737 CI has 7/10 successful jobs and three in progress: main validation, broad browser/routes, and city/lab. CodeQL succeeds separately. No whole-workflow or current-source unit-suite pass is claimed.",
+      "recorded_head": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+      "recorded_head_role": "published pull-request head",
+      "source_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+      "run_id": 49157092164,
+      "observed_at_utc": "2026-12-13T20:07:00Z",
+      "successful_jobs": 7,
+      "total_jobs": 10,
+      "pending_jobs": 3,
+      "exit_code": null,
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-published-ci-snapshot.json",
+      "record_sha256": "853024a38fa5c8534c2c6f503760bef93d5bede64df0511b92d3e4d922f90382"
+    },
+    {
+      "id": "final-published-tablet",
+      "scope": "exact-current-source-focused-tablet-and-menu-regression",
+      "status": "passed",
+      "summary": "All nine targeted checks pass at a 768 \u00d7 1024 touch viewport, using software WebGL at quality 0. The original HUD overlap predicate passes with 157.984375 px horizontal clearance. Seven choices, keyboard focus, V hiding/restoration, and focus return pass, with zero writes/errors. This is not a full 48-check Worlds or 183-route rerun.",
+      "recorded_head": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+      "metadata": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-published-tablet.json",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-published-tablet.log",
+      "log_sha256": "4c49e0700029f1dce5fa9dc7874936885bd83e8212955c4ea63820de36c6533c",
+      "results": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-published-tablet.results.json",
+      "results_sha256": "4375410e2727a19b0647a9d1af36036127682ae6e510eeef3284e63dac10c959",
+      "assertions_passed": 9,
+      "assertions_total": 9,
+      "viewport": {
+        "width": 768,
+        "height": 1024,
+        "touch": true
+      },
+      "rendering": "software WebGL, quality 0",
+      "scope_note": "original HUD overlap predicate and focused keyboard/V menu regression; not the full 48-check Worlds suite",
+      "horizontal_clearance_px": 157.984375,
+      "research_writes": 0,
+      "uncaught_browser_errors": 0,
+      "probe_source_archive": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-published-tablet-probe-source.json",
+      "probe_source_sha256": "f0927c64de3c4ee1d99f064bb6675b4de389423e725b011b711e998525007c8d",
+      "command": [
+        "timeout",
+        "--kill-after=10s",
+        "120s",
+        "node",
+        "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-published-tablet-probe.mjs"
+      ],
+      "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-claims",
+      "started": "2026-12-13T20:07:40.972525+00:00",
+      "source_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+      "working_tree_at_execution": "clean",
+      "working_tree_status_before": "",
+      "working_tree_status_after": "",
+      "exit_code": 0,
+      "elapsed_seconds": 29.46909774300002,
+      "max_rss_kib": 515292,
+      "environment": {
+        "CARGO_BUILD_JOBS": "2"
+      }
+    },
+    {
+      "id": "final-phase-ci-handoff",
+      "scope": "completed-lower-phase-ci-handoff",
+      "status": "completed_phase_workflows_passed",
+      "summary": "At 20:08:12 UTC, the first four phase heads have successful completed CI and CodeQL. Ablation cross-lab and toolchain continuity/live replay also succeed. The calibration guarded Dependabot workflow is skipped. This does not describe current Worlds or the proposed report draft.",
+      "observed_at_utc": "2026-12-13T20:08:12Z",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/final-phase-ci-handoff.json",
+      "record_sha256": "6fbda83d27241e8e7487f01062c5254bf805683950f6ce2b6b9766bacfd4ff23",
+      "phase_sources": [
+        {
+          "phase": "claims",
+          "pr": 257,
+          "head_sha": "e92f8a29231d98cbb536306d5e011ca26346ec39",
+          "workflows": [
+            {
+              "id": 49153341540,
+              "name": "CI",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 49153341474,
+              "name": "CodeQL",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "phase": "calibration",
+          "pr": 258,
+          "head_sha": "b9d2cce9a8935aa8e54c2c53c1b59215bb39ce45",
+          "workflows": [
+            {
+              "id": 49153457644,
+              "name": "CI",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 49153457605,
+              "name": "Dependabot lockfile",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "id": 49153457682,
+              "name": "CodeQL",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "phase": "ablation",
+          "pr": 259,
+          "head_sha": "9849a5c77f471461a2923908b2332398ec78dd19",
+          "workflows": [
+            {
+              "id": 49153506403,
+              "name": "CI",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 49153506497,
+              "name": "CodeQL",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 49153506391,
+              "name": "R.A.I.N. cross-lab replication",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "phase": "toolchain",
+          "pr": 261,
+          "head_sha": "5a494da4e5851b31307401c0f796fb62b3281896",
+          "workflows": [
+            {
+              "id": 49153596282,
+              "name": "CI",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 49153596404,
+              "name": "ECHO continuity-preservation regression",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 49153596274,
+              "name": "CodeQL",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 49153596280,
+              "name": "Live fly replay",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "exit_code": null
+    },
+    {
+      "id": "tablet-fix-worlds-interrupted",
+      "scope": "superseded-unpublished-local-source-partial-navigation",
+      "status": "interrupted_incomplete",
+      "summary": "Local af7 full navigation was interrupted after 12 observed passing checks to prioritize exact-current-source verification. Outer exit 130; no full 48-check pass and no underlying cause for the stalled progress established.",
+      "recorded_head": "af7af0a91bb4af6229924c04620cdc6783725cd8",
+      "source_tree": "5689a014d1b75388910c31a11d462b437f430778",
+      "exit_code": null,
+      "outer_command_exit_code": 130,
+      "observed_passed_checks": 12,
+      "full_gate_pass": false,
+      "ended_at": "2026-12-13T20:07:17.489480+00:00",
+      "record": "/workspace/scratch/960aa8b09a65/lop-nur-verification/tablet-fix-worlds.interrupted.json",
+      "record_sha256": "887bb63a62674fd7c2c0b04696d05c474e93493fbf0d850f7b1934a4f53ba4fa",
+      "log": "/workspace/scratch/960aa8b09a65/lop-nur-verification/tablet-fix-worlds.log",
+      "log_sha256": "f59a85eb3dfa1aed6b087b7035c84a8c53e6a78d917db82138b178174f456899"
+    }
+  ],
+  "pending": [
+    "Current Worlds full CI remains in progress; retain the nine-check focused browser result and completed remote production/type-build within their exact scopes. No additional tests are required for this report handoff.",
+    "Publish the report/receipts as a separate draft based on Worlds c737a464, preserving concurrent source changes and externally observed merges; record its assigned PR number only after creation.",
+    "The historical aa0 local SIGKILL and f729 route failure retain their outcomes. Both af7 build failures and interrupted navigation are preserved; no underlying cause is asserted.",
+    "Historical calibration state mismatches and component ablation coverage failure remain unresolved scientific results."
+  ],
+  "earlier_successful_required_receipt_commit": "ce9816d65e7a454204bcab4c31b0a62ac537daec",
+  "navigation_source_commit": "bd702eb0e177bd13dd15c9913082e41d400cc804",
+  "navigation_source_note": "Normal production WebGL gate passes 48/48 on clean 8c01aaaf with zero recorded uncaught page errors or writes. The aa0febb delta is Docker context only, and aa0febb-to-f80bf2c changes nine claims schema/checker/test/report files. No navigation/runtime source changed; the browser receipt remains at its actual producing source.",
+  "toolchain_probe_note": "Earlier native Bun and Node lint interruptions remain. The aa0febb aggregate has now completed all 19 sequential unchanged-rule lint batches over 1171 paths; Vitest and the aggregate remain pending. Its completed lint stage has no separate standalone execution receipt.",
+  "phase4_integration_snapshot": "55e3e8b450d7279cfa6972f51965b6388b239a4c",
+  "snapshot_note": "Current source c737a464/tree8c50af41 is the observed head of draft Worlds #262 and includes 12 changed paths since f729dd4, with 128 baseline-to-current source paths including concurrent decision-highlights work. Four phase PRs were merged externally; this task did not issue the merges or concurrent Worlds commits. All 2000 protected files are unchanged at current source. The current-source remote frozen-Bun container completes production and strict TypeScript builds, validators/scans, static index, and nginx checks on actual e5ac5e/tree8c50, identical to c737. Exact-source tablet/menu verification passes all nine targeted checks with clean source before/after, zero writes/errors, and 157.984375 px clearance. The complete current CI outcome remains in progress; the dated 20:07 snapshot has 7/10 jobs successful and 3 in progress. The 20:08:12 handoff records successful CI/CodeQL for all four lower-phase heads, separately from Worlds. Local af7 CSS diagnostics were not published; both build attempts failed exit137 and its navigation evidence is partial. All aa0/f80/b361 scientific, aggregate, build and historical route outcomes retain their original producing identities. Evidence will be proposed as a separate report-only draft.",
+  "source_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+  "published_phase5_commit": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+  "published_phase5_source_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+  "phase4_latest_local_source": "095fe1f6fafbd3aa3fd91813cf15bd8b1ae4b7ac",
+  "phase4_latest_published_source": "5a494da4e5851b31307401c0f796fb62b3281896",
+  "claims_entry_schema_v2": {
+    "source_commit": "4277c29a1819faea9cef47c2eec68edd4910e8b7",
+    "source_tree": "ba0f14c16044e5e60748660df4ced957e5bca9ac",
+    "integration_status": "propagated-to-all-five-published-draft-branches; clean final-candidate claims check passed",
+    "entries_total": 25,
+    "entry_counts": {
+      "script-derived": 16,
+      "external-source-locked": 9,
+      "prose-only": 0
+    },
+    "quantities_total": 349,
+    "quantity_counts": {
+      "script-derived": 309,
+      "external-source-locked": 36,
+      "prose-only": 4
+    },
+    "unresolved_quantities": 29,
+    "converted_original_gaps": 63,
+    "original_gap_total": 103,
+    "entry_rule": "Any source-locked numeric result, parameter, or threshold makes the entry external-source-locked; otherwise all such values derived makes it script-derived. Contextual identifiers remain in the atomic inventory but do not lower the entry kind. Prose-only is reserved for entirely contextual/narrative entries.",
+    "mixed_kind_field": "verification_kinds",
+    "scalar_field": "verification_kind",
+    "clean_checks": [
+      "claims-entry-scalar-check",
+      "claims-schema-v2-preservation-clean"
+    ],
+    "working_tree_checks": [
+      "claims-entry-scalar-tests",
+      "claims-schema-v2-tamper"
+    ],
+    "final_candidate_commit": "f80bf2c352e471462d052c8e861d6f82801e879b",
+    "final_candidate_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+    "clean_final_candidate_receipt": "final-scalar-claims"
+  },
+  "publication_snapshot_note": "Fresh 20:05:38 UTC observation: #257/#258/#259/#261 externally merged; #262 open and draft at c737a464. Earlier all-draft snapshot remains historical. No merges or concurrent Worlds commits were issued by this task.",
+  "final_code_candidate": {
+    "commit": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+    "tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+    "assembled_in": "clean lop-nur-claims worktree on codex/lop-nur-final-publication",
+    "published_commit": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+    "publication_status": "observed current head of open draft PR #262",
+    "validation_status": "All 2,000 protected files unchanged; remote production/type-build container and 9/9 targeted tablet/menu checks passed; complete current-source CI still in progress.",
+    "scope": "current implementation before a separate report-only evidence draft; includes preserved concurrent work"
+  },
+  "active_integrated_worktree_snapshot": "af7af0a91bb4af6229924c04620cdc6783725cd8",
+  "final_source_production_build": {
+    "status": "local_and_remote_passed",
+    "published_commit": "f729dd4756e1df4b838713767477fab157c66859",
+    "canonical_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+    "receipt": "toolchain-container-scalar-ci",
+    "vite_build_completed": true,
+    "strict_typescript_completed": true,
+    "image_published": false,
+    "note": "The exact final source passes a separate local production/type build as well as the remote container and remote main validation build. These successes do not relabel the failed local aa0febb aggregate.",
+    "actual_checkout_commit": "b361f370f69bf0f82c1d6919c3d44843243d3b66",
+    "actual_checkout_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+    "source_equivalence_verification": "Fetched the exact merge object through Git and compared its tree with the published head and local implementation source; all three trees are identical.",
+    "local_receipt": "final-scalar-build",
+    "local_source_commit": "f80bf2c352e471462d052c8e861d6f82801e879b"
+  },
+  "final_source_main_ci": {
+    "source_commit": "f729dd4756e1df4b838713767477fab157c66859",
+    "run_id": 49153739937,
+    "observed_at_utc": "2026-12-13T19:39:23.965Z",
+    "successful_jobs": 7,
+    "total_jobs": 10,
+    "in_progress_jobs": 3,
+    "overall_status": "pending",
+    "source_commit_role": "pull-request head; actual container checkout is identified in its separate execution receipt",
+    "snapshot_status": "historical_partial_snapshot",
+    "note": "Retained historical 19:39 UTC API snapshot. Later final-source-ci-validation records main job success, while final-source-ci-routes records broad-job failure and 182/183 routes. The completed overall workflow is failed, not pending or green."
+  },
+  "local_aggregate_source": {
+    "commit": "aa0febb02232c59b3ca7d1c1637e9e1c4213db26",
+    "tree": "88fe35a7fc0583c553c33edd003c308877b4cc2f",
+    "status": "completed_with_failure",
+    "completed_stages": [
+      "claims",
+      "format",
+      "lint"
+    ],
+    "lint_paths": 1171,
+    "lint_batches": 19,
+    "current_stage": null,
+    "note": "Completed local aa0febb execution, before the nine-file scalar correction. The source and nonzero outcome remain distinct from successful final-source remote validation.",
+    "failed_stage": "vitest",
+    "exit_code": 1,
+    "test_files_passed": 263,
+    "test_files_reported_total": 264,
+    "tests_passed": 2917,
+    "tests_reported_total": 2924,
+    "unhandled_errors": 1,
+    "worker_signal": "SIGKILL",
+    "affected_test_file": "src/bethesda/life/organism.test.ts",
+    "underlying_cause": "unconfirmed",
+    "evidence_and_build_reached": false
+  },
+  "delta_from_local_aggregate_source": {
+    "from_commit": "aa0febb02232c59b3ca7d1c1637e9e1c4213db26",
+    "to_commit": "f80bf2c352e471462d052c8e861d6f82801e879b",
+    "changed_file_count": 9,
+    "changed_files": [
+      "docs/RESEARCH_CLAIMS.md",
+      "docs/claims/README.md",
+      "docs/claims/bindings.json",
+      "docs/claims/verification.json",
+      "docs/claims/verification.md",
+      "scripts/claim-bindings.ts",
+      "scripts/claims/verification-report.ts",
+      "scripts/claims/verification.test.ts",
+      "scripts/claims/verification.ts"
+    ],
+    "scope": "Claims schema/checker/test/generated-report files only; no UI, calibration, ablation, or application runtime source changes."
+  },
+  "final_source_main_validation": {
+    "status": "remote_job_passed",
+    "recorded_head": "b361f370f69bf0f82c1d6919c3d44843243d3b66",
+    "pull_request_head": "f729dd4756e1df4b838713767477fab157c66859",
+    "checkout_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+    "run_id": 49153739937,
+    "job_id": 151207194351,
+    "remote_conclusion": "success",
+    "observed_at_utc": "2026-12-13T19:54:52.032Z",
+    "test_files_passed": 264,
+    "tests_passed": 2926,
+    "unit_duration_seconds": 746.81,
+    "validator_rules": 37,
+    "whole_workflow_outcome": "failure-recorded-separately-in-final-source-ci-routes",
+    "receipt": "final-source-ci-validation"
+  },
+  "final_source_workflow": {
+    "scope": "Completed failed workflow for pre-correction f729dd4/tree55, not the latest local candidate.",
+    "source_commit": "f729dd4756e1df4b838713767477fab157c66859",
+    "actual_checkout_commit": "b361f370f69bf0f82c1d6919c3d44843243d3b66",
+    "checkout_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+    "run_id": 49153739937,
+    "status": "completed",
+    "conclusion": "failure",
+    "failed_job_id": 151207194335,
+    "failed_job_receipt": "final-source-ci-routes",
+    "main_validation_job_conclusion": "success",
+    "world_navigation_step_conclusion": "success",
+    "routes_step_conclusion": "failure",
+    "correction_status": "superseded by concurrent c737 source with responsive changes; exact-source result pending",
+    "snapshot_receipt": "final-source-ci-completed.json",
+    "observed_at_utc": "2026-12-13T19:59:34Z",
+    "successful_jobs": 9,
+    "failed_jobs": 1,
+    "total_jobs": 10
+  },
+  "previous_implementation_candidate": {
+    "commit": "f80bf2c352e471462d052c8e861d6f82801e879b",
+    "tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+    "assembled_in": "isolated codex/lop-nur-worlds-scalar-candidate worktree",
+    "published_commit": "f729dd4756e1df4b838713767477fab157c66859",
+    "scope": "implementation source before later verification-report-only commit"
+  },
+  "latest_layout_delta": {
+    "from_commit": "f80bf2c352e471462d052c8e861d6f82801e879b",
+    "to_commit": "af7af0a91bb4af6229924c04620cdc6783725cd8",
+    "changed_file_count": 1,
+    "changed_files": [
+      "src/styles.css"
+    ],
+    "change": "Compact toolbar media query max-width changes from 767px to 899px, with updated comment, aligning with the existing HUD wide-screen transition.",
+    "source_inventory_path_count": 120,
+    "scope": "No scientific, claims, evaluator, controller, route-test, or archive source changes."
+  },
+  "published_phase5_scope": "Fresh observed head of draft #262, including preserved concurrent changes. This task did not publish the local af7 CSS diagnostic or issue concurrent commits.",
+  "local_css_diagnostic_candidate": {
+    "commit": "af7af0a91bb4af6229924c04620cdc6783725cd8",
+    "tree": "5689a014d1b75388910c31a11d462b437f430778",
+    "assembled_in": "integrated worktree after minimal tablet toolbar correction",
+    "published_commit": null,
+    "publication_status": "not published; superseded by independent concurrent source",
+    "validation_status": "Two build attempts exited 137; navigation interrupted at 12 observed passes, outer exit 130; no full gate pass.",
+    "scope": "latest implementation source, before correction publication and later verification-report commit"
+  },
+  "report_source_worktree": "/workspace/scratch/960aa8b09a65/lop-nur-claims",
+  "report_source_commit": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+  "report_source_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+  "historical_draft_pull_requests_snapshot": [
+    {
+      "phase": "claims",
+      "number": 257,
+      "url": "https://github.com/topherchris420/lop-nur-twin/pull/257",
+      "local_source": "4277c29a1819faea9cef47c2eec68edd4910e8b7",
+      "published_source": "e92f8a29231d98cbb536306d5e011ca26346ec39",
+      "source_tree": "ba0f14c16044e5e60748660df4ced957e5bca9ac",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "observed_at_utc": "2026-12-13T19:33:32.458Z"
+    },
+    {
+      "phase": "calibration",
+      "number": 258,
+      "url": "https://github.com/topherchris420/lop-nur-twin/pull/258",
+      "local_source": "772850cc82ce69305281e4d9828c4f70b0dbb26d",
+      "published_source": "b9d2cce9a8935aa8e54c2c53c1b59215bb39ce45",
+      "source_tree": "b550761b2915a0557327fdb6a81ea0e557aa1cf5",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "observed_at_utc": "2026-12-13T19:33:32.458Z"
+    },
+    {
+      "phase": "ablation",
+      "number": 259,
+      "url": "https://github.com/topherchris420/lop-nur-twin/pull/259",
+      "local_source": "bdcd494b4150756cab170bd0daa44c04ec2d3d02",
+      "published_source": "9849a5c77f471461a2923908b2332398ec78dd19",
+      "source_tree": "70c40cd5f5ad43ba10493cb1f5cbb97485f8e5ec",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "observed_at_utc": "2026-12-13T19:33:32.458Z"
+    },
+    {
+      "phase": "toolchain",
+      "number": 261,
+      "url": "https://github.com/topherchris420/lop-nur-twin/pull/261",
+      "local_source": "095fe1f6fafbd3aa3fd91813cf15bd8b1ae4b7ac",
+      "published_source": "5a494da4e5851b31307401c0f796fb62b3281896",
+      "source_tree": "804da91a8d68c329efc259496531683b736b5a0e",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "observed_at_utc": "2026-12-13T19:33:32.458Z"
+    },
+    {
+      "phase": "worlds",
+      "number": 262,
+      "url": "https://github.com/topherchris420/lop-nur-twin/pull/262",
+      "local_source": "f80bf2c352e471462d052c8e861d6f82801e879b",
+      "published_source": "f729dd4756e1df4b838713767477fab157c66859",
+      "source_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "observed_at_utc": "2026-12-13T19:33:32.458Z"
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 257,
+      "title": "[1/5] Rebuild claim coverage and classify unresolved evidence",
+      "url": "https://github.com/topherchris420/lop-nur-twin/pull/257",
+      "head": "codex/lnt-claims-20261213",
+      "head_sha": "e92f8a29231d98cbb536306d5e011ca26346ec39",
+      "base": "main",
+      "base_sha": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "merged_at": "2026-12-13T19:57:53Z",
+      "merge_commit_sha": "ca28e85615b4b23174859c63d8dad37db5d760f3"
+    },
+    {
+      "number": 258,
+      "title": "[2/5] Audit ECHO confidence and retain the replay mismatch",
+      "url": "https://github.com/topherchris420/lop-nur-twin/pull/258",
+      "head": "codex/lnt-calibration-20261213",
+      "head_sha": "b9d2cce9a8935aa8e54c2c53c1b59215bb39ce45",
+      "base": "main",
+      "base_sha": "ca28e85615b4b23174859c63d8dad37db5d760f3",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "merged_at": "2026-12-13T19:58:38Z",
+      "merge_commit_sha": "5aa70e8f31884d96a1c38fbc17e37a342a26e14e"
+    },
+    {
+      "number": 259,
+      "title": "[3/5] Separate CIRCLE, TRIAD and freshness effects with a reproducible ablation",
+      "url": "https://github.com/topherchris420/lop-nur-twin/pull/259",
+      "head": "codex/lnt-ablation-20261213",
+      "head_sha": "9849a5c77f471461a2923908b2332398ec78dd19",
+      "base": "main",
+      "base_sha": "5aa70e8f31884d96a1c38fbc17e37a342a26e14e",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "merged_at": "2026-12-13T20:01:00Z",
+      "merge_commit_sha": "7233d8d93955bc208966e47ebb599ba05e9ea5a4"
+    },
+    {
+      "number": 261,
+      "title": "[4/5] Unify Bun installation and preserve runtime and workspace boundaries",
+      "url": "https://github.com/topherchris420/lop-nur-twin/pull/261",
+      "head": "codex/lnt-toolchain-20261213",
+      "head_sha": "5a494da4e5851b31307401c0f796fb62b3281896",
+      "base": "main",
+      "base_sha": "7233d8d93955bc208966e47ebb599ba05e9ea5a4",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "merged_at": "2026-12-13T20:01:25Z",
+      "merge_commit_sha": "8d920b03fe738b9fbdb92d353cbf4f6e70a83ba1"
+    },
+    {
+      "number": 262,
+      "title": "[5/5] Make the worlds discoverable with accessible navigation",
+      "url": "https://github.com/topherchris420/lop-nur-twin/pull/262",
+      "head": "codex/lnt-worlds-20261213",
+      "head_sha": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+      "base": "main",
+      "base_sha": "8d920b03fe738b9fbdb92d353cbf4f6e70a83ba1",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "e5ac5ece7e20bf3b8a83c1b9892b4fc243bded51"
+    }
+  ],
+  "draft_pull_requests": [
+    {
+      "number": 262,
+      "title": "[5/5] Make the worlds discoverable with accessible navigation",
+      "url": "https://github.com/topherchris420/lop-nur-twin/pull/262",
+      "head": "codex/lnt-worlds-20261213",
+      "head_sha": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+      "base": "main",
+      "base_sha": "8d920b03fe738b9fbdb92d353cbf4f6e70a83ba1",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "e5ac5ece7e20bf3b8a83c1b9892b4fc243bded51"
+    }
+  ],
+  "concurrent_source_delta": {
+    "schema": "lop-nur-concurrent-source-delta/v1",
+    "from_commit": "f729dd4756e1df4b838713767477fab157c66859",
+    "to_commit": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+    "to_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+    "baseline_changed_paths": 128,
+    "paths": [
+      ".github/workflows/ci.yml",
+      "docs/DECISION_HIGHLIGHTS.md",
+      "docs/JEV_BLACKSITE.md",
+      "package.json",
+      "src/components/hud/TopBar.tsx",
+      "src/game/eval/highlights.test.ts",
+      "src/game/eval/highlights.ts",
+      "src/game/eval/ui/DecisionHighlights.tsx",
+      "src/game/eval/ui/DecisionTrace.tsx",
+      "src/routes/evaluation.tsx",
+      "src/styles.css",
+      "tools/decision-highlights.mjs"
+    ],
+    "diff": ".github/workflows/ci.yml                |   4 +\n docs/DECISION_HIGHLIGHTS.md             | 108 ++++++++\n docs/JEV_BLACKSITE.md                   |   6 +\n package.json                            |   1 +\n src/components/hud/TopBar.tsx           |   2 +-\n src/game/eval/highlights.test.ts        | 318 ++++++++++++++++++++++\n src/game/eval/highlights.ts             | 433 ++++++++++++++++++++++++++++++\n src/game/eval/ui/DecisionHighlights.tsx | 279 +++++++++++++++++++\n src/game/eval/ui/DecisionTrace.tsx      |  65 ++++-\n src/routes/evaluation.tsx               |  68 ++---\n src/styles.css                          |   2 +-\n tools/decision-highlights.mjs           | 459 ++++++++++++++++++++++++++++++++\n 12 files changed, 1698 insertions(+), 47 deletions(-)",
+    "scope": "Concurrent decision-highlights integration and responsive toolbar fixes; observed and preserved, not authored by this task.",
+    "receipt": "final-concurrent-source-delta.json"
+  },
+  "report_publication_plan": {
+    "mode": "separate report-only draft",
+    "base_branch": "codex/lnt-worlds-20261213",
+    "implementation_base": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+    "new_pull_request_number": null,
+    "reason": "Preserve concurrent #262 changes and its CI without overwriting the implementation branch.",
+    "scope": "verification report and receipt files only"
+  },
+  "current_source_validation": {
+    "source_commit": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+    "source_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+    "protected_files": 2000,
+    "protected_comparison": "passed",
+    "protected_receipt": "final-protected-archives-published.json",
+    "focused_browser": "9/9 targeted tablet/menu checks passed",
+    "whole_workflow": "in progress; no complete pass claimed",
+    "production_type_build": "remote job passed",
+    "production_type_build_receipt": "final-published-container-ci",
+    "actual_build_checkout": "e5ac5ece7e20bf3b8a83c1b9892b4fc243bded51",
+    "actual_build_checkout_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+    "focused_browser_receipt": "final-published-tablet",
+    "focused_browser_scope": "original HUD overlap predicate and focused keyboard/V menu regression; not the full 48-check Worlds suite",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "touch": true
+    },
+    "rendering": "software WebGL, quality 0"
+  },
+  "current_source_ci": {
+    "scope": "partial dated snapshot, not whole-workflow success",
+    "source_commit": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+    "run_id": 49157092164,
+    "observed_at_utc": "2026-12-13T20:07:00Z",
+    "successful_jobs": 7,
+    "total_jobs": 10,
+    "in_progress_jobs": 3,
+    "status": "in_progress",
+    "conclusion": null,
+    "receipt": "final-published-ci-snapshot.json"
+  }
+}

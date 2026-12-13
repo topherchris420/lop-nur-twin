@@ -1,0 +1,26 @@
+{
+  "command": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--write",
+    "scripts/claim-bindings.ts",
+    "scripts/claims/check.ts",
+    "scripts/claims/bindings.ts",
+    "scripts/claims/records.ts",
+    "scripts/claims/report.ts",
+    "scripts/claims/verification.ts",
+    "scripts/claims/verification-report.ts",
+    "scripts/claims/verification.test.ts",
+    "scripts/claims/bound/coverage-gaps.ts",
+    "scripts/claims/bound/neural.ts",
+    "scripts/claims/bound/research.ts",
+    "scripts/claims/bound/worlds.ts",
+    "scripts/claims/bound/collision.ts",
+    "scripts/claims/annotations.json"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-claims",
+  "commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "started": "2026-12-13T18:08:58.340699+00:00",
+  "elapsed_seconds": 0.962882308999724,
+  "exit_code": 0
+}

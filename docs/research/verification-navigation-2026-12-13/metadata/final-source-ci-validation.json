@@ -1,0 +1,16 @@
+{
+  "schema": "lop-nur-remote-ci-receipt/v1",
+  "repository": "topherchris420/lop-nur-twin",
+  "commit": "b361f370f69bf0f82c1d6919c3d44843243d3b66",
+  "commit_role": "actual Actions PR merge checkout, identified in the job transcript",
+  "pull_request_head": "f729dd4756e1df4b838713767477fab157c66859",
+  "checkout_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+  "run_id": 49153739937,
+  "job_id": 151207194351,
+  "conclusion": "success",
+  "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49153739937/job/151207194351",
+  "log": "final-source-ci-validation.log",
+  "observed_at_utc": "2026-12-13T19:54:52.032Z",
+  "scope": "Complete Format, lint, test, validate, build job on the final implementation tree. This is a remote CI execution, not a relabeling of the failed local bun run check.",
+  "source_equivalence_receipt": "toolchain-container-scalar-ci.json"
+}

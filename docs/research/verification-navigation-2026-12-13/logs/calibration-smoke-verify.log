@@ -1,0 +1,2 @@
+$ node scripts/run-ts.mjs scripts/echo-calibration.ts --verify "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-smoke"
+[echo-calibration] 1 trials: hashes, arithmetic, selection and legacy archive agreement verified

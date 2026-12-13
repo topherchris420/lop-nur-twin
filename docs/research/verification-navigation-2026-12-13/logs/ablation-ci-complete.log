@@ -1,0 +1,966 @@
+﻿2026-12-13T19:01:48.5452691Z Current runner version: '2.338.2'
+2026-12-13T19:01:48.5471596Z ##[group]Runner Image Provisioner
+2026-12-13T19:01:48.5472406Z Hosted Compute Agent
+2026-12-13T19:01:48.5472864Z Version: 20261111.635
+2026-12-13T19:01:48.5473299Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T19:01:48.5473834Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T19:01:48.5474352Z Worker ID: {09efcb9e-7107-469d-9388-cfceb1e2fb65}
+2026-12-13T19:01:48.5474860Z Region: us-west-2
+2026-12-13T19:01:48.5475243Z Cloud: AWS
+2026-12-13T19:01:48.5475595Z ##[endgroup]
+2026-12-13T19:01:48.5476562Z ##[group]Operating System
+2026-12-13T19:01:48.5477005Z Ubuntu
+2026-12-13T19:01:48.5477367Z 24.04.5
+2026-12-13T19:01:48.5477727Z LTS
+2026-12-13T19:01:48.5478077Z ##[endgroup]
+2026-12-13T19:01:48.5478463Z ##[group]Runner Image
+2026-12-13T19:01:48.5479185Z Image: ubuntu-24.04
+2026-12-13T19:01:48.5479589Z Version: 20261129.29.1
+2026-12-13T19:01:48.5480508Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T19:01:48.5481580Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T19:01:48.5482286Z ##[endgroup]
+2026-12-13T19:01:48.5483105Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T19:01:48.5484725Z Contents: read
+2026-12-13T19:01:48.5485129Z Metadata: read
+2026-12-13T19:01:48.5485535Z ##[endgroup]
+2026-12-13T19:01:48.5487003Z Secret source: Actions
+2026-12-13T19:01:48.5487645Z Cache mode: write
+2026-12-13T19:01:48.5488118Z Prepare workflow directory
+2026-12-13T19:01:48.5754647Z Prepare all required actions
+2026-12-13T19:01:48.5806103Z Getting action download info
+2026-12-13T19:01:48.9963758Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-13T19:01:50.4837789Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-13T19:01:50.7574485Z Complete job name: component-ablation
+2026-12-13T19:01:50.8310480Z ##[group]Run actions/checkout@v4
+2026-12-13T19:01:50.8311592Z with:
+2026-12-13T19:01:50.8312315Z   persist-credentials: false
+2026-12-13T19:01:50.8313270Z   fetch-depth: 0
+2026-12-13T19:01:50.8314079Z   repository: topherchris420/lop-nur-twin
+2026-12-13T19:01:50.8320752Z   token: ***
+2026-12-13T19:01:50.8321499Z   ssh-strict: true
+2026-12-13T19:01:50.8322224Z   ssh-user: git
+2026-12-13T19:01:50.8322944Z   clean: true
+2026-12-13T19:01:50.8323697Z   sparse-checkout-cone-mode: true
+2026-12-13T19:01:50.8324563Z   fetch-tags: false
+2026-12-13T19:01:50.8325370Z   show-progress: true
+2026-12-13T19:01:50.8326132Z   lfs: false
+2026-12-13T19:01:50.8326860Z   submodules: false
+2026-12-13T19:01:50.8327685Z   set-safe-directory: true
+2026-12-13T19:01:50.8328693Z   allow-unsafe-pr-checkout: false
+2026-12-13T19:01:50.8329852Z env:
+2026-12-13T19:01:50.8330593Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T19:01:50.8331416Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T19:01:50.8332232Z   CARGO_BUILD_JOBS: 2
+2026-12-13T19:01:50.8333171Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T19:01:50.8334079Z ##[endgroup]
+2026-12-13T19:01:54.3657112Z Syncing repository: topherchris420/lop-nur-twin
+2026-12-13T19:01:54.3658845Z ##[group]Getting Git version info
+2026-12-13T19:01:54.3659326Z Working directory is '/home/runner/work/lop-nur-twin/lop-nur-twin'
+2026-12-13T19:01:54.3659992Z [command]/usr/bin/git version
+2026-12-13T19:01:54.5751692Z git version 2.56.1
+2026-12-13T19:01:54.5772719Z ##[endgroup]
+2026-12-13T19:01:54.5780092Z Temporarily overriding HOME='/home/runner/work/_temp/17f67ab3-48e3-469b-84fc-6a6d592786f2' before making global git config changes
+2026-12-13T19:01:54.5781151Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T19:01:54.5785201Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin
+2026-12-13T19:01:54.6230542Z Deleting the contents of '/home/runner/work/lop-nur-twin/lop-nur-twin'
+2026-12-13T19:01:54.6233441Z ##[group]Initializing the repository
+2026-12-13T19:01:54.6236664Z [command]/usr/bin/git init /home/runner/work/lop-nur-twin/lop-nur-twin
+2026-12-13T19:01:54.7360873Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T19:01:54.7361567Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T19:01:54.7362080Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T19:01:54.7362493Z hint: call:
+2026-12-13T19:01:54.7362721Z hint:
+2026-12-13T19:01:54.7363052Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T19:01:54.7363379Z hint:
+2026-12-13T19:01:54.7363697Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T19:01:54.7364171Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T19:01:54.7364671Z hint:
+2026-12-13T19:01:54.7364904Z hint: 	git branch -m <name>
+2026-12-13T19:01:54.7365185Z hint:
+2026-12-13T19:01:54.7365590Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T19:01:54.7373608Z Initialized empty Git repository in /home/runner/work/lop-nur-twin/lop-nur-twin/.git/
+2026-12-13T19:01:54.7382687Z [command]/usr/bin/git remote add origin https://github.com/topherchris420/lop-nur-twin
+2026-12-13T19:01:54.7435393Z ##[endgroup]
+2026-12-13T19:01:54.7436025Z ##[group]Disabling automatic garbage collection
+2026-12-13T19:01:54.7437730Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T19:01:54.7460865Z ##[endgroup]
+2026-12-13T19:01:54.7461470Z ##[group]Setting up auth
+2026-12-13T19:01:54.7465720Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:01:54.7494623Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:01:54.9984185Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:01:55.0010731Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:01:55.0159590Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:01:55.0184067Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:01:55.0331785Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T19:01:55.0359460Z ##[endgroup]
+2026-12-13T19:01:55.0359916Z ##[group]Fetching the repository
+2026-12-13T19:01:55.0372192Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +b21d96e1f56e65ddf010cce5f034dfb603a7d312:refs/remotes/pull/259/merge
+2026-12-13T19:01:59.6797178Z From https://github.com/topherchris420/lop-nur-twin
+2026-12-13T19:01:59.6797995Z  * [new branch]      archive/openai-math-2026-11-24           -> origin/archive/openai-math-2026-11-24
+2026-12-13T19:01:59.6799017Z  * [new branch]      codex/field-guide                        -> origin/codex/field-guide
+2026-12-13T19:01:59.6799680Z  * [new branch]      codex/lnt-ablation-20261213              -> origin/codex/lnt-ablation-20261213
+2026-12-13T19:01:59.6800383Z  * [new branch]      codex/lnt-calibration-20261213           -> origin/codex/lnt-calibration-20261213
+2026-12-13T19:01:59.6801003Z  * [new branch]      codex/lnt-claims-20261213                -> origin/codex/lnt-claims-20261213
+2026-12-13T19:01:59.6801709Z  * [new branch]      cursor/blacksite-viewmodel-hands-6ca8    -> origin/cursor/blacksite-viewmodel-hands-6ca8
+2026-12-13T19:01:59.6802635Z  * [new branch]      dependabot/github_actions/actions/download-artifact-8 -> origin/dependabot/github_actions/actions/download-artifact-8
+2026-12-13T19:01:59.6803610Z  * [new branch]      dependabot/github_actions/actions/setup-python-7 -> origin/dependabot/github_actions/actions/setup-python-7
+2026-12-13T19:01:59.6804927Z  * [new branch]      dependabot/github_actions/github/codeql-action-4 -> origin/dependabot/github_actions/github/codeql-action-4
+2026-12-13T19:01:59.6805802Z  * [new branch]      dependabot/npm_and_yarn/build-tooling-31ad1f6f4f -> origin/dependabot/npm_and_yarn/build-tooling-31ad1f6f4f
+2026-12-13T19:01:59.6806779Z  * [new branch]      dependabot/npm_and_yarn/everything-else-27613f3d5c -> origin/dependabot/npm_and_yarn/everything-else-27613f3d5c
+2026-12-13T19:01:59.6807732Z  * [new branch]      dependabot/npm_and_yarn/react-and-three-6427693d43 -> origin/dependabot/npm_and_yarn/react-and-three-6427693d43
+2026-12-13T19:01:59.6808877Z  * [new branch]      docs/engineering-plates-source-rendered-20261114 -> origin/docs/engineering-plates-source-rendered-20261114
+2026-12-13T19:01:59.6809816Z  * [new branch]      docs/readme-visual-field-guide-20261118  -> origin/docs/readme-visual-field-guide-20261118
+2026-12-13T19:01:59.6810590Z  * [new branch]      elena/ci-cold-install-headroom           -> origin/elena/ci-cold-install-headroom
+2026-12-13T19:01:59.6811326Z  * [new branch]      elena/fix-cross-spawn-audit              -> origin/elena/fix-cross-spawn-audit
+2026-12-13T19:01:59.6812056Z  * [new branch]      elena/preserve-plan-bookmark-selection   -> origin/elena/preserve-plan-bookmark-selection
+2026-12-13T19:01:59.6812804Z  * [new branch]      feat/recorded-replay-highlights          -> origin/feat/recorded-replay-highlights
+2026-12-13T19:01:59.6813512Z  * [new branch]      feature/chrisw-page-light                -> origin/feature/chrisw-page-light
+2026-12-13T19:01:59.6814216Z  * [new branch]      feature/persistent-banc-rehearsal        -> origin/feature/persistent-banc-rehearsal
+2026-12-13T19:01:59.6814973Z  * [new branch]      feature/read-and-respond                 -> origin/feature/read-and-respond
+2026-12-13T19:01:59.6816168Z  * [new branch]      feature/read-respond-paired-replay       -> origin/feature/read-respond-paired-replay
+2026-12-13T19:01:59.6816906Z  * [new branch]      fix-ci-tests-13565266951318541433        -> origin/fix-ci-tests-13565266951318541433
+2026-12-13T19:01:59.6817684Z  * [new branch]      fix/evidence-links-during-twin-load      -> origin/fix/evidence-links-during-twin-load
+2026-12-13T19:01:59.6818323Z  * [new branch]      graphics/desert-horizon-bethesda-canopy  -> origin/graphics/desert-horizon-bethesda-canopy
+2026-12-13T19:01:59.6819378Z  * [new branch]      james/elegant-goodall-mzg8ni             -> origin/james/elegant-goodall-mzg8ni
+2026-12-13T19:01:59.6820038Z  * [new branch]      james/sleepy-edison-wh66l3               -> origin/james/sleepy-edison-wh66l3
+2026-12-13T19:01:59.6820714Z  * [new branch]      james/trusting-dijkstra-w0jekr           -> origin/james/trusting-dijkstra-w0jekr
+2026-12-13T19:01:59.6821342Z  * [new branch]      james/vigilant-galileo-k97aau            -> origin/james/vigilant-galileo-k97aau
+2026-12-13T19:01:59.6821809Z  * [new branch]      live-fly-ledger                          -> origin/live-fly-ledger
+2026-12-13T19:01:59.6822257Z  * [new branch]      main                                     -> origin/main
+2026-12-13T19:01:59.6822719Z  * [new branch]      paper/coherence-depth-revision           -> origin/paper/coherence-depth-revision
+2026-12-13T19:01:59.6823451Z  * [new branch]      qa/blacksite-flightline-20261122         -> origin/qa/blacksite-flightline-20261122
+2026-12-13T19:01:59.6824106Z  * [new branch]      qa/landscape-light-captures-20261120     -> origin/qa/landscape-light-captures-20261120
+2026-12-13T19:01:59.6824738Z  * [new branch]      rain/emergent-time-clock-readout         -> origin/rain/emergent-time-clock-readout
+2026-12-13T19:01:59.6825494Z  * [new branch]      research/coherence-depth-revision-2      -> origin/research/coherence-depth-revision-2
+2026-12-13T19:01:59.6826282Z  * [new branch]      research/drr-edition-inventory           -> origin/research/drr-edition-inventory
+2026-12-13T19:01:59.6827163Z  * [new branch]      research/empty-middle-verdict-checks     -> origin/research/empty-middle-verdict-checks
+2026-12-13T19:01:59.6827932Z  * [new branch]      research/finite-clock-power-preflight    -> origin/research/finite-clock-power-preflight
+2026-12-13T19:01:59.6828998Z  * [new branch]      research/finite-clock-readout-experiment -> origin/research/finite-clock-readout-experiment
+2026-12-13T19:01:59.6829656Z  * [new branch]      research/november-literature-review      -> origin/research/november-literature-review
+2026-12-13T19:01:59.6830191Z  * [new branch]      research/reviewed-banc-integrator        -> origin/research/reviewed-banc-integrator
+2026-12-13T19:01:59.6830766Z  * [new branch]      v0/fix-blacksite-arms                    -> origin/v0/fix-blacksite-arms
+2026-12-13T19:01:59.6831243Z  * [new branch]      v0/fix-ci-test-errors                    -> origin/v0/fix-ci-test-errors
+2026-12-13T19:01:59.6831712Z  * [new branch]      v0/fix-ci-test-errors-be43               -> origin/v0/fix-ci-test-errors-be43
+2026-12-13T19:01:59.6832201Z  * [new ref]         b21d96e1f56e65ddf010cce5f034dfb603a7d312 -> pull/259/merge
+2026-12-13T19:01:59.6833358Z ##[endgroup]
+2026-12-13T19:01:59.6833744Z ##[group]Determining the checkout info
+2026-12-13T19:01:59.6834174Z ##[endgroup]
+2026-12-13T19:01:59.6834405Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T19:01:59.6878751Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T19:01:59.6903449Z ##[group]Checking out the ref
+2026-12-13T19:01:59.6903870Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/259/merge
+2026-12-13T19:02:00.2442075Z Note: switching to 'refs/remotes/pull/259/merge'.
+2026-12-13T19:02:00.2442405Z 
+2026-12-13T19:02:00.2442669Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T19:02:00.2443220Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T19:02:00.2444109Z state without impacting any branches by switching back to a branch.
+2026-12-13T19:02:00.2444426Z 
+2026-12-13T19:02:00.2444662Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T19:02:00.2445147Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T19:02:00.2445451Z 
+2026-12-13T19:02:00.2445581Z   git switch -c <new-branch-name>
+2026-12-13T19:02:00.2445825Z 
+2026-12-13T19:02:00.2445971Z Or undo this operation with:
+2026-12-13T19:02:00.2446141Z 
+2026-12-13T19:02:00.2446289Z   git switch -
+2026-12-13T19:02:00.2446429Z 
+2026-12-13T19:02:00.2446665Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T19:02:00.2446981Z 
+2026-12-13T19:02:00.2447324Z HEAD is now at b21d96e Merge 09a1939410a48b328a4387f35964a11ed864cb16 into 6921f2265648df8c2133ad14fd3ed5ddc9392d2e
+2026-12-13T19:02:00.2479064Z ##[endgroup]
+2026-12-13T19:02:00.2518337Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T19:02:00.2539299Z b21d96e1f56e65ddf010cce5f034dfb603a7d312
+2026-12-13T19:02:00.2553585Z ##[group]Removing auth
+2026-12-13T19:02:00.2556537Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:02:00.2580417Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:02:00.2735493Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:02:00.2757161Z http.https://github.com/.extraheader
+2026-12-13T19:02:00.2761203Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T19:02:00.2783200Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:02:00.2930528Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:02:00.2951607Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:02:00.3097609Z ##[endgroup]
+2026-12-13T19:02:00.3293115Z ##[group]Run actions/checkout@v4
+2026-12-13T19:02:00.3293361Z with:
+2026-12-13T19:02:00.3293570Z   repository: topherchris420/circle
+2026-12-13T19:02:00.3293885Z   ref: 0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da
+2026-12-13T19:02:00.3294162Z   path: instruments/circle
+2026-12-13T19:02:00.3294401Z   persist-credentials: false
+2026-12-13T19:02:00.3296363Z   token: ***
+2026-12-13T19:02:00.3296558Z   ssh-strict: true
+2026-12-13T19:02:00.3296812Z   ssh-user: git
+2026-12-13T19:02:00.3297012Z   clean: true
+2026-12-13T19:02:00.3297237Z   sparse-checkout-cone-mode: true
+2026-12-13T19:02:00.3297491Z   fetch-depth: 1
+2026-12-13T19:02:00.3297695Z   fetch-tags: false
+2026-12-13T19:02:00.3297930Z   show-progress: true
+2026-12-13T19:02:00.3298138Z   lfs: false
+2026-12-13T19:02:00.3298323Z   submodules: false
+2026-12-13T19:02:00.3298754Z   set-safe-directory: true
+2026-12-13T19:02:00.3299003Z   allow-unsafe-pr-checkout: false
+2026-12-13T19:02:00.3299280Z env:
+2026-12-13T19:02:00.3299576Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T19:02:00.3299817Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T19:02:00.3300043Z   CARGO_BUILD_JOBS: 2
+2026-12-13T19:02:00.3300284Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T19:02:00.3300549Z ##[endgroup]
+2026-12-13T19:02:00.3929282Z Syncing repository: topherchris420/circle
+2026-12-13T19:02:00.3933882Z ##[group]Getting Git version info
+2026-12-13T19:02:00.3934850Z Working directory is '/home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle'
+2026-12-13T19:02:00.3982798Z [command]/usr/bin/git version
+2026-12-13T19:02:00.4016602Z git version 2.56.1
+2026-12-13T19:02:00.4032941Z ##[endgroup]
+2026-12-13T19:02:00.4042649Z Temporarily overriding HOME='/home/runner/work/_temp/00a7e3f5-d81b-4349-9c09-e0a352767aa9' before making global git config changes
+2026-12-13T19:02:00.4043244Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T19:02:00.4046506Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle
+2026-12-13T19:02:00.4071880Z ##[group]Initializing the repository
+2026-12-13T19:02:00.4075157Z [command]/usr/bin/git init /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle
+2026-12-13T19:02:00.4099907Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T19:02:00.4100661Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T19:02:00.4102451Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T19:02:00.4103032Z hint: call:
+2026-12-13T19:02:00.4103446Z hint:
+2026-12-13T19:02:00.4104060Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T19:02:00.4104423Z hint:
+2026-12-13T19:02:00.4104687Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T19:02:00.4105138Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T19:02:00.4105453Z hint:
+2026-12-13T19:02:00.4105681Z hint: 	git branch -m <name>
+2026-12-13T19:02:00.4105902Z hint:
+2026-12-13T19:02:00.4106179Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T19:02:00.4106689Z Initialized empty Git repository in /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle/.git/
+2026-12-13T19:02:00.4107734Z [command]/usr/bin/git remote add origin https://github.com/topherchris420/circle
+2026-12-13T19:02:00.4131791Z ##[endgroup]
+2026-12-13T19:02:00.4132218Z ##[group]Disabling automatic garbage collection
+2026-12-13T19:02:00.4135970Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T19:02:00.4157128Z ##[endgroup]
+2026-12-13T19:02:00.4157520Z ##[group]Setting up auth
+2026-12-13T19:02:00.4162673Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:02:00.4187103Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:02:00.4354738Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:02:00.4376014Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:02:00.4570089Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:02:00.4571947Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:02:00.4729729Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T19:02:00.4755584Z ##[endgroup]
+2026-12-13T19:02:00.4756147Z ##[group]Fetching the repository
+2026-12-13T19:02:00.4761455Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da
+2026-12-13T19:02:00.9645709Z From https://github.com/topherchris420/circle
+2026-12-13T19:02:00.9646283Z  * branch            0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da -> FETCH_HEAD
+2026-12-13T19:02:00.9650223Z ##[endgroup]
+2026-12-13T19:02:00.9650818Z ##[group]Determining the checkout info
+2026-12-13T19:02:00.9652246Z ##[endgroup]
+2026-12-13T19:02:00.9656993Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T19:02:00.9689637Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T19:02:00.9710726Z ##[group]Checking out the ref
+2026-12-13T19:02:00.9713524Z [command]/usr/bin/git checkout --progress --force 0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da
+2026-12-13T19:02:01.0025120Z Note: switching to '0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da'.
+2026-12-13T19:02:01.0025443Z 
+2026-12-13T19:02:01.0025811Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T19:02:01.0026233Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T19:02:01.0026712Z state without impacting any branches by switching back to a branch.
+2026-12-13T19:02:01.0027058Z 
+2026-12-13T19:02:01.0027276Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T19:02:01.0027816Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T19:02:01.0028069Z 
+2026-12-13T19:02:01.0028302Z   git switch -c <new-branch-name>
+2026-12-13T19:02:01.0028488Z 
+2026-12-13T19:02:01.0028786Z Or undo this operation with:
+2026-12-13T19:02:01.0028960Z 
+2026-12-13T19:02:01.0029079Z   git switch -
+2026-12-13T19:02:01.0029278Z 
+2026-12-13T19:02:01.0029505Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T19:02:01.0029836Z 
+2026-12-13T19:02:01.0029971Z HEAD is now at 0f231ec Merge pull request #15
+2026-12-13T19:02:01.0031060Z ##[endgroup]
+2026-12-13T19:02:01.0057434Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T19:02:01.0076982Z 0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da
+2026-12-13T19:02:01.0083440Z ##[group]Removing auth
+2026-12-13T19:02:01.0086212Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:02:01.0107678Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:02:01.0257144Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:02:01.0273807Z http.https://github.com/.extraheader
+2026-12-13T19:02:01.0278038Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T19:02:01.0300123Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:02:01.0445380Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:02:01.0466607Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:02:01.0608053Z ##[endgroup]
+2026-12-13T19:02:01.0743347Z ##[group]Run actions/checkout@v4
+2026-12-13T19:02:01.0743614Z with:
+2026-12-13T19:02:01.0743839Z   repository: topherchris420/triad
+2026-12-13T19:02:01.0744159Z   ref: 0b9867c280f1ffbc1b958eaae44b7e85988a8674
+2026-12-13T19:02:01.0744449Z   path: instruments/triad
+2026-12-13T19:02:01.0744684Z   persist-credentials: false
+2026-12-13T19:02:01.0746681Z   token: ***
+2026-12-13T19:02:01.0746896Z   ssh-strict: true
+2026-12-13T19:02:01.0747140Z   ssh-user: git
+2026-12-13T19:02:01.0747351Z   clean: true
+2026-12-13T19:02:01.0747565Z   sparse-checkout-cone-mode: true
+2026-12-13T19:02:01.0747863Z   fetch-depth: 1
+2026-12-13T19:02:01.0748102Z   fetch-tags: false
+2026-12-13T19:02:01.0748419Z   show-progress: true
+2026-12-13T19:02:01.0748797Z   lfs: false
+2026-12-13T19:02:01.0749001Z   submodules: false
+2026-12-13T19:02:01.0749248Z   set-safe-directory: true
+2026-12-13T19:02:01.0749495Z   allow-unsafe-pr-checkout: false
+2026-12-13T19:02:01.0749752Z env:
+2026-12-13T19:02:01.0750057Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T19:02:01.0750285Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T19:02:01.0750526Z   CARGO_BUILD_JOBS: 2
+2026-12-13T19:02:01.0750773Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T19:02:01.0751029Z ##[endgroup]
+2026-12-13T19:02:01.1381489Z Syncing repository: topherchris420/triad
+2026-12-13T19:02:01.1382420Z ##[group]Getting Git version info
+2026-12-13T19:02:01.1383103Z Working directory is '/home/runner/work/lop-nur-twin/lop-nur-twin/instruments/triad'
+2026-12-13T19:02:01.1407712Z [command]/usr/bin/git version
+2026-12-13T19:02:01.1434347Z git version 2.56.1
+2026-12-13T19:02:01.1446468Z ##[endgroup]
+2026-12-13T19:02:01.1454797Z Temporarily overriding HOME='/home/runner/work/_temp/b5f528c1-7d24-4ccd-bc0f-7d9da0d16cd8' before making global git config changes
+2026-12-13T19:02:01.1455744Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T19:02:01.1458189Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/triad
+2026-12-13T19:02:01.1481754Z ##[group]Initializing the repository
+2026-12-13T19:02:01.1484690Z [command]/usr/bin/git init /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/triad
+2026-12-13T19:02:01.1511298Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T19:02:01.1513688Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T19:02:01.1514524Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T19:02:01.1515088Z hint: call:
+2026-12-13T19:02:01.1515673Z hint:
+2026-12-13T19:02:01.1516058Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T19:02:01.1516578Z hint:
+2026-12-13T19:02:01.1517099Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T19:02:01.1517683Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T19:02:01.1518237Z hint:
+2026-12-13T19:02:01.1518802Z hint: 	git branch -m <name>
+2026-12-13T19:02:01.1519141Z hint:
+2026-12-13T19:02:01.1519561Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T19:02:01.1520287Z Initialized empty Git repository in /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/triad/.git/
+2026-12-13T19:02:01.1521544Z [command]/usr/bin/git remote add origin https://github.com/topherchris420/triad
+2026-12-13T19:02:01.1540345Z ##[endgroup]
+2026-12-13T19:02:01.1540868Z ##[group]Disabling automatic garbage collection
+2026-12-13T19:02:01.1543724Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T19:02:01.1562768Z ##[endgroup]
+2026-12-13T19:02:01.1563299Z ##[group]Setting up auth
+2026-12-13T19:02:01.1567799Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:02:01.1588887Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:02:01.1771049Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:02:01.1790018Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:02:01.1949139Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:02:01.1973780Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:02:01.2135124Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T19:02:01.2163692Z ##[endgroup]
+2026-12-13T19:02:01.2164342Z ##[group]Fetching the repository
+2026-12-13T19:02:01.2171074Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0b9867c280f1ffbc1b958eaae44b7e85988a8674
+2026-12-13T19:02:02.8001491Z From https://github.com/topherchris420/triad
+2026-12-13T19:02:02.8002104Z  * branch            0b9867c280f1ffbc1b958eaae44b7e85988a8674 -> FETCH_HEAD
+2026-12-13T19:02:02.8006029Z ##[endgroup]
+2026-12-13T19:02:02.8006636Z ##[group]Determining the checkout info
+2026-12-13T19:02:02.8007539Z ##[endgroup]
+2026-12-13T19:02:02.8012323Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T19:02:02.8044275Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T19:02:02.8064978Z ##[group]Checking out the ref
+2026-12-13T19:02:02.8067969Z [command]/usr/bin/git checkout --progress --force 0b9867c280f1ffbc1b958eaae44b7e85988a8674
+2026-12-13T19:02:02.9426523Z Note: switching to '0b9867c280f1ffbc1b958eaae44b7e85988a8674'.
+2026-12-13T19:02:02.9426771Z 
+2026-12-13T19:02:02.9427035Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T19:02:02.9427605Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T19:02:02.9428045Z state without impacting any branches by switching back to a branch.
+2026-12-13T19:02:02.9428300Z 
+2026-12-13T19:02:02.9428724Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T19:02:02.9429239Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T19:02:02.9429488Z 
+2026-12-13T19:02:02.9429619Z   git switch -c <new-branch-name>
+2026-12-13T19:02:02.9429772Z 
+2026-12-13T19:02:02.9429878Z Or undo this operation with:
+2026-12-13T19:02:02.9430042Z 
+2026-12-13T19:02:02.9430143Z   git switch -
+2026-12-13T19:02:02.9430288Z 
+2026-12-13T19:02:02.9430460Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T19:02:02.9430707Z 
+2026-12-13T19:02:02.9430832Z HEAD is now at 0b9867c update
+2026-12-13T19:02:02.9438019Z ##[endgroup]
+2026-12-13T19:02:02.9472566Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T19:02:02.9493797Z 0b9867c280f1ffbc1b958eaae44b7e85988a8674
+2026-12-13T19:02:02.9500454Z ##[group]Removing auth
+2026-12-13T19:02:02.9503687Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:02:02.9526321Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:02:02.9677030Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:02:02.9695290Z http.https://github.com/.extraheader
+2026-12-13T19:02:02.9699788Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T19:02:02.9723994Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:02:02.9870652Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:02:02.9892860Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:02:03.0032432Z ##[endgroup]
+2026-12-13T19:02:03.0153917Z ##[group]Run actions/setup-python@v5
+2026-12-13T19:02:03.0154220Z with:
+2026-12-13T19:02:03.0154429Z   python-version: 3.12
+2026-12-13T19:02:03.0154650Z   check-latest: false
+2026-12-13T19:02:03.0156491Z   token: ***
+2026-12-13T19:02:03.0156681Z   update-environment: true
+2026-12-13T19:02:03.0157238Z   allow-prereleases: false
+2026-12-13T19:02:03.0157469Z   freethreaded: false
+2026-12-13T19:02:03.0157691Z env:
+2026-12-13T19:02:03.0157895Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T19:02:03.0158123Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T19:02:03.0158382Z   CARGO_BUILD_JOBS: 2
+2026-12-13T19:02:03.0158796Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T19:02:03.0159058Z ##[endgroup]
+2026-12-13T19:02:03.1138393Z ##[group]Installed versions
+2026-12-13T19:02:03.2690329Z (node:2641) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T19:02:03.2691166Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T19:02:03.2691716Z Successfully set up CPython (3.12.16)
+2026-12-13T19:02:03.2692253Z ##[endgroup]
+2026-12-13T19:02:03.2836468Z ##[group]Run python -m pip install numpy==2.3.5 jsonschema==4.26.0
+2026-12-13T19:02:03.2837280Z [36;1mpython -m pip install numpy==2.3.5 jsonschema==4.26.0[0m
+2026-12-13T19:02:03.2837837Z [36;1mrustup toolchain install 1.100.0 --profile minimal[0m
+2026-12-13T19:02:03.8649986Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:02:03.8650364Z env:
+2026-12-13T19:02:03.8650595Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T19:02:03.8650853Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T19:02:03.8651127Z   CARGO_BUILD_JOBS: 2
+2026-12-13T19:02:03.8651368Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T19:02:03.8651693Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T19:02:03.8652100Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T19:02:03.8652473Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T19:02:03.8652833Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T19:02:03.8653291Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T19:02:03.8653635Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T19:02:03.8653933Z ##[endgroup]
+2026-12-13T19:02:07.6365298Z Collecting numpy==2.3.5
+2026-12-13T19:02:07.6880972Z   Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-13T19:02:07.7239772Z Collecting jsonschema==4.26.0
+2026-12-13T19:02:07.7316973Z   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+2026-12-13T19:02:07.7491949Z Collecting attrs>=22.2.0 (from jsonschema==4.26.0)
+2026-12-13T19:02:07.7567437Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-13T19:02:07.7705895Z Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.26.0)
+2026-12-13T19:02:07.7794051Z   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+2026-12-13T19:02:07.7969638Z Collecting referencing>=0.28.4 (from jsonschema==4.26.0)
+2026-12-13T19:02:07.8051077Z   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+2026-12-13T19:02:07.9778787Z Collecting rpds-py>=0.25.0 (from jsonschema==4.26.0)
+2026-12-13T19:02:07.9875560Z   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+2026-12-13T19:02:08.0053700Z Collecting typing-extensions>=4.4.0 (from referencing>=0.28.4->jsonschema==4.26.0)
+2026-12-13T19:02:08.0137755Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-13T19:02:08.0245239Z Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2026-12-13T19:02:08.1675713Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 130.5 MB/s  0:00:00
+2026-12-13T19:02:08.1757186Z Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+2026-12-13T19:02:08.1866819Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-13T19:02:08.1962695Z Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+2026-12-13T19:02:08.2053341Z Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+2026-12-13T19:02:08.2158981Z Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+2026-12-13T19:02:08.2260534Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-13T19:02:08.5772773Z Installing collected packages: typing-extensions, rpds-py, numpy, attrs, referencing, jsonschema-specifications, jsonschema
+2026-12-13T19:02:10.0278073Z 
+2026-12-13T19:02:10.0287898Z Successfully installed attrs-26.1.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 numpy-2.3.5 referencing-0.37.0 rpds-py-2026.9.1 typing-extensions-4.16.0
+2026-12-13T19:02:10.0294307Z 
+2026-12-13T19:02:10.0294817Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-13T19:02:10.0295270Z [notice] To update, run: pip install --upgrade pip
+2026-12-13T19:02:10.4609606Z info: syncing channel updates for 1.100.0-x86_64-unknown-linux-gnu
+2026-12-13T19:02:10.6860526Z info: latest update on 2026-11-12 for version 1.100.0 (0ef1bc386 2026-11-09)
+2026-12-13T19:02:10.6861197Z info: downloading 3 components
+2026-12-13T19:02:28.6824779Z 
+2026-12-13T19:02:28.6883500Z   1.100.0-x86_64-unknown-linux-gnu installed - rustc 1.100.0 (0ef1bc386 2026-11-09)
+2026-12-13T19:02:28.6883919Z 
+2026-12-13T19:02:28.6959840Z ##[group]Run study=experiments/crosslab/component-ablation
+2026-12-13T19:02:28.6960257Z [36;1mstudy=experiments/crosslab/component-ablation[0m
+2026-12-13T19:02:28.6960592Z [36;1mpython -m unittest discover -s "$study" -p 'test_*.py'[0m
+2026-12-13T19:02:28.6960972Z [36;1mpython "$study/run.py" "$study/record" --verify[0m
+2026-12-13T19:02:28.6989964Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:02:28.6990253Z env:
+2026-12-13T19:02:28.6990537Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T19:02:28.6990774Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T19:02:28.6990995Z   CARGO_BUILD_JOBS: 2
+2026-12-13T19:02:28.6991252Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T19:02:28.6991569Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T19:02:28.6991933Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T19:02:28.6992433Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T19:02:28.6992849Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T19:02:28.6993238Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T19:02:28.6993558Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T19:02:28.6993872Z ##[endgroup]
+2026-12-13T19:02:30.8630846Z .....................
+2026-12-13T19:02:30.8631785Z verified 2560 scheduled records, 4 native TRIAD receipts, 10 strata
+2026-12-13T19:02:30.8632805Z ----------------------------------------------------------------------
+2026-12-13T19:02:30.8633483Z Ran 21 tests in 1.900s
+2026-12-13T19:02:30.8633803Z 
+2026-12-13T19:02:30.8634010Z OK
+2026-12-13T19:02:31.7588233Z verified 2560 scheduled records, 4 native TRIAD receipts, 10 strata
+2026-12-13T19:02:31.7782338Z ##[group]Run study=experiments/crosslab/component-ablation
+2026-12-13T19:02:31.7782788Z [36;1mstudy=experiments/crosslab/component-ablation[0m
+2026-12-13T19:02:31.7783113Z [36;1mpython "$study/run.py" "$study/record" --replay \[0m
+2026-12-13T19:02:31.7783497Z [36;1m  --circle instruments/circle --triad instruments/triad \[0m
+2026-12-13T19:02:31.7783935Z [36;1m  --target "$RUNNER_TEMP/component-triad-build"[0m
+2026-12-13T19:02:31.7812246Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:02:31.7812494Z env:
+2026-12-13T19:02:31.7812779Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T19:02:31.7813051Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T19:02:31.7813303Z   CARGO_BUILD_JOBS: 2
+2026-12-13T19:02:31.7813559Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T19:02:31.7813858Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T19:02:31.7814248Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T19:02:31.7814700Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T19:02:31.7815054Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T19:02:31.7815400Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T19:02:31.7815734Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T19:02:31.7816037Z ##[endgroup]
+2026-12-13T19:02:33.4036770Z     Updating crates.io index
+2026-12-13T19:02:33.6915552Z  Downloading crates ...
+2026-12-13T19:02:33.7494967Z   Downloaded nano-gemm-codegen v0.2.1
+2026-12-13T19:02:33.7499856Z   Downloaded nano-gemm-f32 v0.2.1
+2026-12-13T19:02:33.7506037Z   Downloaded nano-gemm-f64 v0.2.1
+2026-12-13T19:02:33.7506586Z   Downloaded nano-gemm-core v0.2.1
+2026-12-13T19:02:33.7620241Z   Downloaded adler2 v2.0.1
+2026-12-13T19:02:33.7626910Z   Downloaded num v0.3.1
+2026-12-13T19:02:33.7648058Z   Downloaded block-buffer v0.10.4
+2026-12-13T19:02:33.7676053Z   Downloaded approx v0.5.1
+2026-12-13T19:02:33.7710673Z   Downloaded quick-error v1.2.3
+2026-12-13T19:02:33.7715211Z   Downloaded num v0.4.3
+2026-12-13T19:02:33.7769820Z   Downloaded rustc_version v0.4.1
+2026-12-13T19:02:33.7777127Z   Downloaded cfg-if v1.0.5
+2026-12-13T19:02:33.7782694Z   Downloaded cfg_aliases v0.2.2
+2026-12-13T19:02:33.7786406Z   Downloaded cpufeatures v0.2.17
+2026-12-13T19:02:33.7906744Z   Downloaded rand_chacha v0.3.1
+2026-12-13T19:02:33.7912482Z   Downloaded pulp-wasm-simd-flag v0.1.1
+2026-12-13T19:02:33.7936012Z   Downloaded fenris-paradis v0.0.3
+2026-12-13T19:02:33.7939770Z   Downloaded gemm-c64 v0.19.0
+2026-12-13T19:02:33.7944733Z   Downloaded dyn-stack-macros v0.1.3
+2026-12-13T19:02:33.7947592Z   Downloaded fenris-traits v0.0.2
+2026-12-13T19:02:33.7949550Z   Downloaded hash32 v0.2.1
+2026-12-13T19:02:33.7957922Z   Downloaded seq-macro v0.3.6
+2026-12-13T19:02:33.7967897Z   Downloaded equator v0.6.0
+2026-12-13T19:02:33.7971908Z   Downloaded fxhash v0.2.1
+2026-12-13T19:02:33.7974686Z   Downloaded interpol v0.2.1
+2026-12-13T19:02:33.7977674Z   Downloaded qd v0.8.0
+2026-12-13T19:02:33.7998863Z   Downloaded autocfg v1.5.1
+2026-12-13T19:02:33.8007861Z   Downloaded byteorder v1.5.0
+2026-12-13T19:02:33.8017953Z   Downloaded equator-macro v0.6.0
+2026-12-13T19:02:33.8020586Z   Downloaded gemm-f16 v0.19.0
+2026-12-13T19:02:33.8025816Z   Downloaded defer v0.2.1
+2026-12-13T19:02:33.8029237Z   Downloaded lz4_flex v0.7.5
+2026-12-13T19:02:33.8034839Z   Downloaded numeric_literals v0.2.0
+2026-12-13T19:02:33.8040027Z   Downloaded fenris-sparse v0.0.5
+2026-12-13T19:02:33.8056190Z   Downloaded fenris-nested-vec v0.0.1
+2026-12-13T19:02:33.8058655Z   Downloaded gemm-f64 v0.19.0
+2026-12-13T19:02:33.8062852Z   Downloaded equator v0.2.2
+2026-12-13T19:02:33.8065713Z   Downloaded equivalent v1.0.2
+2026-12-13T19:02:33.8069533Z   Downloaded generativity v1.2.1
+2026-12-13T19:02:33.8076802Z   Downloaded davenport v0.1.1
+2026-12-13T19:02:33.8080620Z   Downloaded gemm-f32 v0.19.0
+2026-12-13T19:02:33.8084444Z   Downloaded matrixcompare-core v0.1.0
+2026-12-13T19:02:33.8086610Z   Downloaded nano-gemm-c32 v0.2.1
+2026-12-13T19:02:33.8090148Z   Downloaded fenris-optimize v0.0.3
+2026-12-13T19:02:33.8093968Z   Downloaded itoa v1.0.18
+2026-12-13T19:02:33.8099849Z   Downloaded nalgebra-macros v0.2.2
+2026-12-13T19:02:33.8103458Z   Downloaded indenter v0.3.4
+2026-12-13T19:02:33.8109109Z   Downloaded errno v0.3.14
+2026-12-13T19:02:33.8116699Z   Downloaded faer-traits v0.24.0
+2026-12-13T19:02:33.8123473Z   Downloaded fnv v1.0.7
+2026-12-13T19:02:33.8127543Z   Downloaded nano-gemm-c64 v0.2.1
+2026-12-13T19:02:33.8133889Z   Downloaded equator-macro v0.2.1
+2026-12-13T19:02:33.8140709Z   Downloaded generic-array v0.14.7
+2026-12-13T19:02:33.8149245Z   Downloaded memchr v1.0.2
+2026-12-13T19:02:33.8151597Z   Downloaded bytemuck_derive v1.12.1
+2026-12-13T19:02:33.8158223Z   Downloaded cpufeatures v0.3.1
+2026-12-13T19:02:33.8165958Z   Downloaded fastrand v2.5.0
+2026-12-13T19:02:33.8176622Z   Downloaded arrayvec v0.5.2
+2026-12-13T19:02:33.8188330Z   Downloaded bit-set v0.11.1
+2026-12-13T19:02:33.8196983Z   Downloaded bit-vec v0.10.1
+2026-12-13T19:02:33.8206822Z   Downloaded core_detect v1.0.0
+2026-12-13T19:02:33.8214133Z   Downloaded borsh-derive v1.8.1
+2026-12-13T19:02:33.8227504Z   Downloaded bitflags v1.3.2
+2026-12-13T19:02:33.8248245Z   Downloaded crypto-common v0.1.7
+2026-12-13T19:02:33.8254204Z   Downloaded either v1.19.0
+2026-12-13T19:02:33.8262670Z   Downloaded gemm v0.19.0
+2026-12-13T19:02:33.8270669Z   Downloaded gemm-c32 v0.19.0
+2026-12-13T19:02:33.8274560Z   Downloaded gemm-common v0.19.0
+2026-12-13T19:02:33.8282927Z   Downloaded lock_api v0.4.14
+2026-12-13T19:02:33.8292168Z   Downloaded mshio v0.4.2
+2026-12-13T19:02:33.8302831Z   Downloaded nano-gemm v0.2.2
+2026-12-13T19:02:33.8310964Z   Downloaded num-bigint v0.4.8
+2026-12-13T19:02:33.8343335Z   Downloaded num-derive v0.3.3
+2026-12-13T19:02:33.8351977Z   Downloaded paste v1.0.15
+2026-12-13T19:02:33.8364124Z   Downloaded quote v1.0.47
+2026-12-13T19:02:33.8380077Z   Downloaded reborrow v0.5.5
+2026-12-13T19:02:33.8384357Z   Downloaded anyhow v1.0.104
+2026-12-13T19:02:33.8403618Z   Downloaded bitflags v2.13.2
+2026-12-13T19:02:33.8423509Z   Downloaded crc32fast v1.5.2
+2026-12-13T19:02:33.8432700Z   Downloaded crossbeam-deque v0.8.8
+2026-12-13T19:02:33.8439507Z   Downloaded digest v0.10.7
+2026-12-13T19:02:33.8446586Z   Downloaded dyn-stack v0.13.2
+2026-12-13T19:02:33.8452837Z   Downloaded eyre v0.6.14
+2026-12-13T19:02:33.8466126Z   Downloaded find-msvc-tools v0.1.14
+2026-12-13T19:02:33.8473393Z   Downloaded getrandom v0.2.17
+2026-12-13T19:02:33.8485092Z   Downloaded num-iter v0.1.46
+2026-12-13T19:02:33.8489478Z   Downloaded foldhash v0.2.0
+2026-12-13T19:02:33.8494959Z   Downloaded fenris-geometry v0.0.6
+2026-12-13T19:02:33.8507213Z   Downloaded base64 v0.13.1
+2026-12-13T19:02:33.8520351Z   Downloaded chacha20 v0.10.2
+2026-12-13T19:02:33.8530809Z   Downloaded crossbeam-epoch v0.9.21
+2026-12-13T19:02:33.8542138Z   Downloaded log v0.4.34
+2026-12-13T19:02:33.8553763Z   Downloaded matrixmultiply v0.3.11
+2026-12-13T19:02:33.8567140Z   Downloaded crossbeam-utils v0.8.23
+2026-12-13T19:02:33.8579042Z   Downloaded getrandom v0.4.3
+2026-12-13T19:02:33.8595286Z   Downloaded half v2.7.1
+2026-12-13T19:02:33.8607886Z   Downloaded bytemuck v1.25.2
+2026-12-13T19:02:33.8621468Z   Downloaded bytes v1.12.1
+2026-12-13T19:02:33.8637333Z   Downloaded allocator-api2 v0.2.21
+2026-12-13T19:02:33.8649041Z   Downloaded flate2 v1.1.10
+2026-12-13T19:02:33.8669898Z   Downloaded heapless v0.7.17
+2026-12-13T19:02:33.8686446Z   Downloaded wait-timeout v0.2.1
+2026-12-13T19:02:33.8693741Z   Downloaded borsh v1.8.1
+2026-12-13T19:02:33.8720295Z   Downloaded thread_local v1.1.10
+2026-12-13T19:02:33.8725613Z   Downloaded unarray v0.1.4
+2026-12-13T19:02:33.8730750Z   Downloaded miniz_oxide v0.9.1
+2026-12-13T19:02:33.8742738Z   Downloaded nalgebra-sparse v0.9.0
+2026-12-13T19:02:33.8762182Z   Downloaded indexmap v2.14.2
+2026-12-13T19:02:33.8782097Z   Downloaded memchr v2.8.3
+2026-12-13T19:02:33.8805986Z   Downloaded rawpointer v0.2.1
+2026-12-13T19:02:33.8807913Z   Downloaded rustc-hash v1.1.0
+2026-12-13T19:02:33.8813058Z   Downloaded version_check v0.9.5
+2026-12-13T19:02:33.8818124Z   Downloaded itertools v0.10.5
+2026-12-13T19:02:33.8843339Z   Downloaded cc v1.7.0
+2026-12-13T19:02:33.8861597Z   Downloaded polyquad-parse v0.1.0
+2026-12-13T19:02:33.8864280Z   Downloaded scopeguard v1.2.0
+2026-12-13T19:02:33.8868969Z   Downloaded hashbrown v0.16.1
+2026-12-13T19:02:33.8893853Z   Downloaded rand_xorshift v0.5.0
+2026-12-13T19:02:33.8898309Z   Downloaded proc-macro-crate v3.5.0
+2026-12-13T19:02:33.8903893Z   Downloaded libm v0.2.16
+2026-12-13T19:02:33.8947270Z   Downloaded hashbrown v0.17.1
+2026-12-13T19:02:33.8973713Z   Downloaded fenris-quadrature v0.0.4
+2026-12-13T19:02:33.9020488Z   Downloaded stable_deref_trait v1.2.1
+2026-12-13T19:02:33.9023969Z   Downloaded num-complex v0.3.1
+2026-12-13T19:02:33.9029707Z   Downloaded pkg-config v0.3.34
+2026-12-13T19:02:33.9034244Z   Downloaded num_cpus v1.17.0
+2026-12-13T19:02:33.9044915Z   Downloaded rand_core v0.6.4
+2026-12-13T19:02:33.9050928Z   Downloaded rand_core v0.10.1
+2026-12-13T19:02:33.9057904Z   Downloaded fenris v0.0.33
+2026-12-13T19:02:33.9117493Z   Downloaded num-integer v0.1.47
+2026-12-13T19:02:33.9123435Z   Downloaded num-rational v0.3.2
+2026-12-13T19:02:33.9128190Z   Downloaded nalgebra v0.32.6
+2026-12-13T19:02:33.9218829Z   Downloaded xz2 v0.1.7
+2026-12-13T19:02:33.9226009Z   Downloaded ordered-float v3.9.2
+2026-12-13T19:02:33.9232556Z   Downloaded num-complex v0.4.6
+2026-12-13T19:02:33.9239425Z   Downloaded num-rational v0.4.2
+2026-12-13T19:02:33.9245310Z   Downloaded simd-adler32 v0.3.10
+2026-12-13T19:02:33.9252650Z   Downloaded thiserror-impl v1.0.69
+2026-12-13T19:02:33.9257985Z   Downloaded rusty-fork v0.3.1
+2026-12-13T19:02:33.9264196Z   Downloaded thiserror v1.0.69
+2026-12-13T19:02:33.9283198Z   Downloaded ppv-lite86 v0.2.21
+2026-12-13T19:02:33.9289260Z   Downloaded semver v1.0.28
+2026-12-13T19:02:33.9298949Z   Downloaded static_assertions v1.1.0
+2026-12-13T19:02:33.9304778Z   Downloaded zmij v1.0.23
+2026-12-13T19:02:33.9312708Z   Downloaded parking_lot v0.12.5
+2026-12-13T19:02:33.9323677Z   Downloaded once_cell v1.21.4
+2026-12-13T19:02:33.9334277Z   Downloaded tempfile v3.27.0
+2026-12-13T19:02:33.9345557Z   Downloaded toml_datetime v1.1.2+spec-1.1.0
+2026-12-13T19:02:33.9352147Z   Downloaded unicode-ident v1.0.26
+2026-12-13T19:02:33.9364369Z   Downloaded parking_lot_core v0.9.12
+2026-12-13T19:02:33.9373066Z   Downloaded shlex v2.0.1
+2026-12-13T19:02:33.9378782Z   Downloaded spin v0.9.9
+2026-12-13T19:02:33.9388484Z   Downloaded toml_parser v1.1.5+spec-1.1.0
+2026-12-13T19:02:33.9399254Z   Downloaded sha2 v0.10.9
+2026-12-13T19:02:33.9409743Z   Downloaded private-gemm-x86 v0.1.22
+2026-12-13T19:02:33.9418334Z   Downloaded rand_distr v0.4.3
+2026-12-13T19:02:33.9431304Z   Downloaded rstar v0.10.0
+2026-12-13T19:02:33.9441475Z   Downloaded proc-macro2 v1.0.107
+2026-12-13T19:02:33.9454276Z   Downloaded simba v0.8.1
+2026-12-13T19:02:33.9467277Z   Downloaded ryu v1.0.23
+2026-12-13T19:02:33.9480827Z   Downloaded serde_core v1.0.229
+2026-12-13T19:02:33.9493372Z   Downloaded serde_derive v1.0.229
+2026-12-13T19:02:33.9506626Z   Downloaded smallvec v1.16.3
+2026-12-13T19:02:33.9513591Z   Downloaded toml_edit v0.25.17+spec-1.1.0
+2026-12-13T19:02:33.9532989Z   Downloaded vtkio v0.6.3
+2026-12-13T19:02:33.9556741Z   Downloaded num-bigint v0.3.3
+2026-12-13T19:02:33.9573360Z   Downloaded num-traits v0.2.19
+2026-12-13T19:02:33.9584658Z   Downloaded safe_arch v0.7.4
+2026-12-13T19:02:33.9603059Z   Downloaded serde v1.0.229
+2026-12-13T19:02:33.9619946Z   Downloaded nom v3.2.1
+2026-12-13T19:02:33.9638128Z   Downloaded rand v0.8.5
+2026-12-13T19:02:33.9655235Z   Downloaded rayon-core v1.13.0
+2026-12-13T19:02:33.9669125Z   Downloaded wide v0.7.33
+2026-12-13T19:02:33.9689869Z   Downloaded typenum v1.20.1
+2026-12-13T19:02:33.9707156Z   Downloaded raw-cpuid v11.6.0
+2026-12-13T19:02:33.9725251Z   Downloaded nom v5.1.3
+2026-12-13T19:02:33.9752903Z   Downloaded pulp v0.22.3
+2026-12-13T19:02:33.9779169Z   Downloaded quick-xml v0.22.0
+2026-12-13T19:02:33.9805572Z   Downloaded rand v0.10.3
+2026-12-13T19:02:33.9823157Z   Downloaded zerocopy-derive v0.8.62
+2026-12-13T19:02:33.9871227Z   Downloaded serde_json v1.0.152
+2026-12-13T19:02:33.9903751Z   Downloaded lexical-core v0.7.6
+2026-12-13T19:02:33.9963955Z   Downloaded lzma-sys v0.1.20
+2026-12-13T19:02:34.0100483Z   Downloaded libc v0.2.190
+2026-12-13T19:02:34.0287003Z   Downloaded rayon v1.12.0
+2026-12-13T19:02:34.0325289Z   Downloaded winnow v1.0.4
+2026-12-13T19:02:34.0367849Z   Downloaded proptest v1.12.0
+2026-12-13T19:02:34.0409613Z   Downloaded zlib-rs v0.6.8
+2026-12-13T19:02:34.0436296Z   Downloaded syn v1.0.109
+2026-12-13T19:02:34.0481163Z   Downloaded syn v2.0.119
+2026-12-13T19:02:34.0532900Z   Downloaded syn v3.0.7
+2026-12-13T19:02:34.0583102Z   Downloaded zerocopy v0.8.62
+2026-12-13T19:02:34.0688435Z   Downloaded faer v0.24.4
+2026-12-13T19:02:34.0891833Z   Downloaded regex-syntax v0.8.11
+2026-12-13T19:02:34.0931783Z   Downloaded robust v1.2.0
+2026-12-13T19:02:34.0977132Z   Downloaded rustix v1.1.5
+2026-12-13T19:02:34.1085779Z   Downloaded spade v2.15.1
+2026-12-13T19:02:34.1149817Z   Downloaded linux-raw-sys v0.12.1
+2026-12-13T19:02:34.1863077Z    Compiling autocfg v1.5.1
+2026-12-13T19:02:34.1863455Z    Compiling proc-macro2 v1.0.107
+2026-12-13T19:02:34.3260009Z    Compiling unicode-ident v1.0.26
+2026-12-13T19:02:34.3546486Z    Compiling quote v1.0.47
+2026-12-13T19:02:34.5479526Z    Compiling libm v0.2.16
+2026-12-13T19:02:34.6312510Z    Compiling num-traits v0.2.19
+2026-12-13T19:02:34.9329187Z    Compiling cfg-if v1.0.5
+2026-12-13T19:02:34.9469861Z    Compiling serde_core v1.0.229
+2026-12-13T19:02:35.5899422Z    Compiling syn v3.0.7
+2026-12-13T19:02:36.0657961Z    Compiling serde v1.0.229
+2026-12-13T19:02:36.1479455Z    Compiling bytemuck v1.25.2
+2026-12-13T19:02:36.2470713Z    Compiling libc v0.2.190
+2026-12-13T19:02:36.3917489Z    Compiling version_check v0.9.5
+2026-12-13T19:02:36.6737964Z    Compiling serde_derive v1.0.229
+2026-12-13T19:02:36.9683298Z    Compiling paste v1.0.15
+2026-12-13T19:02:37.1900124Z    Compiling bitflags v2.13.2
+2026-12-13T19:02:37.2742993Z    Compiling num-integer v0.1.47
+2026-12-13T19:02:37.4162661Z    Compiling syn v2.0.119
+2026-12-13T19:02:38.2600326Z    Compiling num-complex v0.4.6
+2026-12-13T19:02:38.4361588Z    Compiling syn v1.0.109
+2026-12-13T19:02:38.5094373Z    Compiling nano-gemm-codegen v0.2.1
+2026-12-13T19:02:38.7759310Z    Compiling once_cell v1.21.4
+2026-12-13T19:02:39.1537543Z    Compiling typenum v1.20.1
+2026-12-13T19:02:39.4437648Z    Compiling raw-cpuid v11.6.0
+2026-12-13T19:02:40.4328400Z    Compiling pulp v0.22.3
+2026-12-13T19:02:40.5307643Z    Compiling reborrow v0.5.5
+2026-12-13T19:02:40.5492903Z    Compiling pulp-wasm-simd-flag v0.1.1
+2026-12-13T19:02:40.7890132Z    Compiling num-bigint v0.4.8
+2026-12-13T19:02:41.5238098Z    Compiling safe_arch v0.7.4
+2026-12-13T19:02:41.6801178Z    Compiling matrixmultiply v0.3.11
+2026-12-13T19:02:41.7255549Z    Compiling dyn-stack-macros v0.1.3
+2026-12-13T19:02:41.7953152Z    Compiling rand_core v0.10.1
+2026-12-13T19:02:41.8455853Z    Compiling crossbeam-utils v0.8.23
+2026-12-13T19:02:41.9305504Z    Compiling dyn-stack v0.13.2
+2026-12-13T19:02:42.0388835Z    Compiling wide v0.7.33
+2026-12-13T19:02:42.0725720Z    Compiling num-rational v0.4.2
+2026-12-13T19:02:42.3371879Z    Compiling approx v0.5.1
+2026-12-13T19:02:42.3746327Z    Compiling getrandom v0.4.3
+2026-12-13T19:02:42.4294819Z    Compiling crossbeam-epoch v0.9.21
+2026-12-13T19:02:42.4867525Z    Compiling rawpointer v0.2.1
+2026-12-13T19:02:42.7203164Z    Compiling simba v0.8.1
+2026-12-13T19:02:42.9806590Z    Compiling nalgebra-macros v0.2.2
+2026-12-13T19:02:43.1422889Z    Compiling rustix v1.1.5
+2026-12-13T19:02:43.2386946Z    Compiling crossbeam-deque v0.8.8
+2026-12-13T19:02:43.2966087Z    Compiling shlex v2.0.1
+2026-12-13T19:02:43.3501494Z    Compiling either v1.19.0
+2026-12-13T19:02:43.4270758Z    Compiling find-msvc-tools v0.1.14
+2026-12-13T19:02:43.5067721Z    Compiling seq-macro v0.3.6
+2026-12-13T19:02:43.6527697Z    Compiling matrixcompare-core v0.1.0
+2026-12-13T19:02:43.6726510Z    Compiling gemm-common v0.19.0
+2026-12-13T19:02:43.8778198Z    Compiling cc v1.7.0
+2026-12-13T19:02:44.6052869Z    Compiling nalgebra v0.32.6
+2026-12-13T19:02:44.9253862Z    Compiling generic-array v0.14.7
+2026-12-13T19:02:44.9691210Z    Compiling num-bigint v0.3.3
+2026-12-13T19:02:45.0337885Z    Compiling memchr v2.8.3
+2026-12-13T19:02:45.3560450Z    Compiling pkg-config v0.3.34
+2026-12-13T19:02:45.5643218Z    Compiling byteorder v1.5.0
+2026-12-13T19:02:45.6455377Z    Compiling scopeguard v1.2.0
+2026-12-13T19:02:45.6653506Z    Compiling nano-gemm-core v0.2.1
+2026-12-13T19:02:45.6798092Z    Compiling rayon-core v1.13.0
+2026-12-13T19:02:45.7162928Z    Compiling semver v1.0.28
+2026-12-13T19:02:45.8242873Z    Compiling linux-raw-sys v0.12.1
+2026-12-13T19:02:45.9717074Z    Compiling zerocopy v0.8.62
+2026-12-13T19:02:46.9854344Z    Compiling rustc_version v0.4.1
+2026-12-13T19:02:47.0902547Z    Compiling lock_api v0.4.14
+2026-12-13T19:02:47.1779082Z    Compiling lzma-sys v0.1.20
+2026-12-13T19:02:47.3890052Z    Compiling num-iter v0.1.46
+2026-12-13T19:02:47.4131990Z    Compiling num-rational v0.3.2
+2026-12-13T19:02:47.4525085Z    Compiling crc32fast v1.5.2
+2026-12-13T19:02:47.5117740Z    Compiling smallvec v1.16.3
+2026-12-13T19:02:47.5901315Z    Compiling lexical-core v0.7.6
+2026-12-13T19:02:47.6324806Z    Compiling fastrand v2.5.0
+2026-12-13T19:02:47.7178975Z    Compiling tempfile v3.27.0
+2026-12-13T19:02:48.6523223Z    Compiling fenris-traits v0.0.2
+2026-12-13T19:02:49.1721491Z    Compiling heapless v0.7.17
+2026-12-13T19:02:50.9493899Z    Compiling interpol v0.2.1
+2026-12-13T19:02:51.0924571Z    Compiling nano-gemm-f64 v0.2.1
+2026-12-13T19:02:51.1421749Z    Compiling nano-gemm-c64 v0.2.1
+2026-12-13T19:02:51.1909421Z    Compiling nano-gemm-c32 v0.2.1
+2026-12-13T19:02:51.2394379Z    Compiling nano-gemm-f32 v0.2.1
+2026-12-13T19:02:51.2868676Z    Compiling fenris-nested-vec v0.0.1
+2026-12-13T19:02:51.3306543Z    Compiling getrandom v0.2.17
+2026-12-13T19:02:51.3984125Z    Compiling wait-timeout v0.2.1
+2026-12-13T19:02:51.5097095Z    Compiling nom v5.1.3
+2026-12-13T19:02:51.5497164Z    Compiling thiserror v1.0.69
+2026-12-13T19:02:51.6176412Z    Compiling fnv v1.0.7
+2026-12-13T19:02:51.6343314Z    Compiling quick-error v1.2.3
+2026-12-13T19:02:51.6526531Z    Compiling bitflags v1.3.2
+2026-12-13T19:02:51.6655265Z    Compiling ryu v1.0.23
+2026-12-13T19:02:51.7239827Z    Compiling defer v0.2.1
+2026-12-13T19:02:51.7400593Z    Compiling static_assertions v1.1.0
+2026-12-13T19:02:51.7519074Z    Compiling arrayvec v0.5.2
+2026-12-13T19:02:51.8547128Z    Compiling adler2 v2.0.1
+2026-12-13T19:02:51.8864041Z    Compiling cpufeatures v0.3.1
+2026-12-13T19:02:51.9000590Z    Compiling polyquad-parse v0.1.0
+2026-12-13T19:02:51.9437606Z    Compiling simd-adler32 v0.3.10
+2026-12-13T19:02:52.0091003Z    Compiling parking_lot_core v0.9.12
+2026-12-13T19:02:52.0613852Z    Compiling bit-vec v0.10.1
+2026-12-13T19:02:52.1498089Z    Compiling bit-set v0.11.1
+2026-12-13T19:02:52.2017895Z    Compiling miniz_oxide v0.9.1
+2026-12-13T19:02:52.5265373Z    Compiling fenris-quadrature v0.0.4
+2026-12-13T19:02:52.6982155Z    Compiling chacha20 v0.10.2
+2026-12-13T19:02:53.2859848Z    Compiling private-gemm-x86 v0.1.22
+2026-12-13T19:02:54.2709769Z    Compiling rusty-fork v0.3.1
+2026-12-13T19:02:54.4509346Z    Compiling rand_core v0.6.4
+2026-12-13T19:02:54.6501053Z    Compiling ppv-lite86 v0.2.21
+2026-12-13T19:02:55.0418204Z    Compiling rayon v1.12.0
+2026-12-13T19:02:56.1180010Z    Compiling spin v0.9.9
+2026-12-13T19:02:56.1838062Z    Compiling hash32 v0.2.1
+2026-12-13T19:02:56.2384976Z    Compiling rand v0.10.3
+2026-12-13T19:02:56.4960723Z    Compiling itertools v0.10.5
+2026-12-13T19:02:57.0772317Z    Compiling rand_xorshift v0.5.0
+2026-12-13T19:02:57.1120157Z    Compiling num-derive v0.3.3
+2026-12-13T19:02:57.4526765Z    Compiling numeric_literals v0.2.0
+2026-12-13T19:02:57.7186994Z    Compiling equator-macro v0.2.1
+2026-12-13T19:02:57.9045568Z    Compiling thiserror-impl v1.0.69
+2026-12-13T19:02:58.3576003Z    Compiling memchr v1.0.2
+2026-12-13T19:02:58.3962822Z    Compiling num-complex v0.3.1
+2026-12-13T19:02:58.5595641Z    Compiling eyre v0.6.14
+2026-12-13T19:02:58.6094074Z    Compiling core_detect v1.0.0
+2026-12-13T19:02:58.6486316Z    Compiling zmij v1.0.23
+2026-12-13T19:02:58.7100627Z    Compiling unarray v0.1.4
+2026-12-13T19:02:58.7341410Z    Compiling stable_deref_trait v1.2.1
+2026-12-13T19:02:58.7469567Z    Compiling regex-syntax v0.8.11
+2026-12-13T19:03:00.1665870Z    Compiling proptest v1.12.0
+2026-12-13T19:03:02.6154389Z    Compiling num v0.3.1
+2026-12-13T19:03:02.6285626Z    Compiling nom v3.2.1
+2026-12-13T19:03:03.0408096Z    Compiling equator v0.2.2
+2026-12-13T19:03:03.0911175Z    Compiling flate2 v1.1.10
+2026-12-13T19:03:03.2777735Z    Compiling fenris-paradis v0.0.3
+2026-12-13T19:03:03.3957948Z    Compiling rand_chacha v0.3.1
+2026-12-13T19:03:05.1312623Z    Compiling xz2 v0.1.7
+2026-12-13T19:03:13.7721752Z    Compiling nalgebra-sparse v0.9.0
+2026-12-13T19:03:13.8737296Z    Compiling crypto-common v0.1.7
+2026-12-13T19:03:13.9003077Z    Compiling block-buffer v0.10.4
+2026-12-13T19:03:13.9346344Z    Compiling num v0.4.3
+2026-12-13T19:03:13.9494761Z    Compiling quick-xml v0.22.0
+2026-12-13T19:03:14.2191462Z    Compiling gemm-c64 v0.19.0
+2026-12-13T19:03:14.2922872Z    Compiling gemm-c32 v0.19.0
+2026-12-13T19:03:15.8808171Z    Compiling gemm-f64 v0.19.0
+2026-12-13T19:03:16.0200135Z    Compiling gemm-f32 v0.19.0
+2026-12-13T19:03:16.6979820Z    Compiling qd v0.8.0
+2026-12-13T19:03:16.7770574Z    Compiling num_cpus v1.17.0
+2026-12-13T19:03:16.8342692Z    Compiling log v0.4.34
+2026-12-13T19:03:16.8948833Z    Compiling base64 v0.13.1
+2026-12-13T19:03:16.9301071Z    Compiling allocator-api2 v0.2.21
+2026-12-13T19:03:16.9976683Z    Compiling anyhow v1.0.104
+2026-12-13T19:03:17.0748245Z    Compiling equivalent v1.0.2
+2026-12-13T19:03:17.0767232Z    Compiling generativity v1.2.1
+2026-12-13T19:03:17.0901499Z    Compiling foldhash v0.2.0
+2026-12-13T19:03:17.0959746Z    Compiling equator-macro v0.6.0
+2026-12-13T19:03:17.1450788Z    Compiling lz4_flex v0.7.5
+2026-12-13T19:03:17.2039336Z    Compiling serde_json v1.0.152
+2026-12-13T19:03:17.2216270Z    Compiling indenter v0.3.4
+2026-12-13T19:03:17.2484258Z    Compiling equator v0.6.0
+2026-12-13T19:03:17.2972901Z    Compiling vtkio v0.6.3
+2026-12-13T19:03:17.3894098Z    Compiling hashbrown v0.16.1
+2026-12-13T19:03:17.6831283Z    Compiling faer-traits v0.24.0
+2026-12-13T19:03:18.2146170Z    Compiling fenris-optimize v0.0.3
+2026-12-13T19:03:19.4383996Z    Compiling gemm v0.19.0
+2026-12-13T19:03:19.4621179Z    Compiling fenris-sparse v0.0.5
+2026-12-13T19:03:19.5211008Z    Compiling digest v0.10.7
+2026-12-13T19:03:19.5829601Z    Compiling parking_lot v0.12.5
+2026-12-13T19:03:20.0575176Z    Compiling mshio v0.4.2
+2026-12-13T19:03:20.7347989Z    Compiling nano-gemm v0.2.2
+2026-12-13T19:03:20.8057955Z    Compiling rand v0.8.5
+2026-12-13T19:03:21.0319267Z    Compiling rstar v0.10.0
+2026-12-13T19:03:21.1243648Z    Compiling fenris-geometry v0.0.6
+2026-12-13T19:03:21.1931370Z    Compiling fxhash v0.2.1
+2026-12-13T19:03:21.2202018Z    Compiling ordered-float v3.9.2
+2026-12-13T19:03:21.3472336Z    Compiling thread_local v1.1.10
+2026-12-13T19:03:21.4287358Z    Compiling robust v1.2.0
+2026-12-13T19:03:21.5256516Z    Compiling davenport v0.1.1
+2026-12-13T19:03:21.5503567Z    Compiling rustc-hash v1.1.0
+2026-12-13T19:03:21.5519523Z    Compiling cpufeatures v0.2.17
+2026-12-13T19:03:21.5643106Z    Compiling itoa v1.0.18
+2026-12-13T19:03:21.5704529Z    Compiling fenris v0.0.33
+2026-12-13T19:03:22.3464946Z    Compiling sha2 v0.10.9
+2026-12-13T19:03:22.5107005Z    Compiling spade v2.15.1
+2026-12-13T19:03:23.0364588Z    Compiling rand_distr v0.4.3
+2026-12-13T19:03:23.1599703Z    Compiling faer v0.24.4
+2026-12-13T19:03:23.3884570Z    Compiling flexplan v0.2.0 (/home/runner/work/lop-nur-twin/lop-nur-twin/instruments/triad/crates/flexplan)
+2026-12-13T19:03:34.5028104Z    Compiling triad v0.1.0 (/home/runner/work/lop-nur-twin/lop-nur-twin/instruments/triad)
+2026-12-13T19:03:41.8227930Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 08s
+2026-12-13T19:03:41.8253865Z warning: the following packages contain code that will be rejected by a future version of Rust: nom v3.2.1, quick-xml v0.22.0
+2026-12-13T19:03:41.8254611Z note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+2026-12-13T19:03:44.2637674Z verified 2560 scheduled records, 4 native TRIAD receipts, 10 strata
+2026-12-13T19:03:44.2638264Z acquired calibration clean seed=127001
+2026-12-13T19:03:46.5883273Z acquired calibration clean seed=127002
+2026-12-13T19:03:48.9390691Z acquired calibration clean seed=127003
+2026-12-13T19:03:51.2807058Z acquired calibration clean seed=127004
+2026-12-13T19:03:57.2782664Z acquired test motion_heavy seed=128001
+2026-12-13T19:03:59.5081792Z acquired test motion_contact_loss seed=128001
+2026-12-13T19:04:05.5050318Z acquired test motion_heavy seed=128002
+2026-12-13T19:04:07.7444656Z acquired test motion_contact_loss seed=128002
+2026-12-13T19:04:13.7847398Z acquired test motion_heavy seed=128003
+2026-12-13T19:04:16.0045815Z acquired test motion_contact_loss seed=128003
+2026-12-13T19:04:22.0663190Z acquired test motion_heavy seed=128004
+2026-12-13T19:04:24.2810420Z acquired test motion_contact_loss seed=128004
+2026-12-13T19:04:30.2874547Z acquired test motion_heavy seed=128005
+2026-12-13T19:04:32.5027387Z acquired test motion_contact_loss seed=128005
+2026-12-13T19:04:38.5586988Z acquired test motion_heavy seed=128006
+2026-12-13T19:04:40.7689345Z acquired test motion_contact_loss seed=128006
+2026-12-13T19:04:46.7138315Z acquired test motion_heavy seed=128007
+2026-12-13T19:04:48.9167603Z acquired test motion_contact_loss seed=128007
+2026-12-13T19:04:54.9866780Z acquired test motion_heavy seed=128008
+2026-12-13T19:04:57.2034008Z acquired test motion_contact_loss seed=128008
+2026-12-13T19:05:03.3011078Z acquired test motion_heavy seed=128009
+2026-12-13T19:05:05.5075746Z acquired test motion_contact_loss seed=128009
+2026-12-13T19:05:11.4745748Z acquired test motion_heavy seed=128010
+2026-12-13T19:05:13.6726640Z acquired test motion_contact_loss seed=128010
+2026-12-13T19:05:19.6654506Z acquired test motion_heavy seed=128011
+2026-12-13T19:05:21.8722203Z acquired test motion_contact_loss seed=128011
+2026-12-13T19:05:27.8700144Z acquired test motion_heavy seed=128012
+2026-12-13T19:05:30.0800516Z acquired test motion_contact_loss seed=128012
+2026-12-13T19:05:30.3567783Z Report metrics and configuration hash reproduce; scientific validity is not certified.
+2026-12-13T19:05:30.5006073Z Report metrics and configuration hash reproduce; scientific validity is not certified.
+2026-12-13T19:05:30.6536578Z Report metrics and configuration hash reproduce; scientific validity is not certified.
+2026-12-13T19:05:30.7953701Z Report metrics and configuration hash reproduce; scientific validity is not certified.
+2026-12-13T19:05:32.4342449Z verified 2560 scheduled records, 4 native TRIAD receipts, 10 strata
+2026-12-13T19:05:32.4343132Z full causal acquisition and factorial replay matches
+2026-12-13T19:05:32.4706768Z Post job cleanup.
+2026-12-13T19:05:32.5590215Z (node:5915) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T19:05:32.5590787Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T19:05:32.5873113Z Post job cleanup.
+2026-12-13T19:05:32.6556307Z [command]/usr/bin/git version
+2026-12-13T19:05:32.6586517Z git version 2.56.1
+2026-12-13T19:05:32.6611141Z Temporarily overriding HOME='/home/runner/work/_temp/75bd2088-408a-4c9a-9028-8d8ab5079633' before making global git config changes
+2026-12-13T19:05:32.6611851Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T19:05:32.6629544Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/triad
+2026-12-13T19:05:32.6644342Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:05:32.6679706Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:05:32.6900122Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:05:32.6922809Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:05:32.7093853Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:05:32.7118159Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:05:32.7398700Z Post job cleanup.
+2026-12-13T19:05:32.8040348Z [command]/usr/bin/git version
+2026-12-13T19:05:32.8076420Z git version 2.56.1
+2026-12-13T19:05:32.8107220Z Temporarily overriding HOME='/home/runner/work/_temp/31d9daad-dc47-46c5-81d6-bc8a4fafaa68' before making global git config changes
+2026-12-13T19:05:32.8108073Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T19:05:32.8112661Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle
+2026-12-13T19:05:32.8144285Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:05:32.8169947Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:05:32.8327991Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:05:32.8352016Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:05:32.8519942Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:05:32.8542253Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:05:32.8927190Z Post job cleanup.
+2026-12-13T19:05:32.9603752Z [command]/usr/bin/git version
+2026-12-13T19:05:32.9631994Z git version 2.56.1
+2026-12-13T19:05:32.9688797Z Temporarily overriding HOME='/home/runner/work/_temp/fa729e86-c150-4ce9-972e-2d319daf4150' before making global git config changes
+2026-12-13T19:05:32.9689693Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T19:05:32.9692806Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin
+2026-12-13T19:05:32.9721838Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:05:32.9745762Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:05:32.9920419Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:05:32.9951499Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:05:33.0200919Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:05:33.0229107Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:05:33.0563936Z Cleaning up orphan processes
+2026-12-13T19:05:33.0780720Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

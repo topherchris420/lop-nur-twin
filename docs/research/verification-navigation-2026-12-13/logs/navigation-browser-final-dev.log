@@ -1,0 +1,9 @@
+Error: net::ERR_ABORTED at http://127.0.0.1:4194/?quality=0
+    at navigate (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/Frame.js:194:27)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9)
+    at async Deferred.race (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/util/Deferred.js:33:20)
+    at async CdpFrame.goto (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/Frame.js:157:29)
+    at async CdpPage.goto (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:587:20)
+    at async file:///workspace/scratch/960aa8b09a65/lop-nur-navigation/tools/world-navigation.mjs:171:3
+{ diagnostics: 'Browser unresponsive' }

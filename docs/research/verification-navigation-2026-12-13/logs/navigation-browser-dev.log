@@ -1,0 +1,38 @@
+Error: Failed to launch the browser process:  Code: null
+
+stderr:
+[18:18:1213/131433.201422:FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)
+[1213/131433.201702:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)
+Received signal 6
+#0 0x55cb7f2fee83 (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x73f3e82)
+#1 0x55cb84348834 (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0xc43d833)
+#2 0x7f57616f7d70 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x3fd6f)
+#3 0x55cb842ff7cd (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0xc3f47cc)
+#4 0x55cb842ff71d (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0xc3f471c)
+#5 0x55cb7c1250f2 (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x421a0f1)
+#6 0x55cb7b714ff9 (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x3809ff8)
+#7 0x55cb842ff940 (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0xc3f493f)
+#8 0x55cb7d1407f9 (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x52357f8)
+#9 0x55cb7ebaf1fa (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x6ca41f9)
+#10 0x55cb7ebaf3f7 (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x6ca43f6)
+#11 0x55cb7ebaf25f (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x6ca425e)
+#12 0x55cb7ebaf224 (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x6ca4223)
+#13 0x55cb7e22e149 (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x6323148)
+#14 0x55cb7e22d153 (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x6322152)
+#15 0x55cb7deb07b0 (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x5fa57af)
+#16 0x55cb7e135e4e (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x622ae4d)
+#17 0x55cb7e13548f (/home/agent/.cache/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome+0x622a48e)
+#18 0x7f57616e1ca8 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29ca7)
+  r8: 000034880007050b  r9: 0000000000000001 r10: 000034880007050b r11: 0000000000000246
+ r12: 00007ffd10f6f478 r13: 0000000000000006 r14: 000000000000008b r15: 00003488000c8500
+  di: 0000000000000012  si: 0000000000000012  bp: 00007ffd10f6f410  bx: 0000000000000012
+  dx: 0000000000000006  ax: 0000000000000000  cx: 00007f576174c51c  sp: 00007ffd10f6f300
+  ip: 00007f576174c51c efl: 0000000000000246 cgf: 002b000000000033 erf: 0000000000000000
+ trp: 0000000000000000 msk: 0000000000000000 cr2: 0000000000000000
+[end of stack trace]
+
+TROUBLESHOOTING: https://pptr.dev/troubleshooting
+
+    at ChildProcess.onClose (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/@puppeteer/browsers/lib/launch.js:346:24)
+    at ChildProcess.emit (node:events:526:24)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12)

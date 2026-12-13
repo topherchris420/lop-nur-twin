@@ -1,0 +1,17 @@
+{
+  "command": [
+    "bun",
+    "x",
+    "vitest",
+    "run",
+    "scripts/claims/claims.test.ts",
+    "scripts/claims/verification.test.ts",
+    "scripts/docs-links.test.ts",
+    "--maxWorkers=1"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-claims",
+  "commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "started": "2026-12-13T18:09:06.215999+00:00",
+  "elapsed_seconds": 15.287693643000239,
+  "exit_code": 1
+}

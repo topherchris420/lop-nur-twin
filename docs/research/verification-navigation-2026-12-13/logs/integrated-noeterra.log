@@ -1,0 +1,87 @@
+$ cargo test --manifest-path noeterra/Cargo.toml --release
+   Compiling noeterra v0.1.0 (/workspace/scratch/960aa8b09a65/lop-nur-integrated/noeterra)
+    Finished `release` profile [optimized] target(s) in 2m 05s
+     Running unittests src/lib.rs (noeterra/target/release/build/noeterra/d9d47294ac883f28/out/noeterra-d9d47294ac883f28)
+
+running 16 tests
+test brain::provider::tests::only_local_plain_http_is_accepted ... ok
+test hash::tests::known_digest ... ok
+test memory::tests::betrayal_destroys_trust_and_is_counted ... ok
+test api::tests::model_seats_and_unknown_sessions_are_refused_in_the_browser ... ok
+test memory::tests::chronicle_reports_valence_not_feeling ... ok
+test memory::tests::recall_prefers_relevant_and_recent ... ok
+test rng::tests::known_first_value_pins_the_algorithm ... ok
+test memory::tests::capacity_is_bounded_and_salient_memories_survive ... ok
+test rng::tests::streams_are_reproducible_and_distinct ... ok
+test resolve::tests::refusing_a_call_to_arms_breaks_only_an_open_one ... ok
+test scenario::tests::mediterranean_builds ... ok
+test scenario::tests::rejects_bad_scenarios ... ok
+test rng::tests::unit_interval ... ok
+test scenario::tests::generated_builds_at_several_sizes ... ok
+test geometry::tests::provinces_take_their_coastlines_from_the_basemap ... ok
+test api::tests::a_browser_session_plays_a_human_seat_and_replays ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/main.rs (noeterra/target/release/build/noeterra/2cf041866e819cc9/out/noeterra-2cf041866e819cc9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/models.rs (noeterra/target/release/build/noeterra/b34a1b6a6ea69cc2/out/models-b34a1b6a6ea69cc2)
+
+running 10 tests
+test a_model_seat_in_debt_keeps_its_free_actions ... ok
+test a_model_design_proposal_is_bound_to_its_receipt ... ok
+test a_design_answer_with_braces_out_of_order_is_refused_not_a_panic ... ok
+test the_prompt_respects_the_fog_of_war ... ok
+test an_unreachable_or_remote_server_is_refused ... ok
+test interpret_answer_rejects_non_json_and_wrong_shapes ... ok
+test a_valid_answer_is_live_and_kept_to_the_menu ... ok
+test unusable_answers_fall_back_to_the_rules_and_say_why ... ok
+test a_model_seat_runs_inside_a_full_turn_and_replays_without_the_model ... ok
+test the_anthropic_client_sends_a_well_formed_request_and_handles_refusal ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/prism.rs (noeterra/target/release/build/noeterra/55eb84a19f20b847/out/prism-55eb84a19f20b847)
+
+running 8 tests
+test answers_outside_the_questions_are_discarded_and_open_proposals_go_to_the_rules ... ok
+test prism_cannot_be_asked_to_write ... ok
+test every_offered_action_is_asked_exactly_once ... ok
+test the_request_carries_the_situation_and_only_fields_the_api_accepts ... ok
+test wanting_more_than_the_limits_allow_is_trimmed_not_counted_as_wrong ... ok
+test a_prism_seat_is_live_kept_to_the_menu_and_its_key_stays_in_a_header ... ok
+test sarvam_failures_fall_back_to_the_rules_and_say_why ... ok
+test a_prism_seat_plays_full_turns_and_the_history_replays_without_it ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/simulation.rs (noeterra/target/release/build/noeterra/4cd0f966d8149b5f/out/simulation-4cd0f966d8149b5f)
+
+running 14 tests
+test a_save_with_an_empty_scenario_is_refused_not_a_trap ... ok
+test a_scenario_with_impossible_figures_is_refused ... ok
+test a_treatment_that_changes_nothing_is_refused ... ok
+test interventions_apply_and_bad_ones_are_refused ... ok
+test illegal_choices_are_refused_and_recorded_not_applied ... ok
+test a_fallen_human_seat_watches_on_and_only_a_new_fall_ends_a_jump ... ok
+test a_save_replays_to_identical_hashes_and_tampering_is_caught ... ok
+test every_offered_action_is_legal_and_the_menu_is_bounded ... ok
+test the_tarim_world_keeps_every_invariant ... ok
+test memory_changes_behaviour ... ok
+test a_large_generated_world_runs ... ok
+test same_seed_same_history_different_seed_different_history ... ok
+test a_long_history_keeps_every_invariant ... ok
+test an_experiment_is_paired_reproducible_and_verifiable ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s
+
+   Doc-tests noeterra
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "timeout",
+    "--kill-after=10s",
+    "600s",
+    "bun",
+    "run",
+    "verify:worlds"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "8c01aaaf882979ceb2b6e18023d4c224c2f51f0e",
+  "started": "2026-12-13T19:15:16.190585+00:00",
+  "source_tree": "d7ce7e254a6ccb5773236803898661ab99bb6c7e",
+  "working_tree_at_execution": "clean",
+  "working_tree_status_before": "",
+  "working_tree_status_after": "",
+  "elapsed_seconds": 93.83941452100044,
+  "exit_code": 0,
+  "max_rss_kib": 520592,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

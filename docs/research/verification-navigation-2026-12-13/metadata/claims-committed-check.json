@@ -1,0 +1,12 @@
+{
+  "command": [
+    "bun",
+    "run",
+    "claims:check"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-claims",
+  "commit": "2bd8d51fbb1003159229a82ff14d42aaf1f49ec7",
+  "started": "2026-12-13T18:11:03.808266+00:00",
+  "elapsed_seconds": 3.9506978770000387,
+  "exit_code": 0
+}

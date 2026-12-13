@@ -1,0 +1,15 @@
+{
+  "command": [
+    "bun",
+    "run",
+    "rain:discovery-demo",
+    "--",
+    "--verify",
+    "docs/benchmarks/rain-discovery-validation"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-baseline",
+  "commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "started": "2026-12-13T18:00:34.436788+00:00",
+  "elapsed_seconds": 2.252414137999949,
+  "exit_code": 0
+}

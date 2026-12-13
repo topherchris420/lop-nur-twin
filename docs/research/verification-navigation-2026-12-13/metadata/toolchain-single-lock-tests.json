@@ -1,0 +1,20 @@
+{
+  "command": [
+    "bun",
+    "x",
+    "--no-install",
+    "vitest",
+    "run",
+    "scripts/toolchain.test.ts",
+    "--maxWorkers=1"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "6f5b03885dbf58c5808a9346394ee6ccb3430879",
+  "started": "2026-12-13T19:06:08.532500+00:00",
+  "elapsed_seconds": 0.953403169000012,
+  "exit_code": 0,
+  "max_rss_kib": 102624,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

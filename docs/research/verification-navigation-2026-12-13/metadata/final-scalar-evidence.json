@@ -1,0 +1,20 @@
+{
+  "command": [
+    "bun",
+    "run",
+    "test:evidence"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "f80bf2c352e471462d052c8e861d6f82801e879b",
+  "started": "2026-12-13T19:52:19.831787+00:00",
+  "source_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+  "working_tree_at_execution": "clean",
+  "working_tree_status_before": "",
+  "working_tree_status_after": "",
+  "elapsed_seconds": 0.31096972600062145,
+  "exit_code": 0,
+  "max_rss_kib": 81172,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

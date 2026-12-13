@@ -1,0 +1,17 @@
+{
+  "command": [
+    "bun",
+    "x",
+    "eslint",
+    "src/rain/scientific/flyEchoCalibration.ts",
+    "src/rain/scientific/flyEchoCalibration.test.ts",
+    "scripts/echo-calibration.ts",
+    "scripts/echo-calibration/artifact.ts",
+    "scripts/echo-calibration/artifact.test.ts"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-calibration",
+  "commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "started": "2026-12-13T18:04:47.866444+00:00",
+  "elapsed_seconds": 11.691167950000363,
+  "exit_code": 1
+}

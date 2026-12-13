@@ -1,0 +1,4 @@
+$ node scripts/run-ts.mjs scripts/echo-calibration.ts --replay --output "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-smoke" --cells development --arms full --seeds "1"
+Usage: echo-calibration.ts --replay --output NEW_DIRECTORY [--cells development,held-out] [--arms full,motion_gated,no_metacognition] [--seeds 1..24]
+       echo-calibration.ts --verify DIRECTORY
+       echo-calibration.ts --replay-check DIRECTORY
