@@ -1,0 +1,72 @@
+[
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.16
+  },
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.18
+  },
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.2
+  },
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.22
+  },
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.24
+  },
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.22
+  },
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.24
+  },
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.22
+  },
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.24
+  },
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.22
+  },
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.24
+  },
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.22
+  },
+  {
+    "mode": "work",
+    "activity": 0.8,
+    "progress": 0.24
+  },
+  {
+    "mode": "wait",
+    "activity": 0.8,
+    "progress": 0.22
+  }
+]
