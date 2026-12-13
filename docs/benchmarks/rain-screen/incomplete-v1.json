@@ -1,0 +1,299 @@
+{
+  "baseline": {
+    "stop_reason": "iterations",
+    "detail": "22 iteration(s)",
+    "model_calls": 44,
+    "tokens": {
+      "prompt": 83055,
+      "completion": 3745
+    },
+    "runs": [
+      {
+        "design_id": "X1-increase-primary",
+        "state": "COMPLETED",
+        "verdict": "not_supported",
+        "registry_run_id": "V3D-EXP-0001-RUN-0001",
+        "run_id": "BX-2620bcb6471e-Rmxmb0ptw1"
+      },
+      {
+        "design_id": "X1-increase-replication",
+        "state": "COMPLETED",
+        "verdict": "not_supported",
+        "registry_run_id": "V3D-EXP-0002-RUN-0001",
+        "run_id": "BX-91a977bb4697-Rmxmb0t4e2"
+      },
+      {
+        "design_id": "X2-increase-primary",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0003-RUN-0001",
+        "run_id": "BX-1659462d3b58-Rmxmb0wgm3"
+      },
+      {
+        "design_id": "X2-increase-replication",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0004-RUN-0001",
+        "run_id": "BX-9561d44c5cd3-Rmxmb0zy94"
+      },
+      {
+        "design_id": "X3-increase-primary",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0005-RUN-0001",
+        "run_id": "BX-5e4f1d9251a3-Rmxmb13is5"
+      },
+      {
+        "design_id": "X3-increase-replication",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0006-RUN-0001",
+        "run_id": "BX-f81b573f0b70-Rmxmb17at6"
+      },
+      {
+        "design_id": "X4-increase-primary",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0007-RUN-0001",
+        "run_id": "BX-157f364cbaa1-Rmxmb1aok7"
+      },
+      {
+        "design_id": "X4-increase-replication",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0008-RUN-0001",
+        "run_id": "BX-c2e32b579a60-Rmxmb1ds58"
+      },
+      {
+        "design_id": "X5-increase-primary",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0009-RUN-0001",
+        "run_id": "BX-5bc94fba9e17-Rmxmb1hn69"
+      },
+      {
+        "design_id": "X5-increase-replication",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0010-RUN-0001",
+        "run_id": "BX-6145420d0ee3-Rmxmb1m8d10"
+      },
+      {
+        "design_id": "X6-increase-primary",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0011-RUN-0001",
+        "run_id": "BX-42b5493acca9-Rmxmb1qb111"
+      },
+      {
+        "design_id": "X6-increase-replication",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0012-RUN-0001",
+        "run_id": "BX-9be9ff86ddf3-Rmxmb1u2n12"
+      },
+      {
+        "design_id": "X7-increase-primary",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0013-RUN-0001",
+        "run_id": "BX-1c5292287312-Rmxmb1xk213"
+      },
+      {
+        "design_id": "X7-increase-replication",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0014-RUN-0001",
+        "run_id": "BX-882a6ef00d44-Rmxmb20kk14"
+      },
+      {
+        "design_id": "X8-increase-primary",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0015-RUN-0001",
+        "run_id": "BX-03ae4a208e5e-Rmxmb23ng15"
+      },
+      {
+        "design_id": "X8-increase-replication",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0016-RUN-0001",
+        "run_id": "BX-108488bd0cb9-Rmxmb26lt16"
+      },
+      {
+        "design_id": "X9-increase-primary",
+        "state": "COMPLETED",
+        "verdict": "not_supported",
+        "registry_run_id": "V3D-EXP-0017-RUN-0001",
+        "run_id": "BX-931feaf02a14-Rmxmb2a3n17"
+      },
+      {
+        "design_id": "X9-increase-replication",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0018-RUN-0001",
+        "run_id": "BX-f16092224616-Rmxmb2e3818"
+      },
+      {
+        "design_id": "X10-increase-primary",
+        "state": "COMPLETED",
+        "verdict": "not_supported",
+        "registry_run_id": "V3D-EXP-0019-RUN-0001",
+        "run_id": "BX-43f0f47e97ac-Rmxmb2hvu19"
+      },
+      {
+        "design_id": "X10-increase-replication",
+        "state": "COMPLETED",
+        "verdict": "not_supported",
+        "registry_run_id": "V3D-EXP-0020-RUN-0001",
+        "run_id": "BX-357a7e21588a-Rmxmb2l0y20"
+      },
+      {
+        "design_id": "X11-increase-primary",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0021-RUN-0001",
+        "run_id": "BX-33deba2cc119-Rmxmb2oq921"
+      },
+      {
+        "design_id": "X11-increase-replication",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0022-RUN-0001",
+        "run_id": "BX-05ae93085929-Rmxmb2tba22"
+      }
+    ]
+  },
+  "enhanced": {
+    "stop_reason": "no_design",
+    "detail": "No fresh, affordable design with sufficient evidence",
+    "model_calls": 34,
+    "tokens": {
+      "prompt": 54250,
+      "completion": 2879
+    },
+    "runs": [
+      {
+        "design_id": "X1-increase-primary",
+        "state": "COMPLETED",
+        "verdict": "not_supported",
+        "registry_run_id": "V3D-EXP-0001-RUN-0001",
+        "run_id": "BX-800742b28003-Rmxmb2wzi23"
+      },
+      {
+        "design_id": "X2-increase-primary",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0002-RUN-0001",
+        "run_id": "BX-9b3cea0eb18a-Rmxmb309724"
+      },
+      {
+        "design_id": "X3-increase-primary",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0003-RUN-0001",
+        "run_id": "BX-88b298b68218-Rmxmb342c25"
+      },
+      {
+        "design_id": "X4-increase-primary",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0004-RUN-0001",
+        "run_id": "BX-2c0b2a42987e-Rmxmb37hc26"
+      },
+      {
+        "design_id": "X5-increase-primary",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0005-RUN-0001",
+        "run_id": "BX-b0538bf7b72e-Rmxmb3bc127"
+      },
+      {
+        "design_id": "X5-increase-replication",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0006-RUN-0001",
+        "run_id": "BX-bc1804943446-Rmxmb3gt728"
+      },
+      {
+        "design_id": "X6-increase-primary",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0007-RUN-0001",
+        "run_id": "BX-9ec88ec36747-Rmxmb3lkp29"
+      },
+      {
+        "design_id": "X7-increase-primary",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0008-RUN-0001",
+        "run_id": "BX-5ea6c48d0f8a-Rmxmb3pce30"
+      },
+      {
+        "design_id": "X7-increase-replication",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0009-RUN-0001",
+        "run_id": "BX-6bf0990d91ab-Rmxmb3t3u31"
+      },
+      {
+        "design_id": "X8-increase-primary",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0010-RUN-0001",
+        "run_id": "BX-57db99dc8002-Rmxmb3wd532"
+      },
+      {
+        "design_id": "X9-increase-primary",
+        "state": "COMPLETED",
+        "verdict": "not_supported",
+        "registry_run_id": "V3D-EXP-0011-RUN-0001",
+        "run_id": "BX-1e17eeda7a07-Rmxmb40v833"
+      },
+      {
+        "design_id": "X10-increase-primary",
+        "state": "COMPLETED",
+        "verdict": "not_supported",
+        "registry_run_id": "V3D-EXP-0012-RUN-0001",
+        "run_id": "BX-c06a5a7ac939-Rmxmb44wl34"
+      },
+      {
+        "design_id": "X10-increase-replication",
+        "state": "COMPLETED",
+        "verdict": "not_supported",
+        "registry_run_id": "V3D-EXP-0013-RUN-0001",
+        "run_id": "BX-01e31d204e5b-Rmxmb48c635"
+      },
+      {
+        "design_id": "X11-increase-primary",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0014-RUN-0001",
+        "run_id": "BX-aa4a76dd56ed-Rmxmb4cmr36"
+      },
+      {
+        "design_id": "X9-increase-replication",
+        "state": "INCONCLUSIVE",
+        "verdict": "insufficient_evidence",
+        "registry_run_id": "V3D-EXP-0015-RUN-0001",
+        "run_id": "BX-ba539c5040c7-Rmxmb4hl437"
+      },
+      {
+        "design_id": "X11-increase-replication",
+        "state": "COMPLETED",
+        "verdict": "supported",
+        "registry_run_id": "V3D-EXP-0016-RUN-0001",
+        "run_id": "BX-4fcde0231a3e-Rmxmb4m1538"
+      },
+      {
+        "design_id": "X1-increase-replication",
+        "state": "COMPLETED",
+        "verdict": "not_supported",
+        "registry_run_id": "V3D-EXP-0017-RUN-0001",
+        "run_id": "BX-c7eb40ba4163-Rmxmb4pnp39"
+      }
+    ]
+  },
+  "commit": "3c5986193ee13a5ac4a3eac555e50b68de5596a7",
+  "note": "Scripted v1 run stopped at 17 of 22. The fixed-size comparison was refused."
+}

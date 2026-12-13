@@ -1,9 +1,15 @@
 /** A read-only design over the existing observation grid. No simulator or registry authority. */
 import type { Perspective } from "../../rain/meeting/perspectives.js";
-import { METRIC_IDS, METRIC_LABELS, type MetricId } from "./contracts.js";
+import {
+  EXPERIMENT_BOUNDS,
+  METRIC_IDS,
+  METRIC_LABELS,
+  type MetricId,
+} from "./contracts.js";
 import type { observationAudit } from "./observationAudit.js";
 
 export type Audit = NonNullable<ReturnType<typeof observationAudit>>;
+type Grid = Pick<Audit, "seeds" | "primary" | "candidates">;
 export type Channel = "primary" | "secondary";
 export interface Probe {
   metric: MetricId;
@@ -108,7 +114,7 @@ export function competition(
 // One independent label per seed. A full-grid reference for evaluating a
 // sparse screen: two adjacent above-floor samples in the SAME metric.
 // Unknown cells never count as zeros, even in the negative class.
-export function sustained(a: Audit): Pattern[] {
+export function sustained(a: Grid): Pattern[] {
   return a.seeds.map((_, i) => {
     const result: Pattern = { primary: false, secondary: false };
     for (const m of METRIC_IDS) {
@@ -126,7 +132,7 @@ export function sustained(a: Audit): Pattern[] {
   });
 }
 
-export function observe(a: Audit, probes: Probe[]) {
+export function observe(a: Grid, probes: Probe[]) {
   const rows = probes.map((p) => {
     const row = a.candidates.find(
       (c) => c.metric === METRIC_LABELS[p.metric] && c.time === p.time,
@@ -151,7 +157,7 @@ export function observe(a: Audit, probes: Probe[]) {
 /** Exact over single probes and primary × secondary pairs. First maximize
  * separated rival pairs, then maximize training agreement, then minimize delay.
  * All accepted designs must have complete observations on every training seed. */
-export function optimize(a: Audit, budget: number) {
+export function optimize(a: Grid, budget: number) {
   if (
     ![1, 2].includes(budget) ||
     a.seeds.length < 2 ||
@@ -161,6 +167,18 @@ export function optimize(a: Audit, budget: number) {
     a.candidates.length > 210
   )
     throw new Error("Invalid schedule budget or training panel");
+  if (
+    !a.candidates.length ||
+    a.candidates.length % METRIC_IDS.length ||
+    a.candidates.some(
+      (row, i) =>
+        row.metric !== METRIC_LABELS[METRIC_IDS[i % METRIC_IDS.length]!] ||
+        row.time !==
+          (1 + Math.floor(i / METRIC_IDS.length)) * EXPERIMENT_BOUNDS.sampleInterval ||
+        row.deltas.length !== a.seeds.length,
+    )
+  )
+    throw new Error("Incomplete or out-of-order grid");
   const target = sustained(a);
   const probes: Probe[] = [];
   for (const row of a.candidates) {

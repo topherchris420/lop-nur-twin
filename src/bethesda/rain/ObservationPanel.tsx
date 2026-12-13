@@ -1,3 +1,4 @@
+import { DesignLens } from "./DesignLens";
 import { useMemo } from "react";
 import type { ExperimentRecord } from "./record";
 import { observationAudit } from "./observationAudit";
@@ -27,6 +28,7 @@ export function ObservationAudit({
         Retrospective analysis of replayed samples. A difference of any size in a recorded
         metric counts. It may be unrelated to the hypothesis. All original verdicts stand.
       </p>
+      <DesignLens key={record.record_sha256} audit={report} />
       <h4 className="mt-3 font-semibold text-teal-100">
         What could a smaller experiment observe?
       </h4>
