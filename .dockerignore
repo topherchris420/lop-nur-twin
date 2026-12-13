@@ -41,6 +41,8 @@ public/noeterra/
 # Keep the rest of the media and documentation out of the build context.
 docs/*
 !docs/benchmarks/
+# These committed JSON contracts are imported by the Vite/server build.
+!docs/interop/
 !docs/media/
 docs/media/*
 !docs/media/fly-film/
