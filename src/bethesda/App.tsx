@@ -68,7 +68,7 @@ import { canRender } from "./webgl";
 import type { LabStore } from "./rain/store";
 import { EMBODIMENT } from "./rain/embodiment";
 
-/** The R.A.I.N. Lab loads only when its door is opened. */
+/** The R.A.I.N. Lab loads only when explicitly opened, including from Worlds. */
 const LabApp = lazy(() => import("./rain/LabApp"));
 /**
  * The digital fly is code of its own (its skeleton, references and
@@ -606,10 +606,13 @@ const EXAMPLES = [
 export default function Bethesda({
   onReturn,
   onOpenWorlds,
+  openLabOnArrival = false,
 }: {
   onReturn: () => void;
   /** Leaves for Noeterra's civilizations, from the lab. */
   onOpenWorlds?: () => void;
+  /** Explicit world-switcher entry; the console and mapped door retain their own paths. */
+  openLabOnArrival?: boolean;
 }) {
   const [w, setWorld] = useState(() => world()),
     [version, refresh] = useState(0),
@@ -642,12 +645,15 @@ export default function Bethesda({
   const insideRef = useRef(false),
     nearRef = useRef(false),
     labHolder = useRef<unknown>(null);
-  const entered = useRef<{ by: "door" | "coordinates"; mode: ViewControl["mode"] }>({
+  const entered = useRef<{
+    by: "door" | "coordinates" | "menu";
+    mode: ViewControl["mode"];
+  }>({
     by: "door",
     mode: "walk",
   });
   // The lab takes a history entry above the city's, so Back steps out of it.
-  const enterLab = (by: "door" | "coordinates" = "door") => {
+  const enterLab = (by: "door" | "coordinates" | "menu" = "door") => {
     if (insideRef.current) return;
     pushLayer(LAB_LAYER);
     entered.current = { by, mode: view.mode };
@@ -661,6 +667,9 @@ export default function Bethesda({
   };
   const openLab = useRef(enterLab);
   openLab.current = enterLab;
+  useEffect(() => {
+    if (openLabOnArrival) openLab.current("menu");
+  }, [openLabOnArrival]);
   const exitLab = () => {
     if (!closeLayer(LAB_LAYER)) leaveLab();
   };
@@ -673,7 +682,7 @@ export default function Bethesda({
       if (LAB_DOOR) view.yaw = LAB_DOOR.facing + Math.PI;
       view.pitch = 0;
     } else {
-      // Entered by its coordinates: the city view is where you left it.
+      // Entered by telemetry or Worlds: keep the city view from arrival.
       view.mode = entered.current.mode;
       view.relocate = view.mode === "orbit";
     }

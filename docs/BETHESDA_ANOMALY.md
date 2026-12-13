@@ -10,7 +10,11 @@ not about Lop Nur.
 
 ## Discovery (spoiler)
 
-There is no button. Two hidden entrances, both in the analytical twin at `/`:
+In the analytical twin at `/`, choose **Worlds → Bethesda** to enter the city.
+The same menu offers **R.A.I.N. Lab**, which enters the city and then its lab.
+Opening the menu alone loads neither environment.
+
+The two existing discovery entrances remain available:
 
 1. Press **backtick** (the key below Escape), enter `38.9847,-77.0947` (any
    coordinate inside the bundled bounding box works, as does `resolve bethesda`)

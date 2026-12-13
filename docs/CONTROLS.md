@@ -5,20 +5,21 @@ clamps and rejects. A malformed value falls back to a default rather than being
 coerced — see the "hostile parameters" section of
 [`docs/VALIDATION.md`](VALIDATION.md).
 
-| Key            | Action                                                 |
-| -------------- | ------------------------------------------------------ |
-| `1`            | Free-fly orbit camera (damped, terrain-clamped)        |
-| `2`            | First-person walk — WASD + mouse, Shift sprints        |
-| `3`            | Cinematic spline flythrough                            |
-| `N`            | Toggle day / night                                     |
-| `I`            | Site index (grouped outliner of structures)            |
-| `R`            | Research, sources, and climate panel                   |
-| `M`            | Measurement ruler on the minimap (snap, bearing, copy) |
-| `L`            | Evidence lens: paint the scene and map by status       |
-| `H`            | Help overlay                                           |
-| `Esc`          | Close panels / clear measurement / release the mouse   |
-| Click building | Open its dossier, with a "Fly to structure"            |
-| Click minimap  | Fly the orbit camera to that point                     |
+| Key            | Action                                                      |
+| -------------- | ----------------------------------------------------------- |
+| `1`            | Free-fly orbit camera (damped, terrain-clamped)             |
+| `2`            | First-person walk — WASD + mouse, Shift sprints             |
+| `3`            | Cinematic spline flythrough                                 |
+| `N`            | Toggle day / night                                          |
+| `I`            | Site index (grouped outliner of structures)                 |
+| `R`            | Research, sources, and climate panel                        |
+| `M`            | Measurement ruler on the minimap (snap, bearing, copy)      |
+| `L`            | Evidence lens: paint the scene and map by status            |
+| `H`            | Help overlay                                                |
+| `V`            | Hide or show telemetry, map, timeline and Worlds navigation |
+| `Esc`          | Close panels / clear measurement / release the mouse        |
+| Click building | Open its dossier, with a "Fly to structure"                 |
+| Click minimap  | Fly the orbit camera to that point                          |
 
 **On phones and tablets**, orbit mode responds to the usual one-finger drag,
 pinch-zoom and two-finger pan. First-person mode shows on-screen controls: a
@@ -28,6 +29,47 @@ the screen to look around.
 The top-left HUD shows live grid easting/northing, altitude and heading. It is
 updated imperatively with a `requestAnimationFrame` loop writing into DOM refs,
 so telemetry does not drive React renders every frame.
+
+## Worlds navigation
+
+The **Worlds** button in the twin's top toolbar opens seven destinations. The
+**Play Blacksite** shortcut remains beside it, and the field guide is available
+at the bottom of the Worlds list.
+
+| Destination  | Where it opens                                           |
+| :----------- | :------------------------------------------------------- |
+| Lop Nur      | The current analytical twin; choosing it closes the list |
+| Bethesda     | A mapped city session inside the twin                    |
+| R.A.I.N. Lab | The lab inside a new Bethesda session                    |
+| Noeterra     | `/noeterra`, the civilization simulation                 |
+| Blacksite    | `/play`, the first-person simulation                     |
+| Eva's garden | The external live observer, in a new tab                 |
+| ECHO         | `/live`, the persistent fly's read-only witness          |
+
+Use **Tab** and **Shift+Tab** to move through the list. **Escape** closes it and
+returns focus to Worlds; clicking elsewhere also closes it. Keyboard movement and
+camera shortcuts pause while a world choice is focused. **V** hides the menu and
+its button with the panels, moving focus to **Show panels** if needed. Restoring
+the panels leaves the menu closed.
+
+Bethesda and the lab load only after selection. Their history entries preserve
+**Back: lab → same city → Lop Nur**. A reload or a Forward to a closed session
+still returns to the twin; navigation does not restore a previous simulation.
+
+The discovery shortcuts remain available: backtick, then `resolve bethesda` in
+the twin; backtick, then `resolve r.a.i.n.` inside Bethesda; or
+`38.9847,-77.0947` in the twin's **Site Index**. The lab also retains its mapped
+door. See the [Bethesda guide](BETHESDA_ANOMALY.md) and
+[lab guide](RAIN_LAB_BETHESDA.md) for their controls.
+
+For a local navigation regression, run `bun run verify:worlds` after a build, or
+`bun run verify:worlds -- --dev` against the working source. The check owns its
+loopback server with the research runtime disabled; it exercises the seven
+destinations, keyboard focus, camera isolation, V hiding, lazy loading, phone
+layout, history, and the original discovery shortcuts. Add `--screenshots` to
+capture review images in `shots/world-navigation/`. External network requests are
+blocked: the garden check verifies the requested URL and new tab, while the ECHO
+check verifies its read-only page, without claiming either observer is online.
 
 ## Adaptive quality
 

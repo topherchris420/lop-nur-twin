@@ -216,7 +216,29 @@ keyboard-only task completion, 200% zoom and colour-contrast review of the
 canvas itself remain manual. This repository makes no Section 508 conformance
 claim — see [`docs/ACCESSIBILITY.md`](ACCESSIBILITY.md).
 
-## The hidden city and the lab
+## Worlds, the city and the lab
+
+`bun run verify:worlds` owns an offline production preview of the existing build.
+It checks the twin's seven-destination disclosure, focused keyboard behavior,
+held-camera-key release, the first-person pointer-lock boundary, V hiding,
+phone and landscape containment, the garden's new-tab target, the three route
+destinations, city/lab history and the original resolver/coordinate entrances.
+City and lab chunks must remain absent before selection, and navigation must
+attempt no research writes. The focused disclosure has its own serious/critical
+axe gate. External network access is blocked, so observer availability is outside
+this regression. Pass `-- --dev` for a working-source pass, or
+`-- --screenshots` for desktop and phone review images. Results go to
+`shots/world-navigation/results.json`.
+
+`bun run verify:worlds -- --discovery-only --no-webgl` is a supplemental
+fallback probe with WebGL disabled at browser launch. It checks the native
+console commands and coordinates entered through the telemetry resolver. The
+twin deliberately omits its HUD when WebGL is unavailable, so this probe cannot
+cover the Site Index control. Its separate report in
+`shots/world-navigation-no-webgl/results.json` identifies the disabled renderer
+and these coverage limits; it does not establish that the normal WebGL gate
+passed. `--no-webgl` is rejected without `--discovery-only`. Both modes record
+completion/failure and a bounded browser stderr tail for diagnosis.
 
 Bethesda and the R.A.I.N. Lab have suites of their own, which build and serve
 their own previews, so they run beside the dev server rather than against it.

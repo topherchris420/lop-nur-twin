@@ -262,6 +262,9 @@ jobs:
       - name: Accessibility and content-security-policy checks
         run: bun run a11y
 
+      - name: Worlds navigation, input isolation and legacy discovery
+        run: bun run verify:worlds
+
       - name: Recorded decision highlights and keyboard context
         run: bun run verify:decision-highlights
 
@@ -278,6 +281,8 @@ jobs:
           path: |
             /tmp/dev-server.log
             /tmp/preview-server.log
+            shots/world-navigation/results.json
+            shots/world-navigation/server.log
             shots/decision-highlights/
           if-no-files-found: ignore
 

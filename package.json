@@ -114,6 +114,7 @@
     "verify:bethesda": "node tools/bethesda.mjs",
     "verify:decision-highlights": "node tools/decision-highlights.mjs",
     "verify:rain-lab": "node tools/rain-lab.mjs",
+    "verify:worlds": "node tools/world-navigation.mjs",
     "echo:foraging:test": "vitest run src/bethesda/life/foraging --maxWorkers=1",
     "echo:foraging:evaluate": "node scripts/run-ts.mjs scripts/echo-foraging-evaluate.ts",
     "echo:adaptation:test": "vitest run src/bethesda/adaptation src/bethesda/firstContact/isolation.test.ts",
