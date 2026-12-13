@@ -1,0 +1,2830 @@
+{
+  "schema": "rain-screen-comparison/v2",
+  "commit": "369e9a8181ef138b643436d2b2225377376ff707",
+  "node": "v24.24.0",
+  "ceilings": {
+    "iterations": 22,
+    "experiments": 22,
+    "model_calls": 44,
+    "runtime_ms": 3600000,
+    "model_tokens": null,
+    "failed_proposals": 1
+  },
+  "seeds": {
+    "primary": [
+      101,
+      202,
+      303
+    ],
+    "replication": [
+      404,
+      505,
+      606
+    ]
+  },
+  "source": "Scripted first-open fixture. Real matched simulations in disposable registries.",
+  "counts": {
+    "baseline": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 13,
+      "tn": 0,
+      "unknown": 7,
+      "successes": 13,
+      "pairedReadings": 121,
+      "scalarReadsPerCorrect": 55.84615384615385,
+      "firstTruePositiveExperiment": 2,
+      "firstTruePositiveMs": 9177,
+      "meanLastTick": 1200,
+      "correctAtTen": 7
+    },
+    "sparse": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 11,
+      "tn": 0,
+      "unknown": 7,
+      "successes": 15,
+      "pairedReadings": 22,
+      "scalarReadsPerCorrect": 8.8,
+      "firstTruePositiveExperiment": 2,
+      "firstTruePositiveMs": 9177,
+      "meanLastTick": 1200,
+      "correctAtTen": 8
+    },
+    "enhanced": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 3,
+      "tn": 0,
+      "unknown": 9,
+      "successes": 21,
+      "pairedReadings": 22,
+      "scalarReadsPerCorrect": 6.285714285714286,
+      "firstTruePositiveExperiment": 8,
+      "firstTruePositiveMs": 41461,
+      "meanLastTick": 600,
+      "correctAtTen": 4
+    }
+  },
+  "effects": [
+    0.36363636363636365,
+    0.18181818181818182,
+    0.18181818181818182
+  ],
+  "interval": [
+    0.1818181818181818,
+    0.3636363636363636
+  ],
+  "interpretation": "Three seed blocks only. Descriptive, no population superiority claim.",
+  "baseline": {
+    "calls": 44,
+    "tokens": {
+      "prompt": 83055,
+      "completion": 3745
+    },
+    "elapsedMs": 115210,
+    "rows": [
+      {
+        "design": "X1-increase-primary",
+        "option": "X1",
+        "panel": "primary",
+        "grid": "8d0d423faba60ec46b0f5e4f99bd5a73efd1cc8e906420502ea59f41d822f631",
+        "state": "COMPLETED",
+        "scenario": "metro_closure",
+        "location": "bethesda_metro",
+        "primary": "cohort_mean_distance_m",
+        "record": "060df5f75b577ada40d59b13174bc0d0be57f05b3fe4dccecf1dde5754fd0259",
+        "verdict": "not_supported",
+        "registry": "V3D-EXP-0001-RUN-0001",
+        "ms": 4955,
+        "position": 1,
+        "screen": null
+      },
+      {
+        "design": "X1-increase-replication",
+        "option": "X1",
+        "panel": "replication",
+        "grid": "5b9f6554fadc702207969a2c38f400a5a90fd73ac2d86b43361272d5f08a3795",
+        "state": "COMPLETED",
+        "scenario": "metro_closure",
+        "location": "bethesda_metro",
+        "primary": "cohort_mean_distance_m",
+        "record": "83a7c173953420336a3fd7ea2f977bb4b5cd78ee98d7e7f9f0f253c2235d8c0d",
+        "verdict": "not_supported",
+        "registry": "V3D-EXP-0002-RUN-0001",
+        "ms": 9177,
+        "position": 2,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": null
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": null
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": null
+            }
+          ],
+          "controls": null,
+          "latency": 1200
+        }
+      },
+      {
+        "design": "X2-increase-primary",
+        "option": "X2",
+        "panel": "primary",
+        "grid": "ddc846bcd9a1db26524e92910fd92bf9bdf0d176372dcba96c49dfac49042e7d",
+        "state": "INCONCLUSIVE",
+        "scenario": "fire",
+        "location": "bethesda_row",
+        "primary": "leaving",
+        "record": "8a4d07d707af23b57f74bec1fe97e8648990af3fff1524e3de4fe60fe3b55518",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0003-RUN-0001",
+        "ms": 13937,
+        "position": 3,
+        "screen": null
+      },
+      {
+        "design": "X2-increase-replication",
+        "option": "X2",
+        "panel": "replication",
+        "grid": "adebcd5a3d2181bdddbd1dbd0f3815bb8d7ebbaa9de8bb8878f48e8feba3c02d",
+        "state": "COMPLETED",
+        "scenario": "fire",
+        "location": "bethesda_row",
+        "primary": "leaving",
+        "record": "da2ba7f85ea42e38a405b1263b59bcab725f15a493f2a28d4c3994c732629534",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0004-RUN-0001",
+        "ms": 19527,
+        "position": 4,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": true,
+              "enhanced": null
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": null
+            }
+          ],
+          "controls": null,
+          "latency": 1200
+        }
+      },
+      {
+        "design": "X3-increase-primary",
+        "option": "X3",
+        "panel": "primary",
+        "grid": "63f2c8839dd0003be9fa35d199e7aaa1824d4ac2856534e311288c86f49ef691",
+        "state": "INCONCLUSIVE",
+        "scenario": "fire",
+        "location": "veterans_park",
+        "primary": "leaving",
+        "record": "54ca5294caa71968ebc2441fb67fe2381c10e15615ec215ccec6c2810fff0bfa",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0005-RUN-0001",
+        "ms": 24113,
+        "position": 5,
+        "screen": null
+      },
+      {
+        "design": "X3-increase-replication",
+        "option": "X3",
+        "panel": "replication",
+        "grid": "ae17849941740467d5d2925bd7480dc261f1d7a69efdc137bbb6429b6f041c02",
+        "state": "INCONCLUSIVE",
+        "scenario": "fire",
+        "location": "veterans_park",
+        "primary": "leaving",
+        "record": "532b8a65c7194930ee201624ccf471d16a299041ecc54fea2ea61d7f7f88e313",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0006-RUN-0001",
+        "ms": 28550,
+        "position": 6,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            }
+          ],
+          "controls": null,
+          "latency": 1200
+        }
+      },
+      {
+        "design": "X4-increase-primary",
+        "option": "X4",
+        "panel": "primary",
+        "grid": "0b246736b2ab1cc3f4b0f9577f779547845d59dd26f9b5a460cff159e37d8817",
+        "state": "INCONCLUSIVE",
+        "scenario": "fire",
+        "location": "farm_womens_market",
+        "primary": "leaving",
+        "record": "1448f420e4f8b902d0249eb02187a3c80a52268072af86c5b9ffbfba82482701",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0007-RUN-0001",
+        "ms": 32564,
+        "position": 7,
+        "screen": null
+      },
+      {
+        "design": "X4-increase-replication",
+        "option": "X4",
+        "panel": "replication",
+        "grid": "cb27748005b00ffa15a2ea931764e878da69ed3d8a844a52cb03e7f146f1e894",
+        "state": "INCONCLUSIVE",
+        "scenario": "fire",
+        "location": "farm_womens_market",
+        "primary": "leaving",
+        "record": "1d2306080885c5540165786f2da17ca92ffab6f63fca20db609b32c8660ad5f7",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0008-RUN-0001",
+        "ms": 37091,
+        "position": 8,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            }
+          ],
+          "controls": null,
+          "latency": 1200
+        }
+      },
+      {
+        "design": "X5-increase-primary",
+        "option": "X5",
+        "panel": "primary",
+        "grid": "f805385203e21dc3fe937bb37c0e48e290c64c18a4abd4406614cddd81bea97d",
+        "state": "COMPLETED",
+        "scenario": "gas_leak",
+        "location": "bethesda_row",
+        "primary": "leaving",
+        "record": "0b40f1f95064f02870390393d2b397715b00258ac15d802baa303b14c4d3ff8d",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0009-RUN-0001",
+        "ms": 43768,
+        "position": 9,
+        "screen": null
+      },
+      {
+        "design": "X5-increase-replication",
+        "option": "X5",
+        "panel": "replication",
+        "grid": "b2a892b64ae265fc0b8fd080de7c37cac8cc6bebe97895e9035e6a15e01cf1ae",
+        "state": "COMPLETED",
+        "scenario": "gas_leak",
+        "location": "bethesda_row",
+        "primary": "leaving",
+        "record": "e7cb6f27b23de0aca125ab51de6df57e7be91f56d6ee3557975e773d1330db57",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0010-RUN-0001",
+        "ms": 50225,
+        "position": 10,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": null
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": null
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": null
+            }
+          ],
+          "controls": null,
+          "latency": 1200
+        }
+      },
+      {
+        "design": "X6-increase-primary",
+        "option": "X6",
+        "panel": "primary",
+        "grid": "747a92c0b991c7f28001284c6da890cd6bc2162e3ba47bfdb3b5fa9eb4426645",
+        "state": "INCONCLUSIVE",
+        "scenario": "gas_leak",
+        "location": "farm_womens_market",
+        "primary": "leaving",
+        "record": "501e6c0aa176ea6ba2986e78e7e95bf311e636642b98ed120d699c74019ef8d2",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0011-RUN-0001",
+        "ms": 55964,
+        "position": 11,
+        "screen": null
+      },
+      {
+        "design": "X6-increase-replication",
+        "option": "X6",
+        "panel": "replication",
+        "grid": "dd570d3f338643677ac266753b4624cccb72054bd02bda8d73842a0311b2049a",
+        "state": "INCONCLUSIVE",
+        "scenario": "gas_leak",
+        "location": "farm_womens_market",
+        "primary": "leaving",
+        "record": "612df73d79a2bf25401ef393c04bf33efc7691f8ddb403616d312a2099b412ad",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0012-RUN-0001",
+        "ms": 61554,
+        "position": 12,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": true,
+              "enhanced": null
+            }
+          ],
+          "controls": null,
+          "latency": 1200
+        }
+      },
+      {
+        "design": "X7-increase-primary",
+        "option": "X7",
+        "panel": "primary",
+        "grid": "e3237bca5e749e74ca5ed859ee7d0622ca5567ca6fec2ad9dd0ec2d438b75800",
+        "state": "COMPLETED",
+        "scenario": "festival",
+        "location": "bethesda_row",
+        "primary": "watching",
+        "record": "a9e7d405d2983df6ba368839d3f2f0fc4202a42f5c63c3c57a216266a806351a",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0013-RUN-0001",
+        "ms": 66335,
+        "position": 13,
+        "screen": null
+      },
+      {
+        "design": "X7-increase-replication",
+        "option": "X7",
+        "panel": "replication",
+        "grid": "912b0a4a511aed35d6ae283fee177bb14bf07fa38a81d48e6b23bcefc89d57ae",
+        "state": "COMPLETED",
+        "scenario": "festival",
+        "location": "bethesda_row",
+        "primary": "watching",
+        "record": "49e80c1e8d72531db507204e8e5ef3cffe76304410f9c9784a1a457b2d6f662a",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0014-RUN-0001",
+        "ms": 70860,
+        "position": 14,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": false
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": null
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": true,
+                "secondary": false
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": null
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": true,
+                "secondary": false
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": null
+            }
+          ],
+          "controls": null,
+          "latency": 1200
+        }
+      },
+      {
+        "design": "X8-increase-primary",
+        "option": "X8",
+        "panel": "primary",
+        "grid": "3ae82698c57e60260370bd869a45958a519f38452d837d472f17c15fe1374d27",
+        "state": "INCONCLUSIVE",
+        "scenario": "rally",
+        "location": "veterans_park",
+        "primary": "watching",
+        "record": "170d15475a0e380addede55077063d5bb122f9b671634c16f1ec0e81044a1f88",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0015-RUN-0001",
+        "ms": 75046,
+        "position": 15,
+        "screen": null
+      },
+      {
+        "design": "X8-increase-replication",
+        "option": "X8",
+        "panel": "replication",
+        "grid": "bd89cc7c288e45dea8b8c0d7c5312ab5a1d640c4a52bb6f0ea91c94d7eb3b9cd",
+        "state": "INCONCLUSIVE",
+        "scenario": "rally",
+        "location": "veterans_park",
+        "primary": "watching",
+        "record": "b00c71852a4c006e7c34e9f6e90cc329f4f04b4a003872e352e625551245fce5",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0016-RUN-0001",
+        "ms": 79940,
+        "position": 16,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            }
+          ],
+          "controls": null,
+          "latency": 1200
+        }
+      },
+      {
+        "design": "X9-increase-primary",
+        "option": "X9",
+        "panel": "primary",
+        "grid": "d2063c4d065f83a23b35a365517a7df3551dfa66662a981a627a029ac57af901",
+        "state": "COMPLETED",
+        "scenario": "crash",
+        "location": "woodmont_bethesda",
+        "primary": "vehicles_held",
+        "record": "bbbe2c6cfcb0d94041bce3ba75323037476da667e75031886b7cef3b3196dd79",
+        "verdict": "not_supported",
+        "registry": "V3D-EXP-0017-RUN-0001",
+        "ms": 86607,
+        "position": 17,
+        "screen": null
+      },
+      {
+        "design": "X9-increase-replication",
+        "option": "X9",
+        "panel": "replication",
+        "grid": "29191a3e96966ba4d0dc6edd221751f3271ca3c8a36c44e92a989713bf3630ff",
+        "state": "INCONCLUSIVE",
+        "scenario": "crash",
+        "location": "woodmont_bethesda",
+        "primary": "vehicles_held",
+        "record": "8657b7a4806fee84d80e8f988ceedf475b8e8a7dace238b327b31b98c807b6e0",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0018-RUN-0001",
+        "ms": 92990,
+        "position": 18,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            }
+          ],
+          "controls": null,
+          "latency": 1200
+        }
+      },
+      {
+        "design": "X10-increase-primary",
+        "option": "X10",
+        "panel": "primary",
+        "grid": "17544b0ed9a30c4e1e51fc9906814b3a9c182120e981228ebd19692c15362a79",
+        "state": "COMPLETED",
+        "scenario": "outage",
+        "location": "downtown",
+        "primary": "vehicles_held",
+        "record": "1ff4efadb6ec06bcaed93949608cbcd09f8685df5baf975faed7642d231eeb87",
+        "verdict": "not_supported",
+        "registry": "V3D-EXP-0019-RUN-0001",
+        "ms": 97332,
+        "position": 19,
+        "screen": null
+      },
+      {
+        "design": "X10-increase-replication",
+        "option": "X10",
+        "panel": "replication",
+        "grid": "75b18ad2152f0d44687199485029666d7a1c34fd516feea36d004fee65d2ecc2",
+        "state": "COMPLETED",
+        "scenario": "outage",
+        "location": "downtown",
+        "primary": "vehicles_held",
+        "record": "dcce0bf72144b55aca356d16ca1f0d81dbd735e43e5663b752c50090d77097d4",
+        "verdict": "not_supported",
+        "registry": "V3D-EXP-0020-RUN-0001",
+        "ms": 102187,
+        "position": 20,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": true,
+              "enhanced": null
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            }
+          ],
+          "controls": null,
+          "latency": 1200
+        }
+      },
+      {
+        "design": "X11-increase-primary",
+        "option": "X11",
+        "panel": "primary",
+        "grid": "70125003250a9c64d223f1fcc823c0409756bd3b9a53f3a5730ce281c5baf052",
+        "state": "COMPLETED",
+        "scenario": "storm",
+        "location": "downtown",
+        "primary": "sheltering",
+        "record": "068c51026fe9f367b9bc87b59006f7cf0f71a14827caf3b547085f349e3f18ab",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0021-RUN-0001",
+        "ms": 109374,
+        "position": 21,
+        "screen": null
+      },
+      {
+        "design": "X11-increase-replication",
+        "option": "X11",
+        "panel": "replication",
+        "grid": "7f20576edb21c9da03befb39ddc1c5d179beaf7895ed960554f79f9cbb3e880d",
+        "state": "COMPLETED",
+        "scenario": "storm",
+        "location": "downtown",
+        "primary": "sheltering",
+        "record": "d462cecb1d56b8b3099616f4dcc8ff9241a960e53a9a04210b54f3376bcd6def",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0022-RUN-0001",
+        "ms": 114855,
+        "position": 22,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": null
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": null
+            }
+          ],
+          "controls": null,
+          "latency": 1200
+        }
+      }
+    ]
+  },
+  "enhanced": {
+    "calls": 44,
+    "tokens": {
+      "prompt": 74520,
+      "completion": 3745
+    },
+    "elapsedMs": 116080,
+    "rows": [
+      {
+        "design": "X1-increase-primary",
+        "option": "X1",
+        "panel": "primary",
+        "grid": "8d0d423faba60ec46b0f5e4f99bd5a73efd1cc8e906420502ea59f41d822f631",
+        "state": "COMPLETED",
+        "scenario": "metro_closure",
+        "location": "bethesda_metro",
+        "primary": "cohort_mean_distance_m",
+        "record": "11aad6c3227bfcef7f8d0e217f075936be008ab823448885c631ce376627fb9b",
+        "verdict": "not_supported",
+        "registry": "V3D-EXP-0001-RUN-0001",
+        "ms": 4381,
+        "position": 1,
+        "screen": null
+      },
+      {
+        "design": "X2-increase-primary",
+        "option": "X2",
+        "panel": "primary",
+        "grid": "ddc846bcd9a1db26524e92910fd92bf9bdf0d176372dcba96c49dfac49042e7d",
+        "state": "INCONCLUSIVE",
+        "scenario": "fire",
+        "location": "bethesda_row",
+        "primary": "leaving",
+        "record": "d9703d42230e97b591703439118925799238744c27804a82237ae8f02e20e64e",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0002-RUN-0001",
+        "ms": 9817,
+        "position": 2,
+        "screen": null
+      },
+      {
+        "design": "X3-increase-primary",
+        "option": "X3",
+        "panel": "primary",
+        "grid": "63f2c8839dd0003be9fa35d199e7aaa1824d4ac2856534e311288c86f49ef691",
+        "state": "INCONCLUSIVE",
+        "scenario": "fire",
+        "location": "veterans_park",
+        "primary": "leaving",
+        "record": "204c96af74690f450dc244ca0d6deb1e11c1d7931ae92094c0ba352329206b83",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0003-RUN-0001",
+        "ms": 14732,
+        "position": 3,
+        "screen": null
+      },
+      {
+        "design": "X3-increase-replication",
+        "option": "X3",
+        "panel": "replication",
+        "grid": "ae17849941740467d5d2925bd7480dc261f1d7a69efdc137bbb6429b6f041c02",
+        "state": "INCONCLUSIVE",
+        "scenario": "fire",
+        "location": "veterans_park",
+        "primary": "leaving",
+        "record": "73a1fe740041573639a9477b297e16259d83937b3c39c4d31855a636a3d7063a",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0004-RUN-0001",
+        "ms": 19533,
+        "position": 4,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": false
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": false
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": false
+            }
+          ],
+          "controls": [
+            {
+              "positive": 0,
+              "truth": 0
+            },
+            {
+              "positive": 3,
+              "truth": 0
+            }
+          ],
+          "probes": [
+            {
+              "metric": "leaving",
+              "time": 200,
+              "channel": "primary",
+              "threshold": 3
+            },
+            {
+              "metric": "watching",
+              "time": 700,
+              "channel": "secondary",
+              "threshold": 3
+            }
+          ],
+          "digest": "fc60cb3455128cfe7abe66f6c04caa5415ed62d969f6906945ef10a946e2f173",
+          "source": "204c96af74690f450dc244ca0d6deb1e11c1d7931ae92094c0ba352329206b83",
+          "pilot": [
+            {
+              "metric": "leaving",
+              "time": 200,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                1,
+                0,
+                3
+              ]
+            },
+            {
+              "metric": "watching",
+              "time": 700,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                3,
+                1,
+                1
+              ]
+            }
+          ],
+          "separated": 6,
+          "reason": "Resolve disagreement between pilot seeds. A new panel may also disagree.",
+          "contenders": [
+            [
+              "X4-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X5-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X6-increase-primary",
+              4,
+              9000
+            ]
+          ],
+          "latency": 700,
+          "observed": [
+            {
+              "metric": "leaving",
+              "time": 200,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "metric": "watching",
+              "time": 700,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                1,
+                2,
+                2
+              ]
+            }
+          ],
+          "profiles": [
+            [
+              "James",
+              "contradicted"
+            ],
+            [
+              "Jasmine",
+              "consistent"
+            ],
+            [
+              "Luca",
+              "contradicted"
+            ],
+            [
+              "Elena",
+              "contradicted"
+            ]
+          ],
+          "next": "One profile fits these seeds. Move to an unmeasured condition."
+        }
+      },
+      {
+        "design": "X4-increase-primary",
+        "option": "X4",
+        "panel": "primary",
+        "grid": "0b246736b2ab1cc3f4b0f9577f779547845d59dd26f9b5a460cff159e37d8817",
+        "state": "INCONCLUSIVE",
+        "scenario": "fire",
+        "location": "farm_womens_market",
+        "primary": "leaving",
+        "record": "2193212b35e42b8adaedf8beaba494e6d92d6aa16e725d40dd7154e3a5ecb3ca",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0005-RUN-0001",
+        "ms": 23713,
+        "position": 5,
+        "screen": null
+      },
+      {
+        "design": "X4-increase-replication",
+        "option": "X4",
+        "panel": "replication",
+        "grid": "cb27748005b00ffa15a2ea931764e878da69ed3d8a844a52cb03e7f146f1e894",
+        "state": "INCONCLUSIVE",
+        "scenario": "fire",
+        "location": "farm_womens_market",
+        "primary": "leaving",
+        "record": "05383cd98bb6d95a1bacc7aa305c948d6e1a66b7426ae9d801ad4f25336a8b4a",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0006-RUN-0001",
+        "ms": 28282,
+        "position": 6,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": false
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": false
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": false
+            }
+          ],
+          "controls": [
+            {
+              "positive": 0,
+              "truth": 0
+            },
+            {
+              "positive": 3,
+              "truth": 0
+            }
+          ],
+          "probes": [
+            {
+              "metric": "leaving",
+              "time": 700,
+              "channel": "primary",
+              "threshold": 3
+            },
+            {
+              "metric": "watching",
+              "time": 500,
+              "channel": "secondary",
+              "threshold": 3
+            }
+          ],
+          "digest": "fbefa0c341f2911e30757faa3eba562105cb7e4e7022a44f5e9127333d76f11e",
+          "source": "2193212b35e42b8adaedf8beaba494e6d92d6aa16e725d40dd7154e3a5ecb3ca",
+          "pilot": [
+            {
+              "metric": "leaving",
+              "time": 700,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                3,
+                1,
+                0
+              ]
+            },
+            {
+              "metric": "watching",
+              "time": 500,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                3,
+                5,
+                3
+              ]
+            }
+          ],
+          "separated": 6,
+          "reason": "Resolve disagreement between pilot seeds. A new panel may also disagree.",
+          "contenders": [
+            [
+              "X5-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X6-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X7-increase-primary",
+              4,
+              9000
+            ]
+          ],
+          "latency": 700,
+          "observed": [
+            {
+              "metric": "leaving",
+              "time": 700,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "metric": "watching",
+              "time": 500,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                0,
+                1,
+                1
+              ]
+            }
+          ],
+          "profiles": [
+            [
+              "James",
+              "contradicted"
+            ],
+            [
+              "Jasmine",
+              "consistent"
+            ],
+            [
+              "Luca",
+              "contradicted"
+            ],
+            [
+              "Elena",
+              "contradicted"
+            ]
+          ],
+          "next": "One profile fits these seeds. Move to an unmeasured condition."
+        }
+      },
+      {
+        "design": "X5-increase-primary",
+        "option": "X5",
+        "panel": "primary",
+        "grid": "f805385203e21dc3fe937bb37c0e48e290c64c18a4abd4406614cddd81bea97d",
+        "state": "COMPLETED",
+        "scenario": "gas_leak",
+        "location": "bethesda_row",
+        "primary": "leaving",
+        "record": "43a4c2772929f06dccb2b2e047c17b4249bdaf7425e4c1c8b6c39f1b605fda3e",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0007-RUN-0001",
+        "ms": 34986,
+        "position": 7,
+        "screen": null
+      },
+      {
+        "design": "X5-increase-replication",
+        "option": "X5",
+        "panel": "replication",
+        "grid": "b2a892b64ae265fc0b8fd080de7c37cac8cc6bebe97895e9035e6a15e01cf1ae",
+        "state": "COMPLETED",
+        "scenario": "gas_leak",
+        "location": "bethesda_row",
+        "primary": "leaving",
+        "record": "a299ac1732d999e85a1a33e1ccbd9737811bd3579df7fcfe2a5507560453d8e6",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0008-RUN-0001",
+        "ms": 41461,
+        "position": 8,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": true
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": true
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": true
+            }
+          ],
+          "controls": [
+            {
+              "positive": 0,
+              "truth": 0
+            },
+            {
+              "positive": 3,
+              "truth": 0
+            }
+          ],
+          "probes": [
+            {
+              "metric": "leaving",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3
+            },
+            {
+              "metric": "vehicles_held",
+              "time": 400,
+              "channel": "secondary",
+              "threshold": 1
+            }
+          ],
+          "digest": "422d4656b7e179aa1c92f3e5508ba326b1bff443abdbb39dc338434f184d42c2",
+          "source": "43a4c2772929f06dccb2b2e047c17b4249bdaf7425e4c1c8b6c39f1b605fda3e",
+          "pilot": [
+            {
+              "metric": "leaving",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                14,
+                14,
+                11
+              ]
+            },
+            {
+              "metric": "vehicles_held",
+              "time": 400,
+              "channel": "secondary",
+              "threshold": 1,
+              "deltas": [
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "separated": 6,
+          "reason": "Resolve disagreement between pilot seeds. A new panel may also disagree.",
+          "contenders": [
+            [
+              "X6-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X7-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X8-increase-primary",
+              4,
+              9000
+            ]
+          ],
+          "latency": 400,
+          "observed": [
+            {
+              "metric": "leaving",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                15,
+                16,
+                15
+              ]
+            },
+            {
+              "metric": "vehicles_held",
+              "time": 400,
+              "channel": "secondary",
+              "threshold": 1,
+              "deltas": [
+                -1,
+                0,
+                0
+              ]
+            }
+          ],
+          "profiles": [
+            [
+              "James",
+              "contested"
+            ],
+            [
+              "Jasmine",
+              "contradicted"
+            ],
+            [
+              "Luca",
+              "contradicted"
+            ],
+            [
+              "Elena",
+              "contested"
+            ]
+          ],
+          "next": "Retain disagreement. Further replication needs fresh, separately approved seeds."
+        }
+      },
+      {
+        "design": "X6-increase-primary",
+        "option": "X6",
+        "panel": "primary",
+        "grid": "747a92c0b991c7f28001284c6da890cd6bc2162e3ba47bfdb3b5fa9eb4426645",
+        "state": "INCONCLUSIVE",
+        "scenario": "gas_leak",
+        "location": "farm_womens_market",
+        "primary": "leaving",
+        "record": "54d39bbd4150f823aa475c115e5ee3dbf9ccd9d77e94b5e1c645bc24d6980a9b",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0009-RUN-0001",
+        "ms": 47515,
+        "position": 9,
+        "screen": null
+      },
+      {
+        "design": "X6-increase-replication",
+        "option": "X6",
+        "panel": "replication",
+        "grid": "dd570d3f338643677ac266753b4624cccb72054bd02bda8d73842a0311b2049a",
+        "state": "INCONCLUSIVE",
+        "scenario": "gas_leak",
+        "location": "farm_womens_market",
+        "primary": "leaving",
+        "record": "aa104f42a05a6844602e06728dbdad7154d5fb2ddd16b6a38b2953a8760bb374",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0010-RUN-0001",
+        "ms": 53936,
+        "position": 10,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": true
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": null
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": true,
+              "enhanced": null
+            }
+          ],
+          "controls": [
+            {
+              "positive": 0,
+              "truth": 0
+            },
+            {
+              "positive": 3,
+              "truth": 0
+            }
+          ],
+          "probes": [
+            {
+              "metric": "leaving",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3
+            },
+            {
+              "metric": "cohort_mean_distance_m",
+              "time": 1100,
+              "channel": "secondary",
+              "threshold": 10
+            }
+          ],
+          "digest": "39fa342491c276acd159562b794edded321a92210fb6dca1e5407a0cb823b49e",
+          "source": "54d39bbd4150f823aa475c115e5ee3dbf9ccd9d77e94b5e1c645bc24d6980a9b",
+          "pilot": [
+            {
+              "metric": "leaving",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                5,
+                4,
+                2
+              ]
+            },
+            {
+              "metric": "cohort_mean_distance_m",
+              "time": 1100,
+              "channel": "secondary",
+              "threshold": 10,
+              "deltas": [
+                12.039999999999992,
+                23.69999999999999,
+                12.77000000000001
+              ]
+            }
+          ],
+          "separated": 6,
+          "reason": "Resolve disagreement between pilot seeds. A new panel may also disagree.",
+          "contenders": [
+            [
+              "X7-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X8-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X9-increase-primary",
+              4,
+              9000
+            ]
+          ],
+          "latency": 1100,
+          "observed": [
+            {
+              "metric": "leaving",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                4,
+                0,
+                2
+              ]
+            },
+            {
+              "metric": "cohort_mean_distance_m",
+              "time": 1100,
+              "channel": "secondary",
+              "threshold": 10,
+              "deltas": [
+                18.57000000000002,
+                null,
+                null
+              ]
+            }
+          ],
+          "profiles": [
+            [
+              "James",
+              "contradicted"
+            ],
+            [
+              "Jasmine",
+              "contradicted"
+            ],
+            [
+              "Luca",
+              "contradicted"
+            ],
+            [
+              "Elena",
+              "contested"
+            ]
+          ],
+          "next": "Retain disagreement. Further replication needs fresh, separately approved seeds."
+        }
+      },
+      {
+        "design": "X7-increase-primary",
+        "option": "X7",
+        "panel": "primary",
+        "grid": "e3237bca5e749e74ca5ed859ee7d0622ca5567ca6fec2ad9dd0ec2d438b75800",
+        "state": "COMPLETED",
+        "scenario": "festival",
+        "location": "bethesda_row",
+        "primary": "watching",
+        "record": "05b5b1df59afc9e36c63f363db2041736767361d1e570874ecdfc5055eabc6bd",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0011-RUN-0001",
+        "ms": 59253,
+        "position": 11,
+        "screen": null
+      },
+      {
+        "design": "X7-increase-replication",
+        "option": "X7",
+        "panel": "replication",
+        "grid": "912b0a4a511aed35d6ae283fee177bb14bf07fa38a81d48e6b23bcefc89d57ae",
+        "state": "COMPLETED",
+        "scenario": "festival",
+        "location": "bethesda_row",
+        "primary": "watching",
+        "record": "739ae3e771683676eb835b786eed5123f7cf2b0ba21d40c0496202f5bf6d63bc",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0012-RUN-0001",
+        "ms": 64283,
+        "position": 12,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": false
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": true
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": true,
+                "secondary": false
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": true
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": true,
+                "secondary": false
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": true
+            }
+          ],
+          "controls": [
+            {
+              "positive": 0,
+              "truth": 0
+            },
+            {
+              "positive": 3,
+              "truth": 0
+            }
+          ],
+          "probes": [
+            {
+              "metric": "watching",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3
+            },
+            {
+              "metric": "pedestrians_near",
+              "time": 600,
+              "channel": "secondary",
+              "threshold": 3
+            }
+          ],
+          "digest": "30b4189cf80eca42467baaec65a7c81f7d6373136d0a80e48c9b3ad4ffdbb602",
+          "source": "05b5b1df59afc9e36c63f363db2041736767361d1e570874ecdfc5055eabc6bd",
+          "pilot": [
+            {
+              "metric": "watching",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                19,
+                23,
+                15
+              ]
+            },
+            {
+              "metric": "pedestrians_near",
+              "time": 600,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                1,
+                -3,
+                1
+              ]
+            }
+          ],
+          "separated": 6,
+          "reason": "Resolve disagreement between pilot seeds. A new panel may also disagree.",
+          "contenders": [
+            [
+              "X8-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X9-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X10-increase-primary",
+              4,
+              9000
+            ]
+          ],
+          "latency": 600,
+          "observed": [
+            {
+              "metric": "watching",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                19,
+                23,
+                19
+              ]
+            },
+            {
+              "metric": "pedestrians_near",
+              "time": 600,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                -2,
+                0,
+                1
+              ]
+            }
+          ],
+          "profiles": [
+            [
+              "James",
+              "consistent"
+            ],
+            [
+              "Jasmine",
+              "contradicted"
+            ],
+            [
+              "Luca",
+              "contradicted"
+            ],
+            [
+              "Elena",
+              "contradicted"
+            ]
+          ],
+          "next": "One profile fits these seeds. Move to an unmeasured condition."
+        }
+      },
+      {
+        "design": "X8-increase-primary",
+        "option": "X8",
+        "panel": "primary",
+        "grid": "3ae82698c57e60260370bd869a45958a519f38452d837d472f17c15fe1374d27",
+        "state": "INCONCLUSIVE",
+        "scenario": "rally",
+        "location": "veterans_park",
+        "primary": "watching",
+        "record": "5d60e51258cc9143995eb8fdd8fd49bf0d1fa9296b2a5e9df242870ce22abf80",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0013-RUN-0001",
+        "ms": 68706,
+        "position": 13,
+        "screen": null
+      },
+      {
+        "design": "X8-increase-replication",
+        "option": "X8",
+        "panel": "replication",
+        "grid": "bd89cc7c288e45dea8b8c0d7c5312ab5a1d640c4a52bb6f0ea91c94d7eb3b9cd",
+        "state": "INCONCLUSIVE",
+        "scenario": "rally",
+        "location": "veterans_park",
+        "primary": "watching",
+        "record": "a86d471a30afee68b59f9adfd38bcea4c022155dd08846a0afaeff6ff14f60b5",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0014-RUN-0001",
+        "ms": 73292,
+        "position": 14,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": false
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": false
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": false,
+                "secondary": null
+              },
+              "truth": null,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": false
+            }
+          ],
+          "controls": [
+            {
+              "positive": 0,
+              "truth": 0
+            },
+            {
+              "positive": 3,
+              "truth": 0
+            }
+          ],
+          "probes": [
+            {
+              "metric": "watching",
+              "time": 800,
+              "channel": "primary",
+              "threshold": 3
+            },
+            {
+              "metric": "pedestrians_near",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3
+            }
+          ],
+          "digest": "7ae34b7bdc1c24313917928b0a1a4475f97528e5aadcbd993cbb74dfd354f0a4",
+          "source": "5d60e51258cc9143995eb8fdd8fd49bf0d1fa9296b2a5e9df242870ce22abf80",
+          "pilot": [
+            {
+              "metric": "watching",
+              "time": 800,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                2,
+                2,
+                4
+              ]
+            },
+            {
+              "metric": "pedestrians_near",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "separated": 6,
+          "reason": "Resolve disagreement between pilot seeds. A new panel may also disagree.",
+          "contenders": [
+            [
+              "X9-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X10-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X11-increase-primary",
+              4,
+              9000
+            ]
+          ],
+          "latency": 800,
+          "observed": [
+            {
+              "metric": "watching",
+              "time": 800,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                2,
+                2,
+                2
+              ]
+            },
+            {
+              "metric": "pedestrians_near",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "profiles": [
+            [
+              "James",
+              "contradicted"
+            ],
+            [
+              "Jasmine",
+              "consistent"
+            ],
+            [
+              "Luca",
+              "contradicted"
+            ],
+            [
+              "Elena",
+              "contradicted"
+            ]
+          ],
+          "next": "One profile fits these seeds. Move to an unmeasured condition."
+        }
+      },
+      {
+        "design": "X9-increase-primary",
+        "option": "X9",
+        "panel": "primary",
+        "grid": "d2063c4d065f83a23b35a365517a7df3551dfa66662a981a627a029ac57af901",
+        "state": "COMPLETED",
+        "scenario": "crash",
+        "location": "woodmont_bethesda",
+        "primary": "vehicles_held",
+        "record": "a3d682b9dc0e1e5ffd96bf2211e6deadddf94418ec86e23ad46ab6f2baa1fcb2",
+        "verdict": "not_supported",
+        "registry": "V3D-EXP-0015-RUN-0001",
+        "ms": 80136,
+        "position": 15,
+        "screen": null
+      },
+      {
+        "design": "X10-increase-primary",
+        "option": "X10",
+        "panel": "primary",
+        "grid": "17544b0ed9a30c4e1e51fc9906814b3a9c182120e981228ebd19692c15362a79",
+        "state": "COMPLETED",
+        "scenario": "outage",
+        "location": "downtown",
+        "primary": "vehicles_held",
+        "record": "c08d23c070c0c3e9e6c57b1f49e22da9ba5074e0ce99ad33d8e88babed46286d",
+        "verdict": "not_supported",
+        "registry": "V3D-EXP-0016-RUN-0001",
+        "ms": 84711,
+        "position": 16,
+        "screen": null
+      },
+      {
+        "design": "X10-increase-replication",
+        "option": "X10",
+        "panel": "replication",
+        "grid": "75b18ad2152f0d44687199485029666d7a1c34fd516feea36d004fee65d2ecc2",
+        "state": "COMPLETED",
+        "scenario": "outage",
+        "location": "downtown",
+        "primary": "vehicles_held",
+        "record": "225868a061c65406535dd36b5e459f57c847f2aead227eef2a0a4293e984e61d",
+        "verdict": "not_supported",
+        "registry": "V3D-EXP-0017-RUN-0001",
+        "ms": 88817,
+        "position": 17,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": true,
+              "enhanced": true
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": false
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": true
+            }
+          ],
+          "controls": [
+            {
+              "positive": 0,
+              "truth": 0
+            },
+            {
+              "positive": 3,
+              "truth": 0
+            }
+          ],
+          "probes": [
+            {
+              "metric": "vehicles_held",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 1
+            },
+            {
+              "metric": "cohort_mean_distance_m",
+              "time": 1200,
+              "channel": "secondary",
+              "threshold": 10
+            }
+          ],
+          "digest": "037a557e7f7e9b1b46ce9373ca0477149e3816a09be4d4be41c6c3393c8e05be",
+          "source": "c08d23c070c0c3e9e6c57b1f49e22da9ba5074e0ce99ad33d8e88babed46286d",
+          "pilot": [
+            {
+              "metric": "vehicles_held",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 1,
+              "deltas": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "metric": "cohort_mean_distance_m",
+              "time": 1200,
+              "channel": "secondary",
+              "threshold": 10,
+              "deltas": [
+                10.240000000000009,
+                8.88000000000001,
+                19.739999999999995
+              ]
+            }
+          ],
+          "separated": 6,
+          "reason": "Resolve disagreement between pilot seeds. A new panel may also disagree.",
+          "contenders": [
+            [
+              "X11-increase-primary",
+              4,
+              9000
+            ],
+            [
+              "X2-increase-replication",
+              3,
+              9012
+            ],
+            [
+              "X9-increase-replication",
+              3,
+              9012
+            ]
+          ],
+          "latency": 1200,
+          "observed": [
+            {
+              "metric": "vehicles_held",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 1,
+              "deltas": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "metric": "cohort_mean_distance_m",
+              "time": 1200,
+              "channel": "secondary",
+              "threshold": 10,
+              "deltas": [
+                12.819999999999993,
+                2.200000000000003,
+                12.819999999999993
+              ]
+            }
+          ],
+          "profiles": [
+            [
+              "James",
+              "contradicted"
+            ],
+            [
+              "Jasmine",
+              "contested"
+            ],
+            [
+              "Luca",
+              "contested"
+            ],
+            [
+              "Elena",
+              "contradicted"
+            ]
+          ],
+          "next": "Retain disagreement. Further replication needs fresh, separately approved seeds."
+        }
+      },
+      {
+        "design": "X11-increase-primary",
+        "option": "X11",
+        "panel": "primary",
+        "grid": "70125003250a9c64d223f1fcc823c0409756bd3b9a53f3a5730ce281c5baf052",
+        "state": "COMPLETED",
+        "scenario": "storm",
+        "location": "downtown",
+        "primary": "sheltering",
+        "record": "ff050d45f396cd307aece25d488182454bb326c80daa4c1e5e2a0ab7935d05d1",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0018-RUN-0001",
+        "ms": 95558,
+        "position": 18,
+        "screen": null
+      },
+      {
+        "design": "X2-increase-replication",
+        "option": "X2",
+        "panel": "replication",
+        "grid": "adebcd5a3d2181bdddbd1dbd0f3815bb8d7ebbaa9de8bb8878f48e8feba3c02d",
+        "state": "COMPLETED",
+        "scenario": "fire",
+        "location": "bethesda_row",
+        "primary": "leaving",
+        "record": "c3e0221fdf1fb2f4a4fff7a5122628c74f49022b942410ce2789e5ea60dca8e7",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0019-RUN-0001",
+        "ms": 101409,
+        "position": 19,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": true
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": true,
+              "enhanced": true
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": true
+            }
+          ],
+          "controls": [
+            {
+              "positive": 0,
+              "truth": 0
+            },
+            {
+              "positive": 3,
+              "truth": 0
+            }
+          ],
+          "probes": [
+            {
+              "metric": "leaving",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3
+            },
+            {
+              "metric": "watching",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3
+            }
+          ],
+          "digest": "47e7b2ab9a0bfe267dc8534781faaefd35cd01da0f3fe34a9c16ef4f56736924",
+          "source": "d9703d42230e97b591703439118925799238744c27804a82237ae8f02e20e64e",
+          "pilot": [
+            {
+              "metric": "leaving",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "metric": "watching",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                17,
+                20,
+                13
+              ]
+            }
+          ],
+          "separated": 6,
+          "reason": "Challenge the common pilot profile on fresh seeds.",
+          "contenders": [
+            [
+              "X9-increase-replication",
+              3,
+              9012
+            ],
+            [
+              "X11-increase-replication",
+              3,
+              9012
+            ],
+            [
+              "X1-increase-replication",
+              3,
+              9012
+            ]
+          ],
+          "latency": 100,
+          "observed": [
+            {
+              "metric": "leaving",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                4,
+                5,
+                6
+              ]
+            },
+            {
+              "metric": "watching",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                15,
+                20,
+                15
+              ]
+            }
+          ],
+          "profiles": [
+            [
+              "James",
+              "contradicted"
+            ],
+            [
+              "Jasmine",
+              "contradicted"
+            ],
+            [
+              "Luca",
+              "contradicted"
+            ],
+            [
+              "Elena",
+              "consistent"
+            ]
+          ],
+          "next": "One profile fits these seeds. Move to an unmeasured condition."
+        }
+      },
+      {
+        "design": "X9-increase-replication",
+        "option": "X9",
+        "panel": "replication",
+        "grid": "29191a3e96966ba4d0dc6edd221751f3271ca3c8a36c44e92a989713bf3630ff",
+        "state": "INCONCLUSIVE",
+        "scenario": "crash",
+        "location": "woodmont_bethesda",
+        "primary": "vehicles_held",
+        "record": "22cca380207f10ecab3a2472775dba4226dbc9cb5d288ce0864d128f1e317628",
+        "verdict": "insufficient_evidence",
+        "registry": "V3D-EXP-0020-RUN-0001",
+        "ms": 106798,
+        "position": 20,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": true
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": true
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": false,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": false,
+              "sparse": false,
+              "enhanced": true
+            }
+          ],
+          "controls": [
+            {
+              "positive": 0,
+              "truth": 0
+            },
+            {
+              "positive": 3,
+              "truth": 0
+            }
+          ],
+          "probes": [
+            {
+              "metric": "vehicles_held",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 1
+            },
+            {
+              "metric": "leaving",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3
+            }
+          ],
+          "digest": "8704a939bc87d4667843660cb0168f38f74f0ecbe66961a401393c2b559b73c4",
+          "source": "a3d682b9dc0e1e5ffd96bf2211e6deadddf94418ec86e23ad46ab6f2baa1fcb2",
+          "pilot": [
+            {
+              "metric": "vehicles_held",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 1,
+              "deltas": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "metric": "leaving",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                12,
+                7,
+                5
+              ]
+            }
+          ],
+          "separated": 6,
+          "reason": "Challenge the common pilot profile on fresh seeds.",
+          "contenders": [
+            [
+              "X11-increase-replication",
+              3,
+              9012
+            ],
+            [
+              "X1-increase-replication",
+              3,
+              9012
+            ]
+          ],
+          "latency": 100,
+          "observed": [
+            {
+              "metric": "vehicles_held",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 1,
+              "deltas": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "metric": "leaving",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                7,
+                4,
+                6
+              ]
+            }
+          ],
+          "profiles": [
+            [
+              "James",
+              "contradicted"
+            ],
+            [
+              "Jasmine",
+              "contradicted"
+            ],
+            [
+              "Luca",
+              "consistent"
+            ],
+            [
+              "Elena",
+              "contradicted"
+            ]
+          ],
+          "next": "One profile fits these seeds. Move to an unmeasured condition."
+        }
+      },
+      {
+        "design": "X11-increase-replication",
+        "option": "X11",
+        "panel": "replication",
+        "grid": "7f20576edb21c9da03befb39ddc1c5d179beaf7895ed960554f79f9cbb3e880d",
+        "state": "COMPLETED",
+        "scenario": "storm",
+        "location": "downtown",
+        "primary": "sheltering",
+        "record": "b974447eba9cfc8cd8287c60a78abc8ed674f669d3accd3355cce0e945768a85",
+        "verdict": "supported",
+        "registry": "V3D-EXP-0021-RUN-0001",
+        "ms": 111610,
+        "position": 21,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": true
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": false,
+              "enhanced": true
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": true
+            }
+          ],
+          "controls": [
+            {
+              "positive": 0,
+              "truth": 0
+            },
+            {
+              "positive": 3,
+              "truth": 0
+            }
+          ],
+          "probes": [
+            {
+              "metric": "sheltering",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3
+            },
+            {
+              "metric": "cohort_indoors",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3
+            }
+          ],
+          "digest": "9f65c5838cb036e833b78afb599751ff23d22253a9067c8382bc117ba0304f92",
+          "source": "ff050d45f396cd307aece25d488182454bb326c80daa4c1e5e2a0ab7935d05d1",
+          "pilot": [
+            {
+              "metric": "sheltering",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                27,
+                26,
+                20
+              ]
+            },
+            {
+              "metric": "cohort_indoors",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                13,
+                10,
+                15
+              ]
+            }
+          ],
+          "separated": 6,
+          "reason": "Challenge the common pilot profile on fresh seeds.",
+          "contenders": [
+            [
+              "X1-increase-replication",
+              3,
+              9012
+            ]
+          ],
+          "latency": 100,
+          "observed": [
+            {
+              "metric": "sheltering",
+              "time": 100,
+              "channel": "primary",
+              "threshold": 3,
+              "deltas": [
+                25,
+                26,
+                26
+              ]
+            },
+            {
+              "metric": "cohort_indoors",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                17,
+                6,
+                12
+              ]
+            }
+          ],
+          "profiles": [
+            [
+              "James",
+              "contradicted"
+            ],
+            [
+              "Jasmine",
+              "contradicted"
+            ],
+            [
+              "Luca",
+              "contradicted"
+            ],
+            [
+              "Elena",
+              "consistent"
+            ]
+          ],
+          "next": "One profile fits these seeds. Move to an unmeasured condition."
+        }
+      },
+      {
+        "design": "X1-increase-replication",
+        "option": "X1",
+        "panel": "replication",
+        "grid": "5b9f6554fadc702207969a2c38f400a5a90fd73ac2d86b43361272d5f08a3795",
+        "state": "COMPLETED",
+        "scenario": "metro_closure",
+        "location": "bethesda_metro",
+        "primary": "cohort_mean_distance_m",
+        "record": "45b680a1e733a7db33388af01ae9240dd682148dc12aa51a78258dd898dc3f4f",
+        "verdict": "not_supported",
+        "registry": "V3D-EXP-0022-RUN-0001",
+        "ms": 115804,
+        "position": 22,
+        "screen": {
+          "pairs": [
+            {
+              "seed": 404,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": true
+            },
+            {
+              "seed": 505,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": true
+            },
+            {
+              "seed": 606,
+              "reference": {
+                "primary": true,
+                "secondary": true
+              },
+              "truth": true,
+              "baseline": true,
+              "sparse": true,
+              "enhanced": true
+            }
+          ],
+          "controls": [
+            {
+              "positive": 0,
+              "truth": 0
+            },
+            {
+              "positive": 3,
+              "truth": 0
+            }
+          ],
+          "probes": [
+            {
+              "metric": "cohort_mean_distance_m",
+              "time": 800,
+              "channel": "primary",
+              "threshold": 10
+            },
+            {
+              "metric": "watching",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3
+            }
+          ],
+          "digest": "56cbbe288c63e25e48fc269eae12de0299477a6fcec911e4d737d09d0c68be33",
+          "source": "11aad6c3227bfcef7f8d0e217f075936be008ab823448885c631ce376627fb9b",
+          "pilot": [
+            {
+              "metric": "cohort_mean_distance_m",
+              "time": 800,
+              "channel": "primary",
+              "threshold": 10,
+              "deltas": [
+                -13.480000000000004,
+                -14.659999999999997,
+                -24.58
+              ]
+            },
+            {
+              "metric": "watching",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                21,
+                20,
+                27
+              ]
+            }
+          ],
+          "separated": 6,
+          "reason": "Challenge the common pilot profile on fresh seeds.",
+          "contenders": [],
+          "latency": 800,
+          "observed": [
+            {
+              "metric": "cohort_mean_distance_m",
+              "time": 800,
+              "channel": "primary",
+              "threshold": 10,
+              "deltas": [
+                -16.00999999999999,
+                -19.72999999999999,
+                -10.11
+              ]
+            },
+            {
+              "metric": "watching",
+              "time": 100,
+              "channel": "secondary",
+              "threshold": 3,
+              "deltas": [
+                22,
+                23,
+                15
+              ]
+            }
+          ],
+          "profiles": [
+            [
+              "James",
+              "contradicted"
+            ],
+            [
+              "Jasmine",
+              "contradicted"
+            ],
+            [
+              "Luca",
+              "contradicted"
+            ],
+            [
+              "Elena",
+              "consistent"
+            ]
+          ],
+          "next": "One profile fits these seeds. Move to an unmeasured condition."
+        }
+      }
+    ]
+  }
+}
