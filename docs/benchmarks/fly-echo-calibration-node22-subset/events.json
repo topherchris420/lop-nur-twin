@@ -1,0 +1,430 @@
+{
+  "schema": "echo-confidence-events/v1",
+  "evidence_class": "simulated",
+  "analysis": "retrospective_diagnostic_replay",
+  "reference": {
+    "path": "docs/benchmarks/fly-echo/report.json",
+    "sha256": "fb374eea08a60dfeaff8fb11052c5b2a0873d5dac440bb7efa93f3afd3e2debf"
+  },
+  "source": {
+    "commit": "35b8e8461370f0afcf2b88573e00e411ec781b5c",
+    "runtime": "v22.18.0",
+    "platform": "linux/x64",
+    "fly": "digital-fly/9",
+    "echo": "echo-self-model/v3",
+    "files": {
+      "bun.lock": "c939503ab8448594ff1a242aeea267074f034c508540884d8270909d7b849912",
+      "scripts/echo-calibration.ts": "21bde52bd9f06ac9b28e2ab47499ad917d59b562240944d36b074705caeb1ac7",
+      "scripts/echo-calibration/artifact.ts": "724599c3fc2fd9bbe5f5afe2463d8b5d8913abe534dfdd29c693212e8fbe71de",
+      "scripts/run-ts.mjs": "d805dc4eb14fd5185980c837c00445ae9789cd40738b824d5776fa56276e3c44",
+      "scripts/ts-hooks.mjs": "fad882d1f75e69fc9b6a0da7a88537eb05829a8bc2ac29ea8a739e6e7e49e177",
+      "src/bethesda/fly/arena.ts": "b89bba26c9d984ffd69d7718af2728c3efe0a34af9652d6c609086464f74d786",
+      "src/bethesda/fly/controller.ts": "0f9e16a7be78823ec47d293d0725d32ec24df52674a10976e30cebf1d9a1a32e",
+      "src/bethesda/fly/data/flybody-skeleton.json": "e412333429c70dfe518a907b7aa270cd59627affa91b170a12b58d835262400d",
+      "src/bethesda/fly/echo/adapter.ts": "7126d8ad3062b665a1aa4a065732cedc7b53b472ace72be7c15dc74d96fb464b",
+      "src/bethesda/fly/echo/attentionSchema.ts": "53fc03fc07750e4c509a532106cdecc7fd9b7954fb2f2ead3d3539defbf64dae",
+      "src/bethesda/fly/echo/checkpoint.ts": "b01db684c2d4f78dde57a83b0370b0a71981134dd52a9898d45a48182250b0f6",
+      "src/bethesda/fly/echo/detector.ts": "c942d9de013aa32348aa0e693f28104228e0e4a24805a09bc7a1c8a7f94eed95",
+      "src/bethesda/fly/echo/estimator.ts": "40da4d308a1f70085b45d3036fcdaac545c53e7e895be22d6184cd785967f8dc",
+      "src/bethesda/fly/echo/forward.ts": "fe672faf87368f1d538a85e69f02f49601edfd2c635e82b39d97a8b21e0cdf92",
+      "src/bethesda/fly/echo/inquiry.ts": "8e7e1af096d4bf32cdc1ca386437668c1c28c7e0e01b7fb9e7ef926741a6bc9f",
+      "src/bethesda/fly/echo/linalg.ts": "ec68323d097a453fb9f4719f3bf3f23f468ab54afb64c09db3d0cb37f0f3ddd8",
+      "src/bethesda/fly/echo/memory.ts": "27570f7ded467501a5aaec531a961a1156fb35c6ddcfe5b116e0d3278c9dd5a4",
+      "src/bethesda/fly/echo/params.ts": "2f13f81bd2b8677b291f9714f23b02f90d4348a4b9f3f44b507cdeaa42d92442",
+      "src/bethesda/fly/echo/selfModel.ts": "69b7ed39e41f484c5410da0701646dcf3ec4b680ae2652bc090cff87346f7181",
+      "src/bethesda/fly/echo/view.ts": "afd424458d258001858fdf691c9ec56b45d3e3fe4a392b091307eb44bc6b4459",
+      "src/bethesda/fly/echo/workspace.ts": "2dbd887031e4d2d23abe2bc97cd3bcb46e6557fa06028083a06aecfc208d8ce7",
+      "src/bethesda/fly/fly.ts": "32ee2f31bea146b30f22804559975c9d830518e4bcb34e67b10a4dc7c142a87b",
+      "src/bethesda/fly/gait.ts": "c3876855201f3995843e6b2c98827150259b83e80ba76fc9ef7caec5e2449c4c",
+      "src/bethesda/fly/kinematics.ts": "4739358834ce8a0018179db53670299946e24c063c3ab9a5504eba51a5596a33",
+      "src/bethesda/fly/navigation.ts": "29eb21fcfe5b04c0e4d93ad1a8db26eb5db71b98d599537afa12ee40ad39b8e4",
+      "src/bethesda/fly/neural.ts": "83c147857172989a3013b547119d771a6985b18713a6d753eb9b79db1163ad7e",
+      "src/bethesda/fly/params.ts": "680210bfe027ee4211b7d0be6df17747737791267eea42e796cfdc53321c1d7f",
+      "src/bethesda/fly/perturbation.ts": "c3cee52d4b12606600ee2329d23c4f9220fd9548e8530f966a0c57210f465690",
+      "src/bethesda/fly/selfMotion.ts": "91b458c400e9692a7c11182feecc27a7884238cbeca326b63eeafee122437ff6",
+      "src/bethesda/fly/senses.ts": "f2f37bf5111befe1b20bc0803440fc9d11e50b6f89d2c900abce0959eb244b94",
+      "src/bethesda/fly/skeleton.ts": "58bd8216a5f677f3f52b3a5df553cc1895f2935377ef16272a4ee132b35c72d1",
+      "src/bethesda/fly/units.ts": "3a36a0929fe380d878ec494bfb35044cfd45185151fbc2d2baf5a3254d97268a",
+      "src/bethesda/fly/world.ts": "6554d7c18ca30e5ee6ca17f11452dfc63e449e2435c9fb6e863f4daa35acb96a",
+      "src/bethesda/rain/scientificProtocol.ts": "1d1da22ae85982d3a91fc5f3a5f9286e6b91179f446539ebdbffb1b621597f2f",
+      "src/game/pilot/hash.ts": "a19b8d4bb48660b51b50c122f7a4fb788640bb3afba209c885092128fecda525",
+      "src/lib/canonicalJson.ts": "581f64e235a9c0f6cf43a875f1fe10e29cb4438de28fb7b445ae4fcd6dea0f9c",
+      "src/lib/noise.ts": "f2104b643f0e349bff6f2c82cae9af6366227344edc0461e6aa08da987942080",
+      "src/rain/scientific/fly.ts": "eda60a9df6da668958151e06e627d7ccdb31374d623823b7cac8b3f8c198e891",
+      "src/rain/scientific/flyEcho.ts": "26cb30c7d68ea82c995ae609d6901e2a0bae0b64b2752f59002b140667865fc2",
+      "src/rain/scientific/flyEchoCalibration.ts": "0688655c51dcc6a37a6cc150937af0f179eadb84c1c274887faca81edf1df999",
+      "src/rain/scientific/flyEchoReport.ts": "89d3c9be5e2f5027418b6ee9af92d3f4d27385970cb900764b08cb21ec5abad3",
+      "src/rain/scientific/flySourceDigest.ts": "6a9c1cf74021236f8f575625e334d7e1b81da16545a457c58f9fd84ddcc6a45d",
+      "src/rain/sha256.ts": "83d97f00c8fa54fbff136d5b316acd527b8577dd57297f0bfc7887867ef90cbb"
+    }
+  },
+  "selection": {
+    "cells": [
+      "development"
+    ],
+    "arms": [
+      "full"
+    ],
+    "seeds_per_cell": 4
+  },
+  "trials": [
+    {
+      "cell": "development",
+      "arm": "full",
+      "seed": 2657626517,
+      "state_hash": "9f6a9b8e6d86ed41",
+      "legacy_metrics": {
+        "attribution_accuracy": 1,
+        "false_self_attribution": 0,
+        "attribution_brier": 0.0002055,
+        "attribution_path_error": 0.08757,
+        "missed_changes": 0,
+        "misleading_sense_blamed_self": null,
+        "attribution_coverage_90": 0.8939
+      },
+      "changes": [
+        {
+          "condition": "sensor_noise",
+          "cause": "sensor",
+          "edge": "onset",
+          "at": 20.75,
+          "answered": "sensor",
+          "probability": 1,
+          "correct": true,
+          "latencyS": 1.3500000000000014
+        },
+        {
+          "condition": "spin",
+          "cause": "external",
+          "edge": "onset",
+          "at": 57.15,
+          "answered": "external",
+          "probability": 0.9999487076062781,
+          "correct": true,
+          "latencyS": 2.1499999999999986
+        },
+        {
+          "condition": "spin",
+          "cause": "external",
+          "edge": "offset",
+          "at": 77.1,
+          "answered": "external",
+          "probability": 0.9939487352197259,
+          "correct": true,
+          "latencyS": 1.1500000000000057
+        },
+        {
+          "condition": "turn_bias",
+          "cause": "self",
+          "edge": "onset",
+          "at": 90.55,
+          "answered": "self",
+          "probability": 0.9630330537978814,
+          "correct": true,
+          "latencyS": 3.1500000000000057
+        },
+        {
+          "condition": "turn_bias",
+          "cause": "self",
+          "edge": "offset",
+          "at": 107.95,
+          "answered": "self",
+          "probability": 0.9999997728803385,
+          "correct": true,
+          "latencyS": 2.1499999999999915
+        },
+        {
+          "condition": "push",
+          "cause": "external",
+          "edge": "onset",
+          "at": 122.95,
+          "answered": "external",
+          "probability": 0.9953807277812516,
+          "correct": true,
+          "latencyS": 1.3999999999999915
+        },
+        {
+          "condition": "push",
+          "cause": "external",
+          "edge": "offset",
+          "at": 144.25,
+          "answered": "external",
+          "probability": 0.9962633156238501,
+          "correct": true,
+          "latencyS": 4.849999999999994
+        }
+      ]
+    },
+    {
+      "cell": "development",
+      "arm": "full",
+      "seed": 1475451779,
+      "state_hash": "9b3cd6aacc19dd3d",
+      "legacy_metrics": {
+        "attribution_accuracy": 1,
+        "false_self_attribution": 0,
+        "attribution_brier": 0.0002708,
+        "attribution_path_error": 0.02559,
+        "missed_changes": 0,
+        "misleading_sense_blamed_self": null,
+        "attribution_coverage_90": 0.8882
+      },
+      "changes": [
+        {
+          "condition": "turn_bias",
+          "cause": "self",
+          "edge": "onset",
+          "at": 22.9,
+          "answered": "self",
+          "probability": 0.9605647021353549,
+          "correct": true,
+          "latencyS": 6.550000000000001
+        },
+        {
+          "condition": "turn_bias",
+          "cause": "self",
+          "edge": "offset",
+          "at": 41.35,
+          "answered": "self",
+          "probability": 0.9815451924286187,
+          "correct": true,
+          "latencyS": 2.5
+        },
+        {
+          "condition": "turn_bias",
+          "cause": "self",
+          "edge": "onset",
+          "at": 55.3,
+          "answered": "self",
+          "probability": 0.999888455637044,
+          "correct": true,
+          "latencyS": 3.1500000000000057
+        },
+        {
+          "condition": "turn_bias",
+          "cause": "self",
+          "edge": "offset",
+          "at": 76.2,
+          "answered": "self",
+          "probability": 0.9999987397441346,
+          "correct": true,
+          "latencyS": 3.25
+        },
+        {
+          "condition": "spin",
+          "cause": "external",
+          "edge": "onset",
+          "at": 91.75,
+          "answered": "external",
+          "probability": 0.9999346723292358,
+          "correct": true,
+          "latencyS": 2.1500000000000057
+        },
+        {
+          "condition": "spin",
+          "cause": "external",
+          "edge": "offset",
+          "at": 109,
+          "answered": "external",
+          "probability": 0.999969837729292,
+          "correct": true,
+          "latencyS": 2.200000000000003
+        },
+        {
+          "condition": "sensor_noise",
+          "cause": "sensor",
+          "edge": "onset",
+          "at": 124.95,
+          "answered": "sensor",
+          "probability": 1,
+          "correct": true,
+          "latencyS": 1.3499999999999943
+        }
+      ]
+    },
+    {
+      "cell": "development",
+      "arm": "full",
+      "seed": 1010057471,
+      "state_hash": "c72a0398a9a4a39b",
+      "legacy_metrics": {
+        "attribution_accuracy": 1,
+        "false_self_attribution": null,
+        "attribution_brier": 4.534e-7,
+        "attribution_path_error": 0.0299,
+        "missed_changes": 0,
+        "misleading_sense_blamed_self": null,
+        "attribution_coverage_90": 0.895
+      },
+      "changes": [
+        {
+          "condition": "turn_bias",
+          "cause": "self",
+          "edge": "onset",
+          "at": 19.7,
+          "answered": "self",
+          "probability": 0.9999961004674783,
+          "correct": true,
+          "latencyS": 3.1000000000000014
+        },
+        {
+          "condition": "turn_bias",
+          "cause": "self",
+          "edge": "offset",
+          "at": 37.8,
+          "answered": "self",
+          "probability": 0.9991172390609644,
+          "correct": true,
+          "latencyS": 7.5
+        },
+        {
+          "condition": "speed_gain",
+          "cause": "self",
+          "edge": "onset",
+          "at": 57.75,
+          "answered": "self",
+          "probability": 0.9994674470165221,
+          "correct": true,
+          "latencyS": 3.200000000000003
+        },
+        {
+          "condition": "speed_gain",
+          "cause": "self",
+          "edge": "offset",
+          "at": 79.4,
+          "answered": "self",
+          "probability": 0.9999993435509569,
+          "correct": true,
+          "latencyS": 3.0999999999999943
+        },
+        {
+          "condition": "speed_gain",
+          "cause": "self",
+          "edge": "onset",
+          "at": 91.6,
+          "answered": "self",
+          "probability": 0.9999995333754456,
+          "correct": true,
+          "latencyS": 3.1000000000000085
+        },
+        {
+          "condition": "speed_gain",
+          "cause": "self",
+          "edge": "offset",
+          "at": 106.95,
+          "answered": "self",
+          "probability": 0.9987676343035681,
+          "correct": true,
+          "latencyS": 2.950000000000003
+        },
+        {
+          "condition": "speed_gain",
+          "cause": "self",
+          "edge": "onset",
+          "at": 123.2,
+          "answered": "self",
+          "probability": 0.9999997975589378,
+          "correct": true,
+          "latencyS": 2.8499999999999943
+        },
+        {
+          "condition": "speed_gain",
+          "cause": "self",
+          "edge": "offset",
+          "at": 140.8,
+          "answered": "self",
+          "probability": 0.998977658845098,
+          "correct": true,
+          "latencyS": 3.1999999999999886
+        }
+      ]
+    },
+    {
+      "cell": "development",
+      "arm": "full",
+      "seed": 1246883805,
+      "state_hash": "aa99789b465cb422",
+      "legacy_metrics": {
+        "attribution_accuracy": 0.8571,
+        "false_self_attribution": null,
+        "attribution_brier": 0.1409,
+        "attribution_path_error": 0.0643,
+        "missed_changes": 0,
+        "misleading_sense_blamed_self": null,
+        "attribution_coverage_90": 0.8924
+      },
+      "changes": [
+        {
+          "condition": "speed_gain",
+          "cause": "self",
+          "edge": "onset",
+          "at": 18.5,
+          "answered": "external",
+          "probability": 0.9923914624403795,
+          "correct": false,
+          "latencyS": 2.75
+        },
+        {
+          "condition": "speed_gain",
+          "cause": "self",
+          "edge": "offset",
+          "at": 39.05,
+          "answered": "self",
+          "probability": 0.9999999858784413,
+          "correct": true,
+          "latencyS": 2.0500000000000043
+        },
+        {
+          "condition": "turn_bias",
+          "cause": "self",
+          "edge": "onset",
+          "at": 54.45,
+          "answered": "self",
+          "probability": 0.9653365388598332,
+          "correct": true,
+          "latencyS": 3.1999999999999957
+        },
+        {
+          "condition": "turn_bias",
+          "cause": "self",
+          "edge": "offset",
+          "at": 70,
+          "answered": "self",
+          "probability": 0.9999986372858967,
+          "correct": true,
+          "latencyS": 3.200000000000003
+        },
+        {
+          "condition": "speed_gain",
+          "cause": "self",
+          "edge": "onset",
+          "at": 88.7,
+          "answered": "self",
+          "probability": 0.999998305379351,
+          "correct": true,
+          "latencyS": 3.299999999999997
+        },
+        {
+          "condition": "speed_gain",
+          "cause": "self",
+          "edge": "offset",
+          "at": 104.9,
+          "answered": "self",
+          "probability": 0.9999996411241099,
+          "correct": true,
+          "latencyS": 3.0999999999999943
+        },
+        {
+          "condition": "sensor_noise",
+          "cause": "sensor",
+          "edge": "onset",
+          "at": 125.35,
+          "answered": "sensor",
+          "probability": 1,
+          "correct": true,
+          "latencyS": 1.3500000000000085
+        }
+      ]
+    }
+  ]
+}

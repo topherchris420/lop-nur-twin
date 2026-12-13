@@ -1,0 +1,8 @@
+{
+  "schema": "echo-confidence-manifest/v1",
+  "files": {
+    "events.json": "a1b7eb22f9d6d110c41a34a874d1c913eaa051c08673703f85392df6229290ba",
+    "report.json": "b8f148b4e5acf8d5356fcd97d928f068bd788ef381573b0798af3ca56667cb3b",
+    "README.md": "0762c7be976bb2bc903857cbbdd1328f401d4a7d1245aa003ece328a250bc881"
+  }
+}
