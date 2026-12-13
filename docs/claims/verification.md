@@ -14,37 +14,39 @@ The original audit found **103 unrecomputed occurrences**. This change converts 
 | prose-only | 4 | An explicitly justified contextual identifier counted by the unchanged numeral rule; never an unsupported empirical result. |
 
 Scientific outcomes are separate from these kinds. A script-derived negative result stays negative. A source-locked claim can remain unresolved. A resolved verification means that the documented consistency check is satisfied, not that a hypothesis is true.
-The unit is an occurrence, not a unique number: a quantity repeated in a summary and an entry counts twice. Binding IDs are stable computational routes; quantity IDs name a section and its ordinal. Value and context guards reject silent reassignment of annotated occurrences. Entry kind lists are derived from their quantities, so mixed evidence stays visible. Narrative hypotheses and interpretations have their own prose-only reason and do not inflate the numeric counts.
+The unit is an occurrence, not a unique number: a quantity repeated in a summary and an entry counts twice. Binding IDs are stable computational routes; quantity IDs name a section and its ordinal. Value and context guards reject silent reassignment of annotated occurrences. Every entry has one scalar verification_kind for its numeric results, parameters and thresholds. Any source-locked value makes the entry external-source-locked; otherwise all research values must be script-derived. An entry is prose-only only when it has no research values beyond contextual identifiers or narrative. The verification_kinds list and counts retain mixed evidence, including contextual identifiers without letting them lower the scalar entry kind. Narrative hypotheses and interpretations have their own prose-only reason and do not inflate the numeric counts.
 
 ## Every register entry
 
-| Entry | Script-derived | Source-locked | Prose-only | Unresolved | Reported outcome, unchanged |
-| :-- | --: | --: | --: | --: | :-- |
-| 1. ECHO's recent history can be recomputed independently | 2 | 10 | 1 | 10 | 361 of 361 seals, #2,566–#2,927 |
-| 2. Engine changes reached ECHO without replacing it | 0 | 3 | 0 | 3 | 4 recorded continuations |
-| 3. The old physics trapped flies in buildings; `digital-fly/9` fixes it | 31 | 0 | 0 | 0 | 9 of 12 trapped → 0 of 12 |
-| 4. The repaired physics let the deployed ECHO out | 0 | 5 | 0 | 5 | Left; first meal 8 h later |
-| 5. The self-model compensates for a hidden impairment (ECHO-01) | 14 | 0 | 0 | 0 | Supported |
-| 6. The self-model attributes hidden changes better than simpler rules (ECHO-02) | 14 | 0 | 0 | 0 | Supported, still overconfident |
-| 7. Memory, workspace and second look tests were inconclusive (ECHO-03–05) | 15 | 0 | 0 | 0 | Inconclusive (all three) |
-| 8. Individuals from one genesis acquire distinct, persistent preferences | 11 | 1 | 0 | 0 | Supported in the yard |
-| 9. Memory did not improve feeding when food moved | 6 | 0 | 0 | 0 | Negative |
-| 10. A learning circuit makes behaviour depend on the fly's own history | 11 | 0 | 0 | 0 | Supported for extinction only |
-| 11. A learned search preference transferred; feeding benefit was not shown | 21 | 0 | 0 | 0 | Transfers; benefit not shown |
-| 12. A fixed wide search beat the learner in development | 6 | 0 | 0 | 0 | Negative: fixed wins |
-| 13. One held-out calibration rule passed on published summary data | 9 | 0 | 0 | 0 | Narrow pass for v2 |
-| 14. Commanded walking failed the physical simulation gate | 8 | 0 | 0 | 0 | Failed (on `digital-fly/4`) |
-| 15. Published connectome predictions reproduce (FAFB v783) | 6 | 0 | 2 | 0 | 10 of 12 criteria |
-| 16. Connectome-level learning, discrimination and control | 22 | 3 | 0 | 3 | Mixed; two negatives |
-| 17. Research flies responded across worlds; recognition was not shown | 4 | 0 | 0 | 0 | Perception yes; recognition negative |
-| 18. Research infrastructure results | 3 | 0 | 0 | 0 | Inconclusive; simulator-only |
-| 19. Every claim in the Lop Nur twin carries its evidence | 4 | 0 | 0 | 0 | 37 rules, each tested |
-| 20. The image-based looming detector was more selective, not better overall | 24 | 1 | 0 | 0 | Negative overall; selective |
-| 21. A world that lives on its own, changed by a fly only through records | 3 | 0 | 0 | 0 | Passed (deterministic; books close) |
-| 22. Hydration feedback missed its primary held-out criterion | 22 | 1 | 0 | 0 | Primary failed; 3 of 6 |
-| 23. A reduced FlyWire circuit preserved the modeled sugar response within tolerance | 10 | 2 | 0 | 2 | Passed (3 of 3) |
-| 24. Shadow mode preserved research-copy behavior; an active benefit was not shown | 20 | 4 | 0 | 0 | Shadow identical; no benefit |
-| 25. Held-out metrology did not demonstrate a plasticity benefit | 32 | 0 | 1 | 0 | Inconclusive; small regression when severe |
+The **25 entry classifications** are 16 script-derived, 9 external-source-locked, 0 prose-only. These count whole entries, separately from the 349 numeric occurrences above.
+
+| Entry | verification_kind | Script-derived | Source-locked | Contextual identifiers | Unresolved | Reported outcome, unchanged |
+| :-- | :-- | --: | --: | --: | --: | :-- |
+| 1. ECHO's recent history can be recomputed independently | `external-source-locked` | 2 | 10 | 1 | 10 | 361 of 361 seals, #2,566–#2,927 |
+| 2. Engine changes reached ECHO without replacing it | `external-source-locked` | 0 | 3 | 0 | 3 | 4 recorded continuations |
+| 3. The old physics trapped flies in buildings; `digital-fly/9` fixes it | `script-derived` | 31 | 0 | 0 | 0 | 9 of 12 trapped → 0 of 12 |
+| 4. The repaired physics let the deployed ECHO out | `external-source-locked` | 0 | 5 | 0 | 5 | Left; first meal 8 h later |
+| 5. The self-model compensates for a hidden impairment (ECHO-01) | `script-derived` | 14 | 0 | 0 | 0 | Supported |
+| 6. The self-model attributes hidden changes better than simpler rules (ECHO-02) | `script-derived` | 14 | 0 | 0 | 0 | Supported, still overconfident |
+| 7. Memory, workspace and second look tests were inconclusive (ECHO-03–05) | `script-derived` | 15 | 0 | 0 | 0 | Inconclusive (all three) |
+| 8. Individuals from one genesis acquire distinct, persistent preferences | `external-source-locked` | 11 | 1 | 0 | 0 | Supported in the yard |
+| 9. Memory did not improve feeding when food moved | `script-derived` | 6 | 0 | 0 | 0 | Negative |
+| 10. A learning circuit makes behaviour depend on the fly's own history | `script-derived` | 11 | 0 | 0 | 0 | Supported for extinction only |
+| 11. A learned search preference transferred; feeding benefit was not shown | `script-derived` | 21 | 0 | 0 | 0 | Transfers; benefit not shown |
+| 12. A fixed wide search beat the learner in development | `script-derived` | 6 | 0 | 0 | 0 | Negative: fixed wins |
+| 13. One held-out calibration rule passed on published summary data | `script-derived` | 9 | 0 | 0 | 0 | Narrow pass for v2 |
+| 14. Commanded walking failed the physical simulation gate | `script-derived` | 8 | 0 | 0 | 0 | Failed (on `digital-fly/4`) |
+| 15. Published connectome predictions reproduce (FAFB v783) | `script-derived` | 6 | 0 | 2 | 0 | 10 of 12 criteria |
+| 16. Connectome-level learning, discrimination and control | `external-source-locked` | 22 | 3 | 0 | 3 | Mixed; two negatives |
+| 17. Research flies responded across worlds; recognition was not shown | `script-derived` | 4 | 0 | 0 | 0 | Perception yes; recognition negative |
+| 18. Research infrastructure results | `script-derived` | 3 | 0 | 0 | 0 | Inconclusive; simulator-only |
+| 19. Every claim in the Lop Nur twin carries its evidence | `script-derived` | 4 | 0 | 0 | 0 | 37 rules, each tested |
+| 20. The image-based looming detector was more selective, not better overall | `external-source-locked` | 24 | 1 | 0 | 0 | Negative overall; selective |
+| 21. A world that lives on its own, changed by a fly only through records | `script-derived` | 3 | 0 | 0 | 0 | Passed (deterministic; books close) |
+| 22. Hydration feedback missed its primary held-out criterion | `external-source-locked` | 22 | 1 | 0 | 0 | Primary failed; 3 of 6 |
+| 23. A reduced FlyWire circuit preserved the modeled sugar response within tolerance | `external-source-locked` | 10 | 2 | 0 | 2 | Passed (3 of 3) |
+| 24. Shadow mode preserved research-copy behavior; an active benefit was not shown | `external-source-locked` | 20 | 4 | 0 | 0 | Shadow identical; no benefit |
+| 25. Held-out metrology did not demonstrate a plasticity benefit | `script-derived` | 32 | 0 | 1 | 0 | Inconclusive; small regression when severe |
 
 The summary table contributes 17 further occurrences: 11 script-derived, 6 external-source-locked, 0 prose-only. It is included in the overall totals above.
 
