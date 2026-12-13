@@ -1,6 +1,6 @@
 /** Offline companion to the registry view. Reads a sealed run or the local
  * collision trials. Never registers, authorizes or starts a new experiment. */
-import { readFileSync, statSync } from "node:fs";
+import { readBoundedRecord } from "./read-bounded-record.js";
 import { auditRecord } from "./audit-record.js";
 import { CASES, DENSITIES, scan } from "../src/guide/collision/probes.js";
 import { trialPlan } from "../src/guide/collision/trials.js";
@@ -85,10 +85,7 @@ async function audit(args: string[]) {
     throw new Error(
       "Pass --collision or [--chromium] followed by a Bethesda record path",
     );
-  const stat = statSync(input);
-  if (!stat.isFile() || stat.size > 8 * 1024 * 1024)
-    throw new Error("Expected a record of at most 8 MiB");
-  const text = readFileSync(input, "utf8");
+  const text = readBoundedRecord(input);
   return chromium ? inChromium(text) : auditRecord(text);
 }
 
