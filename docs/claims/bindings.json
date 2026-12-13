@@ -6,7 +6,7 @@
     {
       "path": "docs/RESEARCH_CLAIMS.md",
       "quantities": 349,
-      "recomputed": 246,
+      "recomputed": 309,
       "sections": [
         {
           "section": "summary",
@@ -18,7 +18,7 @@
           "section": "1",
           "title": "ECHO's recent history can be recomputed independently",
           "quantities": 13,
-          "recomputed": 0
+          "recomputed": 2
         },
         {
           "section": "2",
@@ -30,7 +30,7 @@
           "section": "3",
           "title": "The old physics trapped flies in buildings; `digital-fly/9` fixes it",
           "quantities": 31,
-          "recomputed": 29
+          "recomputed": 31
         },
         {
           "section": "4",
@@ -60,25 +60,25 @@
           "section": "8",
           "title": "Individuals from one genesis acquire distinct, persistent preferences",
           "quantities": 12,
-          "recomputed": 10
+          "recomputed": 11
         },
         {
           "section": "9",
           "title": "Memory did not improve feeding when food moved",
           "quantities": 6,
-          "recomputed": 3
+          "recomputed": 6
         },
         {
           "section": "10",
           "title": "A learning circuit makes behaviour depend on the fly's own history",
           "quantities": 11,
-          "recomputed": 9
+          "recomputed": 11
         },
         {
           "section": "11",
           "title": "A learned search preference transferred; feeding benefit was not shown",
           "quantities": 21,
-          "recomputed": 16
+          "recomputed": 21
         },
         {
           "section": "12",
@@ -90,31 +90,31 @@
           "section": "13",
           "title": "One held-out calibration rule passed on published summary data",
           "quantities": 9,
-          "recomputed": 5
+          "recomputed": 9
         },
         {
           "section": "14",
           "title": "Commanded walking failed the physical simulation gate",
           "quantities": 8,
-          "recomputed": 4
+          "recomputed": 8
         },
         {
           "section": "15",
           "title": "Published connectome predictions reproduce (FAFB v783)",
           "quantities": 8,
-          "recomputed": 2
+          "recomputed": 6
         },
         {
           "section": "16",
           "title": "Connectome-level learning, discrimination and control",
           "quantities": 25,
-          "recomputed": 0
+          "recomputed": 22
         },
         {
           "section": "17",
           "title": "Research flies responded across worlds; recognition was not shown",
           "quantities": 4,
-          "recomputed": 3
+          "recomputed": 4
         },
         {
           "section": "18",
@@ -132,7 +132,7 @@
           "section": "20",
           "title": "The image-based looming detector was more selective, not better overall",
           "quantities": 25,
-          "recomputed": 23
+          "recomputed": 24
         },
         {
           "section": "21",
@@ -144,25 +144,25 @@
           "section": "22",
           "title": "Hydration feedback missed its primary held-out criterion",
           "quantities": 23,
-          "recomputed": 17
+          "recomputed": 22
         },
         {
           "section": "23",
           "title": "A reduced FlyWire circuit preserved the modeled sugar response within tolerance",
           "quantities": 12,
-          "recomputed": 6
+          "recomputed": 10
         },
         {
           "section": "24",
           "title": "Shadow mode preserved research-copy behavior; an active benefit was not shown",
           "quantities": 24,
-          "recomputed": 18
+          "recomputed": 20
         },
         {
           "section": "25",
           "title": "Held-out metrology did not demonstrate a plasticity benefit",
           "quantities": 33,
-          "recomputed": 31
+          "recomputed": 32
         }
       ]
     },
@@ -331,6 +331,7 @@
       "section": "3",
       "statement": "Mean meals in 96 h: 83.5 → 120.0; fewest 17 → 83",
       "computed": [
+        "96",
         "83.5",
         "120.0",
         "17",
@@ -386,6 +387,30 @@
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-310.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-311.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-312.jsonl"
+      ]
+    },
+    {
+      "id": "3.limitations",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "3",
+      "statement": "Not preregistered; 12 seeds; one map",
+      "computed": [
+        "12"
+      ],
+      "evidence_sha256": "96d404eec0eda72a423c14478a99aee9043cbf8a0b0892a82b32ce44f8908a80",
+      "records": [
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-301.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-302.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-303.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-304.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-305.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-306.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-307.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-308.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-309.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-310.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-311.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-312.jsonl"
       ]
     },
     {
@@ -1030,6 +1055,191 @@
       ]
     },
     {
+      "id": "1.historical-negative",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "1",
+      "statement": "benchmark O2 (0 of 2 sealed replays)",
+      "computed": [
+        "0",
+        "2"
+      ],
+      "evidence_sha256": "9905ae31b5dfe378c760cc0ba8561d92cd5731894e17cf32ab5c228f4f74dc87",
+      "records": [
+        "docs/benchmarks/echo-adaptation/summary.json"
+      ]
+    },
+    {
+      "id": "9.adaptation-negative",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "9",
+      "statement": "(+0.04 development, −0.13 and −0.58 held out)",
+      "computed": [
+        "+0.04",
+        "−0.13",
+        "−0.58"
+      ],
+      "evidence_sha256": "9905ae31b5dfe378c760cc0ba8561d92cd5731894e17cf32ab5c228f4f74dc87",
+      "records": [
+        "docs/benchmarks/echo-adaptation/summary.json"
+      ]
+    },
+    {
+      "id": "10.original-trials",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "10",
+      "statement": "circuit had 7 trials and formed no new memory of food in the first 14 meals after the repair",
+      "computed": [
+        "7",
+        "14"
+      ],
+      "evidence_sha256": "cd7fc0f3300d872cde31dc55c727dad4b9426c613da6726781bc424df03e3784",
+      "records": [
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal-3.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal.txt.gz"
+      ]
+    },
+    {
+      "id": "11.stay-duration",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "11",
+      "statement": "an 8 h stay",
+      "computed": [
+        "8"
+      ],
+      "evidence_sha256": "717a9a1e8cf6b7729fb9e548d7184dfee98b7a3790938b07332ce80ee87c06f7",
+      "records": [
+        "docs/benchmarks/echo-acquired/2026-11-02/heldout.jsonl"
+      ]
+    },
+    {
+      "id": "11.long-hunger",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "11",
+      "statement": "5 of 24 lives end with 30–36 h without a meal",
+      "computed": [
+        "5",
+        "24",
+        "30",
+        "36"
+      ],
+      "evidence_sha256": "3bd6f59682323c71352d8e24b3457cee04e1171515da5dc0d80038b46a0010ab",
+      "records": [
+        "docs/benchmarks/echo-acquired/2026-11-02/city.jsonl"
+      ]
+    },
+    {
+      "id": "13.comparators",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "13",
+      "statement": "(2 of 6 for v1 and the reduced-order controller); median relative error 0.30 against 0.56 on the other ten",
+      "computed": [
+        "2",
+        "6",
+        "0.30",
+        "0.56"
+      ],
+      "evidence_sha256": "0ea8f5e9f7092700151a0d59c6d23b3575bbb58d91592261305038401a6c4467",
+      "records": [
+        "docs/benchmarks/fly-calibration/holdout-2026-11.json",
+        "docs/benchmarks/fly-calibration/report.json"
+      ]
+    },
+    {
+      "id": "17.delay",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "17",
+      "statement": "no change outlasting 300 s",
+      "computed": [
+        "300"
+      ],
+      "evidence_sha256": "ae3cb06cbc15a837bb5001e04de65411fae74f608913f57f9809a7be03caee76",
+      "records": [
+        "src/bethesda/firstContact/protocols/recognition-v1.json"
+      ]
+    },
+    {
+      "id": "20.archived-cost",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "20",
+      "statement": "about 50 times the deployed fly's compute",
+      "computed": [
+        "50"
+      ],
+      "evidence_sha256": "102df47256fd7acba7b773e0acd55b44a2d570e19be98ee6010cca8fd9359452",
+      "records": [
+        "docs/benchmarks/fly-vision/cost.json"
+      ]
+    },
+    {
+      "id": "22.duration",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "22",
+      "statement": "8 hours each",
+      "computed": [
+        "8"
+      ],
+      "evidence_sha256": "6c84a8daf70ead8603677d25975e117428c5e09c9c854580f91a5e1bd3681285",
+      "records": [
+        "src/bethesda/ecology/protocols/homeostasis-v1.json"
+      ]
+    },
+    {
+      "id": "22.exploratory-heat",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "22",
+      "statement": "hours hot (+0.20 [+0.05, +0.43] over none)",
+      "computed": [
+        "+0.20",
+        "+0.05",
+        "+0.43"
+      ],
+      "evidence_sha256": "ac82c838229e3ae6a946f79a668edfd86c976fa890b917ef131a10f33f2717ee",
+      "records": [
+        "docs/benchmarks/homeostasis/homeostasis-v1-heldout.json",
+        "src/bethesda/ecology/protocols/homeostasis-v1.json"
+      ]
+    },
+    {
+      "id": "22.subjects-per-arm",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "22",
+      "statement": "16 flies per arm",
+      "computed": [
+        "16"
+      ],
+      "evidence_sha256": "fd9c62276e2d104a664cab264a0534e96c2e0ad9f14cb4f5a59af9e82a0932e2",
+      "records": [
+        "docs/benchmarks/homeostasis/homeostasis-v1-heldout.json"
+      ]
+    },
+    {
+      "id": "24.eva-restarts",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "24",
+      "statement": "Eva: 36 of 36 for the original, shadow and active arms",
+      "computed": [
+        "36",
+        "36"
+      ],
+      "evidence_sha256": "2cf823f43d74b6ef253fef278bda33b0e5ee13a500a06a5d0c74d6342f5645a5",
+      "records": [
+        "docs/benchmarks/eva-plasticity/heldout/records.jsonl"
+      ]
+    },
+    {
+      "id": "25.duration",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "25",
+      "statement": "2-hour runs in the individuality yard",
+      "computed": [
+        "2"
+      ],
+      "evidence_sha256": "6c969afd4428c003e133bbde1a1f0a549507d45264e28fedbe3c7b103a70f6f3",
+      "records": [
+        "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/protocol.json"
+      ]
+    },
+    {
       "id": "5.registered",
       "document": "docs/RESEARCH_CLAIMS.md",
       "section": "5",
@@ -1514,6 +1724,192 @@
       ]
     },
     {
+      "id": "15.brian-reference",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "15",
+      "statement": "MN9 62.1 against 62.5 Hz",
+      "computed": [
+        "62.1",
+        "62.5"
+      ],
+      "evidence_sha256": "8097ece33967752b63b61993add72a75084525dc0151ab98720e6b94ed85e4c8",
+      "records": [
+        "docs/benchmarks/fly-neural/brian2-reference.json"
+      ]
+    },
+    {
+      "id": "15.water-response",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "15",
+      "statement": "Water input drives MN9 to 30.3 Hz",
+      "computed": [
+        "30.3"
+      ],
+      "evidence_sha256": "31f9b3cb5601fd2f34241343254524eb6b72816d50bf85656932ea5fee48e6fe",
+      "records": [
+        "docs/benchmarks/fly-neural/shiu2024-v783-heldout.json"
+      ]
+    },
+    {
+      "id": "15.water-target",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "15",
+      "statement": "Hz, not 40, and the sign-shuffle control",
+      "computed": [
+        "40"
+      ],
+      "evidence_sha256": "4a8b967f7cbf9cd21890ec97e6577ee90a9b51be17e05269a48778d447ddcb6f",
+      "records": [
+        "fly-neural/experiments/shiu2024-v783.json"
+      ]
+    },
+    {
+      "id": "16.banc",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "16",
+      "statement": "4 of 10 criteria at the published weight; 9 of 10 with it scaled to BANC's density",
+      "computed": [
+        "4",
+        "10",
+        "9",
+        "10"
+      ],
+      "evidence_sha256": "bd9d1bbd6ce21c0003785e99183aa948d91a220eb770f8857a7e03bdc9316c21",
+      "records": [
+        "docs/benchmarks/fly-neural/banc/banc-cord-v888-calibrated-heldout.json",
+        "docs/benchmarks/fly-neural/banc/banc-cord-v888-heldout.json"
+      ]
+    },
+    {
+      "id": "16.plasticity-negative",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "16",
+      "statement": "12 of 22 criteria fail; no mechanism shown to matter for specificity",
+      "computed": [
+        "12",
+        "22"
+      ],
+      "evidence_sha256": "12353f01b59f121ee2fed51e2a14e54d39ef12218d81a3e52b80bd9beb4d0a6e",
+      "records": [
+        "docs/benchmarks/fly-neural/adaptive/plasticity-v2-v783-heldout.json"
+      ]
+    },
+    {
+      "id": "16.threats",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "16",
+      "statement": "Recall 0.625; false alarms down only 11%",
+      "computed": [
+        "0.625",
+        "11"
+      ],
+      "evidence_sha256": "cb57c603488d1bd8d482b53010fbdfd2c5a67e9088ac8d14d2de4b21ebedeb8e",
+      "records": [
+        "docs/benchmarks/fly-neural/adaptive/threat-v783-heldout.json"
+      ]
+    },
+    {
+      "id": "16.threat-outcome",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "16",
+      "statement": "Negative (4 of 6 fail)",
+      "computed": [
+        "4",
+        "6"
+      ],
+      "evidence_sha256": "cb57c603488d1bd8d482b53010fbdfd2c5a67e9088ac8d14d2de4b21ebedeb8e",
+      "records": [
+        "docs/benchmarks/fly-neural/adaptive/threat-v783-heldout.json"
+      ]
+    },
+    {
+      "id": "16.relocation",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "16",
+      "statement": "Relocated in 4.5 visits",
+      "computed": [
+        "4.5"
+      ],
+      "evidence_sha256": "660397912b0a859295e72b01f08824c0f2559240eb004f2b4cea021d4bbc1c9f",
+      "records": [
+        "docs/benchmarks/fly-neural/adaptive/adaptive-life-v783-heldout.json"
+      ]
+    },
+    {
+      "id": "16.restores",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "16",
+      "statement": "persisted exactly through 12 restores",
+      "computed": [
+        "12"
+      ],
+      "evidence_sha256": "660397912b0a859295e72b01f08824c0f2559240eb004f2b4cea021d4bbc1c9f",
+      "records": [
+        "docs/benchmarks/fly-neural/adaptive/adaptive-life-v783-heldout.json"
+      ]
+    },
+    {
+      "id": "16.adaptive-outcome",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "16",
+      "statement": "11 of 14 criteria pass",
+      "computed": [
+        "11",
+        "14"
+      ],
+      "evidence_sha256": "660397912b0a859295e72b01f08824c0f2559240eb004f2b4cea021d4bbc1c9f",
+      "records": [
+        "docs/benchmarks/fly-neural/adaptive/adaptive-life-v783-heldout.json"
+      ]
+    },
+    {
+      "id": "16.closed-loop",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "16",
+      "statement": "Escapes and feeding 7/7 and 368/368; escaped 6 of 10 threats",
+      "computed": [
+        "7",
+        "7",
+        "368",
+        "368",
+        "6",
+        "10"
+      ],
+      "evidence_sha256": "1b915b3b820af6c58e3d0de4694029dcd43dae9d0545e804144737d8ad9b2cef",
+      "records": [
+        "docs/benchmarks/fly-neural/adaptive/closed-loop-v783-heldout.json"
+      ]
+    },
+    {
+      "id": "16.closed-loop-outcome",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "16",
+      "statement": "5 of 6 criteria pass",
+      "computed": [
+        "5",
+        "6"
+      ],
+      "evidence_sha256": "1b915b3b820af6c58e3d0de4694029dcd43dae9d0545e804144737d8ad9b2cef",
+      "records": [
+        "docs/benchmarks/fly-neural/adaptive/closed-loop-v783-heldout.json"
+      ]
+    },
+    {
+      "id": "23.development",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "23",
+      "statement": "sugar at 10–300 Hz and in pulses, 20 trials each",
+      "computed": [
+        "10",
+        "300",
+        "20"
+      ],
+      "evidence_sha256": "57d2277230076d07034cabcf48b9c3c20ad88bb9366c70ccd06fb6273acfeadc",
+      "records": [
+        "docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-cut.json"
+      ]
+    },
+    {
       "id": "20.trials",
       "document": "docs/RESEARCH_CLAIMS.md",
       "section": "20",
@@ -1759,7 +2155,8 @@
         "0.45",
         "−0.01",
         "−0.05",
-        "0.01"
+        "0.01",
+        "0"
       ],
       "evidence_sha256": "8843200a9fa19e06af2f0c161116d050470bb1102073aa3519ad3943434d0d66",
       "records": [
@@ -2023,10 +2420,12 @@
       "section": "23",
       "statement": "496 of 139,255, reproduce",
       "computed": [
+        "496",
         "139,255"
       ],
-      "evidence_sha256": "e2df3fda5dd264815facb262cb0cf4a4ae8d44209f72a060a914e995a363c885",
+      "evidence_sha256": "702185234ab1e85674985ee409824955726753f6c8ddc06eaeb10eed7c2b48e7",
       "records": [
+        "docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-cut.json",
         "docs/benchmarks/fly-neural/import-fafb-v783-shiu.json"
       ]
     },
@@ -2056,11 +2455,29 @@
       "records": []
     },
     {
+      "id": "14.commands",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "14",
+      "statement": "straight at 1, 2 and 3 cm/s",
+      "computed": [
+        "1",
+        "2",
+        "3"
+      ],
+      "evidence_sha256": "71983c83fc3b8f7c49664ca80909b71374d6a2d218d2fa81a2d4d06e37b4ff00",
+      "records": [
+        "docs/benchmarks/fly-physics/walk-1cms--lag-compensated.json",
+        "docs/benchmarks/fly-physics/walk-2cms--lag-compensated.json",
+        "docs/benchmarks/fly-physics/walk-3cms--lag-compensated.json"
+      ]
+    },
+    {
       "id": "14.walking",
       "document": "docs/RESEARCH_CLAIMS.md",
       "section": "14",
       "statement": "the 2 cm/s plan achieved 0.3791 of its forward progress with −20.46° heading drift; turning on the spot about 2°/s against 115°/s commanded",
       "computed": [
+        "2",
         "0.3791",
         "−20.46",
         "2",
@@ -2189,19 +2606,22 @@
       "id": "readme.04.recomputed",
       "document": "README.md",
       "section": "04",
-      "statement": "**246 of the 349 quantities**",
+      "statement": "**309 of the 349 quantities**",
       "computed": [
-        "246",
+        "309",
         "349"
       ],
       "model": "scripts/claims/check.ts",
-      "evidence_sha256": "5171e34e506e51fabe44a5f7837ef33a81f75ad8ac1e2f7bfd9ccbcd7505cbda",
+      "evidence_sha256": "4c2b4883b8309bf7984da3cc52c81cc9d9480959b4a704a39590e7a125be400a",
       "records": [
         "README.md",
         "docs/ECHO_COLLISION.md",
         "docs/RESEARCH_CLAIMS.md",
+        "docs/benchmarks/echo-acquired/2026-11-02/city.jsonl",
+        "docs/benchmarks/echo-acquired/2026-11-02/heldout.jsonl",
         "docs/benchmarks/echo-acquired/2026-11-02/report-city-day2.json",
         "docs/benchmarks/echo-acquired/2026-11-02/report-heldout.json",
+        "docs/benchmarks/echo-adaptation/summary.json",
         "docs/benchmarks/echo-collision/2026-11-03/flies/control-301.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/control-302.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/control-303.jsonl",
@@ -2250,6 +2670,8 @@
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-310.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-311.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-312.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal-3.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal.txt.gz",
         "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/dev/summary.json",
         "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/protocol.json",
         "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json",
@@ -2258,6 +2680,7 @@
         "docs/benchmarks/echo-plasticity/heldout/summary.json",
         "docs/benchmarks/echo-ranging/2026-11-03/report-guarded-fresh.json",
         "docs/benchmarks/ecology/alone-30d.json",
+        "docs/benchmarks/eva-plasticity/heldout/records.jsonl",
         "docs/benchmarks/eva-plasticity/heldout/summary.json",
         "docs/benchmarks/first-contact/encounter.json",
         "docs/benchmarks/fly-behavior/FLY-14084ba1f010fb490c4e0d55/registry-run.json",
@@ -2270,26 +2693,43 @@
         "docs/benchmarks/fly-echo/report.json",
         "docs/benchmarks/fly-individuality/report.json",
         "docs/benchmarks/fly-mushroom-body/report.json",
+        "docs/benchmarks/fly-neural/adaptive/adaptive-life-v783-heldout.json",
+        "docs/benchmarks/fly-neural/adaptive/closed-loop-v783-heldout.json",
+        "docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-cut.json",
         "docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-heldout.json",
+        "docs/benchmarks/fly-neural/adaptive/plasticity-v2-v783-heldout.json",
+        "docs/benchmarks/fly-neural/adaptive/threat-v783-heldout.json",
+        "docs/benchmarks/fly-neural/banc/banc-cord-v888-calibrated-heldout.json",
+        "docs/benchmarks/fly-neural/banc/banc-cord-v888-heldout.json",
+        "docs/benchmarks/fly-neural/brian2-reference.json",
         "docs/benchmarks/fly-neural/import-fafb-v783-shiu.json",
         "docs/benchmarks/fly-neural/shiu2024-v783-dev.json",
         "docs/benchmarks/fly-neural/shiu2024-v783-heldout.json",
         "docs/benchmarks/fly-physics/turn-on-the-spot--lag-compensated.json",
+        "docs/benchmarks/fly-physics/walk-1cms--lag-compensated.json",
         "docs/benchmarks/fly-physics/walk-2cms--lag-compensated.json",
+        "docs/benchmarks/fly-physics/walk-3cms--lag-compensated.json",
+        "docs/benchmarks/fly-vision/cost.json",
         "docs/benchmarks/fly-vision/looming-v1-heldout.json",
         "docs/benchmarks/fly-vision/looming-v2-heldout.json",
         "docs/benchmarks/homeostasis/homeostasis-v1-heldout.json",
         "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/plan.json",
-        "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/registry-run.json"
+        "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/registry-run.json",
+        "fly-neural/experiments/shiu2024-v783.json",
+        "src/bethesda/ecology/protocols/homeostasis-v1.json",
+        "src/bethesda/firstContact/protocols/recognition-v1.json"
       ]
     }
   ],
   "records": {
-    "README.md": "54d2dcad1a2747b54ce741fda1aef26fc0c0363a5752fbf7c66c677abbef1208",
+    "README.md": "ba5fd50f659796156915f13f88f885e8998bec645934cbebc28549782e6bd695",
     "docs/ECHO_COLLISION.md": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
-    "docs/RESEARCH_CLAIMS.md": "466b147db3f038714a9682646edfeb0a17d8d7a8eec31a8d6aea2e6ca4b03c7d",
+    "docs/RESEARCH_CLAIMS.md": "59fa4169235a2ada0d105f44103e8a43421047e9e982bae9f1ba731a6219433e",
+    "docs/benchmarks/echo-acquired/2026-11-02/city.jsonl": "868c057983745b0c231290ee982d86686358e6c18fd6d4cf52ad4c5f2f8cd71b",
+    "docs/benchmarks/echo-acquired/2026-11-02/heldout.jsonl": "947252f277beb88deff0a1b2969dee8bc2b704e717295795e63d15caafd959a5",
     "docs/benchmarks/echo-acquired/2026-11-02/report-city-day2.json": "c54f261d0b382e7ad388f790fab6d40b5976fca48696011338a2db4ec6f6fc40",
     "docs/benchmarks/echo-acquired/2026-11-02/report-heldout.json": "e4e8560bf293c551442bcb9cf2177963c072d9a3c738e9952c334dce8a953ade",
+    "docs/benchmarks/echo-adaptation/summary.json": "846c6d2124ededc93f8658ef898ec00d92f5e230ac05ef06bd06a761326b99a4",
     "docs/benchmarks/echo-collision/2026-11-03/flies/control-301.jsonl": "04b2391da901d5b13d8ade7f4bd5f484c3b124f5c6261c65cad96628f1fbde2a",
     "docs/benchmarks/echo-collision/2026-11-03/flies/control-302.jsonl": "0a64e2a9982f18ccdf6bdf917c058856c6567cab07b9564f96c9b0413374217d",
     "docs/benchmarks/echo-collision/2026-11-03/flies/control-303.jsonl": "b6d9372f4ddd50d909af324ec68dd369e41f72a510a4a461ef6b7353c5fed28a",
@@ -2338,6 +2778,8 @@
     "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-310.jsonl": "a756367eb9da2882baa1364f6a8f7a6d9f6a0350d17bed86d5cff1e256a6ebe3",
     "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-311.jsonl": "cd7675868a0d7c8cddc7fd9f66468a88f6c1382f52771bb434ab74779bf15551",
     "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-312.jsonl": "4cf0a5188de6cc68930e120355483be55d1a9c1b8e415ac6f46556a55421d3ac",
+    "docs/benchmarks/echo-collision/2026-11-04/live/journal-3.txt.gz": "78ca62f67cb3388972e49b3e60b8beff0da8f4ce4fc6e4d4b55cf25a5d2b83e3",
+    "docs/benchmarks/echo-collision/2026-11-04/live/journal.txt.gz": "10d7951ec59a23124e069b22d9f7db1026296ed2f7294c1399ce3dfbe59eff60",
     "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/dev/summary.json": "dfaeac9b346b45874c713629e1a1d0384682aeae579ebb7b951b86ca567f4d2e",
     "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/protocol.json": "1483c1bdf4095dcfe7b5578d9f4f9d5f430e1c83cf70a65f55047213d9742013",
     "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json": "0d5293e08685cbaf5a4a5cd90134148f16b1686f041e6ce83c4b6a21837b234a",
@@ -2346,6 +2788,7 @@
     "docs/benchmarks/echo-plasticity/heldout/summary.json": "7b5bcba947f1f21eecd3243cf7460c2e429c4bfb58bd506dd4e3379e0d88a0c3",
     "docs/benchmarks/echo-ranging/2026-11-03/report-guarded-fresh.json": "61c32bf3b99015ec3110a525ec7dcdfc6823a425d9501a66ffec49560269e91a",
     "docs/benchmarks/ecology/alone-30d.json": "7d54e7baafc6d4f71ac6b8f296fa120187042db471efee1b666505e165232d93",
+    "docs/benchmarks/eva-plasticity/heldout/records.jsonl": "10580f35d5511407de391b032b1d420721333ad637613b3688d5350a15eedd47",
     "docs/benchmarks/eva-plasticity/heldout/summary.json": "0c947d0f3926d245c999220dff6378ac23d370a71f7fd0c8229692cb03104d66",
     "docs/benchmarks/first-contact/encounter.json": "da48d6cd2fae0223bf9bd5a58094845215023ec2842a0df49958d843bc2f50b6",
     "docs/benchmarks/fly-behavior/FLY-14084ba1f010fb490c4e0d55/registry-run.json": "dfd3e17d1fc7a88d40d18bc5318cc1de078d470eaf51883842308dd24a4ef0fe",
@@ -2358,16 +2801,30 @@
     "docs/benchmarks/fly-echo/report.json": "fb374eea08a60dfeaff8fb11052c5b2a0873d5dac440bb7efa93f3afd3e2debf",
     "docs/benchmarks/fly-individuality/report.json": "166886bdabe11aed300c1e05127feb52af2293695f7c56edb649b59e6938bb06",
     "docs/benchmarks/fly-mushroom-body/report.json": "4af50e2f5e0c448b671832caa38bb764cc790752827079b54b88ce93c16ad681",
+    "docs/benchmarks/fly-neural/adaptive/adaptive-life-v783-heldout.json": "40e70c83ef0ce15f90469bd7e769573cab99dd2097b6c419380795f68f449478",
+    "docs/benchmarks/fly-neural/adaptive/closed-loop-v783-heldout.json": "5511cfd3aa6e57941f9c853131d225f696d6ba4c7deb6fed477dc9d42a83de48",
+    "docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-cut.json": "845a3fee3731c92faa85357cf0a6348d4ea692b202aa11e95fdbf110bf3f9418",
     "docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-heldout.json": "5c640a22f5b8f879e1524a2257b36520d6dd7b78c98b8280e2bc6be11622f7d0",
+    "docs/benchmarks/fly-neural/adaptive/plasticity-v2-v783-heldout.json": "c19111c84ae808db24369b9c16a0bfd1c0c36c0080addb3fcd114dc54ded2f19",
+    "docs/benchmarks/fly-neural/adaptive/threat-v783-heldout.json": "3b78797ed7910b8898af6352802720a068b818a82324e88333c17d8aa25574d7",
+    "docs/benchmarks/fly-neural/banc/banc-cord-v888-calibrated-heldout.json": "05ae2a40657989a2878394c19694c2cea093039eb6288ce9859dbf99fd7a372d",
+    "docs/benchmarks/fly-neural/banc/banc-cord-v888-heldout.json": "4762ef3a278760a798959e564cf877cf6868d3c0028158877add1251805e7edf",
+    "docs/benchmarks/fly-neural/brian2-reference.json": "77153b5739cbfde457a4121f4772f9969b4b8a5135091bc2eec537ff4b6e191f",
     "docs/benchmarks/fly-neural/import-fafb-v783-shiu.json": "ff385955f9e0fbb3b1071403e26272f8d2abd9af34a6795a3c61192a7aee921c",
     "docs/benchmarks/fly-neural/shiu2024-v783-dev.json": "f630ecfc90c0d5ba9ccb288fdd8d24ecf820864fbd074bf36c4127561d85bdf5",
     "docs/benchmarks/fly-neural/shiu2024-v783-heldout.json": "185aedfc06af6f4eedab9a6a2025de8d1d56c4fd72de05a6af111a367cc62d12",
     "docs/benchmarks/fly-physics/turn-on-the-spot--lag-compensated.json": "6ada446550ef9835dd403c7b3ad9a9c1a941fa6cbafb1411d9c1817cb64a04ed",
+    "docs/benchmarks/fly-physics/walk-1cms--lag-compensated.json": "87a1d24d05f2e14f5f7b405e0e4f23c02a892f4f22cc302463c9f26a22b46362",
     "docs/benchmarks/fly-physics/walk-2cms--lag-compensated.json": "9bf31958d001cdfaa050393ac2c5e4b5b33abee434e23dd0b345e2524e293dad",
+    "docs/benchmarks/fly-physics/walk-3cms--lag-compensated.json": "4d911056d461bf0218b4ae40c44cfdcb6f0c18f0011f2a4d30ef002d6c1bc9f6",
+    "docs/benchmarks/fly-vision/cost.json": "58b7ff5c683f3961c95e8c6c41687282807ff99b7de80fbf5ccf980b99fda56b",
     "docs/benchmarks/fly-vision/looming-v1-heldout.json": "e00585a8321c4a949f7b59d26454ff0f97e2cd1c0a72ba773014e51a2e86f0c4",
     "docs/benchmarks/fly-vision/looming-v2-heldout.json": "58ab6daf49dd3cb3e3757e629f9f6e3749973c50f81b7bff2191af2f84908421",
     "docs/benchmarks/homeostasis/homeostasis-v1-heldout.json": "755534c5561bd87fc908d5c335e1cf05fb9054ddb649e05cbefe7cb7db0f3758",
     "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/plan.json": "f93f292d7a6e818408e6a9f9cba3cb1a1e4b70ebec7deeca27745716c91528df",
-    "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/registry-run.json": "942bafb6e45cb7974edd8f262f44be32651f2e0e314746ca87ba433671072dbd"
+    "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/registry-run.json": "942bafb6e45cb7974edd8f262f44be32651f2e0e314746ca87ba433671072dbd",
+    "fly-neural/experiments/shiu2024-v783.json": "add727acaf3406309ec4b31d9160f83857225c4db1ae04a266ac3d88faf3e9f8",
+    "src/bethesda/ecology/protocols/homeostasis-v1.json": "c1350c0561586fa795358502b5c44c70eafe3182a8d9ce79f62a9a1afeeae2fd",
+    "src/bethesda/firstContact/protocols/recognition-v1.json": "b3044fa9ab424f805903245faa6f753e49a6f73424eb36b973c52e5a04285b9f"
   }
 }

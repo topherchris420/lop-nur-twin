@@ -4,24 +4,26 @@
 > and the test suite hold this page to the bindings. Never edit it.
 
 The [claims register](../../docs/RESEARCH_CLAIMS.md) and the [README](../../README.md) state numbers
-that were copied from records. A copied number can drift from its record and nothing
-fails. The 92 sentences on this page cannot: each is rebuilt from committed
+that were copied from records. Each now has an explicit classification in the register's
+[verification audit](verification.md). The 120 sentences on this page are rebuilt from committed
 records by a function in [`scripts/claims/`](../../scripts/claims/), and the test suite
 fails when a document and its records disagree.
 
 This holds a number in a document to the number in its record. It does not show that
 the record is right, that the experiment was sound, or that a claim follows from its
-numbers. The quantities not listed here are still copied by hand: nothing says they are
-wrong, and nothing checks them.
+numbers. The register's remaining quantities have a locked citation or an explicit
+contextual-identifier reason. Citation integrity and unresolved evidential support are
+reported separately; they never increase the recomputed count. README quantities outside
+the bound sentences are outside the register classification contract.
 
 ## How much is recomputed
 
 | Document | Quantities stated | Recomputed from records | Share |
 | :-- | --: | --: | --: |
-| [Claims register](../../docs/RESEARCH_CLAIMS.md) | 349 | 246 | 70% |
+| [Claims register](../../docs/RESEARCH_CLAIMS.md) | 349 | 309 | 89% |
 | [README](../../README.md) | 41 | 22 | 54% |
 
-92 sentences, 84 record files. A quantity is a number written in
+120 sentences, 104 record files. A quantity is a number written in
 digits in a document's prose ([what counts](#what-counts-as-a-quantity)). It is
 recomputed only when it lies inside text that a function of the records produced, in a
 sentence the document was found to contain. A number that a binding merely quotes is
@@ -32,39 +34,37 @@ not counted.
 | Section | Quantities | Recomputed | Share |
 | :-- | --: | --: | --: |
 | [Summary table](../../docs/RESEARCH_CLAIMS.md#summary) | 17 | 11 | 65% |
-| [1. ECHO's recent history can be recomputed independently](../../docs/RESEARCH_CLAIMS.md#1-echos-recent-history-can-be-recomputed-independently) | 13 | 0 | 0% |
+| [1. ECHO's recent history can be recomputed independently](../../docs/RESEARCH_CLAIMS.md#1-echos-recent-history-can-be-recomputed-independently) | 13 | 2 | 15% |
 | [2. Engine changes reached ECHO without replacing it](../../docs/RESEARCH_CLAIMS.md#2-engine-changes-reached-echo-without-replacing-it) | 3 | 0 | 0% |
-| [3. The old physics trapped flies in buildings; `digital-fly/9` fixes it](../../docs/RESEARCH_CLAIMS.md#3-the-old-physics-trapped-flies-in-buildings-digital-fly9-fixes-it) | 31 | 29 | 94% |
+| [3. The old physics trapped flies in buildings; `digital-fly/9` fixes it](../../docs/RESEARCH_CLAIMS.md#3-the-old-physics-trapped-flies-in-buildings-digital-fly9-fixes-it) | 31 | 31 | 100% |
 | [4. The repaired physics let the deployed ECHO out](../../docs/RESEARCH_CLAIMS.md#4-the-repaired-physics-let-the-deployed-echo-out) | 5 | 0 | 0% |
 | [5. The self-model compensates for a hidden impairment (ECHO-01)](../../docs/RESEARCH_CLAIMS.md#5-the-self-model-compensates-for-a-hidden-impairment-echo-01) | 14 | 14 | 100% |
 | [6. The self-model attributes hidden changes better than simpler rules (ECHO-02)](../../docs/RESEARCH_CLAIMS.md#6-the-self-model-attributes-hidden-changes-better-than-simpler-rules-echo-02) | 14 | 14 | 100% |
 | [7. Memory, workspace and second look tests were inconclusive (ECHO-03–05)](../../docs/RESEARCH_CLAIMS.md#7-memory-workspace-and-second-look-tests-were-inconclusive-echo-0305) | 15 | 15 | 100% |
-| [8. Individuals from one genesis acquire distinct, persistent preferences](../../docs/RESEARCH_CLAIMS.md#8-individuals-from-one-genesis-acquire-distinct-persistent-preferences) | 12 | 10 | 83% |
-| [9. Memory did not improve feeding when food moved](../../docs/RESEARCH_CLAIMS.md#9-memory-did-not-improve-feeding-when-food-moved) | 6 | 3 | 50% |
-| [10. A learning circuit makes behaviour depend on the fly's own history](../../docs/RESEARCH_CLAIMS.md#10-a-learning-circuit-makes-behaviour-depend-on-the-flys-own-history) | 11 | 9 | 82% |
-| [11. A learned search preference transferred; feeding benefit was not shown](../../docs/RESEARCH_CLAIMS.md#11-a-learned-search-preference-transferred-feeding-benefit-was-not-shown) | 21 | 16 | 76% |
+| [8. Individuals from one genesis acquire distinct, persistent preferences](../../docs/RESEARCH_CLAIMS.md#8-individuals-from-one-genesis-acquire-distinct-persistent-preferences) | 12 | 11 | 92% |
+| [9. Memory did not improve feeding when food moved](../../docs/RESEARCH_CLAIMS.md#9-memory-did-not-improve-feeding-when-food-moved) | 6 | 6 | 100% |
+| [10. A learning circuit makes behaviour depend on the fly's own history](../../docs/RESEARCH_CLAIMS.md#10-a-learning-circuit-makes-behaviour-depend-on-the-flys-own-history) | 11 | 11 | 100% |
+| [11. A learned search preference transferred; feeding benefit was not shown](../../docs/RESEARCH_CLAIMS.md#11-a-learned-search-preference-transferred-feeding-benefit-was-not-shown) | 21 | 21 | 100% |
 | [12. A fixed wide search beat the learner in development](../../docs/RESEARCH_CLAIMS.md#12-a-fixed-wide-search-beat-the-learner-in-development) | 6 | 6 | 100% |
-| [13. One held-out calibration rule passed on published summary data](../../docs/RESEARCH_CLAIMS.md#13-one-held-out-calibration-rule-passed-on-published-summary-data) | 9 | 5 | 56% |
-| [14. Commanded walking failed the physical simulation gate](../../docs/RESEARCH_CLAIMS.md#14-commanded-walking-failed-the-physical-simulation-gate) | 8 | 4 | 50% |
-| [15. Published connectome predictions reproduce (FAFB v783)](../../docs/RESEARCH_CLAIMS.md#15-published-connectome-predictions-reproduce-fafb-v783) | 8 | 2 | 25% |
-| [16. Connectome-level learning, discrimination and control](../../docs/RESEARCH_CLAIMS.md#16-connectome-level-learning-discrimination-and-control) | 25 | 0 | 0% |
-| [17. Research flies responded across worlds; recognition was not shown](../../docs/RESEARCH_CLAIMS.md#17-research-flies-responded-across-worlds-recognition-was-not-shown) | 4 | 3 | 75% |
+| [13. One held-out calibration rule passed on published summary data](../../docs/RESEARCH_CLAIMS.md#13-one-held-out-calibration-rule-passed-on-published-summary-data) | 9 | 9 | 100% |
+| [14. Commanded walking failed the physical simulation gate](../../docs/RESEARCH_CLAIMS.md#14-commanded-walking-failed-the-physical-simulation-gate) | 8 | 8 | 100% |
+| [15. Published connectome predictions reproduce (FAFB v783)](../../docs/RESEARCH_CLAIMS.md#15-published-connectome-predictions-reproduce-fafb-v783) | 8 | 6 | 75% |
+| [16. Connectome-level learning, discrimination and control](../../docs/RESEARCH_CLAIMS.md#16-connectome-level-learning-discrimination-and-control) | 25 | 22 | 88% |
+| [17. Research flies responded across worlds; recognition was not shown](../../docs/RESEARCH_CLAIMS.md#17-research-flies-responded-across-worlds-recognition-was-not-shown) | 4 | 4 | 100% |
 | [18. Research infrastructure results](../../docs/RESEARCH_CLAIMS.md#18-research-infrastructure-results) | 3 | 3 | 100% |
 | [19. Every claim in the Lop Nur twin carries its evidence](../../docs/RESEARCH_CLAIMS.md#19-every-claim-in-the-lop-nur-twin-carries-its-evidence) | 4 | 4 | 100% |
-| [20. The image-based looming detector was more selective, not better overall](../../docs/RESEARCH_CLAIMS.md#20-the-image-based-looming-detector-was-more-selective-not-better-overall) | 25 | 23 | 92% |
+| [20. The image-based looming detector was more selective, not better overall](../../docs/RESEARCH_CLAIMS.md#20-the-image-based-looming-detector-was-more-selective-not-better-overall) | 25 | 24 | 96% |
 | [21. A world that lives on its own, changed by a fly only through records](../../docs/RESEARCH_CLAIMS.md#21-a-world-that-lives-on-its-own-changed-by-a-fly-only-through-records) | 3 | 3 | 100% |
-| [22. Hydration feedback missed its primary held-out criterion](../../docs/RESEARCH_CLAIMS.md#22-hydration-feedback-missed-its-primary-held-out-criterion) | 23 | 17 | 74% |
-| [23. A reduced FlyWire circuit preserved the modeled sugar response within tolerance](../../docs/RESEARCH_CLAIMS.md#23-a-reduced-flywire-circuit-preserved-the-modeled-sugar-response-within-tolerance) | 12 | 6 | 50% |
-| [24. Shadow mode preserved research-copy behavior; an active benefit was not shown](../../docs/RESEARCH_CLAIMS.md#24-shadow-mode-preserved-research-copy-behavior-an-active-benefit-was-not-shown) | 24 | 18 | 75% |
-| [25. Held-out metrology did not demonstrate a plasticity benefit](../../docs/RESEARCH_CLAIMS.md#25-held-out-metrology-did-not-demonstrate-a-plasticity-benefit) | 33 | 31 | 94% |
-| **All** | **349** | **246** | **70%** |
+| [22. Hydration feedback missed its primary held-out criterion](../../docs/RESEARCH_CLAIMS.md#22-hydration-feedback-missed-its-primary-held-out-criterion) | 23 | 22 | 96% |
+| [23. A reduced FlyWire circuit preserved the modeled sugar response within tolerance](../../docs/RESEARCH_CLAIMS.md#23-a-reduced-flywire-circuit-preserved-the-modeled-sugar-response-within-tolerance) | 12 | 10 | 83% |
+| [24. Shadow mode preserved research-copy behavior; an active benefit was not shown](../../docs/RESEARCH_CLAIMS.md#24-shadow-mode-preserved-research-copy-behavior-an-active-benefit-was-not-shown) | 24 | 20 | 83% |
+| [25. Held-out metrology did not demonstrate a plasticity benefit](../../docs/RESEARCH_CLAIMS.md#25-held-out-metrology-did-not-demonstrate-a-plasticity-benefit) | 33 | 32 | 97% |
+| **All** | **349** | **309** | **89%** |
 
 Entries with nothing recomputed, and why:
 
-- **1. ECHO's recent history can be recomputed independently.** Its record, `replays.jsonl`, is on the `live-fly-ledger` branch, which this tree does not contain; a check here could not read it without the network.
 - **2. Engine changes reached ECHO without replacing it.** Its evidence is the deployed individual's own checkpoint chain, which is not in this repository, and the era table that describes it.
 - **4. The repaired physics let the deployed ECHO out.** The exit's tick and checkpoint are quoted from the deployed individual's checkpoint 2,563, which no file here holds. The figure drawn from the recorded positions is held to them by `scripts/echo-exit-figure.test.ts`.
-- **16. Connectome-level learning, discrimination and control.** Not bound yet. Its six results are spread over `docs/benchmarks/fly-neural/` and its `adaptive/` and `banc/` folders.
 
 ### README, section by section
 
@@ -97,11 +97,16 @@ changes that digest, so evidence cannot move under a claim unseen.
 - | <b>37</b> rules, each tested |<br><sub>`19.summary` · computed from `scripts/test-evidence-validation.ts`</sub>
 - | <b>10</b> of <b>12</b> criteria |<br><sub>`15.summary` · 2 records in [`docs/benchmarks/fly-neural/`](../../docs/benchmarks/fly-neural/) · evidence `65a3e8af5169`</sub>
 
+#### 1. ECHO's recent history can be recomputed independently
+
+- benchmark O2 (<b>0</b> of <b>2</b> sealed replays)<br><sub>`1.historical-negative` · [`docs/benchmarks/echo-adaptation/summary.json`](../../docs/benchmarks/echo-adaptation/summary.json) · evidence `9905ae31b5df`</sub>
+
 #### 3. The old physics trapped flies in buildings; `digital-fly/9` fixes it
 
 - on the same new seeds (<b>301</b>–<b>312</b>)<br><sub>`3.seeds` · 12 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `96d404eec0ed`</sub>
 - Trapped: <b>9</b> of <b>12</b> on the old physics, <b>0</b> of <b>12</b> on the new (and <b>0</b> of <b>12</b> on each of two further seed sets)<br><sub>`3.trapped` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `ce58ec54714b`</sub>
-- Mean meals in 96 h: <b>83.5</b> → <b>120.0</b>; fewest <b>17</b> → <b>83</b><br><sub>`3.meals` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `ce58ec54714b`</sub>
+- Mean meals in <b>96</b> h: <b>83.5</b> → <b>120.0</b>; fewest <b>17</b> → <b>83</b><br><sub>`3.meals` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `ce58ec54714b`</sub>
+- Not preregistered; <b>12</b> seeds; one map<br><sub>`3.limitations` · 12 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `96d404eec0ed`</sub>
 - The paired difference is <b>+36.5</b> meals; more in <b>7</b> seeds, equal in <b>5</b>, fewer in none (exact two-sided sign test on the <b>7</b> untied seeds, p = <b>0.016</b>)<br><sub>`3.paired` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `ce58ec54714b`</sub>
 - The <b>5</b> ties are the <b>3</b> flies the defect never reached (<b>301</b>, <b>306</b>, <b>312</b>) and the <b>2</b> it reached only after their last meal (<b>307</b> at <b>69</b> h, <b>308</b> at <b>89</b> h)<br><sub>`3.ties` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `ce58ec54714b`</sub>
 - <b>3</b> of <b>144</b> fly-days held no meal<br><sub>`3.hungry-days` · 36 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `5b467c6c96fe`</sub>
@@ -126,21 +131,25 @@ changes that digest, so evidence cannot move under a claim unseen.
 
 #### 8. Individuals from one genesis acquire distinct, persistent preferences
 
-- Preference for the fed site <b>0.28</b> [<b>0.14</b>, <b>0.45</b>], against <b>−0.01</b> [<b>−0.05</b>, <b>0.01</b>] erased and 0 for the copy<br><sub>`8.preference` · [`docs/benchmarks/fly-individuality/report.json`](../../docs/benchmarks/fly-individuality/report.json) · evidence `8843200a9fa1`</sub>
+- Preference for the fed site <b>0.28</b> [<b>0.14</b>, <b>0.45</b>], against <b>−0.01</b> [<b>−0.05</b>, <b>0.01</b>] erased and <b>0</b> for the copy<br><sub>`8.preference` · [`docs/benchmarks/fly-individuality/report.json`](../../docs/benchmarks/fly-individuality/report.json) · evidence `8843200a9fa1`</sub>
 - byte-identical in <b>24</b> of <b>24</b><br><sub>`8.continuity` · [`docs/benchmarks/fly-individuality/report.json`](../../docs/benchmarks/fly-individuality/report.json) · evidence `8843200a9fa1`</sub>
 - in <b>69</b>% of probes the fly reached no site in <b>300</b> s<br><sub>`8.no-site` · [`docs/benchmarks/fly-individuality/report.json`](../../docs/benchmarks/fly-individuality/report.json) · evidence `8843200a9fa1`</sub>
 
 #### 9. Memory did not improve feeding when food moved
 
+- (<b>+0.04</b> development, <b>−0.13</b> and <b>−0.58</b> held out)<br><sub>`9.adaptation-negative` · [`docs/benchmarks/echo-adaptation/summary.json`](../../docs/benchmarks/echo-adaptation/summary.json) · evidence `9905ae31b5df`</sub>
 - Memory-bearing flies ate <b>1.2</b> fewer meals per life [<b>−2.25</b>, <b>−0.08</b>] (Study B)<br><sub>`9.meals` · [`docs/benchmarks/fly-individuality/report.json`](../../docs/benchmarks/fly-individuality/report.json) · evidence `8843200a9fa1`</sub>
 
 #### 10. A learning circuit makes behaviour depend on the fly's own history
 
+- circuit had <b>7</b> trials and formed no new memory of food in the first <b>14</b> meals after the repair<br><sub>`10.original-trials` · 2 records in [`docs/benchmarks/echo-collision/2026-11-04/live/`](../../docs/benchmarks/echo-collision/2026-11-04/live/) · evidence `cd7fc0f3300d`</sub>
 - Three meals instead of one added <b>+0.96</b> [<b>0.88</b>, <b>1</b>] return flights with the circuit (more in <b>23</b> of <b>24</b>) and <b>−0.04</b> with the bookkeeping<br><sub>`10.returns` · [`docs/benchmarks/fly-mushroom-body/report.json`](../../docs/benchmarks/fly-mushroom-body/report.json) · evidence `fd76fb4711c9`</sub>
 - The lesion kept flies returning (<b>5.46</b> [<b>4.71</b>, <b>6.29</b>] more)<br><sub>`10.lesion` · [`docs/benchmarks/fly-mushroom-body/report.json`](../../docs/benchmarks/fly-mushroom-body/report.json) · evidence `fd76fb4711c9`</sub>
 
 #### 11. A learned search preference transferred; feeding benefit was not shown
 
+- an <b>8</b> h stay<br><sub>`11.stay-duration` · [`docs/benchmarks/echo-acquired/2026-11-02/heldout.jsonl`](../../docs/benchmarks/echo-acquired/2026-11-02/heldout.jsonl) · evidence `717a9a1e8cf6`</sub>
+- <b>5</b> of <b>24</b> lives end with <b>30</b>–<b>36</b> h without a meal<br><sub>`11.long-hunger` · [`docs/benchmarks/echo-acquired/2026-11-02/city.jsonl`](../../docs/benchmarks/echo-acquired/2026-11-02/city.jsonl) · evidence `3bd6f5968232`</sub>
 - Transfers, **on the sealed test** (<b>24</b> seeds): <b>+0.42</b> [<b>0.30</b>, <b>0.53</b>] against <b>−0.04</b> [<b>−0.19</b>, <b>0.13</b>]<br><sub>`11.transfers` · [`docs/benchmarks/echo-acquired/2026-11-02/report-heldout.json`](../../docs/benchmarks/echo-acquired/2026-11-02/report-heldout.json) · evidence `960a1ea4a15d`</sub>
 - first meal <b>−9</b> s [<b>−174</b>, <b>155</b>]; an 8 h stay <b>+0.00</b> J [<b>−0.17</b>, <b>0.19</b>]<br><sub>`11.pays` · [`docs/benchmarks/echo-acquired/2026-11-02/report-heldout.json`](../../docs/benchmarks/echo-acquired/2026-11-02/report-heldout.json) · evidence `960a1ea4a15d`</sub>
 - In the city, in development: <b>−1.0</b> meals [<b>−9.5</b>, <b>+6.4</b>]<br><sub>`11.city` · [`docs/benchmarks/echo-acquired/2026-11-02/report-city-day2.json`](../../docs/benchmarks/echo-acquired/2026-11-02/report-city-day2.json) · evidence `1c3f4301745c`</sub>
@@ -152,20 +161,38 @@ changes that digest, so evidence cannot move under a claim unseen.
 
 #### 13. One held-out calibration rule passed on published summary data
 
+- (<b>2</b> of <b>6</b> for v1 and the reduced-order controller); median relative error <b>0.30</b> against <b>0.56</b> on the other ten<br><sub>`13.comparators` · 2 records in [`docs/benchmarks/fly-calibration/`](../../docs/benchmarks/fly-calibration/) · evidence `0ea8f5e9f709`</sub>
 - The 2026-11 held-out set: <b>16</b> observations from nine papers<br><sub>`13.set` · [`docs/benchmarks/fly-calibration/holdout-2026-11.json`](../../docs/benchmarks/fly-calibration/holdout-2026-11.json) · evidence `5980583ce974`</sub>
 - within the flies' spread on <b>4</b> of <b>6</b> observations with an interval<br><sub>`13.within-spread` · [`docs/benchmarks/fly-calibration/report.json`](../../docs/benchmarks/fly-calibration/report.json) · evidence `79d0b6df8907`</sub>
 - Both gains come from one paper and one mechanism; without it, <b>2</b> of <b>6</b><br><sub>`13.ablated` · [`docs/benchmarks/fly-calibration/report.json`](../../docs/benchmarks/fly-calibration/report.json) · evidence `79d0b6df8907`</sub>
 
 #### 14. Commanded walking failed the physical simulation gate
 
-- the 2 cm/s plan achieved <b>0.3791</b> of its forward progress with <b>−20.46</b>° heading drift; turning on the spot about <b>2</b>°/s against <b>115</b>°/s commanded<br><sub>`14.walking` · 2 records in [`docs/benchmarks/fly-physics/`](../../docs/benchmarks/fly-physics/) · evidence `cf4867adf743`</sub>
+- straight at <b>1</b>, <b>2</b> and <b>3</b> cm/s<br><sub>`14.commands` · 3 records in [`docs/benchmarks/fly-physics/`](../../docs/benchmarks/fly-physics/) · evidence `71983c83fc3b`</sub>
+- the <b>2</b> cm/s plan achieved <b>0.3791</b> of its forward progress with <b>−20.46</b>° heading drift; turning on the spot about <b>2</b>°/s against <b>115</b>°/s commanded<br><sub>`14.walking` · 2 records in [`docs/benchmarks/fly-physics/`](../../docs/benchmarks/fly-physics/) · evidence `cf4867adf743`</sub>
 
 #### 15. Published connectome predictions reproduce (FAFB v783)
 
+- MN9 <b>62.1</b> against <b>62.5</b> Hz<br><sub>`15.brian-reference` · [`docs/benchmarks/fly-neural/brian2-reference.json`](../../docs/benchmarks/fly-neural/brian2-reference.json) · evidence `8097ece33967`</sub>
+- Water input drives MN9 to <b>30.3</b> Hz<br><sub>`15.water-response` · [`docs/benchmarks/fly-neural/shiu2024-v783-heldout.json`](../../docs/benchmarks/fly-neural/shiu2024-v783-heldout.json) · evidence `31f9b3cb5601`</sub>
+- Hz, not <b>40</b>, and the sign-shuffle control<br><sub>`15.water-target` · [`fly-neural/experiments/shiu2024-v783.json`](../../fly-neural/experiments/shiu2024-v783.json) · evidence `4a8b967f7cbf`</sub>
 - <b>10</b> of <b>12</b> criteria pass on both seed sets<br><sub>`15.criteria` · 2 records in [`docs/benchmarks/fly-neural/`](../../docs/benchmarks/fly-neural/) · evidence `65a3e8af5169`</sub>
+
+#### 16. Connectome-level learning, discrimination and control
+
+- <b>4</b> of <b>10</b> criteria at the published weight; <b>9</b> of <b>10</b> with it scaled to BANC's density<br><sub>`16.banc` · 2 records in [`docs/benchmarks/fly-neural/banc/`](../../docs/benchmarks/fly-neural/banc/) · evidence `bd9d1bbd6ce2`</sub>
+- <b>12</b> of <b>22</b> criteria fail; no mechanism shown to matter for specificity<br><sub>`16.plasticity-negative` · [`docs/benchmarks/fly-neural/adaptive/plasticity-v2-v783-heldout.json`](../../docs/benchmarks/fly-neural/adaptive/plasticity-v2-v783-heldout.json) · evidence `12353f01b59f`</sub>
+- Recall <b>0.625</b>; false alarms down only <b>11</b>%<br><sub>`16.threats` · [`docs/benchmarks/fly-neural/adaptive/threat-v783-heldout.json`](../../docs/benchmarks/fly-neural/adaptive/threat-v783-heldout.json) · evidence `cb57c603488d`</sub>
+- Negative (<b>4</b> of <b>6</b> fail)<br><sub>`16.threat-outcome` · [`docs/benchmarks/fly-neural/adaptive/threat-v783-heldout.json`](../../docs/benchmarks/fly-neural/adaptive/threat-v783-heldout.json) · evidence `cb57c603488d`</sub>
+- Relocated in <b>4.5</b> visits<br><sub>`16.relocation` · [`docs/benchmarks/fly-neural/adaptive/adaptive-life-v783-heldout.json`](../../docs/benchmarks/fly-neural/adaptive/adaptive-life-v783-heldout.json) · evidence `660397912b0a`</sub>
+- persisted exactly through <b>12</b> restores<br><sub>`16.restores` · [`docs/benchmarks/fly-neural/adaptive/adaptive-life-v783-heldout.json`](../../docs/benchmarks/fly-neural/adaptive/adaptive-life-v783-heldout.json) · evidence `660397912b0a`</sub>
+- <b>11</b> of <b>14</b> criteria pass<br><sub>`16.adaptive-outcome` · [`docs/benchmarks/fly-neural/adaptive/adaptive-life-v783-heldout.json`](../../docs/benchmarks/fly-neural/adaptive/adaptive-life-v783-heldout.json) · evidence `660397912b0a`</sub>
+- Escapes and feeding <b>7</b>/<b>7</b> and <b>368</b>/<b>368</b>; escaped <b>6</b> of <b>10</b> threats<br><sub>`16.closed-loop` · [`docs/benchmarks/fly-neural/adaptive/closed-loop-v783-heldout.json`](../../docs/benchmarks/fly-neural/adaptive/closed-loop-v783-heldout.json) · evidence `1b915b3b820a`</sub>
+- <b>5</b> of <b>6</b> criteria pass<br><sub>`16.closed-loop-outcome` · [`docs/benchmarks/fly-neural/adaptive/closed-loop-v783-heldout.json`](../../docs/benchmarks/fly-neural/adaptive/closed-loop-v783-heldout.json) · evidence `1b915b3b820a`</sub>
 
 #### 17. Research flies responded across worlds; recognition was not shown
 
+- no change outlasting <b>300</b> s<br><sub>`17.delay` · [`src/bethesda/firstContact/protocols/recognition-v1.json`](../../src/bethesda/firstContact/protocols/recognition-v1.json) · evidence `ae3cb06cbc15`</sub>
 - escaped from each other in <b>43</b>–<b>45</b>% of sessions against <b>0</b>% alone<br><sub>`17.encounters` · [`docs/benchmarks/first-contact/encounter.json`](../../docs/benchmarks/first-contact/encounter.json) · evidence `00a68aaf36c8`</sub>
 
 #### 18. Research infrastructure results
@@ -180,6 +207,7 @@ changes that digest, so evidence cannot move under a claim unseen.
 
 #### 20. The image-based looming detector was more selective, not better overall
 
+- about <b>50</b> times the deployed fly's compute<br><sub>`20.archived-cost` · [`docs/benchmarks/fly-vision/cost.json`](../../docs/benchmarks/fly-vision/cost.json) · evidence `102df47256fd`</sub>
 - <b>248</b> trials each, live escapes through the body's gate<br><sub>`20.trials` · 2 records in [`docs/benchmarks/fly-vision/`](../../docs/benchmarks/fly-vision/) · evidence `8180debcf2cb`</sub>
 - live F1 <b>0.677</b> against <b>0.739</b> (<b>−0.062</b> [<b>−0.217</b>, <b>0.084</b>]), then <b>0.825</b> against <b>0.800</b> (<b>+0.025</b> [<b>−0.105</b>, <b>0.162</b>])<br><sub>`20.primary` · 2 records in [`docs/benchmarks/fly-vision/`](../../docs/benchmarks/fly-vision/) · evidence `8180debcf2cb`</sub>
 - no near miss escaped from (<b>0</b>/<b>48</b> against <b>16</b>/<b>48</b> and <b>20</b>/<b>48</b>)<br><sub>`20.near-miss` · 2 records in [`docs/benchmarks/fly-vision/`](../../docs/benchmarks/fly-vision/) · evidence `8180debcf2cb`</sub>
@@ -195,6 +223,9 @@ changes that digest, so evidence cannot move under a claim unseen.
 
 #### 22. Hydration feedback missed its primary held-out criterion
 
+- <b>8</b> hours each<br><sub>`22.duration` · [`src/bethesda/ecology/protocols/homeostasis-v1.json`](../../src/bethesda/ecology/protocols/homeostasis-v1.json) · evidence `6c84a8daf70e`</sub>
+- hours hot (<b>+0.20</b> [<b>+0.05</b>, <b>+0.43</b>] over none)<br><sub>`22.exploratory-heat` · 2 records in 2 folders under `/` · evidence `ac82c838229e`</sub>
+- <b>16</b> flies per arm<br><sub>`22.subjects-per-arm` · [`docs/benchmarks/homeostasis/homeostasis-v1-heldout.json`](../../docs/benchmarks/homeostasis/homeostasis-v1-heldout.json) · evidence `fd9c62276e2d`</sub>
 - <b>8</b> held-out yards × <b>2</b> flies × <b>6</b> arms<br><sub>`22.design` · [`docs/benchmarks/homeostasis/homeostasis-v1-heldout.json`](../../docs/benchmarks/homeostasis/homeostasis-v1-heldout.json) · evidence `fd9c62276e2d`</sub>
 - **The primary criterion failed:** <b>+0.07</b> [<b>−0.05</b>, <b>+0.16</b>]<br><sub>`22.primary` · [`docs/benchmarks/homeostasis/homeostasis-v1-heldout.json`](../../docs/benchmarks/homeostasis/homeostasis-v1-heldout.json) · evidence `fd9c62276e2d`</sub>
 - Passed: H2 (full − heat only, <b>+0.11</b> [<b>+0.05</b>, <b>+0.18</b>]), H3 (full − displaced humidity, <b>+0.09</b> [<b>+0.02</b>, <b>+0.17</b>]) and H6 (median hydrated share <b>0.80</b>). Failed: H4 (survival) and H5 (heat)<br><sub>`22.passed` · [`docs/benchmarks/homeostasis/homeostasis-v1-heldout.json`](../../docs/benchmarks/homeostasis/homeostasis-v1-heldout.json) · evidence `fd9c62276e2d`</sub>
@@ -202,13 +233,15 @@ changes that digest, so evidence cannot move under a claim unseen.
 
 #### 23. A reduced FlyWire circuit preserved the modeled sugar response within tolerance
 
+- sugar at <b>10</b>–<b>300</b> Hz and in pulses, <b>20</b> trials each<br><sub>`23.development` · [`docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-cut.json`](../../docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-cut.json) · evidence `57d227723007`</sub>
 - **Passed, <b>3</b> of <b>3</b>.**<br><sub>`23.outcome` · [`docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-heldout.json`](../../docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-heldout.json) · evidence `08dd99ff6079`</sub>
 - <b>109</b> of <b>110</b> trials exact on every kept neuron<br><sub>`23.exact` · [`docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-heldout.json`](../../docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-heldout.json) · evidence `08dd99ff6079`</sub>
 - with new seeds, <b>110</b> trials, run once from the clean commit `<b>404815b</b>`<br><sub>`23.trials` · [`docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-heldout.json`](../../docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-heldout.json) · evidence `08dd99ff6079`</sub>
-- 496 of <b>139,255</b>, reproduce<br><sub>`23.neurons` · [`docs/benchmarks/fly-neural/import-fafb-v783-shiu.json`](../../docs/benchmarks/fly-neural/import-fafb-v783-shiu.json) · evidence `e2df3fda5dd2`</sub>
+- <b>496</b> of <b>139,255</b>, reproduce<br><sub>`23.neurons` · 2 records in 2 folders under `docs/benchmarks/fly-neural/` · evidence `702185234ab1`</sub>
 
 #### 24. Shadow mode preserved research-copy behavior; an active benefit was not shown
 
+- Eva: <b>36</b> of <b>36</b> for the original, shadow and active arms<br><sub>`24.eva-restarts` · [`docs/benchmarks/eva-plasticity/heldout/records.jsonl`](../../docs/benchmarks/eva-plasticity/heldout/records.jsonl) · evidence `2cf823f43d74`</sub>
 - ECHO: <b>24</b> seeds × <b>4</b> arms (original, shadow, active, fixed-slow ablation) × <b>5</b> conditions plus a restart<br><sub>`24.designs` · [`docs/benchmarks/echo-plasticity/heldout/summary.json`](../../docs/benchmarks/echo-plasticity/heldout/summary.json) · evidence `a72a1d26879f`</sub>
 - Eva: <b>12</b> seeds × <b>4</b> arms (original, shadow, active, no-learning ablation) × <b>5</b> conditions plus a restart<br><sub>`24.designs-eva` · [`docs/benchmarks/eva-plasticity/heldout/summary.json`](../../docs/benchmarks/eva-plasticity/heldout/summary.json) · evidence `6f0bd97cd0d8`</sub>
 - Shadow identical to the original: ECHO <b>144</b> of <b>144</b>, Eva <b>72</b> of <b>72</b><br><sub>`24.shadow` · 2 records in 2 folders under `docs/benchmarks/` · evidence `0cae26303b19`</sub>
@@ -219,6 +252,7 @@ changes that digest, so evidence cannot move under a claim unseen.
 
 #### 25. Held-out metrology did not demonstrate a plasticity benefit
 
+- <b>2</b>-hour runs in the individuality yard<br><sub>`25.duration` · [`docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/protocol.json`](../../docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/protocol.json) · evidence `6c969afd4428`</sub>
 - <b>9</b> conditions (<b>2</b> the candidate had met, <b>7</b> it had not)<br><sub>`25.design` · [`docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/protocol.json`](../../docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/protocol.json) · evidence `6c969afd4428`</sub>
 - Minimum meaningful effects of <b>0.128</b> J of energy and <b>1</b> meal<br><sub>`25.minimum-effects` · [`docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json`](../../docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json) · evidence `155d6f3b8132`</sub>
 - Dev: <b>6</b> seeds, <b>186</b> runs. Held-out: <b>40</b> seeds derived from the protocol digest, <b>1240</b> runs<br><sub>`25.sizes` · 2 records in 2 folders under `docs/benchmarks/echo-metrology/plasticity-locomotor-v1/` · evidence `8657e0ad94a7`</sub>
@@ -246,7 +280,7 @@ changes that digest, so evidence cannot move under a claim unseen.
 - then asked it again on <b>40</b> new research subjects in nine conditions: <b>inconclusive</b><br><sub>`readme.04.metrology-prose` · [`docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json`](../../docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json) · evidence `155d6f3b8132`</sub>
 - | Memory with continuously moving food | Negative: <b>1.2</b> fewer meals per life |<br><sub>`readme.04.memory` · [`docs/benchmarks/fly-individuality/report.json`](../../docs/benchmarks/fly-individuality/report.json) · evidence `8843200a9fa1`</sub>
 - | FlyWire FAFB v783 reproduction | <b>10</b> / <b>12</b> registered criteria met |<br><sub>`readme.04.connectome` · 2 records in [`docs/benchmarks/fly-neural/`](../../docs/benchmarks/fly-neural/) · evidence `65a3e8af5169`</sub>
-- **<b>246</b> of the <b>349</b> quantities**<br><sub>`readme.04.recomputed` · 84 records in 27 folders under `/`, with `scripts/claims/check.ts` · evidence `5171e34e506e`</sub>
+- **<b>309</b> of the <b>349</b> quantities**<br><sub>`readme.04.recomputed` · 104 records in 33 folders under `/`, with `scripts/claims/check.ts` · evidence `4c2b4883b830`</sub>
 
 #### 05. What the evidence covers
 

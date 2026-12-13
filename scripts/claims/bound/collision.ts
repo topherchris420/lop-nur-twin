@@ -25,6 +25,7 @@ interface Life {
   entry: { hour: number; building: string } | null;
   /** The hour of the period that held its last meal. */
   lastMealBy: number;
+  durationH: number;
 }
 
 function lives(arm: "control" | "repaired", from: number, to: number): Life[] {
@@ -65,6 +66,7 @@ function lives(arm: "control" | "repaired", from: number, to: number): Life[] {
           ? { hour: num(entries[0], "h"), building: str(entries[0], "in") }
           : null,
       lastMealBy: fed.length > 0 ? num(fed.at(-1), "h") : 0,
+      durationH: Math.max(...periods.map((p) => num(p, "h"))),
     });
   }
   if (out.length !== to - from + 1)
@@ -124,8 +126,17 @@ export const collision: Binding[] = [
     section: "3",
     statement: () => {
       const [a, b] = [meals(old()), meals(repaired())];
-      return says`Mean meals in 96 h: ${fixed(mean(a), 1)} → ${fixed(mean(b), 1)}; fewest ${Math.min(...a)} → ${Math.min(...b)}`;
+      const durations = [...old(), ...repaired()].map((f) => f.durationH);
+      if (new Set(durations).size !== 1)
+        throw new Error("collision runs differ in duration");
+      return says`Mean meals in ${durations[0]!} h: ${fixed(mean(a), 1)} → ${fixed(mean(b), 1)}; fewest ${Math.min(...a)} → ${Math.min(...b)}`;
     },
+  },
+  {
+    id: "3.limitations",
+    doc: REGISTER,
+    section: "3",
+    statement: () => says`Not preregistered; ${old().length} seeds; one map`,
   },
   {
     id: "3.paired",

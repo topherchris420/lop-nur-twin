@@ -14,9 +14,18 @@ import { BINDINGS, NOT_RECOMPUTED } from "./claims/bindings.js";
 import { check, reportJson } from "./claims/check.js";
 import { PROFILES } from "./claims/documents.js";
 import { renderReport, REPORT_JSON, REPORT_MD } from "./claims/report.js";
+import {
+  verifyQuantities,
+  verificationJson,
+  VERIFICATION_JSON,
+  VERIFICATION_MD,
+  VERIFICATION_KINDS,
+} from "./claims/verification.js";
+import { renderVerification } from "./claims/verification-report.js";
 
 const args = new Set(process.argv.slice(2));
 const report = check(BINDINGS, PROFILES);
+const verification = verifyQuantities(report);
 
 const failed = report.results.filter((r) => !r.ok);
 for (const d of report.documents) {
@@ -31,11 +40,27 @@ console.log(
   `${report.results.length - failed.length} of ${report.results.length} bindings hold`,
 );
 for (const r of failed) console.error(`FAILED ${r.id}: ${r.problem}`);
-if (failed.length > 0) process.exit(1);
+console.log(
+  `Quantity verification kinds: ${VERIFICATION_KINDS.map((kind) => `${verification.counts[kind]} ${kind}`).join(", ")}`,
+);
+console.log(
+  `Entry verification kinds: ${VERIFICATION_KINDS.map((kind) => `${verification.entry_counts[kind]} ${kind}`).join(", ")}`,
+);
+console.log(
+  `${verification.entries.length} entries classified; ${verification.unresolved_quantities} numeric occurrences remain unresolved (citation locks are not proof)`,
+);
+console.log(
+  `Initial audit: ${verification.initial_audit.now_script_derived} of ${verification.initial_audit.unrecomputed} gaps now script-derived`,
+);
+for (const problem of verification.problems)
+  console.error(`FAILED verification: ${problem}`);
+if (failed.length > 0 || verification.problems.length > 0) process.exit(1);
 
 const files: [string, string][] = [
   [REPORT_MD, renderReport(report, NOT_RECOMPUTED)],
   [REPORT_JSON, reportJson(report)],
+  [VERIFICATION_JSON, verificationJson(verification)],
+  [VERIFICATION_MD, renderVerification(verification)],
 ];
 if (args.has("--write"))
   for (const [path, text] of files) {

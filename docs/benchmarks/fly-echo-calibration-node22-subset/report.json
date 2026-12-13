@@ -1,0 +1,466 @@
+{
+  "schema": "echo-confidence-report/v1",
+  "evidence_class": "simulated",
+  "analysis": "retrospective_diagnostic_replay",
+  "reference": {
+    "path": "docs/benchmarks/fly-echo/report.json",
+    "sha256": "fb374eea08a60dfeaff8fb11052c5b2a0873d5dac440bb7efa93f3afd3e2debf"
+  },
+  "source": {
+    "commit": "35b8e8461370f0afcf2b88573e00e411ec781b5c",
+    "runtime": "v22.18.0",
+    "platform": "linux/x64",
+    "fly": "digital-fly/9",
+    "echo": "echo-self-model/v3",
+    "files": {
+      "bun.lock": "c939503ab8448594ff1a242aeea267074f034c508540884d8270909d7b849912",
+      "scripts/echo-calibration.ts": "21bde52bd9f06ac9b28e2ab47499ad917d59b562240944d36b074705caeb1ac7",
+      "scripts/echo-calibration/artifact.ts": "724599c3fc2fd9bbe5f5afe2463d8b5d8913abe534dfdd29c693212e8fbe71de",
+      "scripts/run-ts.mjs": "d805dc4eb14fd5185980c837c00445ae9789cd40738b824d5776fa56276e3c44",
+      "scripts/ts-hooks.mjs": "fad882d1f75e69fc9b6a0da7a88537eb05829a8bc2ac29ea8a739e6e7e49e177",
+      "src/bethesda/fly/arena.ts": "b89bba26c9d984ffd69d7718af2728c3efe0a34af9652d6c609086464f74d786",
+      "src/bethesda/fly/controller.ts": "0f9e16a7be78823ec47d293d0725d32ec24df52674a10976e30cebf1d9a1a32e",
+      "src/bethesda/fly/data/flybody-skeleton.json": "e412333429c70dfe518a907b7aa270cd59627affa91b170a12b58d835262400d",
+      "src/bethesda/fly/echo/adapter.ts": "7126d8ad3062b665a1aa4a065732cedc7b53b472ace72be7c15dc74d96fb464b",
+      "src/bethesda/fly/echo/attentionSchema.ts": "53fc03fc07750e4c509a532106cdecc7fd9b7954fb2f2ead3d3539defbf64dae",
+      "src/bethesda/fly/echo/checkpoint.ts": "b01db684c2d4f78dde57a83b0370b0a71981134dd52a9898d45a48182250b0f6",
+      "src/bethesda/fly/echo/detector.ts": "c942d9de013aa32348aa0e693f28104228e0e4a24805a09bc7a1c8a7f94eed95",
+      "src/bethesda/fly/echo/estimator.ts": "40da4d308a1f70085b45d3036fcdaac545c53e7e895be22d6184cd785967f8dc",
+      "src/bethesda/fly/echo/forward.ts": "fe672faf87368f1d538a85e69f02f49601edfd2c635e82b39d97a8b21e0cdf92",
+      "src/bethesda/fly/echo/inquiry.ts": "8e7e1af096d4bf32cdc1ca386437668c1c28c7e0e01b7fb9e7ef926741a6bc9f",
+      "src/bethesda/fly/echo/linalg.ts": "ec68323d097a453fb9f4719f3bf3f23f468ab54afb64c09db3d0cb37f0f3ddd8",
+      "src/bethesda/fly/echo/memory.ts": "27570f7ded467501a5aaec531a961a1156fb35c6ddcfe5b116e0d3278c9dd5a4",
+      "src/bethesda/fly/echo/params.ts": "2f13f81bd2b8677b291f9714f23b02f90d4348a4b9f3f44b507cdeaa42d92442",
+      "src/bethesda/fly/echo/selfModel.ts": "69b7ed39e41f484c5410da0701646dcf3ec4b680ae2652bc090cff87346f7181",
+      "src/bethesda/fly/echo/view.ts": "afd424458d258001858fdf691c9ec56b45d3e3fe4a392b091307eb44bc6b4459",
+      "src/bethesda/fly/echo/workspace.ts": "2dbd887031e4d2d23abe2bc97cd3bcb46e6557fa06028083a06aecfc208d8ce7",
+      "src/bethesda/fly/fly.ts": "32ee2f31bea146b30f22804559975c9d830518e4bcb34e67b10a4dc7c142a87b",
+      "src/bethesda/fly/gait.ts": "c3876855201f3995843e6b2c98827150259b83e80ba76fc9ef7caec5e2449c4c",
+      "src/bethesda/fly/kinematics.ts": "4739358834ce8a0018179db53670299946e24c063c3ab9a5504eba51a5596a33",
+      "src/bethesda/fly/navigation.ts": "29eb21fcfe5b04c0e4d93ad1a8db26eb5db71b98d599537afa12ee40ad39b8e4",
+      "src/bethesda/fly/neural.ts": "83c147857172989a3013b547119d771a6985b18713a6d753eb9b79db1163ad7e",
+      "src/bethesda/fly/params.ts": "680210bfe027ee4211b7d0be6df17747737791267eea42e796cfdc53321c1d7f",
+      "src/bethesda/fly/perturbation.ts": "c3cee52d4b12606600ee2329d23c4f9220fd9548e8530f966a0c57210f465690",
+      "src/bethesda/fly/selfMotion.ts": "91b458c400e9692a7c11182feecc27a7884238cbeca326b63eeafee122437ff6",
+      "src/bethesda/fly/senses.ts": "f2f37bf5111befe1b20bc0803440fc9d11e50b6f89d2c900abce0959eb244b94",
+      "src/bethesda/fly/skeleton.ts": "58bd8216a5f677f3f52b3a5df553cc1895f2935377ef16272a4ee132b35c72d1",
+      "src/bethesda/fly/units.ts": "3a36a0929fe380d878ec494bfb35044cfd45185151fbc2d2baf5a3254d97268a",
+      "src/bethesda/fly/world.ts": "6554d7c18ca30e5ee6ca17f11452dfc63e449e2435c9fb6e863f4daa35acb96a",
+      "src/bethesda/rain/scientificProtocol.ts": "1d1da22ae85982d3a91fc5f3a5f9286e6b91179f446539ebdbffb1b621597f2f",
+      "src/game/pilot/hash.ts": "a19b8d4bb48660b51b50c122f7a4fb788640bb3afba209c885092128fecda525",
+      "src/lib/canonicalJson.ts": "581f64e235a9c0f6cf43a875f1fe10e29cb4438de28fb7b445ae4fcd6dea0f9c",
+      "src/lib/noise.ts": "f2104b643f0e349bff6f2c82cae9af6366227344edc0461e6aa08da987942080",
+      "src/rain/scientific/fly.ts": "eda60a9df6da668958151e06e627d7ccdb31374d623823b7cac8b3f8c198e891",
+      "src/rain/scientific/flyEcho.ts": "26cb30c7d68ea82c995ae609d6901e2a0bae0b64b2752f59002b140667865fc2",
+      "src/rain/scientific/flyEchoCalibration.ts": "0688655c51dcc6a37a6cc150937af0f179eadb84c1c274887faca81edf1df999",
+      "src/rain/scientific/flyEchoReport.ts": "89d3c9be5e2f5027418b6ee9af92d3f4d27385970cb900764b08cb21ec5abad3",
+      "src/rain/scientific/flySourceDigest.ts": "6a9c1cf74021236f8f575625e334d7e1b81da16545a457c58f9fd84ddcc6a45d",
+      "src/rain/sha256.ts": "83d97f00c8fa54fbff136d5b316acd527b8577dd57297f0bfc7887867ef90cbb"
+    }
+  },
+  "selection": {
+    "cells": [
+      "development"
+    ],
+    "arms": [
+      "full"
+    ],
+    "seeds_per_cell": 4
+  },
+  "archive_agreement": {
+    "trials": 4,
+    "matching_states": 1,
+    "matching_legacy_metrics": 4,
+    "compared_reliability_groups": 0,
+    "matching_reliability_groups": 0,
+    "all_match": false
+  },
+  "groups": [
+    {
+      "cell": "development",
+      "arm": "full",
+      "seeds": [
+        1010057471,
+        1246883805,
+        1475451779,
+        2657626517
+      ],
+      "confidence": {
+        "schema": "echo-confidence-audit/v1",
+        "target": "correctness_under_scoreChanges_rule",
+        "aggregation": "pooled_scored_changes",
+        "counts": {
+          "total": 29,
+          "excluded_misleading_sense": 0,
+          "considered": 29,
+          "eligible": 29,
+          "missing_confidence": 0,
+          "missed": 0,
+          "unconcluded": 0
+        },
+        "all_considered_accuracy": 0.9655172413793104,
+        "eligible_accuracy": 0.9655172413793104,
+        "mean_confidence": 0.9946388013124134,
+        "signed_confidence_gap": 0.02912155993310306,
+        "brier_score": 0.03411655908155062,
+        "expected_calibration_error": 0.036781263740477674,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.7,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "accuracy": null,
+            "signed_gap": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.9,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "accuracy": null,
+            "signed_gap": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 0.97,
+            "upper_inclusive": false,
+            "n": 3,
+            "mean_confidence": 0.9629780982643567,
+            "accuracy": 1,
+            "signed_gap": -0.03702190173564335
+          },
+          {
+            "lower": 0.97,
+            "upper": 1,
+            "upper_inclusive": true,
+            "n": 26,
+            "mean_confidence": 0.9982919593564201,
+            "accuracy": 0.9615384615384616,
+            "signed_gap": 0.03675349781795856
+          }
+        ]
+      },
+      "legacy_reliability": {
+        "recomputed": {
+          "rows": [
+            {
+              "bin": [
+                0,
+                0.7
+              ],
+              "n": 0,
+              "stated": null,
+              "accuracy": null
+            },
+            {
+              "bin": [
+                0.7,
+                0.9
+              ],
+              "n": 0,
+              "stated": null,
+              "accuracy": null
+            },
+            {
+              "bin": [
+                0.9,
+                0.97
+              ],
+              "n": 3,
+              "stated": 0.963,
+              "accuracy": 1
+            },
+            {
+              "bin": [
+                0.97,
+                1
+              ],
+              "n": 26,
+              "stated": 0.9983,
+              "accuracy": 0.9615
+            }
+          ],
+          "expected_calibration_error": 0.03682
+        },
+        "archived": null,
+        "matches": null,
+        "comparison": "not_applicable_to_seed_subset"
+      }
+    }
+  ],
+  "per_trial": [
+    {
+      "cell": "development",
+      "arm": "full",
+      "seed": 2657626517,
+      "archive_state_matches": false,
+      "archive_legacy_metrics_match": true,
+      "confidence": {
+        "schema": "echo-confidence-audit/v1",
+        "target": "correctness_under_scoreChanges_rule",
+        "aggregation": "pooled_scored_changes",
+        "counts": {
+          "total": 7,
+          "excluded_misleading_sense": 0,
+          "considered": 7,
+          "eligible": 7,
+          "missing_confidence": 0,
+          "missed": 0,
+          "unconcluded": 0
+        },
+        "all_considered_accuracy": 1,
+        "eligible_accuracy": 1,
+        "mean_confidence": 0.9926534732727609,
+        "signed_confidence_gap": -0.007346526727239122,
+        "brier_score": 0.00020549657626720239,
+        "expected_calibration_error": 0.007346526727239375,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.7,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "accuracy": null,
+            "signed_gap": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.9,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "accuracy": null,
+            "signed_gap": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 0.97,
+            "upper_inclusive": false,
+            "n": 1,
+            "mean_confidence": 0.9630330537978814,
+            "accuracy": 1,
+            "signed_gap": -0.0369669462021186
+          },
+          {
+            "lower": 0.97,
+            "upper": 1,
+            "upper_inclusive": true,
+            "n": 6,
+            "mean_confidence": 0.9975902098519072,
+            "accuracy": 1,
+            "signed_gap": -0.0024097901480928385
+          }
+        ]
+      }
+    },
+    {
+      "cell": "development",
+      "arm": "full",
+      "seed": 1475451779,
+      "archive_state_matches": false,
+      "archive_legacy_metrics_match": true,
+      "confidence": {
+        "schema": "echo-confidence-audit/v1",
+        "target": "correctness_under_scoreChanges_rule",
+        "aggregation": "pooled_scored_changes",
+        "counts": {
+          "total": 7,
+          "excluded_misleading_sense": 0,
+          "considered": 7,
+          "eligible": 7,
+          "missing_confidence": 0,
+          "missed": 0,
+          "unconcluded": 0
+        },
+        "all_considered_accuracy": 1,
+        "eligible_accuracy": 1,
+        "mean_confidence": 0.9917002285719543,
+        "signed_confidence_gap": -0.008299771428045721,
+        "brier_score": 0.00027082003733861225,
+        "expected_calibration_error": 0.008299771428045657,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.7,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "accuracy": null,
+            "signed_gap": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.9,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "accuracy": null,
+            "signed_gap": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 0.97,
+            "upper_inclusive": false,
+            "n": 1,
+            "mean_confidence": 0.9605647021353549,
+            "accuracy": 1,
+            "signed_gap": -0.03943529786464506
+          },
+          {
+            "lower": 0.97,
+            "upper": 1,
+            "upper_inclusive": true,
+            "n": 6,
+            "mean_confidence": 0.9968894829780542,
+            "accuracy": 1,
+            "signed_gap": -0.003110517021945758
+          }
+        ]
+      }
+    },
+    {
+      "cell": "development",
+      "arm": "full",
+      "seed": 1010057471,
+      "archive_state_matches": true,
+      "archive_legacy_metrics_match": true,
+      "confidence": {
+        "schema": "echo-confidence-audit/v1",
+        "target": "correctness_under_scoreChanges_rule",
+        "aggregation": "pooled_scored_changes",
+        "counts": {
+          "total": 8,
+          "excluded_misleading_sense": 0,
+          "considered": 8,
+          "eligible": 8,
+          "missing_confidence": 0,
+          "missed": 0,
+          "unconcluded": 0
+        },
+        "all_considered_accuracy": 1,
+        "eligible_accuracy": 1,
+        "mean_confidence": 0.9995405942723714,
+        "signed_confidence_gap": -0.00045940572762859233,
+        "brier_score": 4.5335026230584133e-7,
+        "expected_calibration_error": 0.00045940572762859233,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.7,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "accuracy": null,
+            "signed_gap": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.9,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "accuracy": null,
+            "signed_gap": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 0.97,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "accuracy": null,
+            "signed_gap": null
+          },
+          {
+            "lower": 0.97,
+            "upper": 1,
+            "upper_inclusive": true,
+            "n": 8,
+            "mean_confidence": 0.9995405942723714,
+            "accuracy": 1,
+            "signed_gap": -0.00045940572762859233
+          }
+        ]
+      }
+    },
+    {
+      "cell": "development",
+      "arm": "full",
+      "seed": 1246883805,
+      "archive_state_matches": false,
+      "archive_legacy_metrics_match": true,
+      "confidence": {
+        "schema": "echo-confidence-audit/v1",
+        "target": "correctness_under_scoreChanges_rule",
+        "aggregation": "pooled_scored_changes",
+        "counts": {
+          "total": 7,
+          "excluded_misleading_sense": 0,
+          "considered": 7,
+          "eligible": 7,
+          "missing_confidence": 0,
+          "missed": 0,
+          "unconcluded": 0
+        },
+        "all_considered_accuracy": 0.8571428571428571,
+        "eligible_accuracy": 0.8571428571428571,
+        "mean_confidence": 0.9939606529954302,
+        "signed_confidence_gap": 0.13681779585257314,
+        "brier_score": 0.14086319575251838,
+        "expected_calibration_error": 0.14672164189262074,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.7,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "accuracy": null,
+            "signed_gap": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.9,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "accuracy": null,
+            "signed_gap": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 0.97,
+            "upper_inclusive": false,
+            "n": 1,
+            "mean_confidence": 0.9653365388598332,
+            "accuracy": 1,
+            "signed_gap": -0.03466346114016683
+          },
+          {
+            "lower": 0.97,
+            "upper": 1,
+            "upper_inclusive": true,
+            "n": 6,
+            "mean_confidence": 0.9987313386846964,
+            "accuracy": 0.8333333333333334,
+            "signed_gap": 0.16539800535136306
+          }
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Retrospective simulator diagnostics on already examined evaluation seeds; not a new confirmatory experiment.",
+    "The reference is fly-echo/report.json, not the registered ECHO-02 run with accuracy 0.919 versus 0.537.",
+    "Brier scores confidence in correctness under the existing attribution rule, not a full multiclass probability vector.",
+    "Misleading-sense events are excluded. Missing confidence is never imputed; accuracy and confidence metrics expose their different denominators.",
+    "The legacy rule can count a missed obstacle as correct because it did not blame the body. That scoring rule is unchanged.",
+    "Pooled changes within a seed are dependent. These descriptive metrics have no independence-based significance claim or confidence interval.",
+    "ECE is bin-dependent and unsigned. The signed gap can cancel between bins; inspect the bin counts and signed gaps.",
+    "A manifest detects changes relative to its recorded hashes. It is not a signature or proof of authorship; replay-check tests the recorded events against the current pinned code."
+  ]
+}

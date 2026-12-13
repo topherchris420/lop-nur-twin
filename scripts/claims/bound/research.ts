@@ -89,7 +89,7 @@ export const research: Binding[] = [
       const erased = interval(individuality(), "a.arms.erased.preference", 2);
       if (num(individuality(), "a.arms.genesis.preference.mean") !== 0)
         throw new Error("the never-lived copy now shows a preference");
-      return says`Preference for the fed site ${self[0]} [${self[1]}, ${self[2]}], against ${erased[0]} [${erased[1]}, ${erased[2]}] erased and 0 for the copy`;
+      return says`Preference for the fed site ${self[0]} [${self[1]}, ${self[2]}], against ${erased[0]} [${erased[1]}, ${erased[2]}] erased and ${num(individuality(), "a.arms.genesis.preference.mean")} for the copy`;
     },
   },
   {
@@ -263,7 +263,8 @@ export const research: Binding[] = [
     id: "23.neurons",
     doc: REGISTER,
     section: "23",
-    statement: () => says`496 of ${grouped(num(connectome(), "neurons"))}, reproduce`,
+    statement: () =>
+      says`${num(readJson(`${NEURAL}/adaptive/feeding-reduced-v783-cut.json`), "circuit.neurons")} of ${grouped(num(connectome(), "neurons"))}, reproduce`,
   },
   {
     id: "19.structures",
