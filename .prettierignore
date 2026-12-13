@@ -173,3 +173,8 @@ docs/claims/
 docs/interop/
 # Written by scripts/rain-collaboration.ts.
 docs/benchmarks/rain-collaboration/
+
+# Verbatim validation receipts and their generated checksum/index files.
+# The review narrative remains authored and formatted normally.
+docs/research/verification-navigation-2026-12-13/*
+!docs/research/verification-navigation-2026-12-13/README.md

@@ -30,12 +30,13 @@ export function Hud() {
       className={`telemetry-panel hud-panel pointer-events-none absolute top-4 left-4 font-mono text-xs max-sm:top-16 max-sm:left-3 ${compact ? "p-1" : "w-52 p-3 max-sm:w-44 max-sm:p-2"}`}
     >
       <button
+        id="hud-panels-toggle"
         type="button"
         className="pointer-events-auto flex min-h-7 w-full items-center justify-between gap-2 rounded px-1 text-[10px] tracking-[.1em] uppercase hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
         onClick={toggle}
         aria-expanded={!compact}
         aria-keyshortcuts="V"
-        title="Toggle telemetry, map and timeline (V)"
+        title="Toggle telemetry, map, timeline and world navigation (V)"
       >
         {compact ? "Show panels" : "Hide panels"} <Arrow size={14} aria-hidden="true" />
       </button>

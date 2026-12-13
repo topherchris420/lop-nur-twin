@@ -7,7 +7,9 @@ hosted fly.
 
 ## Run the app
 
-Use **Node.js 22.18+** and **Bun 1.3+**. CI installs from `bun.lock`.
+Use **Node.js 22.18+** and the exact **Bun** release in
+[`package.json`](../package.json). CI reads the same pin and installs from
+`bun.lock`. Run `bun run toolchain:check` after installing dependencies.
 
 ```sh
 git clone https://github.com/topherchris420/lop-nur-twin.git
@@ -18,15 +20,10 @@ bun run dev
 
 Open **[localhost:5173](http://localhost:5173)**.
 
-**With npm instead,** after cloning and entering the repository:
-
-```sh
-npm ci
-npm run dev
-```
-
-Individual scripts, including `npm run build`, work with Node. The aggregate
-`check` script invokes Bun internally, so it still requires Bun.
+Installation uses `bun.lock` exclusively. Package scripts still invoke Node where
+needed, including `node scripts/run-ts.mjs ...`; the runtime and package manager
+have separate jobs. [TOOLCHAIN.md](TOOLCHAIN.md) documents those Node exceptions
+and the archived releases that retain their own historical npm lockfiles.
 
 **A production build and local preview,** with the deployed security headers:
 
@@ -40,7 +37,7 @@ Open **[localhost:4173](http://localhost:4173)**.
 ## Run a recorded experiment, no model required
 
 ```sh
-npm run rain:scientific:demo -- --dir .rain-research/readme-demo
+bun run rain:scientific:demo -- --dir .rain-research/readme-demo
 ```
 
 This fixture uses a **scripted designer and scripted operator**, runs a numerical
@@ -127,7 +124,7 @@ existing dev server before restarting it with these settings.
 export RAIN_AUTONOMY_ENABLED=true
 export RAIN_MODEL_PROVIDER=lmstudio
 export RAIN_MODEL=your-loaded-model-id
-npm run dev
+bun run dev
 ```
 
 **Windows PowerShell**
@@ -136,7 +133,7 @@ npm run dev
 $env:RAIN_AUTONOMY_ENABLED = "true"
 $env:RAIN_MODEL_PROVIDER = "lmstudio"
 $env:RAIN_MODEL = "your-loaded-model-id"
-npm run dev
+bun run dev
 ```
 
 Enter Bethesda and open the discovery workbench. Enabling the service does not

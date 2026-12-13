@@ -196,17 +196,26 @@ function FpsRig() {
     // A keyup that happens while the window is unfocused never arrives, so
     // Alt-Tab mid-stride would otherwise leave the walker walking.
     const releaseAll = () => keys.current.clear();
+    const releaseForNavigation = (event: FocusEvent) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest("[data-world-navigation]")
+      )
+        releaseAll();
+    };
     const onVisibilityChange = () => {
       if (document.visibilityState === "hidden") releaseAll();
     };
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
     window.addEventListener("blur", releaseAll);
+    document.addEventListener("focusin", releaseForNavigation);
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
       window.removeEventListener("blur", releaseAll);
+      document.removeEventListener("focusin", releaseForNavigation);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       resetTouchInput();
       setPointerLocked(false);

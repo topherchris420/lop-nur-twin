@@ -259,7 +259,7 @@ body {
 }
 
 /* Keep every action visible beside the readout, including at phone widths. */
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .topbar-controls {
     gap: 1px;
     padding-inline: 4px;
@@ -271,12 +271,21 @@ body {
     padding-inline: 6px;
     letter-spacing: 0.06em;
   }
-}
-@media (max-width: 389px) {
-  .topbar-controls a svg {
+  .world-switcher-trigger {
+    gap: 4px;
+    padding-inline: 6px;
+    letter-spacing: 0.06em;
+  }
+  .world-switcher-trigger > svg:first-child {
     display: none;
   }
-  .topbar-controls button {
+}
+@media (max-width: 389px) {
+  .topbar-controls a svg,
+  .world-switcher-trigger > svg {
+    display: none;
+  }
+  .topbar-controls > button {
     width: 1.75rem;
   }
 }

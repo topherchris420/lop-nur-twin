@@ -25,7 +25,7 @@ render_output-*.png
 sbom*.json
 trivy-results.*
 
-# Generated inside the image by `npm run build`; a stale local copy would be
+# Generated inside the image by `bun run build`; a stale local copy would be
 # copied in and then overwritten, which only invites confusion.
 public/model-manifest.json
 
@@ -41,6 +41,8 @@ public/noeterra/
 # Keep the rest of the media and documentation out of the build context.
 docs/*
 !docs/benchmarks/
+# These committed JSON contracts are imported by the Vite/server build.
+!docs/interop/
 !docs/media/
 docs/media/*
 !docs/media/fly-film/

@@ -8,15 +8,15 @@ evaluation on an evaluator's own infrastructure. Both serve the same static
 
 | Setting                        | Value                                                                                                                                                                              |
 | :----------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Install command                | `npm ci` (or `bun install --frozen-lockfile`)                                                                                                                                      |
-| Build command                  | `npm run build`; on Vercel, `bash scripts/vercel-build.sh` (see below)                                                                                                             |
+| Install command                | `bun install --frozen-lockfile`                                                                                                                                                    |
+| Build command                  | `bun run build`; on Vercel, `bash scripts/vercel-build.sh` (see below)                                                                                                             |
 | Output directory               | `dist`                                                                                                                                                                             |
 | Node version                   | **22.18 or newer** (declared in `package.json` `engines`)                                                                                                                          |
 | Framework preset               | Vite                                                                                                                                                                               |
 | Environment variables required | none for the site; see below for `/play?brain=jev` and the R.A.I.N. Lab                                                                                                            |
 | Secrets required               | none for the site; `TYPESAFE_API_KEY` for Jev, `FASTINO_API_KEY` for Glide, `LLM_API_KEY` for the LLM seat, `RAIN_LLM_API_KEY` for a model server that requires one (all optional) |
 
-`npm run build` is eight steps, in this order:
+`bun run build` runs these gates in order:
 
 ```text
 node scripts/copy-noeterra-wasm.mjs                         # the Noeterra engine into public/, if built
@@ -25,6 +25,7 @@ node scripts/run-ts.mjs scripts/validate-bethesda.ts        # Bethesda data + th
 node scripts/run-ts.mjs scripts/generate-manifest.ts        # public/model-manifest.json
 node scripts/run-ts.mjs scripts/validate-model-history.ts   # this model is its latest recorded revision
 vite build                                                  # → dist/
+node scripts/copy-fly-film.mjs                              # verified film assets into dist/
 tsc --noEmit                                                # strict typecheck
 node tools/jev-secret-scan.mjs dist                         # no credential in the bundle
 node tools/front-door.mjs dist                              # no route loads the WebGL renderer before it asks
@@ -35,13 +36,13 @@ cannot be produced from data that does not validate, and `dist/` always
 contains a manifest describing itself.
 
 The Noeterra engine served at `/noeterra/noeterra.wasm` is a build product,
-never committed. `npm run noeterra:wasm` compiles it (Rust stable with the
+never committed. `bun run noeterra:wasm` compiles it (Rust stable with the
 `wasm32-unknown-unknown` target); the first step copies it into `public/` when
 it exists. Without it the build still succeeds and `/noeterra` says the engine
 is not part of the build — which is what the container image below serves,
 because its builder stage has no Rust. On Vercel, `scripts/vercel-build.sh`
 installs a minimal toolchain when `cargo` is missing, builds the engine and then
-runs `npm run build` (or `bun run build`), so a failed engine build fails the
+runs `bun run build`, so a failed engine build fails the
 deploy rather than publishing a page that cannot run.
 
 ### Why Node 22.18
@@ -306,9 +307,12 @@ that preserves the security headers.
 curl -s https://<deployment>/model-manifest.json | grep -E 'geometryHash|evidenceLedgerHash'
 
 # Locally, at the commit you expect
-git checkout <commit> && npm ci && npm run manifest
+git checkout <commit> && bun install --frozen-lockfile && bun run manifest
 grep -E 'geometryHash|evidenceLedgerHash' public/model-manifest.json
 ```
+
+For a historical release that predates the single Bun lockfile, use that
+release's recorded installation command and runtime instead.
 
 The hashes are pure functions of the committed model data — independent of the
 build machine, the runtime and the timestamp — so a mismatch means the
@@ -317,9 +321,9 @@ deployment is not that commit.
 ## Local verification before deploying
 
 ```sh
-npm run build
-npm run preview &        # http://localhost:4173, with the deployed headers
-npm run a11y             # axe-core + CSP violations on every route
+bun run build
+bun run preview &        # http://localhost:4173, with the deployed headers
+bun run a11y             # axe-core + CSP violations on every route
 ```
 
 `vite.config.ts` sets the same headers on the preview server, so a

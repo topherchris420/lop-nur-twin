@@ -34,6 +34,8 @@ Two text views work without WebGL. **Analysis** links a claim to its sources and
 
 ## 02. Explore the worlds
 
+Use **Worlds** in the twin's top toolbar to open Lop Nur, Bethesda, R.A.I.N. Lab, Noeterra, Blacksite, Eva's garden or ECHO. The field guide is at the bottom of the list. [Navigation controls](docs/CONTROLS.md#worlds-navigation) cover keyboard access, panel hiding and browser Back.
+
 | Experience                                | Try this first                                                                                                                                                                                                                                                                                                                                                                                   |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | <a id="bethesda"></a>**Bethesda**         | Walk from Bethesda Lane toward the Metro, then switch to **Survey** to follow the buses from above. The geography draws on OpenStreetMap and Montgomery Planning. The people, traffic and disruptions are simulated. [City guide and map credits](docs/BETHESDA_ANOMALY.md)                                                                                                                      |
@@ -45,7 +47,7 @@ Two text views work without WebGL. **Analysis** links a claim to its sources and
 **Read & Respond:** [try the neural interface exhibit](https://lop-nur-twin.vercel.app/read-respond). Predict a toy fly’s escape from a trace, then compare a virtual pulse with an untreated replay from the same checkpoint. Explore the whole held-out set by outcome or reopen a downloaded pair to check every sample in the browser. [Methods and limits](docs/READ_AND_RESPOND.md).
 
 <details>
-<summary>Find the hidden entrances to Bethesda and R.A.I.N. Lab</summary>
+<summary>Use the resolver and coordinate shortcuts</summary>
 
 1. Open the [3D twin](https://lop-nur-twin.vercel.app/), press the **backtick** key and enter `resolve bethesda`. You can also enter `38.9847,-77.0947` in the **Site Index** and select the result.
 2. Inside Bethesda, open **~ telemetry** and enter `resolve r.a.i.n.` to visit the lab.
@@ -171,7 +173,7 @@ The FlyWire FAFB v783 dataset used here contains **139,255 neurons** and **54,49
 
 ## 07. Reproduce the work
 
-Use **Node.js 22.18+** and **Bun 1.3+**. The base app runs without an account, API keys or a model server.
+Use **Node.js 22.18+** and **Bun 1.3+**, selecting the exact release pinned in `package.json`. The base app runs without an account, API keys or a model server.
 
 ```sh
 git clone https://github.com/topherchris420/lop-nur-twin.git
@@ -180,13 +182,13 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open [localhost:5173](http://localhost:5173). With npm, use `npm ci` and `npm run dev`. For local Noeterra play, [build the Rust/WebAssembly engine](docs/GETTING_STARTED.md#build-noeterras-civilization-engine) before starting the server.
+Open [localhost:5173](http://localhost:5173). `bun.lock` is the sole current JavaScript lockfile; the [toolchain boundaries](docs/TOOLCHAIN.md) document the retained Node script runtime and separate historical-release installs. For local Noeterra play, [build the Rust/WebAssembly engine](docs/GETTING_STARTED.md#build-noeterras-civilization-engine) before starting the server.
 
 | To check                                                                | Run from the repository root                                                        |
 | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | ECHO’s exit figure against the recorded positions                       | `node scripts/run-ts.mjs scripts/echo-exit-figure.ts --check`                       |
 | Published numbers against their source records                          | `bun run claims:check`                                                              |
-| Both archived Bethesda experiments and their journal                    | `npm run rain:discovery-demo -- --verify docs/benchmarks/rain-discovery-validation` |
+| Both archived Bethesda experiments and their journal                    | `bun run rain:discovery-demo -- --verify docs/benchmarks/rain-discovery-validation` |
 | The app’s formatting, lint, tests, evidence checks and production build | `bun run check` (requires Bun)                                                      |
 | Recorded model revisions                                                | `bun run model:verify` (requires full Git history)                                  |
 | The Noeterra engine tests                                               | `bun run noeterra:test` (requires Rust)                                             |
