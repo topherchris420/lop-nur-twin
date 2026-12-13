@@ -1,0 +1,10 @@
+$ vitest run scripts/lint-batches.test.ts scripts/toolchain.test.ts
+
+ RUN  v5.1.0 /workspace/scratch/960aa8b09a65/lop-nur-twin
+
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  13:53:09
+   Duration  1.24s (tests 64%, import 27%, transform 8%, worker 1%)
+

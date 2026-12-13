@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+    "--",
+    "experiments/crosslab/assumptions",
+    "experiments/crosslab/replication",
+    "experiments/crosslab/planning"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-ablation",
+  "commit": "a9d7259bd22ec76595138d8474e3c85f8ae7f0c6",
+  "started": "2026-12-13T18:07:56.322058+00:00",
+  "elapsed_seconds": 0.004269782000392297,
+  "exit_code": 0
+}

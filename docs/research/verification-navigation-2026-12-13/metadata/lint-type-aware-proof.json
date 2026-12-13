@@ -1,0 +1,19 @@
+{
+  "command": [
+    "env",
+    "NODE_OPTIONS=--max-old-space-size=2048",
+    "node",
+    "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-scope-proof.mjs",
+    "/workspace/scratch/960aa8b09a65/lop-nur-twin",
+    "--probe-rule"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-twin",
+  "commit": "edaa68ca28ba50eb569a0b124c68636ef25bebd5",
+  "started": "2026-12-13T18:55:36.815573+00:00",
+  "elapsed_seconds": 13.039117143999647,
+  "exit_code": 1,
+  "max_rss_kib": 1018864,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

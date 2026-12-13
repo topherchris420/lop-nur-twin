@@ -1,0 +1,18 @@
+{
+  "command": [
+    "env",
+    "NODE_OPTIONS=--max-old-space-size=2048",
+    "python",
+    "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-diagnostic-proof.py",
+    "/workspace/scratch/960aa8b09a65/lop-nur-twin"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-twin",
+  "commit": "edaa68ca28ba50eb569a0b124c68636ef25bebd5",
+  "started": "2026-12-13T18:59:48.760325+00:00",
+  "elapsed_seconds": 10.829674412999339,
+  "exit_code": 0,
+  "max_rss_kib": 1182804,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

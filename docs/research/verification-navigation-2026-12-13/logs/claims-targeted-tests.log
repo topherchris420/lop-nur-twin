@@ -1,0 +1,45 @@
+
+ RUN  v5.1.0 /workspace/scratch/960aa8b09a65/lop-nur-claims
+
+ ❯ scripts/docs-links.test.ts (2 tests | 1 failed) 147ms
+   ❯ documentation links (2)
+     × all resolve, to a file and to a heading 141ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/docs-links.test.ts > documentation links > all resolve, to a file and to a heading
+AssertionError: expected [ …(10) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "docs/claims/verification.md: BETHESDA_CONTINUOUS_LIFE.md#status-durable-on-one-machine-living-on-one-vm (no such file)",
++   "docs/claims/verification.md: research/echo-organism-continuation/report-verify.json (no such file)",
++   "docs/claims/verification.md: BETHESDA_CONTINUOUS_LIFE.md#preserve-the-deployed-individual-while-enabling-echo-v2 (no such file)",
++   "docs/claims/verification.md: ECHO_ORGANISM_CONTINUATION.md#rehearsal-on-the-deployed-individuals-backup (no such file)",
++   "docs/claims/verification.md: BETHESDA_CONTINUOUS_LIFE.md#continue-the-echo-v2-individual-on-echo-v3 (no such file)",
++   "docs/claims/verification.md: ECHO_ORGANISM_CONTINUATION.md#the-cutover-as-it-ran (no such file)",
++   "docs/claims/verification.md: BETHESDA_CONTINUOUS_LIFE.md#replaying-it (no such file)",
++   "docs/claims/verification.md: ECHO_COLLISION.md#the-cutover-as-it-ran (no such file)",
++   "docs/claims/verification.md: research/echo-collision/forecast.ts (no such file)",
++   "docs/claims/verification.md: BETHESDA_CONTINUOUS_LIFE.md#replaying-it (no such file)",
++ ]
+
+ ❯ scripts/docs-links.test.ts:135:20
+    133|       .filter((file) => !PRESERVED.has(file))
+    134|       .flatMap((file) => brokenLinks(file).map((b) => `${file}: ${b}`)…
+    135|     expect(broken).toEqual([]);
+       |                    ^
+    136|   });
+    137| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 27 passed (28)
+   Start at  13:09:06
+   Duration  14.73s (import 53%, tests 31%, transform 16%)
+

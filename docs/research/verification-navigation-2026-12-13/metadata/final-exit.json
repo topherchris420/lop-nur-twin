@@ -1,0 +1,21 @@
+{
+  "command": [
+    "node",
+    "scripts/run-ts.mjs",
+    "scripts/echo-exit-figure.ts",
+    "--check"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "aa0febb02232c59b3ca7d1c1637e9e1c4213db26",
+  "started": "2026-12-13T19:17:23.708404+00:00",
+  "source_tree": "88fe35a7fc0583c553c33edd003c308877b4cc2f",
+  "working_tree_at_execution": "clean",
+  "working_tree_status_before": "",
+  "working_tree_status_after": "",
+  "elapsed_seconds": 0.36548620400026266,
+  "exit_code": 0,
+  "max_rss_kib": 86624,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

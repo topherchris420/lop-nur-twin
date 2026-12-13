@@ -1,0 +1,14 @@
+scripts/claim-bindings.ts 156ms
+scripts/claims/check.ts 115ms
+scripts/claims/bindings.ts 8ms (unchanged)
+scripts/claims/records.ts 44ms (unchanged)
+scripts/claims/report.ts 47ms (unchanged)
+scripts/claims/verification.ts 83ms
+scripts/claims/verification-report.ts 13ms
+scripts/claims/verification.test.ts 36ms
+scripts/claims/bound/coverage-gaps.ts 27ms
+scripts/claims/bound/neural.ts 29ms
+scripts/claims/bound/research.ts 27ms
+scripts/claims/bound/worlds.ts 7ms
+scripts/claims/bound/collision.ts 24ms
+scripts/claims/annotations.json 26ms

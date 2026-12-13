@@ -1,0 +1,12 @@
+{
+  "command": [
+    "bun",
+    "run",
+    "noeterra:wasm"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-baseline",
+  "commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "started": "2026-12-13T18:00:57.566773+00:00",
+  "elapsed_seconds": 27.712891953000053,
+  "exit_code": 0
+}

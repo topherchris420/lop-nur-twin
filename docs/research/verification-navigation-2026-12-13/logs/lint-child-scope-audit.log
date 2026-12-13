@@ -1,0 +1,1 @@
+{"command": ["node", "scripts/run-ts.mjs", "scripts/lint.ts", "--print-files"], "selected_files": 1157, "equal_to_actual_eslint_discovery_receipt": true, "selection_sha256": "6bbe7ff316377d342f673626d26304bdab34d7300bb8523a439b07fc265640c4", "paths": "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-child-selected-files.json"}

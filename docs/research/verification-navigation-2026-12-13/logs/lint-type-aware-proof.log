@@ -1,0 +1,35 @@
+{
+  "scope_only": true,
+  "selected_files": 1157,
+  "actual_eslint_discovery_files": 1157,
+  "equal": true,
+  "selection_sha256": "6bbe7ff316377d342f673626d26304bdab34d7300bb8523a439b07fc265640c4",
+  "extensions": {
+    ".cjs": 1,
+    ".js": 14,
+    ".mjs": 56,
+    ".ts": 975,
+    ".tsx": 111
+  },
+  "paths": "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-selected-files.json"
+}
+{"diagnostic_exit":null,"signal":"SIGKILL","stderr":"","diagnostics":""}
+Temporary diagnostic fixture removed
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The configured type-aware diagnostic must fail lint
+
+null !== 1
+
+    at file:///workspace/scratch/960aa8b09a65/lop-nur-verification/lint-scope-proof.mjs:57:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

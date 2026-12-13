@@ -1,0 +1,16 @@
+{
+  "command": [
+    "bun",
+    "run",
+    "noeterra:test"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "ce9816d65e7a454204bcab4c31b0a62ac537daec",
+  "started": "2026-12-13T18:27:52.206642+00:00",
+  "elapsed_seconds": 126.67362374300046,
+  "exit_code": 0,
+  "max_rss_kib": 529188,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

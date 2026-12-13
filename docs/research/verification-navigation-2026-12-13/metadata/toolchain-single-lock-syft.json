@@ -1,0 +1,26 @@
+{
+  "command": [
+    "env",
+    "SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES=true",
+    "SYFT_CHECK_FOR_APP_UPDATE=false",
+    "SYFT_JAVASCRIPT_SEARCH_REMOTE_LICENSES=false",
+    "SYFT_PARALLELISM=2",
+    "SYFT_CACHE_DIR=/tmp/lop-nur-syft-1.57.2/cache",
+    "/tmp/lop-nur-syft-1.57.2/syft",
+    "scan",
+    "dir:.",
+    "-o",
+    "cyclonedx-json=/workspace/scratch/960aa8b09a65/lop-nur-verification/single-lock-sbom.cyclonedx.json",
+    "-o",
+    "spdx-json=/workspace/scratch/960aa8b09a65/lop-nur-verification/single-lock-sbom.spdx.json"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "6f5b03885dbf58c5808a9346394ee6ccb3430879",
+  "started": "2026-12-13T19:08:46.366537+00:00",
+  "elapsed_seconds": 2.4658048760002202,
+  "exit_code": 0,
+  "max_rss_kib": 217472,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

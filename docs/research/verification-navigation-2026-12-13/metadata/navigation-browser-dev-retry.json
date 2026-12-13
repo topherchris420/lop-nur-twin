@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "tools/world-navigation.mjs",
+    "--dev"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-navigation",
+  "commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "started": "2026-12-13T18:19:36.935356+00:00",
+  "elapsed_seconds": 54.380770106,
+  "exit_code": 1,
+  "max_rss_kib": 943232,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

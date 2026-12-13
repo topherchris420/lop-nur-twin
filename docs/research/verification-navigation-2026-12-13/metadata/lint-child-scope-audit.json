@@ -1,0 +1,18 @@
+{
+  "command": [
+    "env",
+    "NODE_OPTIONS=--max-old-space-size=1024",
+    "python",
+    "/workspace/scratch/960aa8b09a65/lop-nur-verification/lint-child-scope-proof.py",
+    "/workspace/scratch/960aa8b09a65/lop-nur-twin"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-twin",
+  "commit": "edaa68ca28ba50eb569a0b124c68636ef25bebd5",
+  "started": "2026-12-13T19:01:44.988975+00:00",
+  "elapsed_seconds": 3.761356371999682,
+  "exit_code": 0,
+  "max_rss_kib": 301448,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

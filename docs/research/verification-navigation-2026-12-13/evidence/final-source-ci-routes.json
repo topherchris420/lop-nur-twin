@@ -1,0 +1,25 @@
+{
+  "schema": "lop-nur-ci-receipt/v1",
+  "fetched_at": "2026-12-13T19:59:34Z",
+  "repo": "topherchris420/lop-nur-twin",
+  "run_id": 49153739937,
+  "job_id": 151207194335,
+  "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49153739937/job/151207194335",
+  "status": "completed",
+  "conclusion": "failure",
+  "commit": "b361f370f69bf0f82c1d6919c3d44843243d3b66",
+  "pull_request_head": "f729dd4756e1df4b838713767477fab157c66859",
+  "local_source_commit": "f80bf2c352e471462d052c8e861d6f82801e879b",
+  "checkout_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+  "steps": {
+    "world_navigation": "success",
+    "routes": {
+      "exit_code": 1,
+      "passed": 182,
+      "total": 183,
+      "failure": "tablet: no HUD panel covers another; top bar × telemetry"
+    }
+  },
+  "raw_log": "final-source-ci-routes.log",
+  "scope_note": "Historical source snapshot. Responsive layout failure requires repair; successful main validation job does not make the overall workflow pass."
+}

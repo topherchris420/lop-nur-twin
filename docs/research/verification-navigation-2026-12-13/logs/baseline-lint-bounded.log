@@ -1,0 +1,20 @@
+$ eslint .
+
+<--- Last few GCs --->
+
+[7:0x250be000]    54725 ms: Scavenge 2027.9 (2052.9) -> 2022.4 (2053.9) MB, pooled: 0 MB, 4.80 / 0.00 ms  (average mu = 0.327, current mu = 0.305) allocation failure; 
+[7:0x250be000]    55399 ms: Mark-Compact (reduce) 2031.7 (2056.2) -> 2008.1 (2039.0) MB, pooled: 0 MB, 146.29 / 0.01 ms  (+ 451.8 ms in 90 steps since start of marking, biggest step 5.2 ms, walltime since start of marking 659 ms) (average mu = 0.353, curr
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x920550  [node]
+ 2: 0x759596 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 3: 0xc98e80  [node]
+ 4: 0xc98f7f  [node]
+ 5: 0xf48d55  [node]
+ 6: 0xf48d82  [node]
+ 7: 0xf4907c  [node]
+ 8: 0xf5ae0a  [node]
+ 9: 0xf5f2c0  [node]
+10: 0x1a63c41  [node]
+error: script "lint" was terminated by signal SIGABRT (Abort)

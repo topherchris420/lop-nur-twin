@@ -1,0 +1,10 @@
+{
+  "schema": "lop-nur-remote-ci-receipt/v1",
+  "repository": "topherchris420/lop-nur-twin",
+  "commit": "79886b415e1f1d4c8ce453532d5b6224ef22beac",
+  "run_id": 49151848953,
+  "job_id": 151200338527,
+  "conclusion": "failure",
+  "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49151848953",
+  "log": "toolchain-container-first-ci.log"
+}

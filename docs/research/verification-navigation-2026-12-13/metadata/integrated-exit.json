@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "scripts/run-ts.mjs",
+    "scripts/echo-exit-figure.ts",
+    "--check"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "ce9816d65e7a454204bcab4c31b0a62ac537daec",
+  "started": "2026-12-13T18:27:52.238546+00:00",
+  "elapsed_seconds": 0.5800910489997477,
+  "exit_code": 0,
+  "max_rss_kib": 85716,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

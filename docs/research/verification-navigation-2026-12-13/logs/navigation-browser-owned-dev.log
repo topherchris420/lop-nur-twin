@@ -1,0 +1,12 @@
+PASS twin starts without city or lab chunks
+PASS twin starts without research runtime requests
+PASS Play Blacksite remains a direct toolbar link
+PASS disclosure contains all seven destinations: ["Lop Nur","Bethesda","R.A.I.N. Lab","Noeterra","Blacksite","Eva's garden","ECHO"]
+PASS open disclosure still leaves city and lab lazy
+PASS opening moves keyboard focus to the current world
+PASS world disclosure passes serious/critical axe checks: []
+PASS Shift+Tab from the first choice returns to the trigger
+PASS Tab from the open trigger returns to the first choice
+PASS Tab reaches the field guide footer
+PASS Tab after the portal continues to Play Blacksite
+PASS Tab departure closes the disclosure

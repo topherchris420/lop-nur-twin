@@ -1,0 +1,613 @@
+{
+  "started_at": "2026-12-13T18:23:26.786181+00:00",
+  "session": "/workspace/scratch/960aa8b09a65/lop-nur-verification/source-history-portability-tqk54pzf",
+  "bundles": [
+    {
+      "name": "calibration",
+      "base_commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+      "sha256": "2d2a85944175f3c364b38dfd645195f32cd053fe986df88b64356592ebf52f9f",
+      "bytes": 91704,
+      "absent_before_import": [
+        "a66004f67b1b3e56590112c544fbee2058dae76f",
+        "35b8e8461370f0afcf2b88573e00e411ec781b5c",
+        "cd2417efee915bbac0b1dc3c8d536b5160e5aa17",
+        "ef545b555a156a26da898128d866bc9aa2e929b6",
+        "aee1a574e2ec131fc5c15f819d8f933dd8b2b05f"
+      ],
+      "refs": {
+        "refs/heads/codex/lop-nur-calibration-audit": "aee1a574e2ec131fc5c15f819d8f933dd8b2b05f"
+      },
+      "recovered_ref": "refs/remotes/research/echo-calibration",
+      "checkout": "/workspace/scratch/960aa8b09a65/lop-nur-verification/source-history-portability-tqk54pzf/calibration-recovered",
+      "source_checks": [
+        {
+          "record": "docs/benchmarks/fly-echo-calibration-v1/events.json",
+          "producer_commit": "a66004f67b1b3e56590112c544fbee2058dae76f",
+          "files": [
+            {
+              "path": "bun.lock",
+              "sha256": "c939503ab8448594ff1a242aeea267074f034c508540884d8270909d7b849912"
+            },
+            {
+              "path": "scripts/echo-calibration.ts",
+              "sha256": "21bde52bd9f06ac9b28e2ab47499ad917d59b562240944d36b074705caeb1ac7"
+            },
+            {
+              "path": "scripts/echo-calibration/artifact.ts",
+              "sha256": "724599c3fc2fd9bbe5f5afe2463d8b5d8913abe534dfdd29c693212e8fbe71de"
+            },
+            {
+              "path": "scripts/run-ts.mjs",
+              "sha256": "d805dc4eb14fd5185980c837c00445ae9789cd40738b824d5776fa56276e3c44"
+            },
+            {
+              "path": "scripts/ts-hooks.mjs",
+              "sha256": "fad882d1f75e69fc9b6a0da7a88537eb05829a8bc2ac29ea8a739e6e7e49e177"
+            },
+            {
+              "path": "src/bethesda/fly/arena.ts",
+              "sha256": "b89bba26c9d984ffd69d7718af2728c3efe0a34af9652d6c609086464f74d786"
+            },
+            {
+              "path": "src/bethesda/fly/controller.ts",
+              "sha256": "0f9e16a7be78823ec47d293d0725d32ec24df52674a10976e30cebf1d9a1a32e"
+            },
+            {
+              "path": "src/bethesda/fly/data/flybody-skeleton.json",
+              "sha256": "e412333429c70dfe518a907b7aa270cd59627affa91b170a12b58d835262400d"
+            },
+            {
+              "path": "src/bethesda/fly/echo/adapter.ts",
+              "sha256": "7126d8ad3062b665a1aa4a065732cedc7b53b472ace72be7c15dc74d96fb464b"
+            },
+            {
+              "path": "src/bethesda/fly/echo/attentionSchema.ts",
+              "sha256": "53fc03fc07750e4c509a532106cdecc7fd9b7954fb2f2ead3d3539defbf64dae"
+            },
+            {
+              "path": "src/bethesda/fly/echo/checkpoint.ts",
+              "sha256": "b01db684c2d4f78dde57a83b0370b0a71981134dd52a9898d45a48182250b0f6"
+            },
+            {
+              "path": "src/bethesda/fly/echo/detector.ts",
+              "sha256": "c942d9de013aa32348aa0e693f28104228e0e4a24805a09bc7a1c8a7f94eed95"
+            },
+            {
+              "path": "src/bethesda/fly/echo/estimator.ts",
+              "sha256": "40da4d308a1f70085b45d3036fcdaac545c53e7e895be22d6184cd785967f8dc"
+            },
+            {
+              "path": "src/bethesda/fly/echo/forward.ts",
+              "sha256": "fe672faf87368f1d538a85e69f02f49601edfd2c635e82b39d97a8b21e0cdf92"
+            },
+            {
+              "path": "src/bethesda/fly/echo/inquiry.ts",
+              "sha256": "8e7e1af096d4bf32cdc1ca386437668c1c28c7e0e01b7fb9e7ef926741a6bc9f"
+            },
+            {
+              "path": "src/bethesda/fly/echo/linalg.ts",
+              "sha256": "ec68323d097a453fb9f4719f3bf3f23f468ab54afb64c09db3d0cb37f0f3ddd8"
+            },
+            {
+              "path": "src/bethesda/fly/echo/memory.ts",
+              "sha256": "27570f7ded467501a5aaec531a961a1156fb35c6ddcfe5b116e0d3278c9dd5a4"
+            },
+            {
+              "path": "src/bethesda/fly/echo/params.ts",
+              "sha256": "2f13f81bd2b8677b291f9714f23b02f90d4348a4b9f3f44b507cdeaa42d92442"
+            },
+            {
+              "path": "src/bethesda/fly/echo/selfModel.ts",
+              "sha256": "69b7ed39e41f484c5410da0701646dcf3ec4b680ae2652bc090cff87346f7181"
+            },
+            {
+              "path": "src/bethesda/fly/echo/view.ts",
+              "sha256": "afd424458d258001858fdf691c9ec56b45d3e3fe4a392b091307eb44bc6b4459"
+            },
+            {
+              "path": "src/bethesda/fly/echo/workspace.ts",
+              "sha256": "2dbd887031e4d2d23abe2bc97cd3bcb46e6557fa06028083a06aecfc208d8ce7"
+            },
+            {
+              "path": "src/bethesda/fly/fly.ts",
+              "sha256": "32ee2f31bea146b30f22804559975c9d830518e4bcb34e67b10a4dc7c142a87b"
+            },
+            {
+              "path": "src/bethesda/fly/gait.ts",
+              "sha256": "c3876855201f3995843e6b2c98827150259b83e80ba76fc9ef7caec5e2449c4c"
+            },
+            {
+              "path": "src/bethesda/fly/kinematics.ts",
+              "sha256": "4739358834ce8a0018179db53670299946e24c063c3ab9a5504eba51a5596a33"
+            },
+            {
+              "path": "src/bethesda/fly/navigation.ts",
+              "sha256": "29eb21fcfe5b04c0e4d93ad1a8db26eb5db71b98d599537afa12ee40ad39b8e4"
+            },
+            {
+              "path": "src/bethesda/fly/neural.ts",
+              "sha256": "83c147857172989a3013b547119d771a6985b18713a6d753eb9b79db1163ad7e"
+            },
+            {
+              "path": "src/bethesda/fly/params.ts",
+              "sha256": "680210bfe027ee4211b7d0be6df17747737791267eea42e796cfdc53321c1d7f"
+            },
+            {
+              "path": "src/bethesda/fly/perturbation.ts",
+              "sha256": "c3cee52d4b12606600ee2329d23c4f9220fd9548e8530f966a0c57210f465690"
+            },
+            {
+              "path": "src/bethesda/fly/selfMotion.ts",
+              "sha256": "91b458c400e9692a7c11182feecc27a7884238cbeca326b63eeafee122437ff6"
+            },
+            {
+              "path": "src/bethesda/fly/senses.ts",
+              "sha256": "f2f37bf5111befe1b20bc0803440fc9d11e50b6f89d2c900abce0959eb244b94"
+            },
+            {
+              "path": "src/bethesda/fly/skeleton.ts",
+              "sha256": "58bd8216a5f677f3f52b3a5df553cc1895f2935377ef16272a4ee132b35c72d1"
+            },
+            {
+              "path": "src/bethesda/fly/units.ts",
+              "sha256": "3a36a0929fe380d878ec494bfb35044cfd45185151fbc2d2baf5a3254d97268a"
+            },
+            {
+              "path": "src/bethesda/fly/world.ts",
+              "sha256": "6554d7c18ca30e5ee6ca17f11452dfc63e449e2435c9fb6e863f4daa35acb96a"
+            },
+            {
+              "path": "src/bethesda/rain/scientificProtocol.ts",
+              "sha256": "1d1da22ae85982d3a91fc5f3a5f9286e6b91179f446539ebdbffb1b621597f2f"
+            },
+            {
+              "path": "src/game/pilot/hash.ts",
+              "sha256": "a19b8d4bb48660b51b50c122f7a4fb788640bb3afba209c885092128fecda525"
+            },
+            {
+              "path": "src/lib/canonicalJson.ts",
+              "sha256": "581f64e235a9c0f6cf43a875f1fe10e29cb4438de28fb7b445ae4fcd6dea0f9c"
+            },
+            {
+              "path": "src/lib/noise.ts",
+              "sha256": "f2104b643f0e349bff6f2c82cae9af6366227344edc0461e6aa08da987942080"
+            },
+            {
+              "path": "src/rain/scientific/fly.ts",
+              "sha256": "eda60a9df6da668958151e06e627d7ccdb31374d623823b7cac8b3f8c198e891"
+            },
+            {
+              "path": "src/rain/scientific/flyEcho.ts",
+              "sha256": "26cb30c7d68ea82c995ae609d6901e2a0bae0b64b2752f59002b140667865fc2"
+            },
+            {
+              "path": "src/rain/scientific/flyEchoCalibration.ts",
+              "sha256": "0688655c51dcc6a37a6cc150937af0f179eadb84c1c274887faca81edf1df999"
+            },
+            {
+              "path": "src/rain/scientific/flyEchoReport.ts",
+              "sha256": "89d3c9be5e2f5027418b6ee9af92d3f4d27385970cb900764b08cb21ec5abad3"
+            },
+            {
+              "path": "src/rain/scientific/flySourceDigest.ts",
+              "sha256": "6a9c1cf74021236f8f575625e334d7e1b81da16545a457c58f9fd84ddcc6a45d"
+            },
+            {
+              "path": "src/rain/sha256.ts",
+              "sha256": "83d97f00c8fa54fbff136d5b316acd527b8577dd57297f0bfc7887867ef90cbb"
+            }
+          ]
+        },
+        {
+          "record": "docs/benchmarks/fly-echo-calibration-node22-subset/events.json",
+          "producer_commit": "35b8e8461370f0afcf2b88573e00e411ec781b5c",
+          "files": [
+            {
+              "path": "bun.lock",
+              "sha256": "c939503ab8448594ff1a242aeea267074f034c508540884d8270909d7b849912"
+            },
+            {
+              "path": "scripts/echo-calibration.ts",
+              "sha256": "21bde52bd9f06ac9b28e2ab47499ad917d59b562240944d36b074705caeb1ac7"
+            },
+            {
+              "path": "scripts/echo-calibration/artifact.ts",
+              "sha256": "724599c3fc2fd9bbe5f5afe2463d8b5d8913abe534dfdd29c693212e8fbe71de"
+            },
+            {
+              "path": "scripts/run-ts.mjs",
+              "sha256": "d805dc4eb14fd5185980c837c00445ae9789cd40738b824d5776fa56276e3c44"
+            },
+            {
+              "path": "scripts/ts-hooks.mjs",
+              "sha256": "fad882d1f75e69fc9b6a0da7a88537eb05829a8bc2ac29ea8a739e6e7e49e177"
+            },
+            {
+              "path": "src/bethesda/fly/arena.ts",
+              "sha256": "b89bba26c9d984ffd69d7718af2728c3efe0a34af9652d6c609086464f74d786"
+            },
+            {
+              "path": "src/bethesda/fly/controller.ts",
+              "sha256": "0f9e16a7be78823ec47d293d0725d32ec24df52674a10976e30cebf1d9a1a32e"
+            },
+            {
+              "path": "src/bethesda/fly/data/flybody-skeleton.json",
+              "sha256": "e412333429c70dfe518a907b7aa270cd59627affa91b170a12b58d835262400d"
+            },
+            {
+              "path": "src/bethesda/fly/echo/adapter.ts",
+              "sha256": "7126d8ad3062b665a1aa4a065732cedc7b53b472ace72be7c15dc74d96fb464b"
+            },
+            {
+              "path": "src/bethesda/fly/echo/attentionSchema.ts",
+              "sha256": "53fc03fc07750e4c509a532106cdecc7fd9b7954fb2f2ead3d3539defbf64dae"
+            },
+            {
+              "path": "src/bethesda/fly/echo/checkpoint.ts",
+              "sha256": "b01db684c2d4f78dde57a83b0370b0a71981134dd52a9898d45a48182250b0f6"
+            },
+            {
+              "path": "src/bethesda/fly/echo/detector.ts",
+              "sha256": "c942d9de013aa32348aa0e693f28104228e0e4a24805a09bc7a1c8a7f94eed95"
+            },
+            {
+              "path": "src/bethesda/fly/echo/estimator.ts",
+              "sha256": "40da4d308a1f70085b45d3036fcdaac545c53e7e895be22d6184cd785967f8dc"
+            },
+            {
+              "path": "src/bethesda/fly/echo/forward.ts",
+              "sha256": "fe672faf87368f1d538a85e69f02f49601edfd2c635e82b39d97a8b21e0cdf92"
+            },
+            {
+              "path": "src/bethesda/fly/echo/inquiry.ts",
+              "sha256": "8e7e1af096d4bf32cdc1ca386437668c1c28c7e0e01b7fb9e7ef926741a6bc9f"
+            },
+            {
+              "path": "src/bethesda/fly/echo/linalg.ts",
+              "sha256": "ec68323d097a453fb9f4719f3bf3f23f468ab54afb64c09db3d0cb37f0f3ddd8"
+            },
+            {
+              "path": "src/bethesda/fly/echo/memory.ts",
+              "sha256": "27570f7ded467501a5aaec531a961a1156fb35c6ddcfe5b116e0d3278c9dd5a4"
+            },
+            {
+              "path": "src/bethesda/fly/echo/params.ts",
+              "sha256": "2f13f81bd2b8677b291f9714f23b02f90d4348a4b9f3f44b507cdeaa42d92442"
+            },
+            {
+              "path": "src/bethesda/fly/echo/selfModel.ts",
+              "sha256": "69b7ed39e41f484c5410da0701646dcf3ec4b680ae2652bc090cff87346f7181"
+            },
+            {
+              "path": "src/bethesda/fly/echo/view.ts",
+              "sha256": "afd424458d258001858fdf691c9ec56b45d3e3fe4a392b091307eb44bc6b4459"
+            },
+            {
+              "path": "src/bethesda/fly/echo/workspace.ts",
+              "sha256": "2dbd887031e4d2d23abe2bc97cd3bcb46e6557fa06028083a06aecfc208d8ce7"
+            },
+            {
+              "path": "src/bethesda/fly/fly.ts",
+              "sha256": "32ee2f31bea146b30f22804559975c9d830518e4bcb34e67b10a4dc7c142a87b"
+            },
+            {
+              "path": "src/bethesda/fly/gait.ts",
+              "sha256": "c3876855201f3995843e6b2c98827150259b83e80ba76fc9ef7caec5e2449c4c"
+            },
+            {
+              "path": "src/bethesda/fly/kinematics.ts",
+              "sha256": "4739358834ce8a0018179db53670299946e24c063c3ab9a5504eba51a5596a33"
+            },
+            {
+              "path": "src/bethesda/fly/navigation.ts",
+              "sha256": "29eb21fcfe5b04c0e4d93ad1a8db26eb5db71b98d599537afa12ee40ad39b8e4"
+            },
+            {
+              "path": "src/bethesda/fly/neural.ts",
+              "sha256": "83c147857172989a3013b547119d771a6985b18713a6d753eb9b79db1163ad7e"
+            },
+            {
+              "path": "src/bethesda/fly/params.ts",
+              "sha256": "680210bfe027ee4211b7d0be6df17747737791267eea42e796cfdc53321c1d7f"
+            },
+            {
+              "path": "src/bethesda/fly/perturbation.ts",
+              "sha256": "c3cee52d4b12606600ee2329d23c4f9220fd9548e8530f966a0c57210f465690"
+            },
+            {
+              "path": "src/bethesda/fly/selfMotion.ts",
+              "sha256": "91b458c400e9692a7c11182feecc27a7884238cbeca326b63eeafee122437ff6"
+            },
+            {
+              "path": "src/bethesda/fly/senses.ts",
+              "sha256": "f2f37bf5111befe1b20bc0803440fc9d11e50b6f89d2c900abce0959eb244b94"
+            },
+            {
+              "path": "src/bethesda/fly/skeleton.ts",
+              "sha256": "58bd8216a5f677f3f52b3a5df553cc1895f2935377ef16272a4ee132b35c72d1"
+            },
+            {
+              "path": "src/bethesda/fly/units.ts",
+              "sha256": "3a36a0929fe380d878ec494bfb35044cfd45185151fbc2d2baf5a3254d97268a"
+            },
+            {
+              "path": "src/bethesda/fly/world.ts",
+              "sha256": "6554d7c18ca30e5ee6ca17f11452dfc63e449e2435c9fb6e863f4daa35acb96a"
+            },
+            {
+              "path": "src/bethesda/rain/scientificProtocol.ts",
+              "sha256": "1d1da22ae85982d3a91fc5f3a5f9286e6b91179f446539ebdbffb1b621597f2f"
+            },
+            {
+              "path": "src/game/pilot/hash.ts",
+              "sha256": "a19b8d4bb48660b51b50c122f7a4fb788640bb3afba209c885092128fecda525"
+            },
+            {
+              "path": "src/lib/canonicalJson.ts",
+              "sha256": "581f64e235a9c0f6cf43a875f1fe10e29cb4438de28fb7b445ae4fcd6dea0f9c"
+            },
+            {
+              "path": "src/lib/noise.ts",
+              "sha256": "f2104b643f0e349bff6f2c82cae9af6366227344edc0461e6aa08da987942080"
+            },
+            {
+              "path": "src/rain/scientific/fly.ts",
+              "sha256": "eda60a9df6da668958151e06e627d7ccdb31374d623823b7cac8b3f8c198e891"
+            },
+            {
+              "path": "src/rain/scientific/flyEcho.ts",
+              "sha256": "26cb30c7d68ea82c995ae609d6901e2a0bae0b64b2752f59002b140667865fc2"
+            },
+            {
+              "path": "src/rain/scientific/flyEchoCalibration.ts",
+              "sha256": "0688655c51dcc6a37a6cc150937af0f179eadb84c1c274887faca81edf1df999"
+            },
+            {
+              "path": "src/rain/scientific/flyEchoReport.ts",
+              "sha256": "89d3c9be5e2f5027418b6ee9af92d3f4d27385970cb900764b08cb21ec5abad3"
+            },
+            {
+              "path": "src/rain/scientific/flySourceDigest.ts",
+              "sha256": "6a9c1cf74021236f8f575625e334d7e1b81da16545a457c58f9fd84ddcc6a45d"
+            },
+            {
+              "path": "src/rain/sha256.ts",
+              "sha256": "83d97f00c8fa54fbff136d5b316acd527b8577dd57297f0bfc7887867ef90cbb"
+            }
+          ]
+        },
+        {
+          "record": "docs/benchmarks/fly-echo-calibration-v2/events.json",
+          "producer_commit": "ef545b555a156a26da898128d866bc9aa2e929b6",
+          "files": [
+            {
+              "path": "bun.lock",
+              "sha256": "c939503ab8448594ff1a242aeea267074f034c508540884d8270909d7b849912"
+            },
+            {
+              "path": "scripts/echo-calibration.ts",
+              "sha256": "766fc0505ebbf8a142c0a705a6661731b811e5e4739783e071ec464489b3600f"
+            },
+            {
+              "path": "scripts/echo-calibration/artifact.ts",
+              "sha256": "8e029d42f0e2c0313eecb59a7458f707fc43f8824a7983853e38ef9fdf015da9"
+            },
+            {
+              "path": "scripts/run-ts.mjs",
+              "sha256": "d805dc4eb14fd5185980c837c00445ae9789cd40738b824d5776fa56276e3c44"
+            },
+            {
+              "path": "scripts/ts-hooks.mjs",
+              "sha256": "fad882d1f75e69fc9b6a0da7a88537eb05829a8bc2ac29ea8a739e6e7e49e177"
+            },
+            {
+              "path": "src/bethesda/fly/arena.ts",
+              "sha256": "b89bba26c9d984ffd69d7718af2728c3efe0a34af9652d6c609086464f74d786"
+            },
+            {
+              "path": "src/bethesda/fly/controller.ts",
+              "sha256": "0f9e16a7be78823ec47d293d0725d32ec24df52674a10976e30cebf1d9a1a32e"
+            },
+            {
+              "path": "src/bethesda/fly/data/flybody-skeleton.json",
+              "sha256": "e412333429c70dfe518a907b7aa270cd59627affa91b170a12b58d835262400d"
+            },
+            {
+              "path": "src/bethesda/fly/echo/adapter.ts",
+              "sha256": "7126d8ad3062b665a1aa4a065732cedc7b53b472ace72be7c15dc74d96fb464b"
+            },
+            {
+              "path": "src/bethesda/fly/echo/attentionSchema.ts",
+              "sha256": "53fc03fc07750e4c509a532106cdecc7fd9b7954fb2f2ead3d3539defbf64dae"
+            },
+            {
+              "path": "src/bethesda/fly/echo/checkpoint.ts",
+              "sha256": "b01db684c2d4f78dde57a83b0370b0a71981134dd52a9898d45a48182250b0f6"
+            },
+            {
+              "path": "src/bethesda/fly/echo/detector.ts",
+              "sha256": "c942d9de013aa32348aa0e693f28104228e0e4a24805a09bc7a1c8a7f94eed95"
+            },
+            {
+              "path": "src/bethesda/fly/echo/estimator.ts",
+              "sha256": "40da4d308a1f70085b45d3036fcdaac545c53e7e895be22d6184cd785967f8dc"
+            },
+            {
+              "path": "src/bethesda/fly/echo/forward.ts",
+              "sha256": "fe672faf87368f1d538a85e69f02f49601edfd2c635e82b39d97a8b21e0cdf92"
+            },
+            {
+              "path": "src/bethesda/fly/echo/inquiry.ts",
+              "sha256": "8e7e1af096d4bf32cdc1ca386437668c1c28c7e0e01b7fb9e7ef926741a6bc9f"
+            },
+            {
+              "path": "src/bethesda/fly/echo/linalg.ts",
+              "sha256": "ec68323d097a453fb9f4719f3bf3f23f468ab54afb64c09db3d0cb37f0f3ddd8"
+            },
+            {
+              "path": "src/bethesda/fly/echo/memory.ts",
+              "sha256": "27570f7ded467501a5aaec531a961a1156fb35c6ddcfe5b116e0d3278c9dd5a4"
+            },
+            {
+              "path": "src/bethesda/fly/echo/params.ts",
+              "sha256": "2f13f81bd2b8677b291f9714f23b02f90d4348a4b9f3f44b507cdeaa42d92442"
+            },
+            {
+              "path": "src/bethesda/fly/echo/selfModel.ts",
+              "sha256": "69b7ed39e41f484c5410da0701646dcf3ec4b680ae2652bc090cff87346f7181"
+            },
+            {
+              "path": "src/bethesda/fly/echo/view.ts",
+              "sha256": "afd424458d258001858fdf691c9ec56b45d3e3fe4a392b091307eb44bc6b4459"
+            },
+            {
+              "path": "src/bethesda/fly/echo/workspace.ts",
+              "sha256": "2dbd887031e4d2d23abe2bc97cd3bcb46e6557fa06028083a06aecfc208d8ce7"
+            },
+            {
+              "path": "src/bethesda/fly/fly.ts",
+              "sha256": "32ee2f31bea146b30f22804559975c9d830518e4bcb34e67b10a4dc7c142a87b"
+            },
+            {
+              "path": "src/bethesda/fly/gait.ts",
+              "sha256": "c3876855201f3995843e6b2c98827150259b83e80ba76fc9ef7caec5e2449c4c"
+            },
+            {
+              "path": "src/bethesda/fly/kinematics.ts",
+              "sha256": "4739358834ce8a0018179db53670299946e24c063c3ab9a5504eba51a5596a33"
+            },
+            {
+              "path": "src/bethesda/fly/navigation.ts",
+              "sha256": "29eb21fcfe5b04c0e4d93ad1a8db26eb5db71b98d599537afa12ee40ad39b8e4"
+            },
+            {
+              "path": "src/bethesda/fly/neural.ts",
+              "sha256": "83c147857172989a3013b547119d771a6985b18713a6d753eb9b79db1163ad7e"
+            },
+            {
+              "path": "src/bethesda/fly/params.ts",
+              "sha256": "680210bfe027ee4211b7d0be6df17747737791267eea42e796cfdc53321c1d7f"
+            },
+            {
+              "path": "src/bethesda/fly/perturbation.ts",
+              "sha256": "c3cee52d4b12606600ee2329d23c4f9220fd9548e8530f966a0c57210f465690"
+            },
+            {
+              "path": "src/bethesda/fly/selfMotion.ts",
+              "sha256": "91b458c400e9692a7c11182feecc27a7884238cbeca326b63eeafee122437ff6"
+            },
+            {
+              "path": "src/bethesda/fly/senses.ts",
+              "sha256": "f2f37bf5111befe1b20bc0803440fc9d11e50b6f89d2c900abce0959eb244b94"
+            },
+            {
+              "path": "src/bethesda/fly/skeleton.ts",
+              "sha256": "58bd8216a5f677f3f52b3a5df553cc1895f2935377ef16272a4ee132b35c72d1"
+            },
+            {
+              "path": "src/bethesda/fly/units.ts",
+              "sha256": "3a36a0929fe380d878ec494bfb35044cfd45185151fbc2d2baf5a3254d97268a"
+            },
+            {
+              "path": "src/bethesda/fly/world.ts",
+              "sha256": "6554d7c18ca30e5ee6ca17f11452dfc63e449e2435c9fb6e863f4daa35acb96a"
+            },
+            {
+              "path": "src/bethesda/rain/scientificProtocol.ts",
+              "sha256": "1d1da22ae85982d3a91fc5f3a5f9286e6b91179f446539ebdbffb1b621597f2f"
+            },
+            {
+              "path": "src/game/pilot/hash.ts",
+              "sha256": "a19b8d4bb48660b51b50c122f7a4fb788640bb3afba209c885092128fecda525"
+            },
+            {
+              "path": "src/lib/canonicalJson.ts",
+              "sha256": "581f64e235a9c0f6cf43a875f1fe10e29cb4438de28fb7b445ae4fcd6dea0f9c"
+            },
+            {
+              "path": "src/lib/noise.ts",
+              "sha256": "f2104b643f0e349bff6f2c82cae9af6366227344edc0461e6aa08da987942080"
+            },
+            {
+              "path": "src/rain/scientific/fly.ts",
+              "sha256": "eda60a9df6da668958151e06e627d7ccdb31374d623823b7cac8b3f8c198e891"
+            },
+            {
+              "path": "src/rain/scientific/flyEcho.ts",
+              "sha256": "26cb30c7d68ea82c995ae609d6901e2a0bae0b64b2752f59002b140667865fc2"
+            },
+            {
+              "path": "src/rain/scientific/flyEchoCalibration.ts",
+              "sha256": "f14f8c4c0a077d84fa3f1d6d9eba00da2db13e0ee069a56fc278453e461f97ef"
+            },
+            {
+              "path": "src/rain/scientific/flyEchoReport.ts",
+              "sha256": "89d3c9be5e2f5027418b6ee9af92d3f4d27385970cb900764b08cb21ec5abad3"
+            },
+            {
+              "path": "src/rain/scientific/flySourceDigest.ts",
+              "sha256": "6a9c1cf74021236f8f575625e334d7e1b81da16545a457c58f9fd84ddcc6a45d"
+            },
+            {
+              "path": "src/rain/sha256.ts",
+              "sha256": "83d97f00c8fa54fbff136d5b316acd527b8577dd57297f0bfc7887867ef90cbb"
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "ablation",
+      "base_commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+      "sha256": "7053b5cdd5e7785c34c768b2026fa214c80a33d4e68363c5b4197f5f92fc27a9",
+      "bytes": 884615,
+      "absent_before_import": [
+        "d1910f94068f9a939250d5407c2cbcd8d8bc2868",
+        "a9d7259bd22ec76595138d8474e3c85f8ae7f0c6",
+        "5dc34312cba17b5ffdaf00e62574a2f6be20e717"
+      ],
+      "refs": {
+        "refs/heads/codex/lop-nur-component-ablation": "5dc34312cba17b5ffdaf00e62574a2f6be20e717"
+      },
+      "recovered_ref": "refs/remotes/research/component-ablation",
+      "checkout": "/workspace/scratch/960aa8b09a65/lop-nur-verification/source-history-portability-tqk54pzf/ablation-recovered",
+      "source_checks": [
+        {
+          "record": "experiments/crosslab/component-ablation/record/registration.json",
+          "protocol_commit": "d1910f94068f9a939250d5407c2cbcd8d8bc2868",
+          "protocol": {
+            "path": "experiments/crosslab/component-ablation/protocol.json",
+            "sha256": "14b63a7596b68196eb3f795e1805de0a6b6751ea317f7797f1dc3f64acd3d238"
+          },
+          "producer_commit": "a9d7259bd22ec76595138d8474e3c85f8ae7f0c6",
+          "files": [
+            {
+              "path": "experiments/crosslab/component-ablation/acquire.py",
+              "sha256": "6e5870899b0687793c248060266a5828529a780d67040a851e3f4306a10d943b"
+            },
+            {
+              "path": "experiments/crosslab/component-ablation/analysis.py",
+              "sha256": "f7470bec040febda255d11ac965e590678b064d9cd6e9cb7fe4a9e48f28c827a"
+            },
+            {
+              "path": "experiments/crosslab/component-ablation/protocol.json",
+              "sha256": "14b63a7596b68196eb3f795e1805de0a6b6751ea317f7797f1dc3f64acd3d238"
+            },
+            {
+              "path": "experiments/crosslab/component-ablation/run.py",
+              "sha256": "0a23c7ccfd341b5dfa1ae76a686f26c4cc747de7ca10c4ffcb5836d49d30046a"
+            },
+            {
+              "path": "experiments/crosslab/replication/acquisition.py",
+              "sha256": "ad8bb6d8b870e7569061a663472f732d4b1a08ed1965ce018e89d1769cbe33e2"
+            }
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "finished_at": "2026-12-13T18:23:34.394195+00:00",
+  "passed": true
+}

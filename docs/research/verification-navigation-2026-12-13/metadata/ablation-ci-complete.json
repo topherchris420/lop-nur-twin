@@ -1,0 +1,10 @@
+{
+  "schema": "lop-nur-remote-ci-receipt/v1",
+  "repository": "topherchris420/lop-nur-twin",
+  "commit": "09a1939410a48b328a4387f35964a11ed864cb16",
+  "run_id": 49150525366,
+  "job_id": 151196128292,
+  "conclusion": "success",
+  "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49150525366",
+  "log": "ablation-ci-complete.log"
+}

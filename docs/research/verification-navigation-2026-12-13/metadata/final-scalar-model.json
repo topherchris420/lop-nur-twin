@@ -1,0 +1,20 @@
+{
+  "command": [
+    "bun",
+    "run",
+    "model:verify"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-claims",
+  "commit": "f80bf2c352e471462d052c8e861d6f82801e879b",
+  "started": "2026-12-13T19:31:57.069392+00:00",
+  "source_tree": "55caaefa414b411d978de190fcd7405df5d72aa6",
+  "working_tree_at_execution": "clean",
+  "working_tree_status_before": "",
+  "working_tree_status_after": "",
+  "elapsed_seconds": 2.3601247560000047,
+  "exit_code": 0,
+  "max_rss_kib": 154688,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

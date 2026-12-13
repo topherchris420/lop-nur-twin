@@ -1,0 +1,19 @@
+{
+  "command": [
+    "env",
+    "VITEST_MAX_WORKERS=2",
+    "NODE_OPTIONS=--max-old-space-size=2048",
+    "bun",
+    "run",
+    "test:run"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-baseline",
+  "commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "started": "2026-12-13T18:14:26.182149+00:00",
+  "elapsed_seconds": 827.725894527,
+  "exit_code": 1,
+  "max_rss_kib": 1866148,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

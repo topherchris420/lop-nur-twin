@@ -1,0 +1,8 @@
+$ bun run format:check && bun run lint && bun run test:run && bun run test:evidence && bun run build
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+$ eslint .
+error: script "lint" was terminated by signal SIGKILL (Forced quit)
+/usr/bin/bash: line 1:    21 Killed                  bun run lint
+error: script "check" exited with code 137

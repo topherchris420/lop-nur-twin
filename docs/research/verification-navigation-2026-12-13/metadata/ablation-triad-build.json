@@ -1,0 +1,18 @@
+{
+  "command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--manifest-path",
+    "/workspace/scratch/960aa8b09a65/triad/Cargo.toml",
+    "--target-dir",
+    "/tmp/lop-nur-triad-build",
+    "--bin",
+    "triad"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-ablation",
+  "commit": "d1910f94068f9a939250d5407c2cbcd8d8bc2868",
+  "started": "2026-12-13T18:02:59.514701+00:00",
+  "elapsed_seconds": 102.78633510600002,
+  "exit_code": 0
+}

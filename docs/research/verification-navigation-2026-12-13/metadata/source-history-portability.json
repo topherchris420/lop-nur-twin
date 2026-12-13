@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python",
+    "/workspace/scratch/960aa8b09a65/lop-nur-verification/verify-source-history-portability.py"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "23daf0f0bf7161d06e203b6e7736d635998e9350",
+  "started": "2026-12-13T18:23:26.740352+00:00",
+  "elapsed_seconds": 7.662480503000097,
+  "exit_code": 0,
+  "max_rss_kib": 178508,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}
