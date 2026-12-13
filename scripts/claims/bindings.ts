@@ -10,17 +10,21 @@
 import type { Binding } from "./check.js";
 import { collision } from "./bound/collision.js";
 import { coverage } from "./bound/coverage.js";
+import { coverageGaps } from "./bound/coverage-gaps.js";
 import { echo } from "./bound/echo.js";
 import { foraging } from "./bound/foraging.js";
 import { genesis } from "./bound/genesis.js";
 import { metrology } from "./bound/metrology.js";
+import { neural } from "./bound/neural.js";
 import { research } from "./bound/research.js";
 import { worlds } from "./bound/worlds.js";
 
 const RECORDS: readonly Binding[] = [
   ...collision,
+  ...coverageGaps,
   ...echo,
   ...metrology,
+  ...neural,
   ...genesis,
   ...research,
   ...worlds,
@@ -39,9 +43,7 @@ export const BINDINGS: readonly Binding[] = [...RECORDS, ...coverage(RECORDS)];
  * record to start from.
  */
 export const NOT_RECOMPUTED: Readonly<Record<string, string>> = {
-  "1": "Its record, `replays.jsonl`, is on the `live-fly-ledger` branch, which this tree does not contain; a check here could not read it without the network.",
   "2": "Its evidence is the deployed individual's own checkpoint chain, which is not in this repository, and the era table that describes it.",
   "4": "The exit's tick and checkpoint are quoted from the deployed individual's checkpoint 2,563, which no file here holds. The figure drawn from the recorded positions is held to them by `scripts/echo-exit-figure.test.ts`.",
-  "16": "Not bound yet. Its six results are spread over `docs/benchmarks/fly-neural/` and its `adaptive/` and `banc/` folders.",
   // 18 is bound for Noeterra; its live model-assisted experiment is not.
 };

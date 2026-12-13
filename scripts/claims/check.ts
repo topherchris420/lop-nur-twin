@@ -69,6 +69,18 @@ export interface SectionCoverage {
   /** The quantities no binding computed, in the order the section states them. */
   copied: string[];
   bindings: string[];
+  /** Every counted occurrence, including repeated values and unbound quantities. */
+  occurrences: QuantityOccurrence[];
+}
+
+export interface QuantityOccurrence {
+  /** Stable within the register: section plus ordinal, guarded by value and context. */
+  id: string;
+  value: string;
+  start: number;
+  end: number;
+  context: string;
+  bindings: string[];
 }
 
 export interface DocumentCoverage {
@@ -116,7 +128,7 @@ export function check(
   for (const p of profiles) cut.set(p.path, sections(read(p.path), p.keyFor));
 
   /** Per document and section: the character ranges some binding computed. */
-  const computed = new Map<string, [number, number][]>();
+  const computed = new Map<string, [number, number, string][]>();
   const boundBy = new Map<string, string[]>();
   const results: BindingResult[] = [];
 
@@ -171,7 +183,7 @@ export function check(
       const ranges = computed.get(where) ?? [];
       for (const at of found)
         for (const [start, end] of result.statement.computed)
-          ranges.push([at + start, at + end]);
+          ranges.push([at + start, at + end, b.id]);
       computed.set(where, ranges);
       boundBy.set(where, [...(boundBy.get(where) ?? []), b.id]);
     }
@@ -191,6 +203,23 @@ export function check(
         recomputed: quantities.length - copied.length,
         copied: copied.map((n) => n.text),
         bindings: boundBy.get(`${p.path}#${s.key}`) ?? [],
+        occurrences: quantities.map((n, i) => ({
+          id: `${s.key}.q${i + 1}`,
+          value: n.text,
+          start: n.start,
+          end: n.end,
+          context: s.text.slice(
+            Math.max(0, n.start - 65),
+            Math.min(s.text.length, n.end + 85),
+          ),
+          bindings: [
+            ...new Set(
+              ranges
+                .filter(([start, end]) => start <= n.start && n.end <= end)
+                .map(([, , id]) => id),
+            ),
+          ],
+        })),
       };
     });
     return {

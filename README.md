@@ -106,7 +106,7 @@ Elsewhere, you can reconstruct Bethesda traffic from a seed and a command log, o
 | Did adding a critic improve the lab’s oscillator results?     | A single self-checking policy and the multi-seat protocol both avoided the fixed template’s errors. The extra critic used more computation for the same accuracy on this benchmark. [Registered comparison](docs/benchmarks/rain-collaboration/README.md) |
 | Can CIRCLE and TRIAD retain useful measurements under motion? | Two alternative acceptance rules passed the registered screen on both synthetic pulse generators. Their individual contributions remain unresolved. [Replication record](experiments/crosslab/replication/README.md)                                      |
 
-The test suite rebuilds **246 of the 349 quantities** stated in the claims register from committed records. That check catches a number drifting from its source. The protocol and controls determine what the number can tell you. [Claims register](docs/RESEARCH_CLAIMS.md) · [Coverage by claim](docs/claims/README.md) · [Literature review and paper errata](docs/RAIN_LITERATURE_REVIEW.md).
+The test suite rebuilds **309 of the 349 quantities** stated in the claims register from committed records. That check catches a number drifting from its source. The protocol and controls determine what the number can tell you. [Claims register](docs/RESEARCH_CLAIMS.md) · [Coverage by claim](docs/claims/README.md) · [Verification kinds and unresolved evidence](docs/claims/verification.md) · [Literature review and paper errata](docs/RAIN_LITERATURE_REVIEW.md).
 
 <details>
 <summary>Digital fly results, including negative and inconclusive findings</summary>

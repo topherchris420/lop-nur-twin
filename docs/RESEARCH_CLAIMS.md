@@ -10,7 +10,20 @@ A copied number can drift from its record. Where a record is in this repository
 in a form a program can read, the entry's sentences are rebuilt from it by the
 test suite, which fails when the two disagree:
 [what is recomputed](claims/README.md) lists those sentences entry by entry,
-and counts the quantities that are still only copied.
+and counts the quantities that are still only copied. The
+[verification audit](claims/verification.md) gives every counted occurrence an explicit
+`verification_kind`: `script-derived`, `external-source-locked`, or `prose-only`.
+Its [machine-readable inventory](claims/verification.json) also gives each entry
+one scalar `verification_kind` for its numeric results, parameters and thresholds.
+An entry is `external-source-locked` if any such value is citation-locked, and
+`script-derived` if every such value is recomputed. `prose-only` is reserved for
+entries containing only contextual identifiers or narrative. The separate
+`verification_kinds` list retains all kinds present in the entry's quantities,
+with a scope and reason for the scalar classification. A citation lock checks
+the cited bytes and passage; it does not establish that they support the claim.
+`resolution_status` and any `unresolved_reason` remain separate from the scientific
+outcome. Contextual identifiers stay in the original numerical denominator, and
+an empirical quantity cannot be relabeled as narrative to improve coverage.
 
 The dates and outcomes in the underlying records are unchanged. The
 [November literature review](RAIN_LITERATURE_REVIEW.md) records corrections
