@@ -1,0 +1,19 @@
+{
+  "schema": "research-source-history/v1",
+  "created_at": "2026-12-13T18:19:31.051003+00:00",
+  "base_commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "bundle": "source-history.bundle",
+  "sha256": "2d2a85944175f3c364b38dfd645195f32cd053fe986df88b64356592ebf52f9f",
+  "bytes": 91704,
+  "refs": {
+    "refs/heads/codex/lop-nur-calibration-audit": "aee1a574e2ec131fc5c15f819d8f933dd8b2b05f"
+  },
+  "commits": [
+    "a66004f67b1b3e56590112c544fbee2058dae76f",
+    "35b8e8461370f0afcf2b88573e00e411ec781b5c",
+    "cd2417efee915bbac0b1dc3c8d536b5160e5aa17",
+    "ef545b555a156a26da898128d866bc9aa2e929b6",
+    "aee1a574e2ec131fc5c15f819d8f933dd8b2b05f"
+  ],
+  "purpose": "Preserve the exact local producer commits named by the immutable diagnostic records across connector-created publication commits."
+}
