@@ -168,7 +168,7 @@
     },
     {
       "path": "README.md",
-      "quantities": 41,
+      "quantities": 46,
       "recomputed": 22,
       "sections": [
         {
@@ -186,13 +186,13 @@
         {
           "section": "03",
           "title": "What can be replayed",
-          "quantities": 9,
+          "quantities": 14,
           "recomputed": 5
         },
         {
           "section": "04",
           "title": "Research results and their records",
-          "quantities": 23,
+          "quantities": 24,
           "recomputed": 15
         },
         {
@@ -210,7 +210,7 @@
         {
           "section": "07",
           "title": "Reproduce the work",
-          "quantities": 3,
+          "quantities": 2,
           "recomputed": 0
         },
         {
@@ -2612,7 +2612,7 @@
         "349"
       ],
       "model": "scripts/claims/check.ts",
-      "evidence_sha256": "08d6c5030c721d11235bf10b692244e20b1f5d343ecece34d34285d4eec70aed",
+      "evidence_sha256": "08e3af1d6a6ee0b89f64e1127f68b3a1e8a33ae5272056b2c692336fc442c31d",
       "records": [
         "README.md",
         "docs/ECHO_COLLISION.md",
@@ -2722,7 +2722,7 @@
     }
   ],
   "records": {
-    "README.md": "4412eb2ab29e9677c92b5153980102cac8ee97cfaa6c04dccc1416d6342416a8",
+    "README.md": "2bdff83b6fa06ffc0e55a968674d582676d69743fc4784f75fe74cc7f6abdaad",
     "docs/ECHO_COLLISION.md": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
     "docs/RESEARCH_CLAIMS.md": "59fa4169235a2ada0d105f44103e8a43421047e9e982bae9f1ba731a6219433e",
     "docs/benchmarks/echo-acquired/2026-11-02/city.jsonl": "868c057983745b0c231290ee982d86686358e6c18fd6d4cf52ad4c5f2f8cd71b",
