@@ -1,0 +1,5 @@
+# Eligibility correction before the second run
+
+The first comparison at 3c5986193ee13a5ac4a3eac555e50b68de5596a7 required the lifecycle label COMPLETED to schedule replication. While monitoring baseline execution, we saw INCONCLUSIVE on both primary and replication records. The repository uses this label both for failed sufficiency guards and for complete, usable measurements that fail to settle the native directional hypothesis. The former must never support a conclusion. The latter are a reason to investigate.
+
+Version 2 accepts a complete panel only when every native guard holds, including for an inconclusive verdict. It preserves that verdict. Missing, failed, unmatched, unregistered or unreplayed runs remain ineligible. The hypotheses, thresholds, optimizer, metrics, seed splits, controls, estimand and policy budgets are unchanged. Count the native final-value distance read once, and window averages as twelve reads. This correction follows exposure to lifecycle labels, before viewing any comparison scores. It is an amended internal evaluation with reused public seeds, not independent confirmation. No schedule uses a replication outcome for fitting.

@@ -32,6 +32,7 @@ import {
   type CharterAuthorization,
   type SessionBudgets,
 } from "../../bethesda/rain/standing";
+import { freezeSchedule, assess, recommend } from "./planner";
 import { runSession, type SessionSummary } from "./controller";
 import { ModelFailure } from "./models";
 import { decisionDigestOK } from "./roles";
@@ -107,6 +108,7 @@ interface Run {
 async function session(input: {
   dir: string;
   researcher: Script;
+  planning?: { readings: number; ticks: number };
   analyst?: Script;
   mode?: "live" | "dry-run";
   budgets?: Partial<SessionBudgets>;
@@ -146,6 +148,7 @@ async function session(input: {
         ? (input.runtime ?? ((real) => real))(await runtimeFor(input.dir))
         : null,
     operator: "R.A.I.N.Operator",
+    planning: input.planning,
     monotonic: input.monotonic,
     onEntry: (e) => {
       entries.push(e);
@@ -175,6 +178,64 @@ describe("a live session, end to end", () => {
     });
   }, LONG);
 
+  it("binds the primary record, rival predictions and untouched panel before any scoring", () => {
+    const charter = charterFor(first.model);
+    const [pilot, holdout] = first.summary.experiments.map((e) =>
+      readRecord(dir, e.path),
+    ) as [ExperimentRecord, ExperimentRecord];
+    const training = charter.designs[0]!,
+      target = charter.designs[2]!;
+    const plan = freezeSchedule(pilot, training, target, 2)!;
+    expect(plan.source).toBe(pilot.record_sha256);
+    expect(plan.trainingSeeds).toEqual([101, 202, 303]);
+    expect(plan.target.seeds).toEqual([404, 505, 606]);
+    expect(plan.choice.rivals).toHaveLength(4);
+    expect(assess(plan, holdout)).toEqual(
+      assess(structuredClone(plan), structuredClone(holdout)),
+    );
+    expect(() => assess(plan, pilot)).toThrow();
+    expect(() => assess({ ...plan, readings: 1 }, holdout)).toThrow();
+    expect(() =>
+      freezeSchedule(pilot, training, { ...target, seeds: [101, 505, 606] }, 2),
+    ).toThrow();
+    expect(() =>
+      freezeSchedule({ ...pilot, record_sha256: "0".repeat(64) }, training, target, 2),
+    ).toThrow();
+    const pilots = first.store.records().filter((e) => e.record?.run_id === pilot.run_id);
+    const receipts = first.entries.filter((e) => e.iteration === 1);
+    const available = new Set([target.design_id]);
+    const left = {
+      readings: 2,
+      ticks: 9000,
+      calls: 2,
+      experiments: 1,
+      milliseconds: 60000,
+    };
+    const choose = (entries: TraceEntry[]) =>
+      recommend(charter.designs, available, deriveState(pilots, entries), pilots, left);
+    expect(choose(receipts).selected?.frozen).toEqual(plan);
+    expect(choose(receipts.filter((e) => e.kind !== "replay")).selected).toBeNull();
+    expect(
+      choose(
+        receipts.map((e) =>
+          e.kind === "replay" ? { ...e, artifact_sha256: "f".repeat(64) } : e,
+        ),
+      ).selected,
+    ).toBeNull();
+    for (const change of [
+      { calls: 1 },
+      { experiments: 0 },
+      { milliseconds: 0 },
+      { ticks: 8999 },
+    ]) {
+      expect(
+        recommend(charter.designs, available, deriveState(pilots, receipts), pilots, {
+          ...left,
+          ...change,
+        }).selected,
+      ).toBeNull();
+    }
+  });
   it("observes, researches, proposes, validates, authorizes, registers, runs, replays, analyzes, records — and repeats", () => {
     const s = first.summary;
     expect(s.started).toBe(true);
@@ -354,6 +415,37 @@ describe("a live session, end to end", () => {
       "X1-increase-replication",
     ]);
     expect(state.warnings.join()).toMatch(/does not match its digest/);
+  });
+});
+
+describe("opt-in host planner", () => {
+  const planning = { readings: 2, ticks: 9000 };
+  it("preserves operator refusal, stop, malformed answer and compute ceilings", async () => {
+    const base = { planning, researcher: firstOpen };
+    const unauth = await session({
+      ...base,
+      dir: join(root, "plan-unauthed"),
+      authorization: "no",
+    });
+    expect(unauth.summary.stop_reason).toBe("not_authorized");
+    const opts = { ...base, mode: "dry-run" as const, dir: join(root, "plan-dry") };
+    const dry = await session(opts);
+    expect(dry.summary.would_execute).toEqual(["X1-increase-primary"]);
+    expect(dry.summary.stop_reason).toBe("no_design");
+    expect(dry.entries.findIndex((e) => e.kind === "screen-plan")).toBeLessThan(
+      dry.entries.findIndex((e) => e.kind === "decision"),
+    );
+    for (const researcher of [
+      () => stop("Stop here"),
+      () => "{bad",
+      () => proposal("X2-increase-primary"),
+      () => proposal("X1-increase-primary", ["X1-increase-replication"]),
+    ]) {
+      const r = await session({ ...opts, researcher });
+      expect(r.summary.would_execute).toEqual([]);
+      expect(kinds(r.entries)).not.toContain("preregistration");
+      expect(r.summary.stop_reason).toMatch(/researcher|repeated|no_design/);
+    }
   });
 });
 

@@ -1371,6 +1371,12 @@ unknown. There is no source hash for anything that was not fetched.
 
 ## Autonomous research
 
+The optional [evidence-directed planner](RAIN_SCREEN.md) adds a prospective
+screen to the fixed charter. Use `--evidence` to prioritize discriminating
+measurements on fresh seeds. Inspect its predictions and recorded comparison
+under **Registry / Archive → Verify by replay → Observation audit**. The
+default model-led selection and registered verdicts remain unchanged.
+
 `npm run rain:autonomous` runs R.A.I.N.'s research loop without a person at each
 step. A local open model, served by Ollama or LM Studio on this machine or its
 network, sits in R.A.I.N.'s researcher and analyst seats; the Lab keeps every

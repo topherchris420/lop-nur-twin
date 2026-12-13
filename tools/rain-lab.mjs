@@ -639,7 +639,29 @@ try {
     ) && a.rain().length === beforeVerify,
   );
   await a.page.click("[data-observation-audit] summary");
+  await a.page.focus("[data-design-lens] > summary");
+  await a.page.keyboard.press("Enter");
+  await a.page.focus('[data-design-lens] input[value="1"]');
+  await a.page.keyboard.press("Space");
+  await a.waitFor(() =>
+    document.querySelector("[data-design-score]")?.textContent?.includes("4 / 6"),
+  );
+  await a.page.keyboard.press("ArrowRight");
+  await a.waitFor(() =>
+    document.querySelector("[data-design-score]")?.textContent?.includes("6 / 6"),
+  );
+  await a.page.click("[data-trial-toggle]");
+  const chooser = "[data-trial-log] select";
+  await a.page.waitForSelector(chooser);
+  await a.page.select(chooser, "1");
+  check(
+    "The design lens switches study conditions without executing a new experiment",
+    (await a.page.$eval(chooser, (el) => el.selectedIndex === 1)) &&
+      a.rain().length === beforeVerify,
+  );
   await a.axe("registry with a verified record");
+  await a.page.click("[data-trial-toggle]");
+  await a.page.click("[data-design-lens] > summary");
   await a.click("Export observation audit");
   const audit = JSON.parse(await a.saved("rain-observation-audit"));
 
@@ -1306,6 +1328,9 @@ try {
           ),
           query,
         );
+        // The live handler enforces 2 s between math searches per session.
+        // Fast browsers can finish the previous inspection inside that window.
+        await delay(2100);
         await c.click("Search the substrate");
         await c.waitFor(
           (family) =>

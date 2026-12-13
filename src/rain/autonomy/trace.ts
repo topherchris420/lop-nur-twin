@@ -15,6 +15,7 @@
  */
 import type { PolicyRule, SessionBudgets } from "../../bethesda/rain/standing.js";
 import type { DecisionRecord } from "./roles.js";
+import type { Recommendation, assess } from "./planner.js";
 import type { Reading } from "./actions.js";
 
 export const TRACE_SCHEMA = "rain-autonomy-trace/v1" as const;
@@ -50,6 +51,9 @@ export type Stage =
   | "submission";
 
 export type TraceBody =
+  | { kind: "screen-plan"; plan: Recommendation }
+  | { kind: "screen-result"; result: ReturnType<typeof assess> }
+  | { kind: "screen-inconclusive"; digest: string; reason: string }
   | {
       kind: "session-started";
       mode: "live" | "dry-run";
