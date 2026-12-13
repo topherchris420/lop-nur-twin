@@ -1,7 +1,7 @@
 /** A read-only design over the existing observation grid. No simulator or registry authority. */
 import type { Perspective } from "../../rain/meeting/perspectives.js";
 import { METRIC_IDS, METRIC_LABELS, type MetricId } from "./contracts.js";
-import { observationAudit } from "./observationAudit.js";
+import type { observationAudit } from "./observationAudit.js";
 
 export type Audit = NonNullable<ReturnType<typeof observationAudit>>;
 export type Channel = "primary" | "secondary";

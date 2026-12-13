@@ -1008,7 +1008,7 @@ async function runSessionUnlocked(input: SessionInput): Promise<SessionSummary> 
     }
     const path = writeRecord(record, designId)!;
     if (selection?.frozen && !failure && !replayFailed && rainRunId) {
-      if (record.outcome.state === "COMPLETED")
+      if (record.run?.evaluation.guards.every((g) => g.holds === true))
         emit({ kind: "screen-result", result: assess(selection.frozen, record) });
       else
         emit({

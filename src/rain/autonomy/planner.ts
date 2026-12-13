@@ -32,7 +32,8 @@ function assertRecord(r: ExperimentRecord, d: CharterDesign) {
     !admission ||
     admission.status !== r.run.status ||
     admission.hypothesis_verdict !== r.outcome.verdict ||
-    r.outcome.state !== "COMPLETED" ||
+    !["COMPLETED", "INCONCLUSIVE"].includes(r.outcome.state) ||
+    !r.run.evaluation.guards.every((g) => g.holds === true) ||
     !r.provenance.lop_nur_twin_commit ||
     r.standing?.admission.design_id !== d.design_id ||
     designSha256(r.definition) !== d.design_sha256 ||
@@ -99,6 +100,7 @@ export function assess(frozen: Frozen, r: ExperimentRecord) {
     rivals,
     reference: sustained(a),
     unresolved: consistent.length !== 1,
+    nativeStatus: r.outcome.state,
     next:
       consistent.length === 1
         ? "One profile fits these seeds. Move to an unmeasured condition."
@@ -148,7 +150,7 @@ export function recommend(
       if (
         pilots.length !== 1 ||
         e.replay_verified !== true ||
-        e.state !== "COMPLETED" ||
+        !["COMPLETED", "INCONCLUSIVE"].includes(e.state) ||
         !e.registry_run_id
       ) {
         withheld.push(d.design_id);
@@ -160,6 +162,10 @@ export function recommend(
       const training = designs.find((x) => x.design_id === e.design_id);
       if (!saved || !training || saved.run_id !== e.run_id)
         throw new Error("Missing training record");
+      if (!saved.run?.evaluation.guards.every((g) => g.holds === true)) {
+        withheld.push(d.design_id);
+        continue;
+      }
       frozen = freezeSchedule(saved, training, d, left.readings);
       if (!frozen) {
         withheld.push(d.design_id);

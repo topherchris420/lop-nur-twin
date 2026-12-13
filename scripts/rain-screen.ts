@@ -117,6 +117,10 @@ async function session(enhanced: boolean) {
       option: d.option,
       panel: d.panel,
       grid,
+      state: r.outcome.state,
+      scenario: r.definition.scenario.id,
+      location: r.definition.scenario.location,
+      primary: a.primary,
       record: r.record_sha256,
       verdict: x.verdict,
       registry: r.rain_admission.run_id,
@@ -156,7 +160,7 @@ async function session(enhanced: boolean) {
         .map((c) => c.deltas[i]!);
       const sparse = fixed.some((v) => v !== null && Math.abs(v) >= threshold)
         ? true
-        : fixed.includes(null)
+        : fixed.some((v) => v === null)
           ? null
           : false;
       return {
@@ -198,6 +202,13 @@ async function session(enhanced: boolean) {
         probes: frozen?.choice.probes,
         digest: frozen?.digest,
         source: frozen?.source,
+        pilot: frozen?.choice.training.rows,
+        separated: frozen?.choice.separated,
+        reason: plan?.kind === "screen-plan" ? plan.plan.selected?.reason : undefined,
+        contenders:
+          plan?.kind === "screen-plan"
+            ? plan.plan.alternatives.slice(0, 3).map((c) => [c.design, c.units, c.cost])
+            : undefined,
         latency: frozen?.choice.latency ?? 1200,
         observed: assessment?.rows,
         profiles: assessment?.rivals.map((r) => [r.perspective, r.status]),
@@ -235,7 +246,10 @@ function metrics(method: (typeof strategies)[number]) {
   const first = ordered.rows.find((x) =>
     x.screen?.pairs.some((p) => p.truth && p[method]),
   );
-  const readings = method === "baseline" ? cases.length * 12 : cases.length * 2;
+  const readings =
+    method === "baseline"
+      ? cases.reduce((s, c) => s + (c.option === "X1" ? 1 : 12), 0)
+      : cases.reduce((s, c) => s + (method === "enhanced" ? c.probes!.length : 2), 0);
   return {
     tp,
     fp,
@@ -279,7 +293,7 @@ const interval = [boot[0]!, boot.at(-1)!];
 console.log(
   JSON.stringify(
     {
-      schema: "rain-screen-comparison/v1",
+      schema: "rain-screen-comparison/v2",
       commit,
       node: process.version,
       ceilings,
