@@ -259,7 +259,7 @@ body {
 }
 
 /* Keep every action visible beside the readout, including at phone widths. */
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .topbar-controls {
     gap: 1px;
     padding-inline: 4px;

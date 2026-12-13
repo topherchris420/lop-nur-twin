@@ -70,7 +70,7 @@ export function TopBar() {
           <Link to="/play" aria-label="Play Blacksite">
             <Crosshair />
             <span>
-              Play<span className="hidden md:inline"> Blacksite</span>
+              Play<span className="hidden lg:inline"> Blacksite</span>
             </span>
           </Link>
         </Button>
