@@ -20,6 +20,8 @@ Music: “Supernova” by Scott Buckley,
 
 **Invention workshop prototype:** [The Missing Instrument](research/the-missing-instrument/README.md) builds and compares three ways to notice an agent that stays busy without making progress. The offline bench publishes missed detections and false alarms; it does not operate the live lab.
 
+**Invention brief 002:** [Did anything actually finish?](research/work-receipts/README.md) swaps a progress proxy for committed-work receipts under the same measurement budget, and exports a portable replay kit.
+
 Behind an unmarked door in the Bethesda anomaly is a research lab where the four
 perspectives of R.A.I.N. — James, Jasmine, Luca and Elena — investigate
 questions about the city, and where their hypotheses become experiments that
