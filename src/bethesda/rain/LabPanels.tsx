@@ -1,3 +1,4 @@
+import { ObservationAudit } from "./ObservationPanel";
 import { DiscoveryWorkbench } from "./DiscoveryWorkbench";
 /**
  * The lab's rooms as semantic panels: the accessible front door, and the whole
@@ -2412,6 +2413,12 @@ function RecordView({ store, r }: { store: LabStore; r: ExperimentRecord }) {
           .
         </Section>
       ) : null}
+      {verification && verification !== "running" && verification.ok && r.run && (
+        <ObservationAudit
+          record={r}
+          save={(json) => download("rain-observation-audit.json", json)}
+        />
+      )}
       <Section title="REPLAY">
         {verification === "running" ? (
           <p>Re-simulating every arm from its recorded commands…</p>

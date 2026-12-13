@@ -85,6 +85,8 @@ On the evening of 18 November 2026 the garden viewer recorded Eva asleep on the 
 
 [**Replay the crossing**](https://lop-nur-twin.vercel.app/guide?tick=7664060) in the field guide. Step back one sample, then press Play to see where the checkpoint puts ECHO. Continue to the break in the journal. The map leaves the missing stretch blank. **Copy moment** links to the selected tick and **Save CSV** exports the readings through the first meal. [How the archive is built](docs/FIELD_GUIDE.md).
 
+**[Try the wall test](docs/rea-research/sri-future-concepts/README.md)** from the field guide, or open `/collision-lab`. Move a probe back from the wall and see when a ray misses it. Then hide the last fly to get trapped and see whether R.A.I.N. still chooses a measurement that catches it.
+
 On 1 November, ECHO slipped inside a simulated building. It kept moving inside the walls for almost three days. To test a fix, the lab ran the old and repaired physics on separately seeded research flies. In a 12-seed comparison, **9 of 12** subjects were trapped under the old physics and **0 of 12** under `digital-fly/9`. On 4 November, ECHO continued from its own saved state with the repaired physics. Its next recorded exit and meal are visible below. [Collision trials](docs/benchmarks/echo-collision/2026-11-03/README.md) · [Incident record](docs/ECHO_COLLISION.md).
 
 [![Two plan views plot ECHO’s sampled positions, first as it crossed the building boundary and later as it reached food.](docs/media/echo-collision/exit.svg)](docs/ECHO_COLLISION.md#how-it-got-out)

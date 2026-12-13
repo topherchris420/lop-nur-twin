@@ -20,6 +20,7 @@ interface Life {
   insideS: number;
   /** Meals in each simulated day. */
   byDay: number[];
+  intervals: { hour: number; meals: number; insideS: number }[];
   /** When and where it first passed into a building; null if it never did. */
   entry: { hour: number; building: string } | null;
   /** The hour of the period that held its last meal. */
@@ -34,6 +35,15 @@ function lives(arm: "control" | "repaired", from: number, to: number): Life[] {
     if (seed < from || seed > to) continue;
     const periods = lines.filter((l) => str(l, "kind") === "period");
     const entries = lines.filter((l) => str(l, "kind") === "entry");
+    if (
+      path !== `${FLIES}/${arm}-${seed}.jsonl` ||
+      lines.some((l) => num(l, "seed") !== seed) ||
+      periods.length !== 32 ||
+      periods.some((p, i) => num(p, "h") !== 3 * (i + 1)) ||
+      entries.length > 1 ||
+      num(periods.at(-1), "entries") !== entries.length
+    )
+      throw new Error(`Incomplete or inconsistent collision trial: ${path}`);
     const byDay: number[] = [];
     for (const p of periods) {
       const day = Math.ceil(num(p, "h") / 24) - 1;
@@ -45,6 +55,11 @@ function lives(arm: "control" | "repaired", from: number, to: number): Life[] {
       meals: sum(periods.map((p) => num(p, "meals"))),
       insideS: sum(periods.map((p) => num(p, "insideS"))),
       byDay,
+      intervals: periods.map((p) => ({
+        hour: num(p, "h"),
+        meals: num(p, "meals"),
+        insideS: num(p, "insideS"),
+      })),
       entry:
         entries.length > 0
           ? { hour: num(entries[0], "h"), building: str(entries[0], "in") }
@@ -63,12 +78,13 @@ const trapped = (flies: Life[]) => flies.filter((f) => f.entry !== null).length;
 const meals = (flies: Life[]) => flies.map((f) => f.meals);
 
 /** Old against repaired, seed by seed. */
-function paired() {
+export function collisionPairs() {
   const before = old();
   const after = repaired();
   const pairs = before.map((b, i) => ({
     seed: b.seed,
     old: b,
+    repaired: after[i]!,
     diff: after[i]!.meals - b.meals,
   }));
   const ties = pairs.filter((p) => p.diff === 0);
@@ -116,7 +132,7 @@ export const collision: Binding[] = [
     doc: REGISTER,
     section: "3",
     statement: () => {
-      const { pairs, test } = paired();
+      const { pairs, test } = collisionPairs();
       if (test.negative !== 0)
         throw new Error("a fly ate fewer meals on the repaired physics");
       return says`The paired difference is ${signed(mean(pairs.map((p) => p.diff)), 1)} meals; more in ${test.positive} seeds, equal in ${test.ties}, fewer in none (exact two-sided sign test on the ${test.positive + test.negative} untied seeds, p = ${fixed(test.pTwoSided, 3)})`;
@@ -127,7 +143,7 @@ export const collision: Binding[] = [
     doc: REGISTER,
     section: "3",
     statement: () => {
-      const { test, untouched, late } = paired();
+      const { test, untouched, late } = collisionPairs();
       // A tie that met the defect did so after the period of its last meal.
       for (const p of late)
         if (p.old.entry!.hour < p.old.lastMealBy - 3)

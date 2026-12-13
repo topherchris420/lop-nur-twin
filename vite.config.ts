@@ -1,3 +1,4 @@
+import { collisionArchive } from "./scripts/collision-archive.js";
 import { guideArchive } from "./scripts/guide-archive.js";
 import { createDiscoveryHandler } from "./server/rain/discovery.js";
 import { defineConfig, loadEnv, type Connect, type Plugin } from "vite";
@@ -345,13 +346,16 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     // Keep the gzip reader and full street model in the build process.
-    // The generated record belongs only to the code-split field guide.
+    // Each code-split view gets just its own projection.
     {
       name: "echo-archive",
       resolveId(id) {
-        if (id === "virtual:echo-archive") return "\0" + id;
+        if (id === "virtual:echo-archive" || id === "virtual:collision-archive")
+          return "\0" + id;
       },
       load(id) {
+        if (id === "\0virtual:collision-archive")
+          return "export default " + JSON.stringify(collisionArchive());
         if (id === "\0virtual:echo-archive")
           return "export default " + JSON.stringify(guideArchive());
       },

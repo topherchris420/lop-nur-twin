@@ -427,3 +427,14 @@
     letter-spacing: 0.05em;
   }
 }
+
+.fg-test {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--rust);
+  font-weight: 650;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.23rem;
+}

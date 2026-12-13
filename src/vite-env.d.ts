@@ -23,3 +23,9 @@ declare module "virtual:echo-archive" {
   const archive: Archive;
   export default archive;
 }
+
+declare module "virtual:collision-archive" {
+  import type { CollisionArchive } from "@/guide/collision/probes";
+  const archive: CollisionArchive;
+  export default archive;
+}
