@@ -1,0 +1,5 @@
+scripts/claim-bindings.ts 115ms (unchanged)
+scripts/claims/verification.ts 139ms (unchanged)
+scripts/claims/verification-report.ts 17ms (unchanged)
+scripts/claims/verification.test.ts 28ms (unchanged)
+docs/RESEARCH_CLAIMS.md 298ms (unchanged)

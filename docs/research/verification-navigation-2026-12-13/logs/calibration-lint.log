@@ -1,0 +1,7 @@
+
+/workspace/scratch/960aa8b09a65/lop-nur-calibration/src/rain/scientific/flyEchoCalibration.ts
+  50:18  error  This assertion is unnecessary since it does not change the type of the expression  @typescript-eslint/no-unnecessary-type-assertion
+
+✖ 1 problem (1 error, 0 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "bun",
+    "run",
+    "rain:discovery-demo",
+    "--",
+    "--verify",
+    "docs/benchmarks/rain-discovery-validation"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "ce9816d65e7a454204bcab4c31b0a62ac537daec",
+  "started": "2026-12-13T18:27:52.245004+00:00",
+  "elapsed_seconds": 5.309391820000201,
+  "exit_code": 0,
+  "max_rss_kib": 285096,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

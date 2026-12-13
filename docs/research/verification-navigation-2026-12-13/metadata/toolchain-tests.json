@@ -1,0 +1,15 @@
+{
+  "command": [
+    "bun",
+    "x",
+    "vitest",
+    "run",
+    "scripts/toolchain.test.ts",
+    "--maxWorkers=2"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-twin",
+  "commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "started": "2026-12-13T18:06:11.914639+00:00",
+  "elapsed_seconds": 0.8962624170003437,
+  "exit_code": 0
+}

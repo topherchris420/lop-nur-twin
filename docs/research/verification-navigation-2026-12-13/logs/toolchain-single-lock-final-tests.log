@@ -1,0 +1,9 @@
+
+ RUN  v5.1.0 /workspace/scratch/960aa8b09a65/lop-nur-integrated
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  14:11:52
+   Duration  321ms (tests 70%, transform 19%, import 8%, worker 3%)
+

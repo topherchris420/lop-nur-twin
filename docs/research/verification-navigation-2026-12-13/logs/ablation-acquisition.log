@@ -1,0 +1,36 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+warning: the following packages contain code that will be rejected by a future version of Rust: nom v3.2.1, quick-xml v0.22.0
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+acquired calibration clean seed=127001
+acquired calibration clean seed=127002
+acquired calibration clean seed=127003
+acquired calibration clean seed=127004
+acquired test motion_heavy seed=128001
+acquired test motion_contact_loss seed=128001
+acquired test motion_heavy seed=128002
+acquired test motion_contact_loss seed=128002
+acquired test motion_heavy seed=128003
+acquired test motion_contact_loss seed=128003
+acquired test motion_heavy seed=128004
+acquired test motion_contact_loss seed=128004
+acquired test motion_heavy seed=128005
+acquired test motion_contact_loss seed=128005
+acquired test motion_heavy seed=128006
+acquired test motion_contact_loss seed=128006
+acquired test motion_heavy seed=128007
+acquired test motion_contact_loss seed=128007
+acquired test motion_heavy seed=128008
+acquired test motion_contact_loss seed=128008
+acquired test motion_heavy seed=128009
+acquired test motion_contact_loss seed=128009
+acquired test motion_heavy seed=128010
+acquired test motion_contact_loss seed=128010
+acquired test motion_heavy seed=128011
+acquired test motion_contact_loss seed=128011
+acquired test motion_heavy seed=128012
+acquired test motion_contact_loss seed=128012
+Report metrics and configuration hash reproduce; scientific validity is not certified.
+Report metrics and configuration hash reproduce; scientific validity is not certified.
+Report metrics and configuration hash reproduce; scientific validity is not certified.
+Report metrics and configuration hash reproduce; scientific validity is not certified.
+verified 2560 scheduled records, 4 native TRIAD receipts, 10 strata

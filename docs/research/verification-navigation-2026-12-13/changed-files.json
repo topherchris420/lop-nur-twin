@@ -1,0 +1,1035 @@
+{
+  "schema": "lop-nur-changed-files/v1",
+  "baseline_commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "baseline_tree": "9c8371eef6f0a6b456091bde647da2416e9cf518",
+  "head_commit": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+  "head_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+  "scope": "Committed tree difference only. Rename detection is disabled; moves appear as deletion plus addition. Packaging files written after this snapshot are not included.",
+  "changed_file_count": 128,
+  "files": [
+    {
+      "path": ".dockerignore",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "fcfeee4b5e1e2adcfd6524d874f5ce29f0d23c11",
+      "head_object": "fd2c679be55e967d88e933efdc313cd955ab60d9"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "a4571a3333cf04d67964577b0e837bcb6913fc93",
+      "head_object": "fe231a1e34ac08d84c70eb4983f251bd1ba6f740"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "780ad9aaee1976e41455e766d1ac9a8f9a44158f",
+      "head_object": "e340dfb2c58f81eed7826c18fd4eeb5d0b226ecd"
+    },
+    {
+      "path": ".github/workflows/dependabot-lockfile.yml",
+      "status": "D",
+      "baseline_mode": "100644",
+      "head_mode": "000000",
+      "baseline_object": "c1716d212e6dde85a5d9de2d9fbcb1a1916aec77",
+      "head_object": "0000000000000000000000000000000000000000"
+    },
+    {
+      "path": ".github/workflows/deploy-production.yml",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "de321c062c735018f0e6c939442919129ab66e19",
+      "head_object": "216e71b8d839b9cc6bac60acbb7180ea0e15e3cf"
+    },
+    {
+      "path": ".github/workflows/echo-collision-flies.yml",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "09e354aedc3762af0915d635fc0e517138485411",
+      "head_object": "4f6d2e4e0904052f2ac60b1a16e26d0b114bac34"
+    },
+    {
+      "path": ".github/workflows/echo-collision-procedure.yml",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "92f583239194027e5b70ec7eddf734e3665ec865",
+      "head_object": "5e022f551c841c9338bd6dc7c0e73a2a4fb71e02"
+    },
+    {
+      "path": ".github/workflows/echo-collision-rehearsal.yml",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "4460eda9b52c124d825087b4c8bbc8e5766df793",
+      "head_object": "96357ab09f96e72911688609f4aaf5333d6c2702"
+    },
+    {
+      "path": ".github/workflows/echo-habit-candidate.yml",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "cb9ab9a5b9c877ca69bd1e107c8d0d43b3b4ef89",
+      "head_object": "3bd8cd5900506080e6a38df7b01d9f26dd807548"
+    },
+    {
+      "path": ".github/workflows/echo-plasticity-rehearsal.yml",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "5c0c276b04c447f0d821dd4d2e2ef847d2976007",
+      "head_object": "fa5f529cc1bfa3df148d591f81c5c0eba3623ff5"
+    },
+    {
+      "path": ".github/workflows/originals-neural-observe.yml",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "9eff6bd2fb4cc122f65576314246c3d65c3327b0",
+      "head_object": "d6cf3f261abd3415df8235a7dbf32a74e627113f"
+    },
+    {
+      "path": ".github/workflows/rain-crosslab.yml",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "6808eba0908cfce2b7319abb859031914713e13e",
+      "head_object": "cdfaae84c4cc68b2b62099aa349a217179adc425"
+    },
+    {
+      "path": ".prettierignore",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "cc1e0ac75e7907698e7360b16f6000868e2086e5",
+      "head_object": "d008f11648d664a5d14ecfab25d03c8da0439661"
+    },
+    {
+      "path": "AGENTS.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "dc53388f17404691577c4ed6215055e0b8464261",
+      "head_object": "2bae83fac31f5c9fb3e7e61e3a17305415e2f762"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "586508350a9f1c4469850956fb9d1dedfcff8175",
+      "head_object": "83c13bf10d2a64a8bcd5c385808eeca044405504"
+    },
+    {
+      "path": "Dockerfile",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "c90b38ac0da89c36fba00132f9f7ae59084b1005",
+      "head_object": "1cc82f28d6e9102ee5666bde25dbfef4e7e9584c"
+    },
+    {
+      "path": "README.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "d337c618f8c433817b83f5070b6740e657e4aa4e",
+      "head_object": "c9da35b47ea1b6db2f016756f12c5f9b5bdc6fbf"
+    },
+    {
+      "path": "SECURITY.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "c53247210f71498f7e20ca873b10b0a4f977bd73",
+      "head_object": "1ad085cebe4353a292032f4bf8e15add2e83289b"
+    },
+    {
+      "path": "deploy/bethesda-life/install.sh",
+      "status": "M",
+      "baseline_mode": "100755",
+      "head_mode": "100755",
+      "baseline_object": "d01eaf4fda369a34b65844b02fb56742aa43f19c",
+      "head_object": "09a587f004ab3d643328722be7458b3c474d2131"
+    },
+    {
+      "path": "deploy/bethesda-life/replay-release.sh",
+      "status": "M",
+      "baseline_mode": "100755",
+      "head_mode": "100755",
+      "baseline_object": "2fbd7b87ffaa64392cb138cd53ed41c63fad3ed3",
+      "head_object": "a2c881910e69b2672bd43436e09a532f8a9a3c24"
+    },
+    {
+      "path": "docs/BETHESDA_ANOMALY.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "7f3f443808480b5438a1b7d3f0f3d3a146865d8d",
+      "head_object": "bca9139d27f0d312fbfc9c21e8b336c07c4bfc5b"
+    },
+    {
+      "path": "docs/CONTROLS.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "8ded32233c1be0fc5e57cf2ce19208a78b1de3e2",
+      "head_object": "624e2b1442b01d9bd2170a0042562956ace0fa7a"
+    },
+    {
+      "path": "docs/DECISION_HIGHLIGHTS.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "a392338684e5805b2da45e355b1a5dee103ec934"
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "7cc7dfff04ae6a195ded025e43704767d0378662",
+      "head_object": "7d69fc46c5666cea10b6538693bcfcc5365ee890"
+    },
+    {
+      "path": "docs/ECHO_CALIBRATION_AUDIT.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "3671825bdd272fab5a5456f50f25f4da92a44da6"
+    },
+    {
+      "path": "docs/GETTING_STARTED.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "b3bcfa19aefcf91fac51347bda58b2d5fb353498",
+      "head_object": "b2eee910e702b792accf666e50c62ab09f6f58a6"
+    },
+    {
+      "path": "docs/JEV_BLACKSITE.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "4bbd4dc96a95c2ee02e393b399b35027ccf0f142",
+      "head_object": "de8637427894f3b879dae2a72fabc848aec29db1"
+    },
+    {
+      "path": "docs/RAIN_LAB_BETHESDA.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "75f5392f2f9b3bb0ce5284207d7e187cde574339",
+      "head_object": "b72bf56e4179896e4683cac1d21174ecbf73dafa"
+    },
+    {
+      "path": "docs/README.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "16b6214974d8b01a7c23b4b7a290dc6c767f0766",
+      "head_object": "e6bb7685f46afe6449ff8b4cb3adf05463d8cd54"
+    },
+    {
+      "path": "docs/RESEARCH_CLAIMS.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "83826fed2507681aff99a984c6dce5e767a0d1c4",
+      "head_object": "906b1d2eb9f1e27cb41877a0dee1319a7187680a"
+    },
+    {
+      "path": "docs/TOOLCHAIN.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "9c9d00fd708a241af09bcfb3626166452ee71a26"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "da2452fe7fe60f7fb3b96c6f1521fb3e8c55d9cd",
+      "head_object": "de9f0099035029adc407749833454522c3d5d1c8"
+    },
+    {
+      "path": "docs/architecture-workspaces.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "5d5496e0a210bce6d43250052a56ca82230bd2fe"
+    },
+    {
+      "path": "docs/benchmarks/fly-echo-calibration-node22-subset/README.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "812ab8d505f71dcec990cb5a09c240ff43e9eda0"
+    },
+    {
+      "path": "docs/benchmarks/fly-echo-calibration-node22-subset/events.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "d75513acce2ec1e4346451e052b1a0397a2b551a"
+    },
+    {
+      "path": "docs/benchmarks/fly-echo-calibration-node22-subset/manifest.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "0ccf545b689a16a2cf5dc85f5209f140f4513ae2"
+    },
+    {
+      "path": "docs/benchmarks/fly-echo-calibration-node22-subset/report.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "ea386147ce5abdfde0df67f027e54b6b4a852af2"
+    },
+    {
+      "path": "docs/benchmarks/fly-echo-calibration-v1/README.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "28255e9be6e3bb7959ae6fb8cfeafed4edb9b74d"
+    },
+    {
+      "path": "docs/benchmarks/fly-echo-calibration-v1/events.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "cbff517826d9f0d13eda477819821838de89dc73"
+    },
+    {
+      "path": "docs/benchmarks/fly-echo-calibration-v1/manifest.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "e43dbde3b2c81f4d68d1475a1e06455eb307bd66"
+    },
+    {
+      "path": "docs/benchmarks/fly-echo-calibration-v1/report.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "bb219c5a384733f86f0dcf4f4a23a1ee628439f5"
+    },
+    {
+      "path": "docs/benchmarks/fly-echo-calibration-v2/README.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "477724aa38164f45945a2f1af168000f745ac272"
+    },
+    {
+      "path": "docs/benchmarks/fly-echo-calibration-v2/events.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "886cbdbabf8bbc63b314489daf4b6a0c57da4673"
+    },
+    {
+      "path": "docs/benchmarks/fly-echo-calibration-v2/manifest.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "488d8329a0a9f1205b61bd7047edc5a8020acaa0"
+    },
+    {
+      "path": "docs/benchmarks/fly-echo-calibration-v2/report.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "2e04e2cdec618e9c78c09d1d2e14fcff85107054"
+    },
+    {
+      "path": "docs/claims/README.md",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "8fc6500d62d7eb6ecc12cfb50b72d2663bbf79d0",
+      "head_object": "8f8235b7362324335f8602b9a19b20b3a5491d5b"
+    },
+    {
+      "path": "docs/claims/bindings.json",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "97f99206d8274c6db075e9301e44853c6d398933",
+      "head_object": "d9106caf167dcbb537d12e6baa8735fdb4a025a2"
+    },
+    {
+      "path": "docs/claims/coverage-baseline.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "c253106eb8d72e4019ec056267eb86da1ba0b1de"
+    },
+    {
+      "path": "docs/claims/verification.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "4ef6aa6dca11ac6c7c803741785bdf45d5e3ca2c"
+    },
+    {
+      "path": "docs/claims/verification.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "a0f68e3374f39bf1810d124c111ae771c208c346"
+    },
+    {
+      "path": "docs/research/echo-calibration-replay/README.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "cd87e45c6c26ee36a01d665b8a58f2ba2455f1fd"
+    },
+    {
+      "path": "docs/research/echo-calibration-replay/diagnostic.mjs",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "4156272f00a8b4d1ae4e51d8fef1e4e8173c1beb"
+    },
+    {
+      "path": "docs/research/echo-calibration-replay/node24-repeat.jsonl",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "28abde66bf8e9272310903b50b593d9c2ccf61e7"
+    },
+    {
+      "path": "docs/research/echo-calibration-replay/source-history.bundle",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "8abfef68e3f4142f802f988d86c343b39b04e0cd"
+    },
+    {
+      "path": "docs/research/echo-calibration-replay/source-history.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "eefa547859373329a0e06c530c5030d1312ee1ed"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/README.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "4dc79eafb23210f020b492f2ddc88f1d64fb2750"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/acquire.py",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "91e1d2eacaf8399e4770b96082387e7d4b9acb99"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/analysis.py",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "b622fe0eb031508a02917c11ea64f57436eddd15"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/protocol.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "58a4796f7269c826f6514f737c7d5e8b2964260d"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/REPORT.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "2bffe8259a7b5823fa2bb4ba66fb5e9822aec984"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/circle-motion_masked-input.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "d10317dd0eaa4942efa21b1fb25b2a437b19fa9e"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/circle-motion_masked-triad.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "29f6a5c35a282f41ac95ee3d4f2bd6d63fa083f0"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/circle-motion_masked-triad.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "9b7ced31997c49f35413c8680c2c1a60093b8be2"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/circle-unmasked-input.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "419c04dcfe8ee1e7a3f290ecd86a8a454d8c7406"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/circle-unmasked-triad.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "b9c3ee5c3578bf981b33a8ed8098767b28521cf0"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/circle-unmasked-triad.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "ced59bc7fe98f3a6419fad5a3a9e04339a4a7563"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/independent_pulse-motion_masked-input.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "99f4e3497bb6bdcb8c7dbdf7134358f2b4c74c7c"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/independent_pulse-motion_masked-triad.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "ab4706345a8d970023abc0cb8d952308f79874bb"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/independent_pulse-motion_masked-triad.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "aeda034b8ee75eb194ab8af703c91d1ab0ce85b0"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/independent_pulse-unmasked-input.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "5663c317777541e358c745adadbfd0ea41ad992d"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/independent_pulse-unmasked-triad.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "b870bb128fafcf18b784f3fde64bd6cc1e772488"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/independent_pulse-unmasked-triad.md",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "7b4c41d2707449948768579b0262ed9085640d1c"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/measurements.jsonl",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "396e444e500786cb0b5281bff8e9698c2e2ee004"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/registration.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "b400c1d6b4d4be4dc8f427c1553ae2f93e888a06"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/result.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "0462aa79604b6ec8958586858ad22387c5034eba"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/record/sha256.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "65d3bda89367c6c60d5a10711dc5cb1d068c131a"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/run.py",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "555334caa65978a4f0e3f722e3ff15e760d072bf"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/source-history.bundle",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "95c15c3d78ec25fca60121cd829b088fe62574ab"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/source-history.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "8ba5f25a4c70a6c503c1c100c23059ca0b36821c"
+    },
+    {
+      "path": "experiments/crosslab/component-ablation/test_components.py",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "2b183a0f964ce2bb3ecc305dd86a2fea8a814e06"
+    },
+    {
+      "path": "package-lock.json",
+      "status": "D",
+      "baseline_mode": "100644",
+      "head_mode": "000000",
+      "baseline_object": "0a2cd93a8706536031e07e174f7209c3c1e0f188",
+      "head_object": "0000000000000000000000000000000000000000"
+    },
+    {
+      "path": "package.json",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "d8960e40eaaf46a0c6012e5b3866006d4f4dbd58",
+      "head_object": "2b82b28a040cc33c88d6193f9632b0abd9b33a3f"
+    },
+    {
+      "path": "scripts/check-toolchain.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "baa1fe5980a23cb20a216e2c1a9d1378443d9b7e"
+    },
+    {
+      "path": "scripts/claim-bindings.ts",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "89f52a8bb2cd6ae61e575c933f1cf557ba27bfb5",
+      "head_object": "28f94067547f904866113f65b58b9cd963d433cb"
+    },
+    {
+      "path": "scripts/claims/annotations.json",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "5b488496ff5ecd60ca7268abd91f546c50a8cf67"
+    },
+    {
+      "path": "scripts/claims/bindings.ts",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "402f76b295dfbf9ff7e9ef0860268a3cef3e622c",
+      "head_object": "0ed731fe139f16f3914b382aa0a2e8c315a70cf8"
+    },
+    {
+      "path": "scripts/claims/bound/collision.ts",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "f917fb88dae673ecc0c628282ee9a3a4a5a66033",
+      "head_object": "18ff000cefba0da2710a95936d8ce32bac78cd15"
+    },
+    {
+      "path": "scripts/claims/bound/coverage-gaps.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "5ea704e990209fb1c13dc73bed6b283406b0d0e5"
+    },
+    {
+      "path": "scripts/claims/bound/neural.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "dedea1ff7fd696f3aafa17dabcacf7729f361903"
+    },
+    {
+      "path": "scripts/claims/bound/research.ts",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "b1d53ffd2838de58b174470b145b17cf543837c0",
+      "head_object": "d737ea528641c00135e5c74c07a64a364d16889c"
+    },
+    {
+      "path": "scripts/claims/bound/worlds.ts",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "b968a9288047719ca3884cba1ba3e7999e0802c5",
+      "head_object": "fd93abd2b68d41fb218e02d10fa11dd6782cadc6"
+    },
+    {
+      "path": "scripts/claims/check.ts",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "b315e6984c339cb451980e2c3797f8174dbfb2b3",
+      "head_object": "932089ee84177343be6cba33cfd6ccaa4951f553"
+    },
+    {
+      "path": "scripts/claims/records.ts",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "de08103695a3e3fa5b62a1e7b1c6a0d6510ac9b0",
+      "head_object": "a00cb91ee06537ad34e317389594337dfd13e363"
+    },
+    {
+      "path": "scripts/claims/report.ts",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "6816b780a723872a78cb1c71f88f0177a7b4956b",
+      "head_object": "b9db707c2fbbbd17b782fb23b0f0c71242f1014b"
+    },
+    {
+      "path": "scripts/claims/verification-report.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "2dfb235bc0caa441844b1e04e411138005878dfd"
+    },
+    {
+      "path": "scripts/claims/verification.test.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "d96b738a0caeefb1a4659813d9ed353b0e043274"
+    },
+    {
+      "path": "scripts/claims/verification.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "c81b8d185813a411312f17991584ae0b488f0ff4"
+    },
+    {
+      "path": "scripts/echo-calibration.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "8d12e72020f9c5c111ccdaeb6790186fbcf3b2f4"
+    },
+    {
+      "path": "scripts/echo-calibration/artifact.test.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "a53699af675d430c12a16a8fa81db200f23dd09e"
+    },
+    {
+      "path": "scripts/echo-calibration/artifact.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "35c0fde1daf1bc0d6f63d29e4c69dc5ff3a01304"
+    },
+    {
+      "path": "scripts/echo-calibration/cli.test.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "56fe0d72b9faac9e0b910e6ed4d932e70b6b8880"
+    },
+    {
+      "path": "scripts/lint-batches.test.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "d77093ac7063ee146ab76a6fb9f31a0ee7ba43dc"
+    },
+    {
+      "path": "scripts/lint-batches.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "6bfae688adcd50326095b73978591d903f009e8b"
+    },
+    {
+      "path": "scripts/lint.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "f14e60b7f913f2782c53d01a88d43287de693369"
+    },
+    {
+      "path": "scripts/run-pinned-bun.sh",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100755",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "3eaf8a84b98697af08a27d506ee9b39f4a02f57f"
+    },
+    {
+      "path": "scripts/toolchain.test.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "b424ff1454d81a1d98bdbd614b5e5197afd08331"
+    },
+    {
+      "path": "scripts/toolchain.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "222c8ac54b9d924383c0ccd0161aafc9d1ed3c9b"
+    },
+    {
+      "path": "scripts/vercel-build.sh",
+      "status": "M",
+      "baseline_mode": "100755",
+      "head_mode": "100755",
+      "baseline_object": "09bd0fd678b25d077f9e3421a85eaff915781884",
+      "head_object": "36c4b291ef2f0281a040a0bd51a5dbb4cb42a6f2"
+    },
+    {
+      "path": "src/bethesda/App.tsx",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "eaa51454de99778ccba574bb0aac6ee72c5b1cd7",
+      "head_object": "1215fdedc1569eda613891e82635bcdedeea0041"
+    },
+    {
+      "path": "src/components/AnomalyGate.tsx",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "f6b7a1d2cc4de5c17c5e9f2ff43ba29f34818075",
+      "head_object": "fcd9084eabe7c3802072329d7923fa9ad1576773"
+    },
+    {
+      "path": "src/components/WorldSwitcher.tsx",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "8fa5da36b73ad77130704248286bbe096b277572"
+    },
+    {
+      "path": "src/components/hud/HelpOverlay.tsx",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "510dca5109e152026348ab6eb01dc89e8ee404fd",
+      "head_object": "9f7b1c038311952143db805fb9e994c465501b6a"
+    },
+    {
+      "path": "src/components/hud/Hud.tsx",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "f45e394d395bd057cd8a0fee191357ba55158b64",
+      "head_object": "5aafbbb71dc06cd9968935a302b395da2a3a72c2"
+    },
+    {
+      "path": "src/components/hud/TopBar.tsx",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "20e9fd700445b27f1449d3581f7d95e037e90288",
+      "head_object": "44866fa99871babaf8461f5e41f907cdc40e0863"
+    },
+    {
+      "path": "src/components/scene/CameraRigs.tsx",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "a657178a695c5ed921a0446592f29954b1a9abe7",
+      "head_object": "9f484e05b352a6d51cf0e53a484fa9fcdf51e96b"
+    },
+    {
+      "path": "src/game/eval/highlights.test.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "46cf9aa2008478cfac1f1bd2742066d08ecb7628"
+    },
+    {
+      "path": "src/game/eval/highlights.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "8782178e8144ba6273cd112cff0ebb127dc05bc0"
+    },
+    {
+      "path": "src/game/eval/ui/DecisionHighlights.tsx",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "26e3e7594ac5ed8bfabe2362a69f89561f55d1b7"
+    },
+    {
+      "path": "src/game/eval/ui/DecisionTrace.tsx",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "6137b0a03a9592fe2e80822037fdac7fd7f2d82a",
+      "head_object": "86c3f730263423cc6a0461a9a3f81b60787715fc"
+    },
+    {
+      "path": "src/lib/useKeyboardShortcuts.ts",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "c4d9bb107e6d38b985613e948bf823b97fc1edb4",
+      "head_object": "3e50981862318c4aa4568ba978bef4605edde39b"
+    },
+    {
+      "path": "src/rain/scientific/flyEchoCalibration.test.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "db4d22c88adc8f4bf9bfcd12976b160a1c7e78ec"
+    },
+    {
+      "path": "src/rain/scientific/flyEchoCalibration.ts",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "9529fcf5710c0008435f97e05bd0f93a0a2ed9d9"
+    },
+    {
+      "path": "src/routes/evaluation.tsx",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "75923ce04e107386067f7b7b57fedc7a2f252081",
+      "head_object": "cafe5e22ebe6ee6705660a1c69be966e7931c97b"
+    },
+    {
+      "path": "src/routes/live.tsx",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "bfc6e22f8d8b721f90e11461b2ea705e8ac507a8",
+      "head_object": "bb354dac9137ec76e5a0c9e360a36afc53050427"
+    },
+    {
+      "path": "src/styles.css",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "79f46f8b37e0f89ea04d90ed770f0e495fd40d98",
+      "head_object": "84602e85ce4759d6f68f87bbbb73bb6d2474b26a"
+    },
+    {
+      "path": "tools/decision-highlights.mjs",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "ef2b755026ed6078694b1e8d3455128008ce2040"
+    },
+    {
+      "path": "tools/world-navigation.mjs",
+      "status": "A",
+      "baseline_mode": "000000",
+      "head_mode": "100644",
+      "baseline_object": "0000000000000000000000000000000000000000",
+      "head_object": "e461b9b1e2073c526b1961806164a8c8e64eb315"
+    },
+    {
+      "path": "vercel.json",
+      "status": "M",
+      "baseline_mode": "100644",
+      "head_mode": "100644",
+      "baseline_object": "7273ed4dcd59d0257fba3fba56f4cf935e78052f",
+      "head_object": "5d81adf6cb5e1e18ddb8945bf65f868557d8ea6b"
+    }
+  ]
+}

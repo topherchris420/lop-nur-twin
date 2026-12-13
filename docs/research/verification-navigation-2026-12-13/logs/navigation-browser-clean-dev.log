@@ -1,0 +1,69 @@
+PASS twin starts without city or lab chunks
+PASS twin starts without research runtime requests
+PASS Play Blacksite remains a direct toolbar link
+Opening Worlds
+PASS disclosure contains all seven destinations: ["Lop Nur","Bethesda","R.A.I.N. Lab","Noeterra","Blacksite","Eva's garden","ECHO"]
+PASS open disclosure still leaves city and lab lazy
+PASS opening moves keyboard focus to the current world
+PASS world disclosure passes serious/critical axe checks: []
+PASS Shift+Tab from the first choice returns to the trigger
+PASS Tab from the open trigger returns to the first choice
+PASS Tab reaches the field guide footer
+PASS Tab after the portal continues to Play Blacksite
+PASS Tab departure closes the disclosure
+Opening Worlds
+PASS Escape closes and restores the trigger
+Opening Worlds
+PASS outside canvas click closes without lost focus
+Opening Worlds
+PASS opening clears an already held camera key: {"before":"EASTING692972|NORTHING4515312|ALT AMSL1261 m|HEADING319° NW","after":"EASTING692972|NORTHING4515312|ALT AMSL1261 m|HEADING319° NW"}
+PASS list keyboard input leaves camera and mode unchanged
+PASS V hides both the menu and its trigger
+PASS V moves focus to Show panels
+PASS restoring panels keeps the menu closed
+Opening Worlds
+PASS opening Worlds in first-person mode does not capture the pointer
+PASS opening clears an already held first-person movement key: {"before":"EASTING692968|NORTHING4515317|ALT AMSL983 m|HEADING319° NW","after":"EASTING692968|NORTHING4515317|ALT AMSL983 m|HEADING319° NW"}
+PASS world choices stop new first-person movement keys: {"before":"EASTING692968|NORTHING4515317|ALT AMSL983 m|HEADING319° NW","after":"EASTING692968|NORTHING4515317|ALT AMSL983 m|HEADING319° NW"}
+Opening Worlds
+PASS menu and toolbar fit 390×844: {"menu":{"x":58,"y":64,"right":378,"bottom":534,"width":320},"toolbar":{"x":11.984375,"y":8,"right":382,"bottom":54,"width":370.015625},"overflow":false,"overlaps":false}
+Opening Worlds
+PASS menu and toolbar fit 320×568: {"menu":{"x":12,"y":64,"right":308,"bottom":534,"width":296},"toolbar":{"x":8,"y":8,"right":312,"bottom":54,"width":304},"overflow":false,"overlaps":false}
+Opening Worlds
+PASS menu and toolbar fit 844×390: {"menu":{"x":508,"y":64,"right":828,"bottom":374,"width":320},"toolbar":{"x":283.75,"y":16,"right":828,"bottom":62,"width":544.25},"overflow":false,"overlaps":false}
+Opening Worlds
+PASS current-world action leaves the twin and history unchanged
+Opening Worlds
+PASS garden link retains opener and referrer isolation
+PASS garden opens its external observer in a new tab: {"requested":"https://bethesda-garden-viewer.ciao-chris.chatgpt.site/","offlineResult":"chrome-error://chromewebdata/"}
+PASS garden activation leaves focus on Worlds
+Opening Worlds
+PASS modified internal link activation opens another tab
+PASS modified internal link leaves the twin with focus on Worlds
+Opening Worlds
+PASS Noeterra reaches its rendered destination
+Opening Worlds
+PASS Blacksite reaches its rendered destination
+Opening Worlds
+PASS ECHO reaches its rendered destination
+Opening Worlds
+PASS Bethesda menu entry adds only the city layer
+PASS Bethesda menu entry leaves the lab unmounted and unloaded
+PASS city entry starts no research runtime request
+Opening Worlds
+PASS lab entry creates both city and lab history layers: ["anomaly","rain-lab"]
+PASS Back leaves lab for its same city history entry
+PASS Back preserves the existing city instance when dev inspection is available
+PASS Forward does not reopen the closed city session
+PASS Forward does not reopen the closed lab session
+PASS resolve bethesda console shortcut remains available
+ProtocolError: Input.dispatchKeyEvent timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.
+    at <instance_members_initializer> (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:108:14)
+    at new Callback (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:112:16)
+    at CallbackRegistry.create (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:27:26)
+    at Connection._rawSend (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/Connection.js:125:26)
+    at CdpCDPSession.send (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/CdpSession.js:72:14)
+    at CdpKeyboard.down (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/Input.js:33:28)
+    at CdpKeyboard.press (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/Input.js:143:20)
+    at file:///workspace/scratch/960aa8b09a65/lop-nur-navigation/tools/world-navigation.mjs:530:23
+{ diagnostics: 'Browser unresponsive' }

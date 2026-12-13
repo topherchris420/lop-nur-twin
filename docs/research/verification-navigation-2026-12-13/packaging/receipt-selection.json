@@ -1,0 +1,333 @@
+{
+  "schema": "lop-nur-receipt-selection/v1",
+  "description": "Reviewable selection policy for the 2026-12-13 verification/navigation work. Prefixes select execution metadata and logs, not arbitrary JSON or directories. All final-* execution receipts are included when present, regardless of exit code.",
+  "receipt_prefixes": [
+    "baseline-",
+    "claims-",
+    "calibration-",
+    "ablation-",
+    "toolchain-",
+    "integrated-",
+    "navigation-",
+    "lint-",
+    "source-history-",
+    "packaging-",
+    "final-",
+    "tablet-fix-"
+  ],
+  "required_receipts": [
+    "baseline-check",
+    "baseline-check-retry",
+    "baseline-tests",
+    "baseline-lint-bounded",
+    "integrated-check",
+    "integrated-build",
+    "integrated-lint-bun",
+    "calibration-replay",
+    "calibration-v2-full",
+    "calibration-v2-verify",
+    "calibration-v2-replay-check",
+    "calibration-independent-replay",
+    "calibration-node22-subset",
+    "navigation-browser-serial-dev",
+    "navigation-browser-production",
+    "navigation-fallback-production",
+    "lint-bounded-complete",
+    "source-history-portability",
+    "final-check",
+    "final-scalar-claims",
+    "final-scalar-discovery",
+    "final-scalar-exit",
+    "final-scalar-model",
+    "final-scalar-noeterra",
+    "final-scalar-evidence",
+    "final-scalar-build",
+    "tablet-fix-build",
+    "tablet-fix-build-bounded",
+    "final-published-tablet"
+  ],
+  "required_logs": [
+    "ablation-ci-missing-dependency",
+    "toolchain-container-integrated-ci",
+    "toolchain-container-scalar-ci",
+    "final-source-ci-validation",
+    "ablation-ci-complete",
+    "final-source-ci-routes",
+    "final-published-container-ci",
+    "tablet-fix-worlds"
+  ],
+  "attachments": [
+    {
+      "name": "baseline-archive-sha256.json",
+      "role": "protected-file-inventory",
+      "required": true
+    },
+    {
+      "name": "protected-archives.json",
+      "role": "protected-file-comparison",
+      "required": true
+    },
+    {
+      "name": "source-history-portability-results.json",
+      "role": "source-history-recovery",
+      "required": true
+    },
+    {
+      "name": "final-review-checks.json",
+      "role": "authored-review-check-inventory",
+      "required": false
+    },
+    {
+      "name": "final-source-publication-state.json",
+      "role": "final-publication-state-snapshot",
+      "required": false
+    },
+    {
+      "name": "final-source-ci-snapshot.json",
+      "role": "remote-ci-job-snapshot",
+      "required": false
+    },
+    {
+      "name": "claims-schema-v2-tamper-results.json",
+      "role": "claims-scalar-schema-negative-cases",
+      "required": false
+    },
+    {
+      "name": "claims-schema-v2-preservation-results.json",
+      "role": "claims-scalar-schema-preservation",
+      "required": false
+    },
+    {
+      "name": "single-lock-sbom.cyclonedx.json",
+      "role": "measured-sbom-cyclonedx",
+      "required": false
+    },
+    {
+      "name": "single-lock-sbom.spdx.json",
+      "role": "measured-sbom-spdx",
+      "required": false
+    },
+    {
+      "name": "toolchain-ci-container-success.json",
+      "role": "remote-ci-job-snapshot",
+      "required": false
+    },
+    {
+      "name": "worlds-ci-container-success.json",
+      "role": "remote-ci-job-snapshot",
+      "required": false
+    },
+    {
+      "name": "ablation-ci-full-success.json",
+      "role": "remote-ci-job-snapshot",
+      "required": false
+    },
+    {
+      "name": "lint-selected-files.json",
+      "role": "lint-file-scope",
+      "required": false
+    },
+    {
+      "name": "lint-child-selected-files.json",
+      "role": "lint-file-scope",
+      "required": false
+    },
+    {
+      "name": "publish/claims-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/calibration-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/ablation-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/toolchain-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/worlds-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/toolchain-container-fix-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/worlds-container-fix-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/claims-entry-scalar-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/calibration-entry-scalar-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/ablation-entry-scalar-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/toolchain-entry-scalar-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/worlds-entry-scalar-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/ablation-ci-fix-remote.json",
+      "role": "remote-publication-provenance",
+      "required": false
+    },
+    {
+      "name": "publish/toolchain-container-fix-remote.json",
+      "role": "remote-publication-provenance",
+      "required": true
+    },
+    {
+      "name": "publish/worlds-container-fix-remote.json",
+      "role": "remote-publication-provenance",
+      "required": true
+    },
+    {
+      "name": "final-source-ci-routes.json",
+      "role": "remote-ci-route-failure-evidence",
+      "required": true
+    },
+    {
+      "name": "final-lower-phase-ci-status.json",
+      "role": "lower-phase-ci-dated-snapshot",
+      "required": true
+    },
+    {
+      "name": "final-source-ci-completed.json",
+      "role": "completed-pre-correction-ci-workflow-snapshot",
+      "required": true
+    },
+    {
+      "name": "final-concurrent-publication-state.json",
+      "role": "current-concurrent-publication-state",
+      "required": true
+    },
+    {
+      "name": "final-concurrent-source-delta.json",
+      "role": "current-concurrent-source-delta",
+      "required": true
+    },
+    {
+      "name": "final-protected-archives-published.json",
+      "role": "protected-file-comparison",
+      "required": true
+    },
+    {
+      "name": "final-published-ci-snapshot.json",
+      "role": "current-source-partial-ci-snapshot",
+      "required": true
+    },
+    {
+      "name": "final-published-tablet.results.json",
+      "role": "structured-command-result",
+      "required": true
+    },
+    {
+      "name": "final-published-tablet-probe-source.json",
+      "role": "exact-browser-probe-source-archive",
+      "required": true
+    },
+    {
+      "name": "final-phase-ci-handoff.json",
+      "role": "completed-lower-phase-ci-handoff",
+      "required": true
+    },
+    {
+      "name": "tablet-fix-worlds.interrupted.json",
+      "role": "superseded-browser-interruption-receipt",
+      "required": true
+    }
+  ],
+  "comparison_patterns": [
+    "protected-archives*.json",
+    "final-protected*.json",
+    "final-archive*.json"
+  ],
+  "annotations": [
+    {
+      "pattern": "calibration-*",
+      "note": "Tooling, unit-test, format, smoke, and fresh-repeat outcomes do not establish agreement with the historical ECHO archive. Historical comparison remains a separate scientific gate."
+    },
+    {
+      "pattern": "calibration-independent-replay",
+      "note": "This compares the newly exported event records with a fresh repeat. It does not repair or supersede the historical state-hash mismatches."
+    },
+    {
+      "pattern": "calibration-node24-repeat",
+      "note": "This is a limited fresh-repeat diagnostic, not a complete historical archive comparison."
+    },
+    {
+      "pattern": "calibration-*tamper*",
+      "note": "An exit-zero negative-case test means its rejection assertions succeeded; it does not mean the underlying scientific archive replay agrees."
+    },
+    {
+      "pattern": "calibration-smoke*",
+      "note": "This is a limited smoke run. Its selected population must not be substituted for the complete archived evaluation."
+    },
+    {
+      "pattern": "navigation-fallback-production",
+      "note": "Supplemental no-WebGL discovery probe. Its scope excludes the normal renderer gate and the twin Site Index; preserve the recorded limitations and completion state."
+    },
+    {
+      "pattern": "navigation-fallback-guard-rejection",
+      "note": "The intentionally invalid flag combination is expected to be rejected. Its recorded nonzero exit remains nonzero in this package."
+    },
+    {
+      "pattern": "navigation-browser-*",
+      "note": "Completed individual assertions are partial evidence. An incomplete browser run does not establish a complete browser gate pass."
+    },
+    {
+      "pattern": "source-history-*",
+      "note": "This checks source-history transport and producer-file recovery, not scientific agreement with archived state hashes or experiment usefulness."
+    },
+    {
+      "pattern": "ablation-full-replay",
+      "note": "Reproducing the recorded experiment does not imply that the combined arm passed its preregistered usefulness criteria."
+    },
+    {
+      "pattern": "ablation-ci-complete",
+      "note": "Remote CI conclusion and source commit are preserved separately from local process exit codes. Successful reconstruction and replay do not imply that the experiment passed its usefulness criteria."
+    },
+    {
+      "pattern": "final-*",
+      "note": "The filename is a scheduling label. Use the recorded commit and source-state caveat, not the word final, to assess applicability to the packaged revision."
+    },
+    {
+      "pattern": "final-source-ci-routes",
+      "note": "The paired original lop-nur-ci-receipt/v1 metadata is preserved as an explicit evidence attachment. The remote broad browser/routes job failed: Worlds passed 48/48, routes passed 182/183 with tablet top-bar/telemetry overlap and route-step exit 1. No local process argv or exit is inferred."
+    },
+    {
+      "pattern": "tablet-fix-*",
+      "note": "Tablet toolbar correction verification. Preserve each producing source, completed exit and browser scope. Partial logs or successful build stages do not establish a completed route/navigation gate or whole CI workflow."
+    },
+    {
+      "pattern": "tablet-fix-worlds",
+      "note": "Superseded local af7 navigation run was interrupted after 12 observed passing checks, outer exit130. The separate interruption attachment records this scope. It is not a full48-check pass and is not current-c737 verification."
+    }
+  ]
+}

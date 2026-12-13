@@ -1,0 +1,86 @@
+{
+  "schema": "claim-schema-v2-preservation/v1",
+  "baseline_commit": "2bd8d51fbb1003159229a82ff14d42aaf1f49ec7",
+  "execution_head": "4277c29a1819faea9cef47c2eec68edd4910e8b7",
+  "before_sha256": "6080e792b1f175e51e89d411b03c956ae0b746cc5e2da1877cac4cae1880ee49",
+  "after_sha256": "7e7e836fe7e10ee5e0bff511161da0a1b5ec22e13282e50d6cf13cf92ad56257",
+  "exactly_preserved_fields": [
+    "quantities",
+    "sources",
+    "initial_audit",
+    "quantities_total",
+    "counts",
+    "unresolved_quantities",
+    "problems",
+    "document",
+    "generated_by",
+    "note"
+  ],
+  "preserved_field_sha256": {
+    "quantities": "2889074824ccc80bcbb739523a5995559faaa3bf42165b628c41330a0374ab1d",
+    "sources": "9149864a8973004eb1a6bb38d15a6b0b724ce5d34454c148e5bf5dfe1b50295e",
+    "initial_audit": "9082ffe5d44e5354c8af6e0300782b12442efb77df309e1f3939b6bebd5a1623",
+    "quantities_total": "72ba187b05e705de2dced5824d716a71872dedccf21f0c179bd2d5f2c7c974b1",
+    "counts": "fecc1f3479b5f2a540902af9f438cefda65b5c1a59fa5a1ec2cd3ddf31e99a5d",
+    "unresolved_quantities": "35135aaa6cc23891b40cb3f378c53a17a1127210ce60e125ccf03efcfdaec458",
+    "problems": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "document": "98a036858a6d6c16cb6d28ccfee81faf8fe33d8c96a2fac7d4e01989a8752bc8",
+    "generated_by": "1bd7ce3d3b6dd0e4c45b4222c72d23f20a6cdc5e04751863ab3a4de8bba547d6",
+    "note": "14dfbdbd9d41d11c82b1463fde64e2ffc5c25c6d77723d9b8427d5aeb3f854f9"
+  },
+  "entry_fields_preserved": [
+    "id",
+    "title",
+    "reported_outcome",
+    "counts",
+    "unresolved_quantities",
+    "quantity_ids",
+    "narrative"
+  ],
+  "entries_compared": 25,
+  "kind_sets_preserved": true,
+  "entry_counts": {
+    "script-derived": 16,
+    "external-source-locked": 9,
+    "prose-only": 0
+  },
+  "quantity_counts": {
+    "script-derived": 309,
+    "external-source-locked": 36,
+    "prose-only": 4
+  },
+  "unresolved_quantities": 29,
+  "changed_files": [
+    "docs/RESEARCH_CLAIMS.md",
+    "docs/claims/README.md",
+    "docs/claims/bindings.json",
+    "docs/claims/verification.json",
+    "docs/claims/verification.md",
+    "scripts/claim-bindings.ts",
+    "scripts/claims/verification-report.ts",
+    "scripts/claims/verification.test.ts",
+    "scripts/claims/verification.ts"
+  ],
+  "legacy_schema_consumers": [],
+  "verification_kind_consumers": [
+    "./scripts/claims/annotations.json",
+    "./scripts/claims/verification-report.ts",
+    "./scripts/claims/verification.ts",
+    "./scripts/claims/verification.test.ts",
+    "./docs/RESEARCH_CLAIMS.md",
+    "./docs/claims/verification.json",
+    "./docs/claims/verification.md"
+  ],
+  "integrated_consumer_audit": {
+    "commit": "aa0febb02232c59b3ca7d1c1637e9e1c4213db26",
+    "consumers": [
+      "./scripts/claims/annotations.json",
+      "./scripts/claims/verification-report.ts",
+      "./scripts/claims/verification.ts",
+      "./scripts/claims/verification.test.ts",
+      "./docs/RESEARCH_CLAIMS.md",
+      "./docs/claims/verification.json"
+    ],
+    "additional_consumers_outside_corrected_files": []
+  }
+}

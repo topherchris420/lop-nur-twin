@@ -1,0 +1,4 @@
+$ node scripts/run-ts.mjs scripts/lint.ts
+[lint] 1157 configured files; Node 24.24.0; at most 64 files per process
+[lint] batch 1/19: 64 files
+[lint] ESLint batch 1/19 terminated by SIGKILL; lint is incomplete

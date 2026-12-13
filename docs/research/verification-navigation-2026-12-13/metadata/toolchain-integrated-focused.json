@@ -1,0 +1,24 @@
+{
+  "command": [
+    "bun",
+    "x",
+    "vitest",
+    "run",
+    "scripts/toolchain.test.ts",
+    "scripts/lint-batches.test.ts",
+    "--maxWorkers=1"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "55e3e8b450d7279cfa6972f51965b6388b239a4c",
+  "started": "2026-12-13T19:12:51.450956+00:00",
+  "source_tree": "f16e1d7cf0d019a39045353f83dea2016dc410bc",
+  "working_tree_at_execution": "clean",
+  "working_tree_status_before": "",
+  "working_tree_status_after": "",
+  "elapsed_seconds": 2.4925459509995562,
+  "exit_code": 0,
+  "max_rss_kib": 107872,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

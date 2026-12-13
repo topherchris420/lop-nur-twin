@@ -1,0 +1,532 @@
+﻿2026-12-13T18:50:46.3412242Z Current runner version: '2.338.2'
+2026-12-13T18:50:46.3438149Z ##[group]Runner Image Provisioner
+2026-12-13T18:50:46.3439335Z Hosted Compute Agent
+2026-12-13T18:50:46.3440006Z Version: 20261111.635
+2026-12-13T18:50:46.3440687Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T18:50:46.3441422Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T18:50:46.3442206Z Worker ID: {819923c3-8b95-4a54-af58-8d35637e5fdf}
+2026-12-13T18:50:46.3442962Z Region: southcentralus
+2026-12-13T18:50:46.3443524Z Cloud: Azure
+2026-12-13T18:50:46.3444120Z ##[endgroup]
+2026-12-13T18:50:46.3445645Z ##[group]Operating System
+2026-12-13T18:50:46.3446402Z Ubuntu
+2026-12-13T18:50:46.3446937Z 24.04.5
+2026-12-13T18:50:46.3447431Z LTS
+2026-12-13T18:50:46.3448014Z ##[endgroup]
+2026-12-13T18:50:46.3448817Z ##[group]Runner Image
+2026-12-13T18:50:46.3449475Z Image: ubuntu-24.04
+2026-12-13T18:50:46.3450105Z Version: 20261129.29.1
+2026-12-13T18:50:46.3451428Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T18:50:46.3453010Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T18:50:46.3454024Z ##[endgroup]
+2026-12-13T18:50:46.3455201Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T18:50:46.3457109Z Contents: read
+2026-12-13T18:50:46.3457749Z Metadata: read
+2026-12-13T18:50:46.3458479Z ##[endgroup]
+2026-12-13T18:50:46.3460783Z Secret source: Actions
+2026-12-13T18:50:46.3461875Z Cache mode: write
+2026-12-13T18:50:46.3463143Z Prepare workflow directory
+2026-12-13T18:50:46.3856725Z Prepare all required actions
+2026-12-13T18:50:46.3926770Z Getting action download info
+2026-12-13T18:50:46.7355587Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-13T18:50:46.8519173Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-13T18:50:47.0502084Z Complete job name: component-ablation
+2026-12-13T18:50:47.1454040Z ##[group]Run actions/checkout@v4
+2026-12-13T18:50:47.1454956Z with:
+2026-12-13T18:50:47.1455412Z   persist-credentials: false
+2026-12-13T18:50:47.1455929Z   fetch-depth: 0
+2026-12-13T18:50:47.1456403Z   repository: topherchris420/lop-nur-twin
+2026-12-13T18:50:47.1460651Z   token: ***
+2026-12-13T18:50:47.1461089Z   ssh-strict: true
+2026-12-13T18:50:47.1461538Z   ssh-user: git
+2026-12-13T18:50:47.1461966Z   clean: true
+2026-12-13T18:50:47.1462419Z   sparse-checkout-cone-mode: true
+2026-12-13T18:50:47.1462965Z   fetch-tags: false
+2026-12-13T18:50:47.1463433Z   show-progress: true
+2026-12-13T18:50:47.1463886Z   lfs: false
+2026-12-13T18:50:47.1464297Z   submodules: false
+2026-12-13T18:50:47.1464740Z   set-safe-directory: true
+2026-12-13T18:50:47.1465244Z   allow-unsafe-pr-checkout: false
+2026-12-13T18:50:47.1466002Z env:
+2026-12-13T18:50:47.1466429Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T18:50:47.1466926Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T18:50:47.1467416Z   CARGO_BUILD_JOBS: 2
+2026-12-13T18:50:47.1467931Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T18:50:47.1468602Z ##[endgroup]
+2026-12-13T18:50:47.4505671Z Syncing repository: topherchris420/lop-nur-twin
+2026-12-13T18:50:47.4508846Z ##[group]Getting Git version info
+2026-12-13T18:50:47.4510293Z Working directory is '/home/runner/work/lop-nur-twin/lop-nur-twin'
+2026-12-13T18:50:47.4512062Z [command]/usr/bin/git version
+2026-12-13T18:50:47.4586405Z git version 2.56.1
+2026-12-13T18:50:47.4610723Z ##[endgroup]
+2026-12-13T18:50:47.4624348Z Temporarily overriding HOME='/home/runner/work/_temp/ec53f8e3-d70c-44ee-857e-832497eaa80c' before making global git config changes
+2026-12-13T18:50:47.4626654Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T18:50:47.4630557Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin
+2026-12-13T18:50:47.4691604Z Deleting the contents of '/home/runner/work/lop-nur-twin/lop-nur-twin'
+2026-12-13T18:50:47.4709827Z ##[group]Initializing the repository
+2026-12-13T18:50:47.4711958Z [command]/usr/bin/git init /home/runner/work/lop-nur-twin/lop-nur-twin
+2026-12-13T18:50:47.4841421Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T18:50:47.4842980Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T18:50:47.4844200Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T18:50:47.4845045Z hint: call:
+2026-12-13T18:50:47.4845676Z hint:
+2026-12-13T18:50:47.4846451Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T18:50:47.4847502Z hint:
+2026-12-13T18:50:47.4848907Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T18:50:47.4850603Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T18:50:47.4851765Z hint:
+2026-12-13T18:50:47.4852479Z hint: 	git branch -m <name>
+2026-12-13T18:50:47.4853338Z hint:
+2026-12-13T18:50:47.4854488Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T18:50:47.4861664Z Initialized empty Git repository in /home/runner/work/lop-nur-twin/lop-nur-twin/.git/
+2026-12-13T18:50:47.4878471Z [command]/usr/bin/git remote add origin https://github.com/topherchris420/lop-nur-twin
+2026-12-13T18:50:47.4953609Z ##[endgroup]
+2026-12-13T18:50:47.4954928Z ##[group]Disabling automatic garbage collection
+2026-12-13T18:50:47.4957603Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T18:50:47.5013031Z ##[endgroup]
+2026-12-13T18:50:47.5014230Z ##[group]Setting up auth
+2026-12-13T18:50:47.5015476Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T18:50:47.5049974Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T18:50:47.5520709Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T18:50:47.5581905Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T18:50:47.5842549Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T18:50:47.5892954Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T18:50:47.6133961Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T18:50:47.6182548Z ##[endgroup]
+2026-12-13T18:50:47.6183358Z ##[group]Fetching the repository
+2026-12-13T18:50:47.6197988Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +45239105105c8be4a19b2d89e51b925229a3fa18:refs/remotes/pull/259/merge
+2026-12-13T18:50:51.3345730Z From https://github.com/topherchris420/lop-nur-twin
+2026-12-13T18:50:51.3350623Z  * [new branch]      archive/openai-math-2026-11-24           -> origin/archive/openai-math-2026-11-24
+2026-12-13T18:50:51.3353439Z  * [new branch]      codex/field-guide                        -> origin/codex/field-guide
+2026-12-13T18:50:51.3356379Z  * [new branch]      codex/lnt-ablation-20261213              -> origin/codex/lnt-ablation-20261213
+2026-12-13T18:50:51.3359842Z  * [new branch]      codex/lnt-calibration-20261213           -> origin/codex/lnt-calibration-20261213
+2026-12-13T18:50:51.3363263Z  * [new branch]      codex/lnt-claims-20261213                -> origin/codex/lnt-claims-20261213
+2026-12-13T18:50:51.3366523Z  * [new branch]      cursor/blacksite-viewmodel-hands-6ca8    -> origin/cursor/blacksite-viewmodel-hands-6ca8
+2026-12-13T18:50:51.3370380Z  * [new branch]      dependabot/github_actions/actions/download-artifact-8 -> origin/dependabot/github_actions/actions/download-artifact-8
+2026-12-13T18:50:51.3373625Z  * [new branch]      dependabot/github_actions/actions/setup-python-7 -> origin/dependabot/github_actions/actions/setup-python-7
+2026-12-13T18:50:51.3377818Z  * [new branch]      dependabot/github_actions/github/codeql-action-4 -> origin/dependabot/github_actions/github/codeql-action-4
+2026-12-13T18:50:51.3381920Z  * [new branch]      dependabot/npm_and_yarn/build-tooling-31ad1f6f4f -> origin/dependabot/npm_and_yarn/build-tooling-31ad1f6f4f
+2026-12-13T18:50:51.3386057Z  * [new branch]      dependabot/npm_and_yarn/everything-else-27613f3d5c -> origin/dependabot/npm_and_yarn/everything-else-27613f3d5c
+2026-12-13T18:50:51.3390402Z  * [new branch]      dependabot/npm_and_yarn/react-and-three-6427693d43 -> origin/dependabot/npm_and_yarn/react-and-three-6427693d43
+2026-12-13T18:50:51.3394638Z  * [new branch]      docs/engineering-plates-source-rendered-20261114 -> origin/docs/engineering-plates-source-rendered-20261114
+2026-12-13T18:50:51.3399392Z  * [new branch]      docs/readme-visual-field-guide-20261118  -> origin/docs/readme-visual-field-guide-20261118
+2026-12-13T18:50:51.3403949Z  * [new branch]      elena/ci-cold-install-headroom           -> origin/elena/ci-cold-install-headroom
+2026-12-13T18:50:51.3408652Z  * [new branch]      elena/fix-cross-spawn-audit              -> origin/elena/fix-cross-spawn-audit
+2026-12-13T18:50:51.3411895Z  * [new branch]      elena/preserve-plan-bookmark-selection   -> origin/elena/preserve-plan-bookmark-selection
+2026-12-13T18:50:51.3414816Z  * [new branch]      feature/chrisw-page-light                -> origin/feature/chrisw-page-light
+2026-12-13T18:50:51.3417683Z  * [new branch]      feature/persistent-banc-rehearsal        -> origin/feature/persistent-banc-rehearsal
+2026-12-13T18:50:51.3420746Z  * [new branch]      feature/read-and-respond                 -> origin/feature/read-and-respond
+2026-12-13T18:50:51.3423654Z  * [new branch]      feature/read-respond-paired-replay       -> origin/feature/read-respond-paired-replay
+2026-12-13T18:50:51.3427247Z  * [new branch]      fix-ci-tests-13565266951318541433        -> origin/fix-ci-tests-13565266951318541433
+2026-12-13T18:50:51.3430987Z  * [new branch]      fix/evidence-links-during-twin-load      -> origin/fix/evidence-links-during-twin-load
+2026-12-13T18:50:51.3434485Z  * [new branch]      graphics/desert-horizon-bethesda-canopy  -> origin/graphics/desert-horizon-bethesda-canopy
+2026-12-13T18:50:51.3438685Z  * [new branch]      james/elegant-goodall-mzg8ni             -> origin/james/elegant-goodall-mzg8ni
+2026-12-13T18:50:51.3443496Z  * [new branch]      james/sleepy-edison-wh66l3               -> origin/james/sleepy-edison-wh66l3
+2026-12-13T18:50:51.3447631Z  * [new branch]      james/trusting-dijkstra-w0jekr           -> origin/james/trusting-dijkstra-w0jekr
+2026-12-13T18:50:51.3451063Z  * [new branch]      james/vigilant-galileo-k97aau            -> origin/james/vigilant-galileo-k97aau
+2026-12-13T18:50:51.3453944Z  * [new branch]      live-fly-ledger                          -> origin/live-fly-ledger
+2026-12-13T18:50:51.3456269Z  * [new branch]      main                                     -> origin/main
+2026-12-13T18:50:51.3459414Z  * [new branch]      paper/coherence-depth-revision           -> origin/paper/coherence-depth-revision
+2026-12-13T18:50:51.3462573Z  * [new branch]      qa/blacksite-flightline-20261122         -> origin/qa/blacksite-flightline-20261122
+2026-12-13T18:50:51.3465844Z  * [new branch]      qa/landscape-light-captures-20261120     -> origin/qa/landscape-light-captures-20261120
+2026-12-13T18:50:51.3469457Z  * [new branch]      rain/emergent-time-clock-readout         -> origin/rain/emergent-time-clock-readout
+2026-12-13T18:50:51.3472999Z  * [new branch]      research/coherence-depth-revision-2      -> origin/research/coherence-depth-revision-2
+2026-12-13T18:50:51.3476209Z  * [new branch]      research/drr-edition-inventory           -> origin/research/drr-edition-inventory
+2026-12-13T18:50:51.3480380Z  * [new branch]      research/empty-middle-verdict-checks     -> origin/research/empty-middle-verdict-checks
+2026-12-13T18:50:51.3484651Z  * [new branch]      research/finite-clock-power-preflight    -> origin/research/finite-clock-power-preflight
+2026-12-13T18:50:51.3488834Z  * [new branch]      research/finite-clock-readout-experiment -> origin/research/finite-clock-readout-experiment
+2026-12-13T18:50:51.3492491Z  * [new branch]      research/november-literature-review      -> origin/research/november-literature-review
+2026-12-13T18:50:51.3496291Z  * [new branch]      research/reviewed-banc-integrator        -> origin/research/reviewed-banc-integrator
+2026-12-13T18:50:51.3499501Z  * [new branch]      v0/fix-blacksite-arms                    -> origin/v0/fix-blacksite-arms
+2026-12-13T18:50:51.3502081Z  * [new branch]      v0/fix-ci-test-errors                    -> origin/v0/fix-ci-test-errors
+2026-12-13T18:50:51.3504965Z  * [new branch]      v0/fix-ci-test-errors-be43               -> origin/v0/fix-ci-test-errors-be43
+2026-12-13T18:50:51.3507424Z  * [new ref]         45239105105c8be4a19b2d89e51b925229a3fa18 -> pull/259/merge
+2026-12-13T18:50:51.3511654Z ##[endgroup]
+2026-12-13T18:50:51.3513360Z ##[group]Determining the checkout info
+2026-12-13T18:50:51.3515264Z ##[endgroup]
+2026-12-13T18:50:51.3516508Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T18:50:51.3520740Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T18:50:51.3524498Z ##[group]Checking out the ref
+2026-12-13T18:50:51.3526185Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/259/merge
+2026-12-13T18:50:52.0223791Z Note: switching to 'refs/remotes/pull/259/merge'.
+2026-12-13T18:50:52.0224545Z 
+2026-12-13T18:50:52.0224889Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T18:50:52.0225608Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T18:50:52.0226314Z state without impacting any branches by switching back to a branch.
+2026-12-13T18:50:52.0226720Z 
+2026-12-13T18:50:52.0227506Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T18:50:52.0228497Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T18:50:52.0229088Z 
+2026-12-13T18:50:52.0229392Z   git switch -c <new-branch-name>
+2026-12-13T18:50:52.0229824Z 
+2026-12-13T18:50:52.0230094Z Or undo this operation with:
+2026-12-13T18:50:52.0230391Z 
+2026-12-13T18:50:52.0230580Z   git switch -
+2026-12-13T18:50:52.0230803Z 
+2026-12-13T18:50:52.0231171Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T18:50:52.0231621Z 
+2026-12-13T18:50:52.0232156Z HEAD is now at 4523910 Merge 9c3cd15572e9cc14774c39460a5388daa3391924 into 6921f2265648df8c2133ad14fd3ed5ddc9392d2e
+2026-12-13T18:50:52.0286501Z ##[endgroup]
+2026-12-13T18:50:52.0342156Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T18:50:52.0376402Z 45239105105c8be4a19b2d89e51b925229a3fa18
+2026-12-13T18:50:52.0386114Z ##[group]Removing auth
+2026-12-13T18:50:52.0390104Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T18:50:52.0429745Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T18:50:52.0681422Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T18:50:52.0718557Z http.https://github.com/.extraheader
+2026-12-13T18:50:52.0727569Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T18:50:52.0768011Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T18:50:52.1011751Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T18:50:52.1055765Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T18:50:52.1295021Z ##[endgroup]
+2026-12-13T18:50:52.1591645Z ##[group]Run actions/checkout@v4
+2026-12-13T18:50:52.1592042Z with:
+2026-12-13T18:50:52.1592340Z   repository: topherchris420/circle
+2026-12-13T18:50:52.1592729Z   ref: 0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da
+2026-12-13T18:50:52.1593130Z   path: instruments/circle
+2026-12-13T18:50:52.1593498Z   persist-credentials: false
+2026-12-13T18:50:52.1596545Z   token: ***
+2026-12-13T18:50:52.1596835Z   ssh-strict: true
+2026-12-13T18:50:52.1597128Z   ssh-user: git
+2026-12-13T18:50:52.1597406Z   clean: true
+2026-12-13T18:50:52.1597708Z   sparse-checkout-cone-mode: true
+2026-12-13T18:50:52.1598057Z   fetch-depth: 1
+2026-12-13T18:50:52.1598504Z   fetch-tags: false
+2026-12-13T18:50:52.1598813Z   show-progress: true
+2026-12-13T18:50:52.1599115Z   lfs: false
+2026-12-13T18:50:52.1599387Z   submodules: false
+2026-12-13T18:50:52.1599686Z   set-safe-directory: true
+2026-12-13T18:50:52.1600026Z   allow-unsafe-pr-checkout: false
+2026-12-13T18:50:52.1600385Z env:
+2026-12-13T18:50:52.1600698Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T18:50:52.1601020Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T18:50:52.1601335Z   CARGO_BUILD_JOBS: 2
+2026-12-13T18:50:52.1601656Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T18:50:52.1602002Z ##[endgroup]
+2026-12-13T18:50:52.2497532Z Syncing repository: topherchris420/circle
+2026-12-13T18:50:52.2512722Z ##[group]Getting Git version info
+2026-12-13T18:50:52.2514099Z Working directory is '/home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle'
+2026-12-13T18:50:52.2554057Z [command]/usr/bin/git version
+2026-12-13T18:50:52.2597158Z git version 2.56.1
+2026-12-13T18:50:52.2619465Z ##[endgroup]
+2026-12-13T18:50:52.2633536Z Temporarily overriding HOME='/home/runner/work/_temp/aef1d98e-ad15-4203-8a08-af358a2b5665' before making global git config changes
+2026-12-13T18:50:52.2635709Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T18:50:52.2641081Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle
+2026-12-13T18:50:52.2676812Z ##[group]Initializing the repository
+2026-12-13T18:50:52.2681410Z [command]/usr/bin/git init /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle
+2026-12-13T18:50:52.2730305Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T18:50:52.2731826Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T18:50:52.2733299Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T18:50:52.2734488Z hint: call:
+2026-12-13T18:50:52.2735239Z hint:
+2026-12-13T18:50:52.2736133Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T18:50:52.2737146Z hint:
+2026-12-13T18:50:52.2738163Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T18:50:52.2739829Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T18:50:52.2741042Z hint:
+2026-12-13T18:50:52.2741877Z hint: 	git branch -m <name>
+2026-12-13T18:50:52.2742822Z hint:
+2026-12-13T18:50:52.2743925Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T18:50:52.2746007Z Initialized empty Git repository in /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle/.git/
+2026-12-13T18:50:52.2749023Z [command]/usr/bin/git remote add origin https://github.com/topherchris420/circle
+2026-12-13T18:50:52.2782110Z ##[endgroup]
+2026-12-13T18:50:52.2783157Z ##[group]Disabling automatic garbage collection
+2026-12-13T18:50:52.2789133Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T18:50:52.2823407Z ##[endgroup]
+2026-12-13T18:50:52.2824258Z ##[group]Setting up auth
+2026-12-13T18:50:52.2830698Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T18:50:52.2867525Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T18:50:52.3170975Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T18:50:52.3221580Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T18:50:52.3609121Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T18:50:52.3652862Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T18:50:52.3956803Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T18:50:52.4016284Z ##[endgroup]
+2026-12-13T18:50:52.4017049Z ##[group]Fetching the repository
+2026-12-13T18:50:52.4031617Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da
+2026-12-13T18:50:53.0134821Z From https://github.com/topherchris420/circle
+2026-12-13T18:50:53.0135745Z  * branch            0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da -> FETCH_HEAD
+2026-12-13T18:50:53.0140416Z ##[endgroup]
+2026-12-13T18:50:53.0141069Z ##[group]Determining the checkout info
+2026-12-13T18:50:53.0143212Z ##[endgroup]
+2026-12-13T18:50:53.0149280Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T18:50:53.0202749Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T18:50:53.0239706Z ##[group]Checking out the ref
+2026-12-13T18:50:53.0245225Z [command]/usr/bin/git checkout --progress --force 0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da
+2026-12-13T18:50:53.0669141Z Note: switching to '0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da'.
+2026-12-13T18:50:53.0670807Z 
+2026-12-13T18:50:53.0671559Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T18:50:53.0672987Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T18:50:53.0674155Z state without impacting any branches by switching back to a branch.
+2026-12-13T18:50:53.0675014Z 
+2026-12-13T18:50:53.0675593Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T18:50:53.0676634Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T18:50:53.0677402Z 
+2026-12-13T18:50:53.0677950Z   git switch -c <new-branch-name>
+2026-12-13T18:50:53.0678484Z 
+2026-12-13T18:50:53.0678647Z Or undo this operation with:
+2026-12-13T18:50:53.0678928Z 
+2026-12-13T18:50:53.0679078Z   git switch -
+2026-12-13T18:50:53.0679283Z 
+2026-12-13T18:50:53.0679703Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T18:50:53.0680258Z 
+2026-12-13T18:50:53.0680474Z HEAD is now at 0f231ec Merge pull request #15
+2026-12-13T18:50:53.0682006Z ##[endgroup]
+2026-12-13T18:50:53.0735430Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T18:50:53.0776033Z 0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da
+2026-12-13T18:50:53.0788673Z ##[group]Removing auth
+2026-12-13T18:50:53.0794402Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T18:50:53.0844600Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T18:50:53.1113468Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T18:50:53.1149252Z http.https://github.com/.extraheader
+2026-12-13T18:50:53.1155429Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T18:50:53.1199946Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T18:50:53.1459293Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T18:50:53.1508081Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T18:50:53.1769789Z ##[endgroup]
+2026-12-13T18:50:53.1994721Z ##[group]Run actions/checkout@v4
+2026-12-13T18:50:53.1994994Z with:
+2026-12-13T18:50:53.1995203Z   repository: topherchris420/triad
+2026-12-13T18:50:53.1995493Z   ref: 0b9867c280f1ffbc1b958eaae44b7e85988a8674
+2026-12-13T18:50:53.1995786Z   path: instruments/triad
+2026-12-13T18:50:53.1996033Z   persist-credentials: false
+2026-12-13T18:50:53.1998963Z   token: ***
+2026-12-13T18:50:53.1999167Z   ssh-strict: true
+2026-12-13T18:50:53.1999368Z   ssh-user: git
+2026-12-13T18:50:53.1999560Z   clean: true
+2026-12-13T18:50:53.1999768Z   sparse-checkout-cone-mode: true
+2026-12-13T18:50:53.2000020Z   fetch-depth: 1
+2026-12-13T18:50:53.2000212Z   fetch-tags: false
+2026-12-13T18:50:53.2000417Z   show-progress: true
+2026-12-13T18:50:53.2000643Z   lfs: false
+2026-12-13T18:50:53.2000826Z   submodules: false
+2026-12-13T18:50:53.2001033Z   set-safe-directory: true
+2026-12-13T18:50:53.2001277Z   allow-unsafe-pr-checkout: false
+2026-12-13T18:50:53.2001516Z env:
+2026-12-13T18:50:53.2001726Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T18:50:53.2001953Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T18:50:53.2002175Z   CARGO_BUILD_JOBS: 2
+2026-12-13T18:50:53.2002392Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T18:50:53.2002641Z ##[endgroup]
+2026-12-13T18:50:53.2867713Z Syncing repository: topherchris420/triad
+2026-12-13T18:50:53.2868934Z ##[group]Getting Git version info
+2026-12-13T18:50:53.2869793Z Working directory is '/home/runner/work/lop-nur-twin/lop-nur-twin/instruments/triad'
+2026-12-13T18:50:53.2907633Z [command]/usr/bin/git version
+2026-12-13T18:50:53.2951384Z git version 2.56.1
+2026-12-13T18:50:53.2972138Z ##[endgroup]
+2026-12-13T18:50:53.2985610Z Temporarily overriding HOME='/home/runner/work/_temp/bd118424-45bc-436c-9b9a-2ed8a03b71d8' before making global git config changes
+2026-12-13T18:50:53.2987043Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T18:50:53.2991523Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/triad
+2026-12-13T18:50:53.3027892Z ##[group]Initializing the repository
+2026-12-13T18:50:53.3032468Z [command]/usr/bin/git init /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/triad
+2026-12-13T18:50:53.3077739Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T18:50:53.3079041Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T18:50:53.3080206Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T18:50:53.3081119Z hint: call:
+2026-12-13T18:50:53.3081444Z hint:
+2026-12-13T18:50:53.3081850Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T18:50:53.3082173Z hint:
+2026-12-13T18:50:53.3082508Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T18:50:53.3083029Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T18:50:53.3083406Z hint:
+2026-12-13T18:50:53.3083605Z hint: 	git branch -m <name>
+2026-12-13T18:50:53.3083829Z hint:
+2026-12-13T18:50:53.3084140Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T18:50:53.3084792Z Initialized empty Git repository in /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/triad/.git/
+2026-12-13T18:50:53.3096384Z [command]/usr/bin/git remote add origin https://github.com/topherchris420/triad
+2026-12-13T18:50:53.3134382Z ##[endgroup]
+2026-12-13T18:50:53.3134980Z ##[group]Disabling automatic garbage collection
+2026-12-13T18:50:53.3138885Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T18:50:53.3172436Z ##[endgroup]
+2026-12-13T18:50:53.3173154Z ##[group]Setting up auth
+2026-12-13T18:50:53.3180622Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T18:50:53.3230552Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T18:50:53.3589587Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T18:50:53.3612504Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T18:50:53.3889102Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T18:50:53.3937727Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T18:50:53.4184780Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T18:50:53.4233306Z ##[endgroup]
+2026-12-13T18:50:53.4233913Z ##[group]Fetching the repository
+2026-12-13T18:50:53.4243169Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0b9867c280f1ffbc1b958eaae44b7e85988a8674
+2026-12-13T18:50:54.8469325Z From https://github.com/topherchris420/triad
+2026-12-13T18:50:54.8470113Z  * branch            0b9867c280f1ffbc1b958eaae44b7e85988a8674 -> FETCH_HEAD
+2026-12-13T18:50:54.8475642Z ##[endgroup]
+2026-12-13T18:50:54.8476295Z ##[group]Determining the checkout info
+2026-12-13T18:50:54.8478581Z ##[endgroup]
+2026-12-13T18:50:54.8484806Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T18:50:54.8537679Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T18:50:54.8577349Z ##[group]Checking out the ref
+2026-12-13T18:50:54.8581709Z [command]/usr/bin/git checkout --progress --force 0b9867c280f1ffbc1b958eaae44b7e85988a8674
+2026-12-13T18:50:55.0113923Z Note: switching to '0b9867c280f1ffbc1b958eaae44b7e85988a8674'.
+2026-12-13T18:50:55.0114694Z 
+2026-12-13T18:50:55.0115507Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T18:50:55.0116717Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T18:50:55.0117804Z state without impacting any branches by switching back to a branch.
+2026-12-13T18:50:55.0118739Z 
+2026-12-13T18:50:55.0119296Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T18:50:55.0120159Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T18:50:55.0120664Z 
+2026-12-13T18:50:55.0121079Z   git switch -c <new-branch-name>
+2026-12-13T18:50:55.0121522Z 
+2026-12-13T18:50:55.0121711Z Or undo this operation with:
+2026-12-13T18:50:55.0121989Z 
+2026-12-13T18:50:55.0122135Z   git switch -
+2026-12-13T18:50:55.0122336Z 
+2026-12-13T18:50:55.0122707Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T18:50:55.0123280Z 
+2026-12-13T18:50:55.0123431Z HEAD is now at 0b9867c update
+2026-12-13T18:50:55.0138480Z ##[endgroup]
+2026-12-13T18:50:55.0187924Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T18:50:55.0221252Z 0b9867c280f1ffbc1b958eaae44b7e85988a8674
+2026-12-13T18:50:55.0230415Z ##[group]Removing auth
+2026-12-13T18:50:55.0233973Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T18:50:55.0274449Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T18:50:55.0509945Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T18:50:55.0541307Z http.https://github.com/.extraheader
+2026-12-13T18:50:55.0549413Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T18:50:55.0593137Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T18:50:55.0833268Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T18:50:55.0875330Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T18:50:55.1108024Z ##[endgroup]
+2026-12-13T18:50:55.1286163Z ##[group]Run actions/setup-python@v5
+2026-12-13T18:50:55.1286463Z with:
+2026-12-13T18:50:55.1286658Z   python-version: 3.12
+2026-12-13T18:50:55.1286879Z   check-latest: false
+2026-12-13T18:50:55.1289926Z   token: ***
+2026-12-13T18:50:55.1290139Z   update-environment: true
+2026-12-13T18:50:55.1290381Z   allow-prereleases: false
+2026-12-13T18:50:55.1290606Z   freethreaded: false
+2026-12-13T18:50:55.1290805Z env:
+2026-12-13T18:50:55.1290986Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T18:50:55.1291229Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T18:50:55.1291457Z   CARGO_BUILD_JOBS: 2
+2026-12-13T18:50:55.1291677Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T18:50:55.1291930Z ##[endgroup]
+2026-12-13T18:50:55.2693808Z ##[group]Installed versions
+2026-12-13T18:50:55.2789440Z (node:2826) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T18:50:55.2790862Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T18:50:55.2791623Z Successfully set up CPython (3.12.16)
+2026-12-13T18:50:55.2792360Z ##[endgroup]
+2026-12-13T18:50:55.2960749Z ##[group]Run python -m pip install numpy==2.3.5
+2026-12-13T18:50:55.2961208Z [36;1mpython -m pip install numpy==2.3.5[0m
+2026-12-13T18:50:55.2961606Z [36;1mrustup toolchain install 1.100.0 --profile minimal[0m
+2026-12-13T18:50:55.3022761Z shell: /usr/bin/bash -e {0}
+2026-12-13T18:50:55.3023018Z env:
+2026-12-13T18:50:55.3023216Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T18:50:55.3023473Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T18:50:55.3023705Z   CARGO_BUILD_JOBS: 2
+2026-12-13T18:50:55.3023935Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T18:50:55.3024279Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T18:50:55.3024742Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T18:50:55.3025170Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T18:50:55.3025553Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T18:50:55.3025945Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T18:50:55.3026367Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T18:50:55.3026692Z ##[endgroup]
+2026-12-13T18:50:56.8316844Z Collecting numpy==2.3.5
+2026-12-13T18:50:56.9073444Z   Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-13T18:50:56.9521582Z Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2026-12-13T18:50:57.5234461Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 30.6 MB/s  0:00:00
+2026-12-13T18:50:57.6181011Z Installing collected packages: numpy
+2026-12-13T18:50:59.5123780Z Successfully installed numpy-2.3.5
+2026-12-13T18:50:59.5132707Z 
+2026-12-13T18:50:59.5132941Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-13T18:50:59.5133504Z [notice] To update, run: pip install --upgrade pip
+2026-12-13T18:50:59.5698478Z info: syncing channel updates for 1.100.0-x86_64-unknown-linux-gnu
+2026-12-13T18:50:59.7441246Z info: latest update on 2026-11-12 for version 1.100.0 (0ef1bc386 2026-11-09)
+2026-12-13T18:50:59.7441990Z info: downloading 3 components
+2026-12-13T18:51:07.5759575Z 
+2026-12-13T18:51:07.5828055Z   1.100.0-x86_64-unknown-linux-gnu installed - rustc 1.100.0 (0ef1bc386 2026-11-09)
+2026-12-13T18:51:07.5828864Z 
+2026-12-13T18:51:07.5986384Z ##[group]Run study=experiments/crosslab/component-ablation
+2026-12-13T18:51:07.5986841Z [36;1mstudy=experiments/crosslab/component-ablation[0m
+2026-12-13T18:51:07.5987434Z [36;1mpython -m unittest discover -s "$study" -p 'test_*.py'[0m
+2026-12-13T18:51:07.5987833Z [36;1mpython "$study/run.py" "$study/record" --verify[0m
+2026-12-13T18:51:07.6031462Z shell: /usr/bin/bash -e {0}
+2026-12-13T18:51:07.6031712Z env:
+2026-12-13T18:51:07.6031904Z   OPENBLAS_NUM_THREADS: 1
+2026-12-13T18:51:07.6032142Z   RUSTUP_TOOLCHAIN: 1.100.0
+2026-12-13T18:51:07.6032369Z   CARGO_BUILD_JOBS: 2
+2026-12-13T18:51:07.6032594Z   CIRCLE_CHECKOUT: instruments/circle
+2026-12-13T18:51:07.6032932Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T18:51:07.6033424Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T18:51:07.6033901Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T18:51:07.6034320Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T18:51:07.6034726Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T18:51:07.6035124Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T18:51:07.6035445Z ##[endgroup]
+2026-12-13T18:51:10.5837898Z ................E...
+2026-12-13T18:51:10.5838653Z ======================================================================
+2026-12-13T18:51:10.5839324Z ERROR: setUpClass (test_components.PinnedInstrumentTests)
+2026-12-13T18:51:10.5840041Z ----------------------------------------------------------------------
+2026-12-13T18:51:10.5840602Z Traceback (most recent call last):
+2026-12-13T18:51:10.5849622Z   File "/home/runner/work/lop-nur-twin/lop-nur-twin/experiments/crosslab/component-ablation/test_components.py", line 210, in setUpClass
+2026-12-13T18:51:10.5850869Z     cls.streams = importlib.import_module("models.physiology.streams")
+2026-12-13T18:51:10.5851494Z                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T18:51:10.5852450Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py", line 90, in import_module
+2026-12-13T18:51:10.5853405Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-12-13T18:51:10.5853945Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T18:51:10.5854572Z   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2026-12-13T18:51:10.5855321Z   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2026-12-13T18:51:10.5856101Z   File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+2026-12-13T18:51:10.5856919Z   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2026-12-13T18:51:10.5857694Z   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2026-12-13T18:51:10.5858616Z   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2026-12-13T18:51:10.5859497Z   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2026-12-13T18:51:10.5860299Z   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2026-12-13T18:51:10.5861050Z   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+2026-12-13T18:51:10.5861874Z   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2026-12-13T18:51:10.5862985Z   File "/home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle/models/physiology/__init__.py", line 15, in <module>
+2026-12-13T18:51:10.5863885Z     from .audit import audit_run
+2026-12-13T18:51:10.5864919Z   File "/home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle/models/physiology/audit.py", line 50, in <module>
+2026-12-13T18:51:10.5866029Z     from models.session_records import SessionRecordError, load_session
+2026-12-13T18:51:10.5867072Z   File "/home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle/models/session_records.py", line 15, in <module>
+2026-12-13T18:51:10.5867981Z     from jsonschema import Draft202012Validator
+2026-12-13T18:51:10.5869127Z ModuleNotFoundError: No module named 'jsonschema'
+2026-12-13T18:51:10.5869552Z 
+2026-12-13T18:51:10.5869770Z ----------------------------------------------------------------------
+2026-12-13T18:51:10.5870494Z Ran 19 tests in 2.817s
+2026-12-13T18:51:10.5870722Z 
+2026-12-13T18:51:10.5870850Z FAILED (errors=1)
+2026-12-13T18:51:10.5871344Z verified 2560 scheduled records, 4 native TRIAD receipts, 10 strata
+2026-12-13T18:51:10.6053849Z ##[error]Process completed with exit code 1.
+2026-12-13T18:51:10.6173177Z Post job cleanup.
+2026-12-13T18:51:10.7055567Z [command]/usr/bin/git version
+2026-12-13T18:51:10.7102647Z git version 2.56.1
+2026-12-13T18:51:10.7147983Z Temporarily overriding HOME='/home/runner/work/_temp/7a537c60-f1ce-4f61-90a7-2e3414d7c784' before making global git config changes
+2026-12-13T18:51:10.7149547Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T18:51:10.7155084Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/triad
+2026-12-13T18:51:10.7199937Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T18:51:10.7239755Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T18:51:10.7512003Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T18:51:10.7563507Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T18:51:10.7849561Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T18:51:10.7905426Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T18:51:10.8346657Z Post job cleanup.
+2026-12-13T18:51:10.9264372Z [command]/usr/bin/git version
+2026-12-13T18:51:10.9311721Z git version 2.56.1
+2026-12-13T18:51:10.9356071Z Temporarily overriding HOME='/home/runner/work/_temp/dc20c060-897a-433f-ba18-fa04e9ad8a93' before making global git config changes
+2026-12-13T18:51:10.9357707Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T18:51:10.9362062Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin/instruments/circle
+2026-12-13T18:51:10.9404545Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T18:51:10.9446115Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T18:51:10.9752191Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T18:51:10.9794488Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T18:51:11.0166470Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T18:51:11.0254890Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T18:51:11.0771496Z Post job cleanup.
+2026-12-13T18:51:11.1812664Z [command]/usr/bin/git version
+2026-12-13T18:51:11.1855507Z git version 2.56.1
+2026-12-13T18:51:11.1905430Z Temporarily overriding HOME='/home/runner/work/_temp/24b882d5-17a3-4434-87b2-f61b31093ae6' before making global git config changes
+2026-12-13T18:51:11.1906918Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T18:51:11.1913240Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin
+2026-12-13T18:51:11.1962494Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T18:51:11.2008420Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T18:51:11.2322728Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T18:51:11.2370296Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T18:51:11.2681013Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T18:51:11.2735617Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T18:51:11.3154974Z Cleaning up orphan processes
+2026-12-13T18:51:11.3577743Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

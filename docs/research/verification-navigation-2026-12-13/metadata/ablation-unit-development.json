@@ -1,0 +1,21 @@
+{
+  "command": [
+    "env",
+    "OPENBLAS_NUM_THREADS=1",
+    "CIRCLE_CHECKOUT=/workspace/scratch/960aa8b09a65/circle",
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "experiments/crosslab/component-ablation",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-ablation",
+  "commit": "d1910f94068f9a939250d5407c2cbcd8d8bc2868",
+  "started": "2026-12-13T18:05:35.708342+00:00",
+  "elapsed_seconds": 0.2763962479998554,
+  "exit_code": 0
+}

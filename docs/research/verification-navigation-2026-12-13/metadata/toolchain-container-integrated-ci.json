@@ -1,0 +1,12 @@
+{
+  "schema": "lop-nur-remote-ci-receipt/v1",
+  "repository": "topherchris420/lop-nur-twin",
+  "commit": "197b033f185aab5b3129865abdcb0f23f372fd6a",
+  "run_id": 49152302520,
+  "job_id": 151201862250,
+  "conclusion": "success",
+  "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49152302520/job/151201862250",
+  "log": "toolchain-container-integrated-ci.log",
+  "observed_at_utc": "2026-12-13T19:23:22.101Z",
+  "scope": "Frozen Bun Docker build, static index and nginx configuration smoke check; image not published."
+}

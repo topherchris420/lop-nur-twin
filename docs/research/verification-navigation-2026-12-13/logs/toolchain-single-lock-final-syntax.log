@@ -1,0 +1,7 @@
+PASS single Bun lockfile, native updater, unchanged runtime images and historical npm installs
+PASS 7 modified YAML files and 63 embedded shell steps parse
+CycloneDX: 487 distinct locked npm package versions covered
+SPDX: 487 distinct locked npm package versions covered
+PASS missing CycloneDX package is rejected by the actual CI coverage command
+PASS missing SPDX package is rejected by the actual CI coverage command
+SBOM contract fixtures only in this receipt. The separate real Syft scan and coverage receipts are toolchain-single-lock-syft and toolchain-single-lock-syft-coverage; container build remains for CI.

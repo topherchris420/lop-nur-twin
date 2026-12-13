@@ -1,0 +1,20 @@
+{
+  "command": [
+    "env",
+    "OPENBLAS_NUM_THREADS=1",
+    "python",
+    "experiments/crosslab/component-ablation/run.py",
+    "/workspace/scratch/960aa8b09a65/lop-nur-ablation-record-v1",
+    "--circle",
+    "/workspace/scratch/960aa8b09a65/circle",
+    "--triad",
+    "/workspace/scratch/960aa8b09a65/triad",
+    "--target",
+    "/tmp/lop-nur-triad-build"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-ablation",
+  "commit": "a9d7259bd22ec76595138d8474e3c85f8ae7f0c6",
+  "started": "2026-12-13T18:06:27.998397+00:00",
+  "elapsed_seconds": 173.5153286259997,
+  "exit_code": 0
+}

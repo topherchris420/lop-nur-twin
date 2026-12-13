@@ -1,0 +1,22 @@
+{
+  "command": [
+    "timeout",
+    "--kill-after=10s",
+    "150s",
+    "bun",
+    "run",
+    "verify:worlds",
+    "--",
+    "--discovery-only",
+    "--no-webgl"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-integrated",
+  "commit": "7977e2cbf4bd238769952094c3c24d992bd778bf",
+  "started": "2026-12-13T18:55:36.219086+00:00",
+  "elapsed_seconds": 59.835709966999275,
+  "exit_code": 1,
+  "max_rss_kib": 510188,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

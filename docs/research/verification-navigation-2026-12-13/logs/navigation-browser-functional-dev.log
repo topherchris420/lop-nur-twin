@@ -1,0 +1,90 @@
+PASS twin starts without city or lab chunks
+PASS twin starts without research runtime requests
+PASS Play Blacksite remains a direct toolbar link
+Opening Worlds
+PASS disclosure contains all seven destinations: ["Lop Nur","Bethesda","R.A.I.N. Lab","Noeterra","Blacksite","Eva's garden","ECHO"]
+PASS open disclosure still leaves city and lab lazy
+PASS opening moves keyboard focus to the current world
+PASS world disclosure passes serious/critical axe checks: []
+PASS Shift+Tab from the first choice returns to the trigger
+PASS Tab from the open trigger returns to the first choice
+PASS Tab reaches the field guide footer
+PASS Tab after the portal continues to Play Blacksite
+PASS Tab departure closes the disclosure
+Opening Worlds
+PASS Escape closes and restores the trigger
+Opening Worlds
+PASS outside canvas click closes without lost focus
+Opening Worlds
+PASS opening clears an already held camera key
+PASS list keyboard input leaves camera and mode unchanged
+PASS V hides both the menu and its trigger
+PASS V moves focus to Show panels
+PASS restoring panels keeps the menu closed
+Opening Worlds
+PASS opening Worlds in first-person mode does not capture the pointer
+FAIL world choices stop held and new first-person movement keys
+Error: world choices stop held and new first-person movement keys
+    at check (file:///workspace/scratch/960aa8b09a65/lop-nur-navigation/tools/world-navigation.mjs:44:22)
+    at file:///workspace/scratch/960aa8b09a65/lop-nur-navigation/tools/world-navigation.mjs:283:3
+{
+  url: 'http://127.0.0.1:4194/?quality=0',
+  active: '<button type="button" class="flex min-h-12 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300" aria-current="location"><span><span class="block text-sm font-medium">Lop Nur</span><span class="block text-xs text-slate-300">Public-source reconstruction</span></span><span class="text-[10px] text-teal-200">Current</span></button>',
+  visibility: 'visible',
+  text: 'Lop Nur Twin: the evidence-linked 3D reconstruction\n' +
+    'HIDE PANELS\n' +
+    'EASTING\n' +
+    '692943\n' +
+    'NORTHING\n' +
+    '4515345\n' +
+    'ALT AMSL\n' +
+    '983 m\n' +
+    'HEADING\n' +
+    '319° NW\n' +
+    'FPS\n' +
+    '2\n' +
+    '2 · FIRST PERSON\n' +
+    'Q:MIN\n' +
+    'WORLDS\n' +
+    'PLAY BLACKSITE\n' +
+    'SITE MAP\n' +
+    'Measure\n' +
+    'Click to capture the mouse · WASD to walk · Shift to sprint · Esc to release\n' +
+    'EVIDENCE TIMELINE\n' +
+    'Now\n' +
+    'ALL CLAIMS\n' +
+    'MODEL TODAY\n' +
+    'Evidence timeline position\n' +
+    '2021\n' +
+    'now\n' +
+    '\n' +
+    'Every claim the model holds today. Step back to see what public sources could support on a given date.\n' +
+    '\n' +
+    'EVIDENCE STATUS\n' +
+    '\n' +
+    '101 records · EPSG:32645\n' +
+    '\n' +
+    '○ Full simulation. Reconstruction, not operational data.\n' +
+    '\n' +
+    'Show\n' +
+    '\n' +
+    'EXPLORE THE WORLDS\n' +
+    '\n' +
+    'Lop Nur\n' +
+    'Public-source reconstruction\n' +
+    'Current\n' +
+    'Bethesda\n' +
+    'Mapped city, simulated events\n' +
+    'R.A.I.N. Lab\n' +
+    'Explore and run research\n' +
+    'Noeterra\n' +
+    'Civilizations and replay\n' +
+    'Blacksite\n' +
+    'First-person simulation\n' +
+    "Eva's garden\n" +
+    'Live observer · opens a new tab\n' +
+    'ECHO\n' +
+    'Persistent fly · read-only witness\n' +
+    'Field guide and research context\n' +
+    '→'
+}

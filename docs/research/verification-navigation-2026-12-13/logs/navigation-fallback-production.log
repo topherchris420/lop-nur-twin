@@ -1,0 +1,47 @@
+$ node tools/world-navigation.mjs --discovery-only --no-webgl
+SUPPLEMENTAL no-WebGL discovery probe; normal renderer gate remains separate
+PASS supplemental browser has WebGL disabled: [false,false,false]
+PASS fallback omits the Worlds and Site Index controls
+PASS resolve bethesda console shortcut remains available
+PASS resolve r.a.i.n. console shortcut remains available
+Error: Waiting for selector `[data-bethesda="active"]` failed
+    at CSSQueryHandler.waitFor (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/common/QueryHandler.js:211:46)
+    at async CdpFrame.waitForSelector (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/api/Frame.js:546:21)
+    at async CdpPage.waitForSelector (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:1487:20)
+    at async file:///workspace/scratch/960aa8b09a65/lop-nur-integrated/tools/world-navigation.mjs:634:5 {
+  cause: Error: waitForFunction failed: frame got detached.
+      at IsolatedWorld.dispose (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/api/Realm.js:65:39)
+      at [Symbol.dispose] (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/api/Realm.js:68:14)
+      at [Symbol.dispose] (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/IsolatedWorld.js:161:29)
+      at [Symbol.dispose] (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/Frame.js:363:56)
+      at #removeFramesRecursively (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/FrameManager.js:728:29)
+      at #onClientDisconnect (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/FrameManager.js:146:46)
+      at file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/cdp/FrameManager.js:121:42
+      at onceHandler (file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/puppeteer/common/EventEmitter.js:91:13)
+      at file:///workspace/scratch/960aa8b09a65/lop-nur-twin/node_modules/puppeteer-core/lib/third_party/mitt/mitt.js:36:7
+      at Array.map (<anonymous>)
+}
+Failure capture: Error: Attempted to use detached Frame 'B73788346C1546347B051991FF7BAB8E'.
+Browser 1 stderr tail:
+[1213/135545.055573:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1213/135545.055595:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 1 time(s)
+[1213/135545.073487:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1652] drmGetDevices2() has not found any devices
+[1213/135545.077442:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+[1213/135545.079295:WARNING:content/browser/gpu/gpu_process_host.cc:1064] Reinitialized the GPU process after a crash. The reported initialization time was 17 ms
+[1213/135545.328312:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1213/135545.328331:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 2 time(s)
+[1213/135545.410236:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1213/135545.410264:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 3 time(s)
+[1213/135545.413325:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1652] drmGetDevices2() has not found any devices
+[1213/135545.415270:WARNING:content/browser/gpu/gpu_process_host.cc:1064] Reinitialized the GPU process after a crash. The reported initialization time was 0 ms
+[1213/135549.688509:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1213/135549.688532:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 4 time(s)
+[1213/135549.724036:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1213/135549.724058:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 5 time(s)
+[1213/135549.729333:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1652] drmGetDevices2() has not found any devices
+[1213/135549.734247:WARNING:content/browser/gpu/gpu_process_host.cc:1064] Reinitialized the GPU process after a crash. The reported initialization time was 0 ms
+[1213/135633.016594:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1213/135633.016620:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 6 time(s)
+[1213/135633.016634:FATAL:content/browser/gpu/gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.
+
+error: script "verify:worlds" exited with code 1

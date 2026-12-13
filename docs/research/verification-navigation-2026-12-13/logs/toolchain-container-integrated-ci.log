@@ -1,0 +1,669 @@
+﻿2026-12-13T19:18:39.6263456Z Current runner version: '2.338.2'
+2026-12-13T19:18:39.6282345Z ##[group]Runner Image Provisioner
+2026-12-13T19:18:39.6283032Z Hosted Compute Agent
+2026-12-13T19:18:39.6283457Z Version: 20261111.635
+2026-12-13T19:18:39.6283903Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T19:18:39.6284435Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T19:18:39.6284964Z Worker ID: {a9dcda1c-7da5-4e05-aaee-ce46852478fe}
+2026-12-13T19:18:39.6285455Z Region: us-east-1
+2026-12-13T19:18:39.6285915Z Cloud: AWS
+2026-12-13T19:18:39.6286273Z ##[endgroup]
+2026-12-13T19:18:39.6287169Z ##[group]Operating System
+2026-12-13T19:18:39.6287587Z Ubuntu
+2026-12-13T19:18:39.6287967Z 24.04.5
+2026-12-13T19:18:39.6288332Z LTS
+2026-12-13T19:18:39.6288689Z ##[endgroup]
+2026-12-13T19:18:39.6289224Z ##[group]Runner Image
+2026-12-13T19:18:39.6289662Z Image: ubuntu-24.04
+2026-12-13T19:18:39.6290063Z Version: 20261129.29.1
+2026-12-13T19:18:39.6291220Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T19:18:39.6292324Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T19:18:39.6292993Z ##[endgroup]
+2026-12-13T19:18:39.6293810Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T19:18:39.6295475Z Contents: read
+2026-12-13T19:18:39.6295886Z Metadata: read
+2026-12-13T19:18:39.6296271Z ##[endgroup]
+2026-12-13T19:18:39.6297827Z Secret source: Actions
+2026-12-13T19:18:39.6298450Z Cache mode: write
+2026-12-13T19:18:39.6298971Z Prepare workflow directory
+2026-12-13T19:18:39.6525882Z Prepare all required actions
+2026-12-13T19:18:39.6577750Z Getting action download info
+2026-12-13T19:18:39.8920201Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-13T19:18:41.1865816Z Complete job name: Frozen Bun container build
+2026-12-13T19:18:41.2668760Z ##[group]Run actions/checkout@v4
+2026-12-13T19:18:41.2669883Z with:
+2026-12-13T19:18:41.2670952Z   repository: topherchris420/lop-nur-twin
+2026-12-13T19:18:41.2677373Z   token: ***
+2026-12-13T19:18:41.2678141Z   ssh-strict: true
+2026-12-13T19:18:41.2678919Z   ssh-user: git
+2026-12-13T19:18:41.2679708Z   persist-credentials: true
+2026-12-13T19:18:41.2680542Z   clean: true
+2026-12-13T19:18:41.2681523Z   sparse-checkout-cone-mode: true
+2026-12-13T19:18:41.2682446Z   fetch-depth: 1
+2026-12-13T19:18:41.2683197Z   fetch-tags: false
+2026-12-13T19:18:41.2683962Z   show-progress: true
+2026-12-13T19:18:41.2684715Z   lfs: false
+2026-12-13T19:18:41.2685454Z   submodules: false
+2026-12-13T19:18:41.2686290Z   set-safe-directory: true
+2026-12-13T19:18:41.2687157Z   allow-unsafe-pr-checkout: false
+2026-12-13T19:18:41.2688201Z ##[endgroup]
+2026-12-13T19:18:44.0364300Z Syncing repository: topherchris420/lop-nur-twin
+2026-12-13T19:18:44.0365631Z ##[group]Getting Git version info
+2026-12-13T19:18:44.0366329Z Working directory is '/home/runner/work/lop-nur-twin/lop-nur-twin'
+2026-12-13T19:18:44.0367241Z [command]/usr/bin/git version
+2026-12-13T19:18:44.2365192Z git version 2.56.1
+2026-12-13T19:18:44.2381045Z ##[endgroup]
+2026-12-13T19:18:44.2393038Z Temporarily overriding HOME='/home/runner/work/_temp/4eed5a6f-d584-4793-a0bb-1a744a799a1e' before making global git config changes
+2026-12-13T19:18:44.2393997Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T19:18:44.2397050Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin
+2026-12-13T19:18:44.2449494Z Deleting the contents of '/home/runner/work/lop-nur-twin/lop-nur-twin'
+2026-12-13T19:18:44.2452504Z ##[group]Initializing the repository
+2026-12-13T19:18:44.2456229Z [command]/usr/bin/git init /home/runner/work/lop-nur-twin/lop-nur-twin
+2026-12-13T19:18:44.3622317Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T19:18:44.3623244Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T19:18:44.3623811Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T19:18:44.3624517Z hint: call:
+2026-12-13T19:18:44.3624780Z hint:
+2026-12-13T19:18:44.3625082Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T19:18:44.3625407Z hint:
+2026-12-13T19:18:44.3625702Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T19:18:44.3626108Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T19:18:44.3626444Z hint:
+2026-12-13T19:18:44.3626690Z hint: 	git branch -m <name>
+2026-12-13T19:18:44.3626906Z hint:
+2026-12-13T19:18:44.3627214Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T19:18:44.3635046Z Initialized empty Git repository in /home/runner/work/lop-nur-twin/lop-nur-twin/.git/
+2026-12-13T19:18:44.3644132Z [command]/usr/bin/git remote add origin https://github.com/topherchris420/lop-nur-twin
+2026-12-13T19:18:44.3693961Z ##[endgroup]
+2026-12-13T19:18:44.3694642Z ##[group]Disabling automatic garbage collection
+2026-12-13T19:18:44.3697099Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T19:18:44.3720324Z ##[endgroup]
+2026-12-13T19:18:44.3721129Z ##[group]Setting up auth
+2026-12-13T19:18:44.3725593Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:18:44.3753510Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:18:44.6746988Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:18:44.6772924Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:18:44.6919594Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:18:44.6943012Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:18:44.7087804Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T19:18:44.7113636Z ##[endgroup]
+2026-12-13T19:18:44.7114122Z ##[group]Fetching the repository
+2026-12-13T19:18:44.7124481Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9f422d26090bd70f1e7fe93b01db6fcd0f4e027b:refs/remotes/pull/262/merge
+2026-12-13T19:18:47.8766383Z From https://github.com/topherchris420/lop-nur-twin
+2026-12-13T19:18:47.8767033Z  * [new ref]         9f422d26090bd70f1e7fe93b01db6fcd0f4e027b -> pull/262/merge
+2026-12-13T19:18:47.8770250Z ##[endgroup]
+2026-12-13T19:18:47.8770981Z ##[group]Determining the checkout info
+2026-12-13T19:18:47.8772380Z ##[endgroup]
+2026-12-13T19:18:47.8777027Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T19:18:47.8862134Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T19:18:47.8876115Z ##[group]Checking out the ref
+2026-12-13T19:18:47.8880174Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/262/merge
+2026-12-13T19:18:48.4320879Z Note: switching to 'refs/remotes/pull/262/merge'.
+2026-12-13T19:18:48.4321290Z 
+2026-12-13T19:18:48.4321479Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T19:18:48.4322221Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T19:18:48.4322775Z state without impacting any branches by switching back to a branch.
+2026-12-13T19:18:48.4323054Z 
+2026-12-13T19:18:48.4323284Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T19:18:48.4323816Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T19:18:48.4324048Z 
+2026-12-13T19:18:48.4324159Z   git switch -c <new-branch-name>
+2026-12-13T19:18:48.4324332Z 
+2026-12-13T19:18:48.4324427Z Or undo this operation with:
+2026-12-13T19:18:48.4324834Z 
+2026-12-13T19:18:48.4324918Z   git switch -
+2026-12-13T19:18:48.4325082Z 
+2026-12-13T19:18:48.4325300Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T19:18:48.4325530Z 
+2026-12-13T19:18:48.4325841Z HEAD is now at 9f422d2 Merge 197b033f185aab5b3129865abdcb0f23f372fd6a into b076dde1d7e7fc82c2ad34e23fe5a90eda2d9e3e
+2026-12-13T19:18:48.4371871Z ##[endgroup]
+2026-12-13T19:18:48.4411047Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T19:18:48.4431142Z 9f422d26090bd70f1e7fe93b01db6fcd0f4e027b
+2026-12-13T19:18:48.4607406Z ##[group]Run docker build --progress=plain --tag lop-nur-verification .
+2026-12-13T19:18:48.4607924Z [36;1mdocker build --progress=plain --tag lop-nur-verification .[0m
+2026-12-13T19:18:49.1510181Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:18:49.1510564Z ##[endgroup]
+2026-12-13T19:18:53.9318631Z #0 building with "default" instance using docker driver
+2026-12-13T19:18:53.9319197Z 
+2026-12-13T19:18:53.9319331Z #1 [internal] load build definition from Dockerfile
+2026-12-13T19:18:53.9319688Z #1 transferring dockerfile: 2.90kB done
+2026-12-13T19:18:53.9319922Z #1 DONE 0.0s
+2026-12-13T19:18:53.9320100Z 
+2026-12-13T19:18:53.9320302Z #2 [auth] nginxinc/nginx-unprivileged:pull token for registry-1.docker.io
+2026-12-13T19:18:53.9320619Z #2 DONE 0.0s
+2026-12-13T19:18:53.9320846Z 
+2026-12-13T19:18:53.9321060Z #3 [auth] library/node:pull token for registry-1.docker.io
+2026-12-13T19:18:53.9321336Z #3 DONE 0.0s
+2026-12-13T19:18:53.9321434Z 
+2026-12-13T19:18:53.9321738Z #4 [auth] oven/bun:pull token for registry-1.docker.io
+2026-12-13T19:18:53.9322035Z #4 DONE 0.0s
+2026-12-13T19:18:53.9322130Z 
+2026-12-13T19:18:53.9322280Z #5 [internal] load metadata for docker.io/oven/bun:1.3.11-alpine
+2026-12-13T19:18:54.0581088Z #5 ...
+2026-12-13T19:18:54.0581378Z 
+2026-12-13T19:18:54.0581591Z #6 [internal] load metadata for docker.io/library/node:26.13-alpine
+2026-12-13T19:18:54.0582128Z #6 DONE 0.3s
+2026-12-13T19:18:54.2446913Z 
+2026-12-13T19:18:54.2448000Z #7 [internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.31-alpine
+2026-12-13T19:18:54.2449058Z #7 DONE 0.3s
+2026-12-13T19:18:54.2466419Z 
+2026-12-13T19:18:54.2467493Z #5 [internal] load metadata for docker.io/oven/bun:1.3.11-alpine
+2026-12-13T19:18:54.2485329Z #5 DONE 0.4s
+2026-12-13T19:18:54.2485919Z 
+2026-12-13T19:18:54.2486520Z #8 [internal] load .dockerignore
+2026-12-13T19:18:54.2487121Z #8 transferring context: 1.36kB done
+2026-12-13T19:18:54.2487701Z #8 DONE 0.0s
+2026-12-13T19:18:54.2487947Z 
+2026-12-13T19:18:54.2488681Z #9 [build 1/7] FROM docker.io/library/node:26.13-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+2026-12-13T19:18:54.2489949Z #9 resolve docker.io/library/node:26.13-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 done
+2026-12-13T19:18:54.2494671Z #9 sha256:6619d2fb3a0e9b22ca6cfebd58adb08cd5cf5b23a22de26345a626b38faf4640 442B / 442B 0.1s done
+2026-12-13T19:18:54.2495881Z #9 sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 2.61kB / 2.61kB done
+2026-12-13T19:18:54.2502027Z #9 sha256:a90bda2938f2b57112d94ee2e3722c5346efca76e4a034042b5223197567a16c 1.53kB / 1.53kB done
+2026-12-13T19:18:54.2503070Z #9 sha256:1185bc3113149ddf267acf78f69b0a12a48995d903b45a0e9926058ab5edab36 5.04kB / 5.04kB done
+2026-12-13T19:18:54.2504586Z #9 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.85MB / 3.85MB 0.1s done
+2026-12-13T19:18:54.2505716Z #9 sha256:1897eb5b8efbe1ed99a32ef6866ff95b81980e349f3e06e2c58656ed72a1079f 0B / 59.10MB 0.1s
+2026-12-13T19:18:54.3672996Z #9 sha256:1897eb5b8efbe1ed99a32ef6866ff95b81980e349f3e06e2c58656ed72a1079f 16.78MB / 59.10MB 0.2s
+2026-12-13T19:18:54.3674131Z #9 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0.1s
+2026-12-13T19:18:54.4761062Z #9 sha256:1897eb5b8efbe1ed99a32ef6866ff95b81980e349f3e06e2c58656ed72a1079f 27.26MB / 59.10MB 0.3s
+2026-12-13T19:18:54.4762152Z #9 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0.2s done
+2026-12-13T19:18:54.5839902Z #9 sha256:1897eb5b8efbe1ed99a32ef6866ff95b81980e349f3e06e2c58656ed72a1079f 32.51MB / 59.10MB 0.4s
+2026-12-13T19:18:54.7130315Z #9 sha256:1897eb5b8efbe1ed99a32ef6866ff95b81980e349f3e06e2c58656ed72a1079f 46.14MB / 59.10MB 0.5s
+2026-12-13T19:18:54.8169797Z #9 sha256:1897eb5b8efbe1ed99a32ef6866ff95b81980e349f3e06e2c58656ed72a1079f 56.62MB / 59.10MB 0.6s
+2026-12-13T19:18:54.9183961Z #9 sha256:1897eb5b8efbe1ed99a32ef6866ff95b81980e349f3e06e2c58656ed72a1079f 59.10MB / 59.10MB 0.7s done
+2026-12-13T19:18:54.9185724Z #9 extracting sha256:1897eb5b8efbe1ed99a32ef6866ff95b81980e349f3e06e2c58656ed72a1079f
+2026-12-13T19:18:55.0202362Z #9 ...
+2026-12-13T19:18:55.0202617Z 
+2026-12-13T19:18:55.0202783Z #10 [internal] load build context
+2026-12-13T19:18:55.0203369Z #10 transferring context: 146.57MB 0.8s done
+2026-12-13T19:18:55.0203745Z #10 DONE 0.9s
+2026-12-13T19:18:55.0203925Z 
+2026-12-13T19:18:55.0204393Z #9 [build 1/7] FROM docker.io/library/node:26.13-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+2026-12-13T19:18:55.4339537Z #9 ...
+2026-12-13T19:18:55.4340192Z 
+2026-12-13T19:18:55.4341303Z #11 [bun 1/1] FROM docker.io/oven/bun:1.3.11-alpine@sha256:7ed9f74c326d1c260abe247ac423ccbf5ac92af62bb442d515d1f92f21e8ea9b
+2026-12-13T19:18:55.4345006Z #11 resolve docker.io/oven/bun:1.3.11-alpine@sha256:7ed9f74c326d1c260abe247ac423ccbf5ac92af62bb442d515d1f92f21e8ea9b done
+2026-12-13T19:18:55.4346190Z #11 sha256:d49a2dee86fb12766dd648402d010ca105846a41bd58738454e53780d4bb8e97 3.80MB / 3.80MB 0.1s done
+2026-12-13T19:18:55.4347354Z #11 sha256:fc0ec1f5bd58cb7474b531945e8f18695f08edf439528c3c2a45e1bab5b6c08e 37.27MB / 37.27MB 0.6s done
+2026-12-13T19:18:55.4348392Z #11 sha256:7ed9f74c326d1c260abe247ac423ccbf5ac92af62bb442d515d1f92f21e8ea9b 1.61kB / 1.61kB done
+2026-12-13T19:18:55.4349663Z #11 sha256:d5033b198b338c67e514f404e777ee818e18d1b031b0c4ac0eb1112032ae7bf7 1.43kB / 1.43kB done
+2026-12-13T19:18:55.4350569Z #11 sha256:549c2fa69d031858929eebaaf955672716861034b8a5ae5447cde28ceabdb6d4 4.05kB / 4.05kB done
+2026-12-13T19:18:55.4351613Z #11 extracting sha256:d49a2dee86fb12766dd648402d010ca105846a41bd58738454e53780d4bb8e97 0.2s done
+2026-12-13T19:18:55.4352718Z #11 sha256:03b3f5a534a44d9c1fb2438e508fe7fd06c4d7dbd096bf33793b0ad2352d302b 185B / 185B 0.2s done
+2026-12-13T19:18:55.4353716Z #11 sha256:4a2349bcba98355777f3f6035465426b5ff0b349ec1c5d45de062e4d4c4c8218 297B / 297B 0.2s done
+2026-12-13T19:18:55.4355785Z #11 sha256:87733a8a8b5d8d5f90ef14ca42d593d276a52333778c17279c8347c0c4d4eddd 3.66MB / 3.66MB 0.3s done
+2026-12-13T19:18:55.4356499Z #11 sha256:905d3766bcbd6e739c07e2f0518af38a4678fa53c2cb6e05938944d18dfd3607 141B / 141B 0.4s done
+2026-12-13T19:18:55.4357219Z #11 extracting sha256:fc0ec1f5bd58cb7474b531945e8f18695f08edf439528c3c2a45e1bab5b6c08e 0.6s done
+2026-12-13T19:18:55.4357875Z #11 extracting sha256:4a2349bcba98355777f3f6035465426b5ff0b349ec1c5d45de062e4d4c4c8218 done
+2026-12-13T19:18:55.4358579Z #11 extracting sha256:03b3f5a534a44d9c1fb2438e508fe7fd06c4d7dbd096bf33793b0ad2352d302b done
+2026-12-13T19:18:55.4359505Z #11 extracting sha256:87733a8a8b5d8d5f90ef14ca42d593d276a52333778c17279c8347c0c4d4eddd 0.0s done
+2026-12-13T19:18:55.4360203Z #11 extracting sha256:905d3766bcbd6e739c07e2f0518af38a4678fa53c2cb6e05938944d18dfd3607 done
+2026-12-13T19:18:55.4360946Z #11 DONE 1.3s
+2026-12-13T19:18:55.4361145Z 
+2026-12-13T19:18:55.4361648Z #9 [build 1/7] FROM docker.io/library/node:26.13-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+2026-12-13T19:18:55.5609319Z #9 ...
+2026-12-13T19:18:55.5611287Z 
+2026-12-13T19:18:55.5616666Z #12 [runtime 1/4] FROM docker.io/nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
+2026-12-13T19:18:55.5621253Z #12 resolve docker.io/nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e done
+2026-12-13T19:18:55.5623051Z #12 sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e 6.79kB / 6.79kB done
+2026-12-13T19:18:55.5624033Z #12 sha256:38a8a5c12291fd9ffd154e13ab2157b356fbf4df3a3b5aee61f1bc3da5c70420 14.05kB / 14.05kB done
+2026-12-13T19:18:55.5624732Z #12 sha256:c3bcf3d1a53a027bfa515b9fe4fbbe7bf6b791476a5af853de439ad494b145bd 2.61kB / 2.61kB done
+2026-12-13T19:18:55.5625310Z #12 sha256:07332018f47f09de2e232cff8415a4dce3c2fb7129ebb83e2444201db0ae49dc 4.42MB / 4.42MB 0.4s done
+2026-12-13T19:18:55.5625851Z #12 extracting sha256:07332018f47f09de2e232cff8415a4dce3c2fb7129ebb83e2444201db0ae49dc 0.3s done
+2026-12-13T19:18:55.5626458Z #12 sha256:98f56d1336e80a6213c7fa6b57a44591d903a5ba0367ffcf7e17d23945a45ae2 628B / 628B 0.5s done
+2026-12-13T19:18:55.5626980Z #12 sha256:3c794113eaed57fcabb112aef3dfa212b90a3716693f9a1880f1b467d16efb22 2.79kB / 2.79kB 0.5s done
+2026-12-13T19:18:55.5627513Z #12 sha256:be5591e0fb89da30df0304b9663ba39c937c2fa5f09d6f9f3964aa0c6ea9b8c8 965B / 965B 0.6s done
+2026-12-13T19:18:55.5628066Z #12 sha256:f0d04b8df5099f1ca7f24fcfbfe3eae596ed7d5a52751db75e2dceec95d0dd3f 1.20kB / 1.20kB 0.6s done
+2026-12-13T19:18:55.5628582Z #12 sha256:42fc578c1955cb0c7d3d16356c313746c45bee691d7a99789700bd274d612474 403B / 403B 0.6s done
+2026-12-13T19:18:55.5629285Z #12 sha256:ba11abd8fbe489719ae490e8daec4c36f2d77b3ae6a9f8739b00a837228b40e2 1.40kB / 1.40kB 0.6s done
+2026-12-13T19:18:55.5630048Z #12 sha256:d7981fdc1147a441545ea51c6b447527f81476f3e06fe71792a3e01546f6e9bc 17.57MB / 17.57MB 0.8s done
+2026-12-13T19:18:55.5630952Z #12 extracting sha256:3c794113eaed57fcabb112aef3dfa212b90a3716693f9a1880f1b467d16efb22 done
+2026-12-13T19:18:55.5631742Z #12 extracting sha256:98f56d1336e80a6213c7fa6b57a44591d903a5ba0367ffcf7e17d23945a45ae2 done
+2026-12-13T19:18:55.5632708Z #12 extracting sha256:be5591e0fb89da30df0304b9663ba39c937c2fa5f09d6f9f3964aa0c6ea9b8c8 done
+2026-12-13T19:18:55.5637533Z #12 extracting sha256:42fc578c1955cb0c7d3d16356c313746c45bee691d7a99789700bd274d612474 done
+2026-12-13T19:18:55.5638806Z #12 extracting sha256:f0d04b8df5099f1ca7f24fcfbfe3eae596ed7d5a52751db75e2dceec95d0dd3f done
+2026-12-13T19:18:55.5639337Z #12 extracting sha256:ba11abd8fbe489719ae490e8daec4c36f2d77b3ae6a9f8739b00a837228b40e2 done
+2026-12-13T19:18:55.5639841Z #12 extracting sha256:d7981fdc1147a441545ea51c6b447527f81476f3e06fe71792a3e01546f6e9bc 0.3s done
+2026-12-13T19:18:55.5641037Z #12 DONE 1.3s
+2026-12-13T19:18:55.5641290Z 
+2026-12-13T19:18:55.5641801Z #9 [build 1/7] FROM docker.io/library/node:26.13-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+2026-12-13T19:18:56.2016433Z #9 extracting sha256:1897eb5b8efbe1ed99a32ef6866ff95b81980e349f3e06e2c58656ed72a1079f 1.2s done
+2026-12-13T19:18:56.4981569Z #9 extracting sha256:6619d2fb3a0e9b22ca6cfebd58adb08cd5cf5b23a22de26345a626b38faf4640
+2026-12-13T19:18:56.6479416Z #9 extracting sha256:6619d2fb3a0e9b22ca6cfebd58adb08cd5cf5b23a22de26345a626b38faf4640 done
+2026-12-13T19:18:56.6854967Z #9 DONE 2.6s
+2026-12-13T19:18:56.6855273Z 
+2026-12-13T19:18:56.6855578Z #13 [runtime 2/4] COPY --chown=101:101 deploy/nginx.conf /etc/nginx/conf.d/default.conf
+2026-12-13T19:18:57.9924883Z #13 DONE 2.4s
+2026-12-13T19:18:57.9925102Z 
+2026-12-13T19:18:57.9925408Z #14 [runtime 3/4] COPY --chown=101:101 deploy/security-headers.conf /etc/nginx/snippets/lop-nur-security-headers.conf
+2026-12-13T19:18:57.9926061Z #14 DONE 0.0s
+2026-12-13T19:18:57.9926174Z 
+2026-12-13T19:18:57.9926341Z #15 [build 2/7] COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+2026-12-13T19:18:58.2675771Z #15 DONE 0.4s
+2026-12-13T19:18:58.4328224Z 
+2026-12-13T19:18:58.4329035Z #16 [build 3/7] WORKDIR /app
+2026-12-13T19:18:58.4329581Z #16 DONE 0.0s
+2026-12-13T19:18:58.4329718Z 
+2026-12-13T19:18:58.4329916Z #17 [build 4/7] COPY package.json bun.lock ./
+2026-12-13T19:18:58.4330287Z #17 DONE 0.0s
+2026-12-13T19:18:58.4330483Z 
+2026-12-13T19:18:58.4331062Z #18 [build 5/7] RUN test "$(bun --version)" = "$(node -p 'require("./package.json").packageManager.slice(4)')"     && bun install --frozen-lockfile --ignore-scripts
+2026-12-13T19:18:58.5047764Z #18 0.219 bun install v1.3.11 (af24e281)
+2026-12-13T19:18:59.8141019Z #18 1.532 
+2026-12-13T19:18:59.8141448Z #18 1.532 + @eslint/js@9.39.5
+2026-12-13T19:18:59.8142103Z #18 1.532 + @tailwindcss/vite@4.3.5
+2026-12-13T19:18:59.8142470Z #18 1.532 + @tanstack/router-plugin@1.169.0
+2026-12-13T19:18:59.8142849Z #18 1.532 + @types/node@26.6.6
+2026-12-13T19:18:59.8143227Z #18 1.532 + @types/react@19.3.0
+2026-12-13T19:18:59.8143553Z #18 1.532 + @types/react-dom@19.3.0
+2026-12-13T19:18:59.8143949Z #18 1.532 + @types/three@0.187.0
+2026-12-13T19:18:59.8144303Z #18 1.532 + @vitejs/plugin-react@6.3.0
+2026-12-13T19:18:59.8145071Z #18 1.532 + @vitest/coverage-v8@5.1.1
+2026-12-13T19:18:59.8145418Z #18 1.532 + axe-core@4.14.1
+2026-12-13T19:18:59.8145741Z #18 1.532 + eslint@9.39.5
+2026-12-13T19:18:59.8146079Z #18 1.532 + eslint-plugin-jsx-a11y@6.10.2
+2026-12-13T19:18:59.8146442Z #18 1.532 + eslint-plugin-react-hooks@7.1.1
+2026-12-13T19:18:59.8146791Z #18 1.532 + globals@17.14.0
+2026-12-13T19:18:59.8147110Z #18 1.532 + prettier@3.10.1
+2026-12-13T19:18:59.8147466Z #18 1.532 + puppeteer@25.18.1
+2026-12-13T19:18:59.8147792Z #18 1.532 + tailwindcss@4.3.5
+2026-12-13T19:18:59.8148108Z #18 1.532 + typescript@6.0.3
+2026-12-13T19:18:59.8148439Z #18 1.532 + typescript-eslint@8.73.0
+2026-12-13T19:18:59.8148794Z #18 1.532 + vite@8.3.8
+2026-12-13T19:18:59.8149082Z #18 1.532 + vitest@5.1.0
+2026-12-13T19:18:59.8149398Z #18 1.532 + @anthropic-ai/sdk@1.12.0
+2026-12-13T19:18:59.8149758Z #18 1.532 + @radix-ui/react-separator@1.2.0
+2026-12-13T19:18:59.8150147Z #18 1.532 + @radix-ui/react-slot@1.3.3
+2026-12-13T19:18:59.8150516Z #18 1.532 + @react-three/drei@10.7.9
+2026-12-13T19:18:59.8151076Z #18 1.532 + @react-three/fiber@9.8.2
+2026-12-13T19:18:59.8151450Z #18 1.532 + @react-three/postprocessing@3.2.2
+2026-12-13T19:18:59.8151846Z #18 1.532 + @tanstack/react-router@1.170.46
+2026-12-13T19:18:59.8152244Z #18 1.532 + class-variance-authority@0.7.1
+2026-12-13T19:18:59.8152611Z #18 1.532 + clsx@2.1.1
+2026-12-13T19:18:59.8152913Z #18 1.532 + lucide-react@1.78.0
+2026-12-13T19:18:59.8153224Z #18 1.532 + postprocessing@6.39.6
+2026-12-13T19:18:59.8153586Z #18 1.532 + react@19.3.1
+2026-12-13T19:18:59.8153877Z #18 1.532 + react-dom@19.3.1
+2026-12-13T19:18:59.8154226Z #18 1.532 + simplex-noise@4.0.3
+2026-12-13T19:18:59.8154535Z #18 1.532 + tailwind-merge@3.7.1
+2026-12-13T19:18:59.8154859Z #18 1.532 + three@0.187.0
+2026-12-13T19:18:59.8155182Z #18 1.532 + zustand@5.1.0
+2026-12-13T19:18:59.8155491Z #18 1.532 
+2026-12-13T19:18:59.8155774Z #18 1.532 444 packages installed [1319.00ms]
+2026-12-13T19:19:01.0817119Z #18 DONE 2.8s
+2026-12-13T19:19:01.2324268Z 
+2026-12-13T19:19:01.2325017Z #19 [build 6/7] COPY . .
+2026-12-13T19:19:01.8043740Z #19 DONE 0.7s
+2026-12-13T19:19:01.9200810Z 
+2026-12-13T19:19:01.9201624Z #20 [build 7/7] RUN bun run build
+2026-12-13T19:19:01.9203775Z #20 0.087 $ node scripts/copy-noeterra-wasm.mjs && node scripts/run-ts.mjs scripts/validate-data.ts && node scripts/run-ts.mjs scripts/validate-bethesda.ts && node scripts/run-ts.mjs scripts/generate-manifest.ts && node scripts/run-ts.mjs scripts/validate-model-history.ts && vite build && node scripts/copy-fly-film.mjs && tsc --noEmit && node tools/jev-secret-scan.mjs dist && node tools/front-door.mjs dist
+2026-12-13T19:19:01.9206036Z #20 0.115 noeterra: engine not built (npm run noeterra:wasm); /noeterra will report it unavailable
+2026-12-13T19:19:02.1205059Z #20 0.316 [validate:data] OK: 20 segments, 3 aprons, 45 structures, 12 sources, 89 snap targets, 101 evidence records, 68 spatial subjects
+2026-12-13T19:19:02.9950235Z #20 1.190 [validate:bethesda] digital fly: FlyBody d015e9bfe441 (67 bodies, lod0 39965, lod1 5161 triangles) and VFB reference (35 terms, retrieved 2026-10-22T23:24:04.044Z) and grooming ethograms (44 + 55 flies, retrieved 2026-10-24T14:34:28.248Z) verified; experiment source digest 3a440f60616f current
+2026-12-13T19:19:03.1277606Z #20 1.190 [validate:bethesda] 3017 real OSM features, 597 streetscape features and 4225 real DTM samples; bounds, license and checksums verified; R.A.I.N. corpus 17 papers 054dbede8114 verified; demo recording rain-offline-181233e31d4835780967 at topherchris420/lop-nur-twin 8cbb172def9f verified; mathematical substrate openai/math 3344da59991e (375 families, index 19dff915bbc6) verified
+2026-12-13T19:19:03.1280605Z #20 1.321 [manifest] public/model-manifest.json — 45 structures, 101 evidence records, 12 sources
+2026-12-13T19:19:03.2279316Z #20 1.321 [manifest] geometry  sha256:d3025b45f8f81f6c9ced000988f4902d6ac37bef04b9d75a3bc359837293e78e
+2026-12-13T19:19:03.2280602Z #20 1.321 [manifest] evidence  sha256:05065bf363e1ef8d3246b25d632bf1de2a31ecf80b077b6b08d78137c3cd9140
+2026-12-13T19:19:03.2303089Z #20 1.423 [validate:model-history] OK: 5 revisions, 68 subjects, current model is r5
+2026-12-13T19:19:04.9364358Z #20 3.131 (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+2026-12-13T19:19:04.9365465Z #20 3.131   - import "../lib/noise" without a file extension (src/bethesda/model.ts:3:28). Add the file extension
+2026-12-13T19:19:04.9366238Z #20 3.131   - import "./contracts" without a file extension (src/bethesda/rain/standing.ts:55:8). Add the file extension
+2026-12-13T19:19:04.9366936Z #20 3.131   - import "../simulation" without a file extension (src/bethesda/rain/replay.ts:22:44). Add the file extension
+2026-12-13T19:19:04.9367547Z #20 3.131   - import "./contracts" without a file extension (src/bethesda/rain/record.ts:26:8). Add the file extension
+2026-12-13T19:19:04.9368174Z #20 3.131   - import "./contracts" without a file extension (src/bethesda/rain/authorization.ts:17:56). Add the file extension
+2026-12-13T19:19:04.9368855Z #20 3.131   - import "./experiments" without a file extension (src/bethesda/rain/standing.ts:61:8). Add the file extension
+2026-12-13T19:19:04.9369506Z #20 3.131   - import "../../game/pilot/hash" without a file extension (src/bethesda/rain/replay.ts:23:31). Add the file extension
+2026-12-13T19:19:04.9370081Z #20 3.131   - import "../simulation" without a file extension (src/bethesda/rain/runner.ts:20:59). Add the file extension
+2026-12-13T19:19:04.9370625Z #20 3.131   - import "./contracts" without a file extension (src/bethesda/rain/cases.ts:21:8). Add the file extension
+2026-12-13T19:19:04.9371418Z #20 3.131   - import "../scenarios" without a file extension (src/bethesda/rain/experiments.ts:31:8). Add the file extension
+2026-12-13T19:19:04.9371995Z #20 3.131   - import "../simulation" without a file extension (src/bethesda/rain/submission.ts:22:44). Add the file extension
+2026-12-13T19:19:04.9372616Z #20 3.131   - import "../../rain/sha256" without a file extension (src/bethesda/rain/record.ts:27:51). Add the file extension
+2026-12-13T19:19:04.9373195Z #20 3.131   - import "../../rain/sha256" without a file extension (src/bethesda/rain/authorization.ts:18:28). Add the file extension
+2026-12-13T19:19:04.9373760Z #20 3.131   - import "./session" without a file extension (src/bethesda/rain/standing.ts:62:57). Add the file extension
+2026-12-13T19:19:04.9374366Z #20 3.131   - import "./contracts" without a file extension (src/bethesda/rain/replay.ts:24:31). Add the file extension
+2026-12-13T19:19:04.9374924Z #20 3.131   - import "../model" without a file extension (src/bethesda/rain/experiments.ts:32:42). Add the file extension
+2026-12-13T19:19:04.9375487Z #20 3.131   - import "../../game/pilot/hash" without a file extension (src/bethesda/rain/runner.ts:21:31). Add the file extension
+2026-12-13T19:19:04.9376141Z #20 3.131   - import "./experiments" without a file extension (src/bethesda/rain/cases.ts:22:70). Add the file extension
+2026-12-13T19:19:04.9376691Z #20 3.131   - import "./contracts" without a file extension (src/bethesda/rain/submission.ts:33:8). Add the file extension
+2026-12-13T19:19:04.9377301Z #20 3.131   - import "./validation" without a file extension (src/bethesda/rain/record.ts:28:60). Add the file extension
+2026-12-13T19:19:04.9377878Z #20 3.131   - import "./authorization" without a file extension (src/bethesda/rain/standing.ts:63:37). Add the file extension
+2026-12-13T19:19:04.9378713Z #20 3.131   - import "./experiments" without a file extension (src/bethesda/rain/replay.ts:31:8). Add the file extension
+2026-12-13T19:19:04.9379296Z #20 3.131   - import "../simulation" without a file extension (src/bethesda/rain/experiments.ts:33:67). Add the file extension
+2026-12-13T19:19:04.9379856Z #20 3.131   - import "./record" without a file extension (src/bethesda/rain/submission.ts:35:75). Add the file extension
+2026-12-13T19:19:04.9380517Z #20 3.131   - import "../../rain/sha256" without a file extension (src/bethesda/rain/standing.ts:64:43). Add the file extension
+2026-12-13T19:19:04.9381228Z #20 3.131   - import "./authorization" without a file extension (src/bethesda/rain/replay.ts:32:37). Add the file extension
+2026-12-13T19:19:04.9381790Z #20 3.131   - import "./contracts" without a file extension (src/bethesda/rain/runner.ts:22:43). Add the file extension
+2026-12-13T19:19:04.9382347Z #20 3.131   - import "./authorization" without a file extension (src/bethesda/rain/cases.ts:23:47). Add the file extension
+2026-12-13T19:19:04.9382936Z #20 3.131   - import "../terrain" without a file extension (src/bethesda/rain/experiments.ts:34:33). Add the file extension
+2026-12-13T19:19:04.9383518Z #20 3.131   - import "./validation" without a file extension (src/bethesda/rain/submission.ts:36:42). Add the file extension
+2026-12-13T19:19:04.9384073Z #20 3.131   - import "./standing" without a file extension (src/bethesda/rain/replay.ts:33:32). Add the file extension
+2026-12-13T19:19:04.9384614Z #20 3.131   - import "./experiments" without a file extension (src/bethesda/rain/runner.ts:23:61). Add the file extension
+2026-12-13T19:19:04.9385164Z #20 3.131   - import "./lifecycle" without a file extension (src/bethesda/rain/cases.ts:24:40). Add the file extension
+2026-12-13T19:19:04.9385728Z #20 3.131   - import "../streetscape" without a file extension (src/bethesda/rain/experiments.ts:35:33). Add the file extension
+2026-12-13T19:19:04.9386323Z #20 3.131   - import "./observations" without a file extension (src/bethesda/rain/replay.ts:34:51). Add the file extension
+2026-12-13T19:19:04.9386877Z #20 3.131   - import "./contracts" without a file extension (src/bethesda/rain/session.ts:25:8). Add the file extension
+2026-12-13T19:19:04.9387406Z #20 3.131   - import "../lib/noise" without a file extension (src/bethesda/simulation.ts:18:28). Add the file extension
+2026-12-13T19:19:04.9387950Z #20 3.131   - import "./authorization" without a file extension (src/bethesda/rain/runner.ts:24:57). Add the file extension
+2026-12-13T19:19:04.9388524Z #20 3.131   - import "./provenance" without a file extension (src/bethesda/rain/cases.ts:25:63). Add the file extension
+2026-12-13T19:19:04.9389082Z #20 3.131   - import "./contracts" without a file extension (src/bethesda/rain/experiments.ts:55:8). Add the file extension
+2026-12-13T19:19:04.9389642Z #20 3.131   - import "./runner" without a file extension (src/bethesda/rain/replay.ts:42:8). Add the file extension
+2026-12-13T19:19:04.9390177Z #20 3.131   - import "../game/pilot/hash" without a file extension (src/bethesda/simulation.ts:19:31). Add the file extension
+2026-12-13T19:19:04.9390889Z #20 3.131   - import "./standing" without a file extension (src/bethesda/rain/runner.ts:25:68). Add the file extension
+2026-12-13T19:19:04.9391444Z #20 3.131   - import "./record" without a file extension (src/bethesda/rain/cases.ts:34:8). Add the file extension
+2026-12-13T19:19:04.9391991Z #20 3.131   - import "./validation" without a file extension (src/bethesda/rain/experiments.ts:56:53). Add the file extension
+2026-12-13T19:19:04.9392530Z #20 3.131   - import "./record" without a file extension (src/bethesda/rain/replay.ts:48:8). Add the file extension
+2026-12-13T19:19:04.9393078Z #20 3.131   - import "./model" without a file extension (src/bethesda/simulation.ts:35:8). Add the file extension
+2026-12-13T19:19:04.9393613Z #20 3.131   - import "./observations" without a file extension (src/bethesda/rain/runner.ts:32:8). Add the file extension
+2026-12-13T19:19:04.9394243Z #20 3.131   - import "./runner" without a file extension (src/bethesda/rain/cases.ts:35:43). Add the file extension
+2026-12-13T19:19:04.9394791Z #20 3.131   - import "../../rain/sha256" without a file extension (src/bethesda/rain/experiments.ts:57:43). Add the file extension
+2026-12-13T19:19:04.9395366Z #20 3.131   - import "../../rain/sha256" without a file extension (src/bethesda/rain/replay.ts:49:31). Add the file extension
+2026-12-13T19:19:04.9395938Z #20 3.131   - import "./network" without a file extension (src/bethesda/simulation.ts:45:8). Add the file extension
+2026-12-13T19:19:04.9396651Z #20 3.131   - import "../../rain/experiments/evaluate" without a file extension (src/bethesda/rain/runner.ts:33:26). Add the file extension
+2026-12-13T19:19:04.9397252Z #20 3.131   - import "./standing" without a file extension (src/bethesda/rain/cases.ts:41:8). Add the file extension
+2026-12-13T19:19:04.9398233Z #20 3.131   - import "../../rain/mathematics/contracts" without a file extension (src/bethesda/rain/experiments.ts:63:8). Add the file extension
+2026-12-13T19:19:04.9398856Z #20 3.131   - import "./lifecycle" without a file extension (src/bethesda/rain/replay.ts:50:40). Add the file extension
+2026-12-13T19:19:04.9399418Z #20 3.131   - import "./contract" without a file extension (src/bethesda/simulation.ts:57:8). Add the file extension
+2026-12-13T19:19:04.9400062Z #20 3.131   - import "./mathematics" without a file extension (src/bethesda/rain/experiments.ts:64:33). Add the file extension
+2026-12-13T19:19:04.9400635Z #20 3.131   - import "./scenarios" without a file extension (src/bethesda/simulation.ts:64:8). Add the file extension
+2026-12-13T19:19:04.9401866Z #20 3.131   - import "../model" without a file extension (src/bethesda/rain/observations.ts:12:52). Add the file extension
+2026-12-13T19:19:04.9402433Z #20 3.131   - import "../model" without a file extension (src/bethesda/rain/provenance.ts:13:30). Add the file extension
+2026-12-13T19:19:04.9402958Z #20 3.131   - import "./model" without a file extension (src/bethesda/terrain.ts:4:40). Add the file extension
+2026-12-13T19:19:04.9403602Z #20 3.131   - import "../../rain/mathematics/contracts" without a file extension (src/bethesda/rain/mathematics.ts:26:8). Add the file extension
+2026-12-13T19:19:04.9404246Z #20 3.131   - import "./contract" without a file extension (src/bethesda/scenarios.ts:15:45). Add the file extension
+2026-12-13T19:19:04.9404831Z #20 3.131   - import "./model" without a file extension (src/bethesda/streetscape.ts:19:8). Add the file extension
+2026-12-13T19:19:04.9405397Z #20 3.131   - import "./streetscape" without a file extension (src/bethesda/simulation.ts:71:8). Add the file extension
+2026-12-13T19:19:04.9405961Z #20 3.131   - import "../simulation" without a file extension (src/bethesda/rain/observations.ts:13:50). Add the file extension
+2026-12-13T19:19:04.9406624Z #20 3.131   - import "../simulation" without a file extension (src/bethesda/rain/provenance.ts:14:44). Add the file extension
+2026-12-13T19:19:04.9407320Z #20 3.131   - import "./model" without a file extension (src/bethesda/scenarios.ts:29:8). Add the file extension
+2026-12-13T19:19:04.9407863Z #20 3.131   - import "./network" without a file extension (src/bethesda/streetscape.ts:20:43). Add the file extension
+2026-12-13T19:19:04.9408389Z #20 3.131   - import "./terrain" without a file extension (src/bethesda/simulation.ts:72:43). Add the file extension
+2026-12-13T19:19:04.9409002Z #20 3.131   - import "./contracts" without a file extension (src/bethesda/rain/observations.ts:20:8). Add the file extension
+2026-12-13T19:19:04.9409616Z #20 3.131   - import "../terrain" without a file extension (src/bethesda/rain/provenance.ts:15:33). Add the file extension
+2026-12-13T19:19:04.9410186Z #20 3.131   - import "./network" without a file extension (src/bethesda/scenarios.ts:30:23). Add the file extension
+2026-12-13T19:19:04.9410882Z #20 3.131   - import "../../rain/sha256" without a file extension (src/bethesda/rain/observations.ts:21:31). Add the file extension
+2026-12-13T19:19:04.9411546Z #20 3.131   - import "../streetscape" without a file extension (src/bethesda/rain/provenance.ts:16:33). Add the file extension
+2026-12-13T19:19:04.9412106Z #20 3.131   - import "./streetscape" without a file extension (src/bethesda/scenarios.ts:31:54). Add the file extension
+2026-12-13T19:19:04.9412651Z #20 3.131   - import "./model" without a file extension (src/bethesda/network.ts:13:8). Add the file extension
+2026-12-13T19:19:04.9413172Z #20 3.131   - import "./contracts" without a file extension (src/bethesda/rain/provenance.ts:24:8). Add the file extension
+2026-12-13T19:19:04.9413788Z #20 3.131   - import "./terrain" without a file extension (src/bethesda/scenarios.ts:32:26). Add the file extension
+2026-12-13T19:19:04.9414243Z #20 3.131 Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+2026-12-13T19:19:05.2698123Z #20 3.465 vite v8.3.8 building client environment for production...
+2026-12-13T19:19:05.4305539Z #20 3.475 transforming...
+2026-12-13T19:19:09.4590068Z #20 7.654 ✓ 3358 modules transformed.
+2026-12-13T19:19:09.6135244Z #20 7.809 rendering chunks...
+2026-12-13T19:19:09.8353172Z #20 8.030 computing gzip size...
+2026-12-13T19:19:10.0269659Z #20 8.069 dist/assets/captions-BCYcCM91.vtt                                  3.14 kB
+2026-12-13T19:19:10.0270551Z #20 8.069 dist/index.html                                                    3.69 kB │ gzip:   1.56 kB
+2026-12-13T19:19:10.0271227Z #20 8.069 dist/film/tour/index.html                                          6.97 kB │ gzip:   2.42 kB
+2026-12-13T19:19:10.0271688Z #20 8.069 dist/assets/glide.seed42.eval.json-n4mDIMYG.gz                    17.41 kB
+2026-12-13T19:19:10.0272172Z #20 8.069 dist/assets/glide.seed47.eval.json-2QyrkZ5c.gz                    18.65 kB
+2026-12-13T19:19:10.0272590Z #20 8.069 dist/assets/glide.seed43.eval.json-C5e3xG4U.gz                    20.03 kB
+2026-12-13T19:19:10.0273031Z #20 8.069 dist/assets/poster-DOQeX5pX.webp                                  21.42 kB
+2026-12-13T19:19:10.0273494Z #20 8.069 dist/assets/glide.seed42.eval.json-0G_LOhX0.gz                    22.89 kB
+2026-12-13T19:19:10.0273931Z #20 8.069 dist/assets/glide.seed50.eval.json-CxtqIzDW.gz                    23.35 kB
+2026-12-13T19:19:10.0274413Z #20 8.069 dist/assets/glide.seed45.eval.json-D0ROJlJ_.gz                    23.83 kB
+2026-12-13T19:19:10.0274822Z #20 8.069 dist/assets/glide.seed48.eval.json-BxVFfzim.gz                    24.09 kB
+2026-12-13T19:19:10.0275240Z #20 8.069 dist/assets/glide.seed44.eval.json-B1uIG5ji.gz                    25.11 kB
+2026-12-13T19:19:10.0275675Z #20 8.069 dist/assets/glide.seed49.eval.json-CknJIdJ4.gz                    25.97 kB
+2026-12-13T19:19:10.0276089Z #20 8.069 dist/assets/glide.seed46.eval.json-CIoS10jA.gz                    27.10 kB
+2026-12-13T19:19:10.0276530Z #20 8.069 dist/assets/glide.seed42.eval.json-sNDYhmYV.gz                    28.19 kB
+2026-12-13T19:19:10.0277028Z #20 8.069 dist/assets/glide.seed43.eval.json-Br2BcDFT.gz                    28.35 kB
+2026-12-13T19:19:10.0277636Z #20 8.069 dist/assets/glide.seed51.eval.json-B926NCll.gz                    30.40 kB
+2026-12-13T19:19:10.0278208Z #20 8.069 dist/assets/glide.seed46.eval.json-BKQ5KPw5.gz                    30.66 kB
+2026-12-13T19:19:10.0278837Z #20 8.069 dist/assets/glide.seed51.eval.json-DqebJVCz.gz                    30.75 kB
+2026-12-13T19:19:10.0279400Z #20 8.069 dist/assets/glide.seed43.eval.json-CAEQ9syd.gz                    31.03 kB
+2026-12-13T19:19:10.0279981Z #20 8.069 dist/assets/glide.seed49.eval.json-CCn_gBFC.gz                    31.50 kB
+2026-12-13T19:19:10.0280532Z #20 8.069 dist/assets/glide.seed44.eval.json-DelbBviR.gz                    31.55 kB
+2026-12-13T19:19:10.0281230Z #20 8.069 dist/assets/glide.seed48.eval.json-CCFpOEvX.gz                    31.97 kB
+2026-12-13T19:19:10.0281803Z #20 8.069 dist/assets/skirmisher-steps.seed44.eval.json-Bte9JGZg.gz         32.05 kB
+2026-12-13T19:19:10.0282425Z #20 8.069 dist/assets/skirmisher-steps.seed42.eval.json-C4qYsJfx.gz         33.66 kB
+2026-12-13T19:19:10.0282936Z #20 8.069 dist/assets/glide.seed45.eval.json-DNCBCJbI.gz                    33.96 kB
+2026-12-13T19:19:10.0283690Z #20 8.069 dist/assets/skirmisher-steps.seed42.eval.json-DnUvGppO.gz         34.54 kB
+2026-12-13T19:19:10.0284328Z #20 8.069 dist/assets/skirmisher-places.seed43.eval.json-3tFNXS-K.gz        34.91 kB
+2026-12-13T19:19:10.0284901Z #20 8.069 dist/assets/glide.seed50.eval.json-ebik5QSM.gz                    35.26 kB
+2026-12-13T19:19:10.0285492Z #20 8.069 dist/assets/skirmisher-steps.seed44.eval.json-BcfjLbTw.gz         35.50 kB
+2026-12-13T19:19:10.0286360Z #20 8.069 dist/assets/skirmisher-places.seed42.eval.json-BtB36TEI.gz        36.99 kB
+2026-12-13T19:19:10.0286980Z #20 8.069 dist/assets/skirmisher-steps.seed43.eval.json-C76gm7ip.gz         37.18 kB
+2026-12-13T19:19:10.0287652Z #20 8.069 dist/assets/skirmisher-places.seed42.eval.json-DLUx5Lhb.gz        37.35 kB
+2026-12-13T19:19:10.0288295Z #20 8.069 dist/assets/glide.seed47.eval.json-DvnQFiTn.gz                    38.23 kB
+2026-12-13T19:19:10.0288949Z #20 8.069 dist/assets/skirmisher-steps.seed43.eval.json-DFKsWrRt.gz         38.46 kB
+2026-12-13T19:19:10.0289872Z #20 8.069 dist/assets/skirmisher-places.seed44.eval.json-D9duTwsv.gz        40.24 kB
+2026-12-13T19:19:10.0290542Z #20 8.069 dist/assets/skirmisher-places.seed44.eval.json-DCj0U89d.gz        44.57 kB
+2026-12-13T19:19:10.0291280Z #20 8.069 dist/assets/jev.seed42.eval.json-B71rccxo.gz                      45.59 kB
+2026-12-13T19:19:10.0291789Z #20 8.069 dist/assets/skirmisher-places.seed43.eval.json-Cb5kFD_6.gz        46.50 kB
+2026-12-13T19:19:10.0292242Z #20 8.069 dist/assets/random.seed42.eval.json-54Zg3w6P.gz                   47.64 kB
+2026-12-13T19:19:10.0292697Z #20 8.069 dist/assets/random.seed43.eval.json-BPKV0JAC.gz                   50.41 kB
+2026-12-13T19:19:10.0293154Z #20 8.069 dist/assets/jev.seed43.eval.json-CleCA-Vl.gz                      51.75 kB
+2026-12-13T19:19:10.0293566Z #20 8.069 dist/assets/marksman.seed44.eval.json-Bj_VpN9V.gz                 59.31 kB
+2026-12-13T19:19:10.0293995Z #20 8.069 dist/assets/jev.seed42.eval.json-D4Jk8-ME.gz                      60.81 kB
+2026-12-13T19:19:10.0294421Z #20 8.069 dist/assets/skirmisher-precision.seed43.eval.json-T14DIWLZ.gz     63.90 kB
+2026-12-13T19:19:10.0294947Z #20 8.069 dist/assets/skirmisher.seed42.eval.json-Dw8nu1pH.gz               63.96 kB
+2026-12-13T19:19:10.0295379Z #20 8.069 dist/assets/marksman.seed47.eval.json-B0EStGIU.gz                 64.02 kB
+2026-12-13T19:19:10.0295817Z #20 8.069 dist/assets/skirmisher-direct.seed44.eval.json-BVs-vUnw.gz        67.04 kB
+2026-12-13T19:19:10.0296296Z #20 8.069 dist/assets/marksman.seed42.eval.json-Ce1Srihv.gz                 67.62 kB
+2026-12-13T19:19:10.0296710Z #20 8.069 dist/assets/marksman.seed49.eval.json-CNzNzgnb.gz                 67.91 kB
+2026-12-13T19:19:10.0297165Z #20 8.069 dist/assets/marksman.seed51.eval.json-DcUNxie4.gz                 68.92 kB
+2026-12-13T19:19:10.0297587Z #20 8.069 dist/assets/marksman.seed48.eval.json-DzTHll9S.gz                 68.96 kB
+2026-12-13T19:19:10.0298009Z #20 8.069 dist/assets/marksman.seed43.eval.json-EZ8F06Pk.gz                 69.58 kB
+2026-12-13T19:19:10.0298461Z #20 8.069 dist/assets/marksman.seed45.eval.json-ioY0nNMC.gz                 70.57 kB
+2026-12-13T19:19:10.0298901Z #20 8.069 dist/assets/skirmisher-precision.seed42.eval.json-BRFWm_1C.gz     70.61 kB
+2026-12-13T19:19:10.0299371Z #20 8.069 dist/assets/skirmisher-degraded.seed42.eval.json-ChOK9eFl.gz      72.17 kB
+2026-12-13T19:19:10.0299797Z #20 8.069 dist/assets/skirmisher-degraded.seed43.eval.json-5RvaVA2_.gz      72.74 kB
+2026-12-13T19:19:10.0300270Z #20 8.069 dist/assets/marksman.seed50.eval.json-B7tspJtw.gz                 73.18 kB
+2026-12-13T19:19:10.0300931Z #20 8.069 dist/assets/marksman.seed46.eval.json-Qcti-HpE.gz                 74.14 kB
+2026-12-13T19:19:10.0301371Z #20 8.069 dist/assets/random-direct.seed42.eval.json-BbGmatWw.gz            74.42 kB
+2026-12-13T19:19:10.0301825Z #20 8.069 dist/assets/skirmisher.seed44.eval.json-CiMgqOsC.gz               75.49 kB
+2026-12-13T19:19:10.0302365Z #20 8.069 dist/assets/jev.seed43.eval.json-DGR3hXWn.gz                      76.75 kB
+2026-12-13T19:19:10.0302828Z #20 8.069 dist/assets/skirmisher-direct.seed42.eval.json-1n9j08oQ.gz        76.95 kB
+2026-12-13T19:19:10.0303292Z #20 8.069 dist/assets/random.seed45.eval.json-CgL6VQeG.gz                   78.05 kB
+2026-12-13T19:19:10.0303721Z #20 8.069 dist/assets/skirmisher.seed43.eval.json-71GRmeuz.gz               78.23 kB
+2026-12-13T19:19:10.0304177Z #20 8.069 dist/assets/skirmisher-degraded.seed44.eval.json-CbT9DeSG.gz      83.06 kB
+2026-12-13T19:19:10.0304679Z #20 8.069 dist/assets/skirmisher-direct.seed43.eval.json-B5QK2RMm.gz        84.22 kB
+2026-12-13T19:19:10.0305175Z #20 8.069 dist/assets/jev.seed48.eval.json-zjkpegVQ.gz                      84.59 kB
+2026-12-13T19:19:10.0305836Z #20 8.069 dist/assets/skirmisher-precision.seed44.eval.json-5AcVm0lP.gz     86.63 kB
+2026-12-13T19:19:10.0306446Z #20 8.069 dist/assets/random.seed51.eval.json-D1rK0yS3.gz                   87.69 kB
+2026-12-13T19:19:10.0307263Z #20 8.069 dist/assets/flybody-lod1-CkalxyAp.json                            89.54 kB │ gzip:  31.46 kB
+2026-12-13T19:19:10.0307874Z #20 8.069 dist/assets/jev.seed50.eval.json-DV4z1E99.gz                      90.72 kB
+2026-12-13T19:19:10.0308419Z #20 8.069 dist/assets/random-degraded.seed42.eval.json-BJb1UoXB.gz          92.10 kB
+2026-12-13T19:19:10.0309016Z #20 8.069 dist/assets/jev.seed46.eval.json-CgK0DheA.gz                      92.39 kB
+2026-12-13T19:19:10.0309564Z #20 8.069 dist/assets/jev.seed46.eval.json-BZeUYfsw.gz                      92.44 kB
+2026-12-13T19:19:10.0310140Z #20 8.069 dist/assets/random.seed42.eval.json-DxNLdKUz.gz                   92.93 kB
+2026-12-13T19:19:10.0310924Z #20 8.069 dist/assets/jev.seed51.eval.json-BM1YsQw9.gz                      94.21 kB
+2026-12-13T19:19:10.0311493Z #20 8.069 dist/assets/jev.seed44.eval.json-Dlro1fXp.gz                      94.32 kB
+2026-12-13T19:19:10.0312066Z #20 8.069 dist/assets/jev.seed47.eval.json-DzAKQpOc.gz                      94.38 kB
+2026-12-13T19:19:10.0312609Z #20 8.069 dist/assets/random.seed42.eval.json-CyGr1MSC.gz                   94.45 kB
+2026-12-13T19:19:10.0313128Z #20 8.069 dist/assets/jev.seed45.eval.json-oGLP4Wa5.gz                      94.51 kB
+2026-12-13T19:19:10.0313685Z #20 8.069 dist/assets/jev.seed47.eval.json-BQHtNu9Z.gz                      94.88 kB
+2026-12-13T19:19:10.0314311Z #20 8.069 dist/assets/jev.seed49.eval.json-CY5eArh6.gz                      95.23 kB
+2026-12-13T19:19:10.0314870Z #20 8.069 dist/assets/jev.seed49.eval.json-BtTuOgKP.gz                      95.64 kB
+2026-12-13T19:19:10.0315283Z #20 8.069 dist/assets/random.seed42.eval.json-CosxucQi.gz                   96.12 kB
+2026-12-13T19:19:10.0315702Z #20 8.069 dist/assets/random.seed49.eval.json-DAWhVeAP.gz                   96.13 kB
+2026-12-13T19:19:10.0316123Z #20 8.069 dist/assets/random.seed47.eval.json-Bx5-9gng.gz                   96.14 kB
+2026-12-13T19:19:10.0316560Z #20 8.069 dist/assets/jev.seed42.eval.json-ghaNrh-r.gz                      97.20 kB
+2026-12-13T19:19:10.0316980Z #20 8.069 dist/assets/random.seed44.eval.json-BjOTpiqd.gz                   97.44 kB
+2026-12-13T19:19:10.0317391Z #20 8.069 dist/assets/random.seed49.eval.json-BbwI0tdB.gz                   97.56 kB
+2026-12-13T19:19:10.0317820Z #20 8.069 dist/assets/random.seed51.eval.json-Bhc8Dc6o.gz                   97.61 kB
+2026-12-13T19:19:10.0318231Z #20 8.069 dist/assets/random.seed50.eval.json-DnPXD7b7.gz                   97.70 kB
+2026-12-13T19:19:10.0318647Z #20 8.069 dist/assets/random.seed44.eval.json-BiXgIZ3f.gz                   98.03 kB
+2026-12-13T19:19:10.0319076Z #20 8.069 dist/assets/random-direct.seed44.eval.json-CyvtNBKN.gz            98.18 kB
+2026-12-13T19:19:10.0319488Z #20 8.069 dist/assets/random.seed43.eval.json-CaBm_Oxc.gz                   98.26 kB
+2026-12-13T19:19:10.0319880Z #20 8.069 dist/assets/random.seed43.eval.json-Sr7eP40j.gz                   98.43 kB
+2026-12-13T19:19:10.0320313Z #20 8.069 dist/assets/random.seed47.eval.json-DelWRBL6.gz                   98.53 kB
+2026-12-13T19:19:10.0321041Z #20 8.069 dist/assets/jev.seed45.eval.json-YzJo0I9C.gz                      99.12 kB
+2026-12-13T19:19:10.0321461Z #20 8.069 dist/assets/jev.seed48.eval.json-C5HWXlZ_.gz                      99.68 kB
+2026-12-13T19:19:10.0321868Z #20 8.069 dist/assets/jev.seed51.eval.json-DuHrLrtV.gz                     100.19 kB
+2026-12-13T19:19:10.0322270Z #20 8.069 dist/assets/random-direct.seed43.eval.json-BUCkM9Fa.gz           100.39 kB
+2026-12-13T19:19:10.0322710Z #20 8.069 dist/assets/jev.seed50.eval.json-YZgMqz2a.gz                     100.73 kB
+2026-12-13T19:19:10.0323194Z #20 8.069 dist/assets/random.seed43.eval.json-BweMpopu.gz                  100.82 kB
+2026-12-13T19:19:10.0323608Z #20 8.069 dist/assets/random.seed48.eval.json-zDpy153E.gz                  102.27 kB
+2026-12-13T19:19:10.0324076Z #20 8.069 dist/assets/random-degraded.seed43.eval.json-BV-hbu3T.gz         102.64 kB
+2026-12-13T19:19:10.0324481Z #20 8.069 dist/assets/random.seed46.eval.json-BhxesR_i.gz                  103.29 kB
+2026-12-13T19:19:10.0324928Z #20 8.069 dist/assets/jev.seed44.eval.json-T-tW-iXm.gz                     103.86 kB
+2026-12-13T19:19:10.0325337Z #20 8.069 dist/assets/random.seed45.eval.json-DUna-rJp.gz                  104.20 kB
+2026-12-13T19:19:10.0325754Z #20 8.069 dist/assets/random-precision.seed42.eval.json-B4yOgWU5.gz        106.43 kB
+2026-12-13T19:19:10.0326181Z #20 8.069 dist/assets/random.seed48.eval.json-CmofNtiA.gz                  106.50 kB
+2026-12-13T19:19:10.0326602Z #20 8.069 dist/assets/random-degraded.seed44.eval.json-B26FDbR4.gz         106.93 kB
+2026-12-13T19:19:10.0327079Z #20 8.069 dist/assets/jev.seed43.eval.json-u6ok6P50.gz                     106.97 kB
+2026-12-13T19:19:10.0327487Z #20 8.069 dist/assets/random.seed46.eval.json-Deo_sUXP.gz                  107.87 kB
+2026-12-13T19:19:10.0327889Z #20 8.069 dist/assets/random.seed50.eval.json-ErcEqswB.gz                  107.92 kB
+2026-12-13T19:19:10.0328322Z #20 8.069 dist/assets/random-precision.seed44.eval.json-oos75nHD.gz        114.77 kB
+2026-12-13T19:19:10.0328763Z #20 8.069 dist/assets/random-precision.seed43.eval.json-CaSjGH9Z.gz        115.13 kB
+2026-12-13T19:19:10.0329206Z #20 8.069 dist/assets/random.seed44.eval.json-Dus0ZytX.gz                  115.95 kB
+2026-12-13T19:19:10.0329875Z #20 8.069 dist/assets/flybody-lod0-Bo4lM7L6.json                           547.14 kB │ gzip: 193.53 kB
+2026-12-13T19:19:10.0330382Z #20 8.069 dist/assets/experimentWorker-Cus35WRO.js                       1,345.28 kB
+2026-12-13T19:19:10.0331043Z #20 8.069 dist/assets/index-HQNp6U4V.css                                     1.05 kB │ gzip:   0.58 kB
+2026-12-13T19:19:10.0331568Z #20 8.069 dist/assets/read-respond-oXXV4-TC.css                              2.91 kB │ gzip:   1.18 kB
+2026-12-13T19:19:10.0332414Z #20 8.069 dist/assets/guide-D86ucWsA.css                                     6.23 kB │ gzip:   2.05 kB
+2026-12-13T19:19:10.0332908Z #20 8.069 dist/assets/play-BF6NGjR0.css                                     10.30 kB │ gzip:   3.18 kB
+2026-12-13T19:19:10.0333417Z #20 8.069 dist/assets/index-QNukG28-.css                                    99.90 kB │ gzip:  18.52 kB
+2026-12-13T19:19:10.0333966Z #20 8.069 dist/assets/safeUrl-CsuL9jES.js                                    0.18 kB │ gzip:   0.16 kB
+2026-12-13T19:19:10.0334448Z #20 8.069 dist/assets/x-RXzQFDy5.js                                          0.18 kB │ gzip:   0.17 kB
+2026-12-13T19:19:10.0334955Z #20 8.069 dist/assets/play-CS-R9XPo.js                                       0.21 kB │ gzip:   0.19 kB
+2026-12-13T19:19:10.0335465Z #20 8.069 dist/assets/ScrollRegion-DYsX8CzM.js                               0.23 kB │ gzip:   0.19 kB
+2026-12-13T19:19:10.0335948Z #20 8.069 dist/assets/table-2-BgaFoevK.js                                    0.24 kB │ gzip:   0.21 kB
+2026-12-13T19:19:10.0336496Z #20 8.069 dist/assets/upload-3SBc9r0H.js                                     0.25 kB │ gzip:   0.21 kB
+2026-12-13T19:19:10.0336987Z #20 8.069 dist/assets/download-BLTktOkh.js                                   0.26 kB │ gzip:   0.21 kB
+2026-12-13T19:19:10.0337565Z #20 8.069 dist/assets/check-D7yoI7DO.js                                      0.29 kB │ gzip:   0.22 kB
+2026-12-13T19:19:10.0338038Z #20 8.069 dist/assets/book-open-ta-Vhj1q.js                                  0.31 kB │ gzip:   0.24 kB
+2026-12-13T19:19:10.0338497Z #20 8.069 dist/assets/box-BX9H00f4.js                                        0.33 kB │ gzip:   0.24 kB
+2026-12-13T19:19:10.0339016Z #20 8.069 dist/assets/units-CD-I9qhb.js                                      0.34 kB │ gzip:   0.21 kB
+2026-12-13T19:19:10.0339570Z #20 8.069 dist/assets/shaderPatch-DmH9P7tA.js                                0.34 kB │ gzip:   0.26 kB
+2026-12-13T19:19:10.0340077Z #20 8.069 dist/assets/earth-DDRsJtA8.js                                      0.44 kB │ gzip:   0.30 kB
+2026-12-13T19:19:10.0340566Z #20 8.069 dist/assets/canonicalJson-Cw1cCvzv.js                              0.53 kB │ gzip:   0.33 kB
+2026-12-13T19:19:10.0341209Z #20 8.069 dist/assets/index-Rbo3Wk7A.js                                      0.57 kB │ gzip:   0.38 kB
+2026-12-13T19:19:10.0341734Z #20 8.069 dist/assets/FallbackPlan-D--MxpSw.js                               0.63 kB │ gzip:   0.40 kB
+2026-12-13T19:19:10.0342315Z #20 8.069 dist/assets/modulepreload-polyfill-P2Xu9kJm.js                     0.67 kB │ gzip:   0.38 kB
+2026-12-13T19:19:10.0342834Z #20 8.069 dist/assets/manifest-D6W_bnLz.js                                   0.68 kB │ gzip:   0.44 kB
+2026-12-13T19:19:10.0343350Z #20 8.069 dist/assets/manifest-Cmjohwsx.js                                   0.69 kB │ gzip:   0.45 kB
+2026-12-13T19:19:10.0343829Z #20 8.069 dist/assets/scan-D4dysLDB.js                                       0.69 kB │ gzip:   0.37 kB
+2026-12-13T19:19:10.0344347Z #20 8.069 dist/assets/rolldown-runtime-XKyaHtl9.js                           0.72 kB │ gzip:   0.42 kB
+2026-12-13T19:19:10.0344870Z #20 8.069 dist/assets/metrology-Dc5tok2B.js                                  0.76 kB │ gzip:   0.44 kB
+2026-12-13T19:19:10.0345382Z #20 8.069 dist/assets/live-CTDtFIVW.js                                       0.87 kB │ gzip:   0.50 kB
+2026-12-13T19:19:10.0345872Z #20 8.069 dist/assets/CinematicRig-Bhv0CP7_.js                               0.90 kB │ gzip:   0.50 kB
+2026-12-13T19:19:10.0346347Z #20 8.069 dist/assets/gait-D8W7V5Ri.js                                       0.94 kB │ gzip:   0.49 kB
+2026-12-13T19:19:10.0346905Z #20 8.069 dist/assets/manifestSchema-DHIYYbi5.js                             1.46 kB │ gzip:   0.73 kB
+2026-12-13T19:19:10.0347472Z #20 8.069 dist/assets/programWarmup-BK3mYbyg.js                              1.52 kB │ gzip:   0.78 kB
+2026-12-13T19:19:10.0347980Z #20 8.069 dist/assets/Effects-4NUfxWT6.js                                    1.91 kB │ gzip:   0.90 kB
+2026-12-13T19:19:10.0348487Z #20 8.069 dist/assets/sha256-DpdXisJ3.js                                     2.11 kB │ gzip:   1.27 kB
+2026-12-13T19:19:10.0349019Z #20 8.069 dist/assets/verification-cOXjfy8U.js                               2.49 kB │ gzip:   0.91 kB
+2026-12-13T19:19:10.0349591Z #20 8.069 dist/assets/verification-CyOTNN3R.js                               2.51 kB │ gzip:   0.96 kB
+2026-12-13T19:19:10.0350102Z #20 8.069 dist/assets/noise-C9mQe6by.js                                      2.54 kB │ gzip:   1.31 kB
+2026-12-13T19:19:10.0350597Z #20 8.069 dist/assets/webgl-DyTOy2Lt.js                                      3.66 kB │ gzip:   1.77 kB
+2026-12-13T19:19:10.0351252Z #20 8.069 dist/assets/drawState-Cs8MKTn8.js                                  3.73 kB │ gzip:   1.52 kB
+2026-12-13T19:19:10.0351767Z #20 8.069 dist/assets/neural-C7MjlN21.js                                     4.97 kB │ gzip:   1.81 kB
+2026-12-13T19:19:10.0352320Z #20 8.069 dist/assets/ik-CTUIYV0C.js                                         6.24 kB │ gzip:   2.34 kB
+2026-12-13T19:19:10.0352807Z #20 8.069 dist/assets/pose-BHbVrZ9z.js                                       6.60 kB │ gzip:   2.92 kB
+2026-12-13T19:19:10.0353302Z #20 8.069 dist/assets/shadow-fuC67nh8.js                                     7.92 kB │ gzip:   1.29 kB
+2026-12-13T19:19:10.0353876Z #20 8.069 dist/assets/FlyView-c2qMg0Md.js                                    8.11 kB │ gzip:   3.73 kB
+2026-12-13T19:19:10.0354369Z #20 8.069 dist/assets/shadow-BxtMoa1k.js                                     9.68 kB │ gzip:   1.64 kB
+2026-12-13T19:19:10.0354898Z #20 8.069 dist/assets/SitePlan-Cv2xP1Qn.js                                  12.24 kB │ gzip:   4.91 kB
+2026-12-13T19:19:10.0355407Z #20 8.069 dist/assets/protocol-D-H8IgJs.js                                  13.41 kB │ gzip:   3.79 kB
+2026-12-13T19:19:10.0355995Z #20 8.069 dist/assets/protocol-DKTmpZZK.js                                  13.41 kB │ gzip:   3.79 kB
+2026-12-13T19:19:10.0356523Z #20 8.069 dist/assets/plate-math-CpyZ2wic.js                                13.72 kB │ gzip:   5.45 kB
+2026-12-13T19:19:10.0357035Z #20 8.069 dist/assets/read-respond-B-Tr6vyQ.js                              14.11 kB │ gzip:   5.20 kB
+2026-12-13T19:19:10.0357584Z #20 8.069 dist/assets/figureMotion-DlrO8DLn.js                              14.12 kB │ gzip:   5.86 kB
+2026-12-13T19:19:10.0358098Z #20 8.069 dist/assets/modelHistory-By_MVnxT.js                              14.17 kB │ gzip:   3.24 kB
+2026-12-13T19:19:10.0358611Z #20 8.069 dist/assets/CombatEffects-CovGoZiD.js                             14.19 kB │ gzip:   5.68 kB
+2026-12-13T19:19:10.0359181Z #20 8.069 dist/assets/shadow-DV_-Hhm-.js                                    14.38 kB │ gzip:   2.32 kB
+2026-12-13T19:19:10.0359697Z #20 8.069 dist/assets/cityFly-BLygBwcy.js                                   15.68 kB │ gzip:   6.78 kB
+2026-12-13T19:19:10.0360214Z #20 8.069 dist/assets/params-BYpx8vCa.js                                    19.14 kB │ gzip:   7.76 kB
+2026-12-13T19:19:10.0360852Z #20 8.069 dist/assets/MetrologyView-_2n6NlH1.js                             19.44 kB │ gzip:   6.46 kB
+2026-12-13T19:19:10.0361389Z #20 8.069 dist/assets/skeleton-D4g_7Ou1.js                                  21.47 kB │ gzip:   5.87 kB
+2026-12-13T19:19:10.0361920Z #20 8.069 dist/assets/records-DQrK4bJE.js                                   23.54 kB │ gzip:   8.06 kB
+2026-12-13T19:19:10.0362431Z #20 8.069 dist/assets/evaluation-DX7S7B5D.js                                24.21 kB │ gzip:   5.97 kB
+2026-12-13T19:19:10.0363002Z #20 8.069 dist/assets/evaluation-DgGMjL0f.js                                24.93 kB │ gzip:   6.16 kB
+2026-12-13T19:19:10.0363513Z #20 8.069 dist/assets/TwinCanvas-CLiR9GLQ.js                                28.43 kB │ gzip:   9.78 kB
+2026-12-13T19:19:10.0364011Z #20 8.069 dist/assets/compare-DOexlIn6.js                                   30.90 kB │ gzip:   8.72 kB
+2026-12-13T19:19:10.0364530Z #20 8.069 dist/assets/params-CSvXIukj.js                                    31.47 kB │ gzip:  11.17 kB
+2026-12-13T19:19:10.0365057Z #20 8.069 dist/assets/evidenceMode-CXq_fWAi.js                              33.56 kB │ gzip:  10.50 kB
+2026-12-13T19:19:10.0365592Z #20 8.069 dist/assets/ClaimInspector-DWmgGxw2.js                            35.30 kB │ gzip:  11.36 kB
+2026-12-13T19:19:10.0366157Z #20 8.069 dist/assets/evaluation-OzduHxs_.js                                36.86 kB │ gzip:   8.27 kB
+2026-12-13T19:19:10.0366646Z #20 8.069 dist/assets/figures-B_LNxMy1.js                                   41.10 kB │ gzip:  16.16 kB
+2026-12-13T19:19:10.0367171Z #20 8.069 dist/assets/LiveFly-mN9fGToI.js                                   41.65 kB │ gzip:  14.86 kB
+2026-12-13T19:19:10.0367692Z #20 8.069 dist/assets/evaluation-A6pnPB-0.js                                43.53 kB │ gzip:   9.28 kB
+2026-12-13T19:19:10.0368193Z #20 8.069 dist/assets/r4-CIMJyJQx.js                                        46.00 kB │ gzip:  14.06 kB
+2026-12-13T19:19:10.0368686Z #20 8.069 dist/assets/r3-CX3EoH4L.js                                        46.03 kB │ gzip:  14.08 kB
+2026-12-13T19:19:10.0369191Z #20 8.069 dist/assets/r5-DMKwc5kH.js                                        46.03 kB │ gzip:  14.07 kB
+2026-12-13T19:19:10.0369783Z #20 8.069 dist/assets/r2-uHoJLGBs.js                                        46.15 kB │ gzip:  14.13 kB
+2026-12-13T19:19:10.0370351Z #20 8.069 dist/assets/r1-Cminieix.js                                        46.17 kB │ gzip:  14.15 kB
+2026-12-13T19:19:10.0371000Z #20 8.069 dist/assets/Atmosphere-DjwLz5ZN.js                                62.72 kB │ gzip:  22.23 kB
+2026-12-13T19:19:10.0371548Z #20 8.069 dist/assets/noeterra-SDOPIX8T.js                                  64.78 kB │ gzip:  20.09 kB
+2026-12-13T19:19:10.0372073Z #20 8.069 dist/assets/FlyPanel-C4BpH1qx.js                                  65.96 kB │ gzip:  22.57 kB
+2026-12-13T19:19:10.0372706Z #20 8.069 dist/assets/analysis-34f2YVEF.js                                  67.76 kB │ gzip:  15.69 kB
+2026-12-13T19:19:10.0373274Z #20 8.069 dist/assets/Diorama-fZw-Re3_.js                                   75.11 kB │ gzip:  28.63 kB
+2026-12-13T19:19:10.0373772Z #20 8.069 dist/assets/evaluation-Cw7Lf_1U.js                                76.79 kB │ gzip:  17.36 kB
+2026-12-13T19:19:10.0374298Z #20 8.069 dist/assets/evaluation-CikEh5Q-.js                                77.78 kB │ gzip:  13.08 kB
+2026-12-13T19:19:10.0374815Z #20 8.069 dist/assets/routes-lyb-H23D.js                                    88.95 kB │ gzip:  26.80 kB
+2026-12-13T19:19:10.0375370Z #20 8.069 dist/assets/flybody-lod1-BnTvx0e9.js                              89.57 kB │ gzip:  31.50 kB
+2026-12-13T19:19:10.0375896Z #20 8.069 dist/assets/evaluation-DSUKRIsF.js                               106.22 kB │ gzip:  23.30 kB
+2026-12-13T19:19:10.0376448Z #20 8.069 dist/assets/guide-Nvfc-ocE.js                                    108.67 kB │ gzip:  31.76 kB
+2026-12-13T19:19:10.0376992Z #20 8.069 dist/assets/evaluation-DyPTjQ32.js                               114.64 kB │ gzip:  31.01 kB
+2026-12-13T19:19:10.0377526Z #20 8.069 dist/assets/people-C8gMeTOw.js                                   115.67 kB │ gzip:  42.81 kB
+2026-12-13T19:19:10.0378092Z #20 8.069 dist/assets/streetscape-BoQC9EBp.js                              115.79 kB │ gzip:  25.93 kB
+2026-12-13T19:19:10.0378594Z #20 8.069 dist/assets/Structures-BsmGBzEc.js                               119.91 kB │ gzip:  34.09 kB
+2026-12-13T19:19:10.0379070Z #20 8.069 dist/assets/index-BoIoPiVS.js                                    136.48 kB │ gzip:  47.32 kB
+2026-12-13T19:19:10.0379639Z #20 8.069 dist/assets/App-D9MWhtUB.js                                      154.59 kB │ gzip:  56.57 kB
+2026-12-13T19:19:10.0380123Z #20 8.069 dist/assets/build-D545AMes.js                                    158.44 kB │ gzip:  73.59 kB
+2026-12-13T19:19:10.0380628Z #20 8.069 dist/assets/postfx-D2b5QUMX.js                                   186.97 kB │ gzip:  93.37 kB
+2026-12-13T19:19:10.0381326Z #20 8.069 dist/assets/r3f-B-YuLPxA.js                                      201.89 kB │ gzip:  63.42 kB
+2026-12-13T19:19:10.0381801Z #20 8.069 dist/assets/framework-D9bptsSY.js                                221.17 kB │ gzip:  69.16 kB
+2026-12-13T19:19:10.0382318Z #20 8.069 dist/assets/LabApp-BYAVuEE9.js                                   389.30 kB │ gzip: 118.56 kB
+2026-12-13T19:19:10.0382796Z #20 8.069 dist/assets/summary-CWhsFLR9.js                                  476.53 kB │ gzip:  44.91 kB
+2026-12-13T19:19:10.0383395Z #20 8.069 dist/assets/flybody-lod0-BenTpDJf.js                             547.17 kB │ gzip: 193.58 kB
+2026-12-13T19:19:10.0383904Z #20 8.069 dist/assets/summary-BX79k-Gx.js                                  574.36 kB │ gzip:  56.20 kB
+2026-12-13T19:19:10.0384386Z #20 8.069 dist/assets/play-CGjTjUTS.js                                     578.79 kB │ gzip: 193.54 kB
+2026-12-13T19:19:10.0384905Z #20 8.069 dist/assets/three-DPIm9hA-.js                                    762.84 kB │ gzip: 194.65 kB
+2026-12-13T19:19:10.0385385Z #20 8.069 dist/assets/webgl-162dzMtY.js                                  1,116.75 kB │ gzip: 196.91 kB
+2026-12-13T19:19:10.0385734Z #20 8.069 
+2026-12-13T19:19:10.0385981Z #20 8.073 ✓ built in 4.61s
+2026-12-13T19:19:10.0386395Z #20 8.074 [33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 4.0s of this 4.6s build (87%).
+2026-12-13T19:19:10.0386973Z #20 8.074 The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+2026-12-13T19:19:10.0387604Z #20 8.074   - plugin @tailwindcss/vite:generate:build transform (71%, 3.3s, 6 calls)
+2026-12-13T19:19:10.0388165Z #20 8.074 Additional callback time came from the callbacks below and from callbacks under 1s.
+2026-12-13T19:19:10.0388961Z #20 8.074 2 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+2026-12-13T19:19:10.0389583Z #20 8.074   - plugin vite:asset load (127 calls)
+2026-12-13T19:19:10.0389948Z #20 8.074   - plugin vite:build-html transform (2 calls)
+2026-12-13T19:19:10.0390400Z #20 8.074 See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+2026-12-13T19:19:10.0390924Z #20 8.074 
+2026-12-13T19:19:10.0391195Z #20 8.222 fly-film: 16 static files published to /app/dist/film/
+2026-12-13T19:19:33.1047642Z #20 31.30 jev-secret-scan: 257 files in dist/ clean
+2026-12-13T19:19:33.2097475Z #20 31.35 front-door: every route loads 7 scripts, 140.8 kB compressed (438.3 kB to compile)
+2026-12-13T19:19:33.2098200Z #20 31.35     68.4 kB  assets/framework-D9bptsSY.js
+2026-12-13T19:19:33.2098606Z #20 31.35     46.8 kB  assets/index-BoIoPiVS.js
+2026-12-13T19:19:33.2099035Z #20 31.35     11.1 kB  assets/params-CSvXIukj.js
+2026-12-13T19:19:33.2099526Z #20 31.35     10.4 kB  assets/evidenceMode-CXq_fWAi.js
+2026-12-13T19:19:33.2099957Z #20 31.35      3.3 kB  assets/modelHistory-By_MVnxT.js
+2026-12-13T19:19:33.2100362Z #20 31.35      0.4 kB  assets/rolldown-runtime-XKyaHtl9.js
+2026-12-13T19:19:33.2101012Z #20 31.35      0.4 kB  assets/modulepreload-polyfill-P2Xu9kJm.js
+2026-12-13T19:19:33.2101443Z #20 DONE 31.4s
+2026-12-13T19:19:33.5379915Z 
+2026-12-13T19:19:33.5381080Z #21 [runtime 4/4] COPY --from=build --chown=101:101 /app/dist /usr/share/nginx/html
+2026-12-13T19:19:33.6605254Z #21 DONE 0.0s
+2026-12-13T19:19:33.6605593Z 
+2026-12-13T19:19:33.6605720Z #22 exporting to image
+2026-12-13T19:19:33.6605988Z #22 exporting layers 0.1s done
+2026-12-13T19:19:33.6711415Z #22 writing image sha256:8ba7a94ab706d1b3fe03567d4f304fb64610d362fb5de2e1a5823d97bb591172 done
+2026-12-13T19:19:33.6712114Z #22 naming to docker.io/library/lop-nur-verification done
+2026-12-13T19:19:33.6712653Z #22 DONE 0.1s
+2026-12-13T19:19:33.6790285Z ##[group]Run docker run --rm --entrypoint sh lop-nur-verification -c 'test -s /usr/share/nginx/html/index.html'
+2026-12-13T19:19:33.6791111Z [36;1mdocker run --rm --entrypoint sh lop-nur-verification -c 'test -s /usr/share/nginx/html/index.html'[0m
+2026-12-13T19:19:33.6791604Z [36;1mdocker run --rm --entrypoint nginx lop-nur-verification -t[0m
+2026-12-13T19:19:33.6821394Z shell: /usr/bin/bash -e {0}
+2026-12-13T19:19:33.6821772Z ##[endgroup]
+2026-12-13T19:19:34.7116788Z nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+2026-12-13T19:19:34.7122041Z nginx: configuration file /etc/nginx/nginx.conf test is successful
+2026-12-13T19:19:34.7764991Z Post job cleanup.
+2026-12-13T19:19:34.8422185Z [command]/usr/bin/git version
+2026-12-13T19:19:34.8485198Z git version 2.56.1
+2026-12-13T19:19:34.8514031Z Temporarily overriding HOME='/home/runner/work/_temp/0c39b97c-9b33-4ff6-a065-18b6ea9185a4' before making global git config changes
+2026-12-13T19:19:34.8514871Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T19:19:34.8516627Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lop-nur-twin/lop-nur-twin
+2026-12-13T19:19:34.8548072Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T19:19:34.8575350Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T19:19:34.8771704Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T19:19:34.8798957Z http.https://github.com/.extraheader
+2026-12-13T19:19:34.8806260Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T19:19:34.8836097Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T19:19:34.9030150Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T19:19:34.9056446Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T19:19:34.9354503Z Cleaning up orphan processes
+2026-12-13T19:19:34.9679516Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

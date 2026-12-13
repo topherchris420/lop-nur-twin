@@ -1,0 +1,323 @@
+$ node scripts/copy-noeterra-wasm.mjs && node scripts/run-ts.mjs scripts/validate-data.ts && node scripts/run-ts.mjs scripts/validate-bethesda.ts && node scripts/run-ts.mjs scripts/generate-manifest.ts && node scripts/run-ts.mjs scripts/validate-model-history.ts && vite build && node scripts/copy-fly-film.mjs && tsc --noEmit && node tools/jev-secret-scan.mjs dist && node tools/front-door.mjs dist
+noeterra: noeterra/target/wasm32-unknown-unknown/release/noeterra.wasm -> public/noeterra/noeterra.wasm
+[validate:data] OK: 20 segments, 3 aprons, 45 structures, 12 sources, 89 snap targets, 101 evidence records, 68 spatial subjects
+[validate:bethesda] digital fly: FlyBody d015e9bfe441 (67 bodies, lod0 39965, lod1 5161 triangles) and VFB reference (35 terms, retrieved 2026-10-22T23:24:04.044Z) and grooming ethograms (44 + 55 flies, retrieved 2026-10-24T14:34:28.248Z) verified; experiment source digest 3a440f60616f current
+[validate:bethesda] 3017 real OSM features, 597 streetscape features and 4225 real DTM samples; bounds, license and checksums verified; R.A.I.N. corpus 17 papers 054dbede8114 verified; demo recording rain-offline-181233e31d4835780967 at topherchris420/lop-nur-twin 8cbb172def9f verified; mathematical substrate openai/math 3344da59991e (375 families, index 19dff915bbc6) verified
+[manifest] public/model-manifest.json — 45 structures, 101 evidence records, 12 sources
+[manifest] geometry  sha256:d3025b45f8f81f6c9ced000988f4902d6ac37bef04b9d75a3bc359837293e78e
+[manifest] evidence  sha256:05065bf363e1ef8d3246b25d632bf1de2a31ecf80b077b6b08d78137c3cd9140
+[validate:model-history] OK: 5 revisions, 68 subjects, current model is r5
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "../lib/noise" without a file extension (src/bethesda/model.ts:3:28). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/standing.ts:55:8). Add the file extension
+  - import "../simulation" without a file extension (src/bethesda/rain/replay.ts:22:44). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/authorization.ts:17:56). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/record.ts:26:8). Add the file extension
+  - import "./experiments" without a file extension (src/bethesda/rain/standing.ts:61:8). Add the file extension
+  - import "../../game/pilot/hash" without a file extension (src/bethesda/rain/replay.ts:23:31). Add the file extension
+  - import "../scenarios" without a file extension (src/bethesda/rain/experiments.ts:31:8). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/cases.ts:21:8). Add the file extension
+  - import "../simulation" without a file extension (src/bethesda/rain/runner.ts:20:59). Add the file extension
+  - import "../simulation" without a file extension (src/bethesda/rain/submission.ts:22:44). Add the file extension
+  - import "../../rain/sha256" without a file extension (src/bethesda/rain/authorization.ts:18:28). Add the file extension
+  - import "../../rain/sha256" without a file extension (src/bethesda/rain/record.ts:27:51). Add the file extension
+  - import "./session" without a file extension (src/bethesda/rain/standing.ts:62:57). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/replay.ts:24:31). Add the file extension
+  - import "../model" without a file extension (src/bethesda/rain/experiments.ts:32:42). Add the file extension
+  - import "./experiments" without a file extension (src/bethesda/rain/cases.ts:22:70). Add the file extension
+  - import "../../game/pilot/hash" without a file extension (src/bethesda/rain/runner.ts:21:31). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/submission.ts:33:8). Add the file extension
+  - import "./validation" without a file extension (src/bethesda/rain/record.ts:28:60). Add the file extension
+  - import "./authorization" without a file extension (src/bethesda/rain/standing.ts:63:37). Add the file extension
+  - import "./experiments" without a file extension (src/bethesda/rain/replay.ts:31:8). Add the file extension
+  - import "../simulation" without a file extension (src/bethesda/rain/experiments.ts:33:67). Add the file extension
+  - import "./authorization" without a file extension (src/bethesda/rain/cases.ts:23:47). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/runner.ts:22:43). Add the file extension
+  - import "./record" without a file extension (src/bethesda/rain/submission.ts:35:75). Add the file extension
+  - import "../../rain/sha256" without a file extension (src/bethesda/rain/standing.ts:64:43). Add the file extension
+  - import "./authorization" without a file extension (src/bethesda/rain/replay.ts:32:37). Add the file extension
+  - import "../terrain" without a file extension (src/bethesda/rain/experiments.ts:34:33). Add the file extension
+  - import "./lifecycle" without a file extension (src/bethesda/rain/cases.ts:24:40). Add the file extension
+  - import "./experiments" without a file extension (src/bethesda/rain/runner.ts:23:61). Add the file extension
+  - import "./validation" without a file extension (src/bethesda/rain/submission.ts:36:42). Add the file extension
+  - import "./standing" without a file extension (src/bethesda/rain/replay.ts:33:32). Add the file extension
+  - import "../streetscape" without a file extension (src/bethesda/rain/experiments.ts:35:33). Add the file extension
+  - import "./provenance" without a file extension (src/bethesda/rain/cases.ts:25:63). Add the file extension
+  - import "./authorization" without a file extension (src/bethesda/rain/runner.ts:24:57). Add the file extension
+  - import "./observations" without a file extension (src/bethesda/rain/replay.ts:34:51). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/experiments.ts:55:8). Add the file extension
+  - import "./record" without a file extension (src/bethesda/rain/cases.ts:34:8). Add the file extension
+  - import "./standing" without a file extension (src/bethesda/rain/runner.ts:25:68). Add the file extension
+  - import "./runner" without a file extension (src/bethesda/rain/replay.ts:42:8). Add the file extension
+  - import "./validation" without a file extension (src/bethesda/rain/experiments.ts:56:53). Add the file extension
+  - import "./runner" without a file extension (src/bethesda/rain/cases.ts:35:43). Add the file extension
+  - import "./observations" without a file extension (src/bethesda/rain/runner.ts:32:8). Add the file extension
+  - import "./record" without a file extension (src/bethesda/rain/replay.ts:48:8). Add the file extension
+  - import "../../rain/sha256" without a file extension (src/bethesda/rain/experiments.ts:57:43). Add the file extension
+  - import "./standing" without a file extension (src/bethesda/rain/cases.ts:41:8). Add the file extension
+  - import "../../rain/experiments/evaluate" without a file extension (src/bethesda/rain/runner.ts:33:26). Add the file extension
+  - import "../../rain/sha256" without a file extension (src/bethesda/rain/replay.ts:49:31). Add the file extension
+  - import "../../rain/mathematics/contracts" without a file extension (src/bethesda/rain/experiments.ts:63:8). Add the file extension
+  - import "./lifecycle" without a file extension (src/bethesda/rain/replay.ts:50:40). Add the file extension
+  - import "./mathematics" without a file extension (src/bethesda/rain/experiments.ts:64:33). Add the file extension
+  - import "../lib/noise" without a file extension (src/bethesda/simulation.ts:18:28). Add the file extension
+  - import "../model" without a file extension (src/bethesda/rain/provenance.ts:13:30). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/session.ts:25:8). Add the file extension
+  - import "../model" without a file extension (src/bethesda/rain/observations.ts:12:52). Add the file extension
+  - import "../../rain/mathematics/contracts" without a file extension (src/bethesda/rain/mathematics.ts:26:8). Add the file extension
+  - import "./model" without a file extension (src/bethesda/streetscape.ts:19:8). Add the file extension
+  - import "./contract" without a file extension (src/bethesda/scenarios.ts:15:45). Add the file extension
+  - import "./model" without a file extension (src/bethesda/terrain.ts:4:40). Add the file extension
+  - import "../game/pilot/hash" without a file extension (src/bethesda/simulation.ts:19:31). Add the file extension
+  - import "../simulation" without a file extension (src/bethesda/rain/provenance.ts:14:44). Add the file extension
+  - import "../simulation" without a file extension (src/bethesda/rain/observations.ts:13:50). Add the file extension
+  - import "./network" without a file extension (src/bethesda/streetscape.ts:20:43). Add the file extension
+  - import "./model" without a file extension (src/bethesda/scenarios.ts:29:8). Add the file extension
+  - import "./model" without a file extension (src/bethesda/simulation.ts:35:8). Add the file extension
+  - import "../terrain" without a file extension (src/bethesda/rain/provenance.ts:15:33). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/observations.ts:20:8). Add the file extension
+  - import "./network" without a file extension (src/bethesda/scenarios.ts:30:23). Add the file extension
+  - import "./network" without a file extension (src/bethesda/simulation.ts:45:8). Add the file extension
+  - import "../streetscape" without a file extension (src/bethesda/rain/provenance.ts:16:33). Add the file extension
+  - import "../../rain/sha256" without a file extension (src/bethesda/rain/observations.ts:21:31). Add the file extension
+  - import "./streetscape" without a file extension (src/bethesda/scenarios.ts:31:54). Add the file extension
+  - import "./contract" without a file extension (src/bethesda/simulation.ts:57:8). Add the file extension
+  - import "./contracts" without a file extension (src/bethesda/rain/provenance.ts:24:8). Add the file extension
+  - import "./terrain" without a file extension (src/bethesda/scenarios.ts:32:26). Add the file extension
+  - import "./scenarios" without a file extension (src/bethesda/simulation.ts:64:8). Add the file extension
+  - import "./streetscape" without a file extension (src/bethesda/simulation.ts:71:8). Add the file extension
+  - import "./terrain" without a file extension (src/bethesda/simulation.ts:72:43). Add the file extension
+  - import "./model" without a file extension (src/bethesda/network.ts:13:8). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 3358 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/captions-BCYcCM91.vtt                                  3.14 kB
+dist/index.html                                                    3.69 kB │ gzip:   1.56 kB
+dist/film/tour/index.html                                          6.97 kB │ gzip:   2.42 kB
+dist/assets/glide.seed42.eval.json-n4mDIMYG.gz                    17.41 kB
+dist/assets/glide.seed47.eval.json-2QyrkZ5c.gz                    18.65 kB
+dist/assets/glide.seed43.eval.json-C5e3xG4U.gz                    20.03 kB
+dist/assets/poster-DOQeX5pX.webp                                  21.42 kB
+dist/assets/glide.seed42.eval.json-0G_LOhX0.gz                    22.89 kB
+dist/assets/glide.seed50.eval.json-CxtqIzDW.gz                    23.35 kB
+dist/assets/glide.seed45.eval.json-D0ROJlJ_.gz                    23.83 kB
+dist/assets/glide.seed48.eval.json-BxVFfzim.gz                    24.09 kB
+dist/assets/glide.seed44.eval.json-B1uIG5ji.gz                    25.11 kB
+dist/assets/glide.seed49.eval.json-CknJIdJ4.gz                    25.97 kB
+dist/assets/glide.seed46.eval.json-CIoS10jA.gz                    27.10 kB
+dist/assets/glide.seed42.eval.json-sNDYhmYV.gz                    28.19 kB
+dist/assets/glide.seed43.eval.json-Br2BcDFT.gz                    28.35 kB
+dist/assets/glide.seed51.eval.json-B926NCll.gz                    30.40 kB
+dist/assets/glide.seed46.eval.json-BKQ5KPw5.gz                    30.66 kB
+dist/assets/glide.seed51.eval.json-DqebJVCz.gz                    30.75 kB
+dist/assets/glide.seed43.eval.json-CAEQ9syd.gz                    31.03 kB
+dist/assets/glide.seed49.eval.json-CCn_gBFC.gz                    31.50 kB
+dist/assets/glide.seed44.eval.json-DelbBviR.gz                    31.55 kB
+dist/assets/glide.seed48.eval.json-CCFpOEvX.gz                    31.97 kB
+dist/assets/skirmisher-steps.seed44.eval.json-Bte9JGZg.gz         32.05 kB
+dist/assets/skirmisher-steps.seed42.eval.json-C4qYsJfx.gz         33.66 kB
+dist/assets/glide.seed45.eval.json-DNCBCJbI.gz                    33.96 kB
+dist/assets/skirmisher-steps.seed42.eval.json-DnUvGppO.gz         34.54 kB
+dist/assets/skirmisher-places.seed43.eval.json-3tFNXS-K.gz        34.91 kB
+dist/assets/glide.seed50.eval.json-ebik5QSM.gz                    35.26 kB
+dist/assets/skirmisher-steps.seed44.eval.json-BcfjLbTw.gz         35.50 kB
+dist/assets/skirmisher-places.seed42.eval.json-BtB36TEI.gz        36.99 kB
+dist/assets/skirmisher-steps.seed43.eval.json-C76gm7ip.gz         37.18 kB
+dist/assets/skirmisher-places.seed42.eval.json-DLUx5Lhb.gz        37.35 kB
+dist/assets/glide.seed47.eval.json-DvnQFiTn.gz                    38.23 kB
+dist/assets/skirmisher-steps.seed43.eval.json-DFKsWrRt.gz         38.46 kB
+dist/assets/skirmisher-places.seed44.eval.json-D9duTwsv.gz        40.24 kB
+dist/assets/skirmisher-places.seed44.eval.json-DCj0U89d.gz        44.57 kB
+dist/assets/jev.seed42.eval.json-B71rccxo.gz                      45.59 kB
+dist/assets/skirmisher-places.seed43.eval.json-Cb5kFD_6.gz        46.50 kB
+dist/assets/random.seed42.eval.json-54Zg3w6P.gz                   47.64 kB
+dist/assets/random.seed43.eval.json-BPKV0JAC.gz                   50.41 kB
+dist/assets/jev.seed43.eval.json-CleCA-Vl.gz                      51.75 kB
+dist/assets/marksman.seed44.eval.json-Bj_VpN9V.gz                 59.31 kB
+dist/assets/jev.seed42.eval.json-D4Jk8-ME.gz                      60.81 kB
+dist/assets/skirmisher-precision.seed43.eval.json-T14DIWLZ.gz     63.90 kB
+dist/assets/skirmisher.seed42.eval.json-Dw8nu1pH.gz               63.96 kB
+dist/assets/marksman.seed47.eval.json-B0EStGIU.gz                 64.02 kB
+dist/assets/skirmisher-direct.seed44.eval.json-BVs-vUnw.gz        67.04 kB
+dist/assets/marksman.seed42.eval.json-Ce1Srihv.gz                 67.62 kB
+dist/assets/marksman.seed49.eval.json-CNzNzgnb.gz                 67.91 kB
+dist/assets/marksman.seed51.eval.json-DcUNxie4.gz                 68.92 kB
+dist/assets/marksman.seed48.eval.json-DzTHll9S.gz                 68.96 kB
+dist/assets/marksman.seed43.eval.json-EZ8F06Pk.gz                 69.58 kB
+dist/assets/marksman.seed45.eval.json-ioY0nNMC.gz                 70.57 kB
+dist/assets/skirmisher-precision.seed42.eval.json-BRFWm_1C.gz     70.61 kB
+dist/assets/skirmisher-degraded.seed42.eval.json-ChOK9eFl.gz      72.17 kB
+dist/assets/skirmisher-degraded.seed43.eval.json-5RvaVA2_.gz      72.74 kB
+dist/assets/marksman.seed50.eval.json-B7tspJtw.gz                 73.18 kB
+dist/assets/marksman.seed46.eval.json-Qcti-HpE.gz                 74.14 kB
+dist/assets/random-direct.seed42.eval.json-BbGmatWw.gz            74.42 kB
+dist/assets/skirmisher.seed44.eval.json-CiMgqOsC.gz               75.49 kB
+dist/assets/jev.seed43.eval.json-DGR3hXWn.gz                      76.75 kB
+dist/assets/skirmisher-direct.seed42.eval.json-1n9j08oQ.gz        76.95 kB
+dist/assets/random.seed45.eval.json-CgL6VQeG.gz                   78.05 kB
+dist/assets/skirmisher.seed43.eval.json-71GRmeuz.gz               78.23 kB
+dist/assets/skirmisher-degraded.seed44.eval.json-CbT9DeSG.gz      83.06 kB
+dist/assets/skirmisher-direct.seed43.eval.json-B5QK2RMm.gz        84.22 kB
+dist/assets/jev.seed48.eval.json-zjkpegVQ.gz                      84.59 kB
+dist/assets/skirmisher-precision.seed44.eval.json-5AcVm0lP.gz     86.63 kB
+dist/assets/random.seed51.eval.json-D1rK0yS3.gz                   87.69 kB
+dist/assets/flybody-lod1-CkalxyAp.json                            89.54 kB │ gzip:  31.46 kB
+dist/assets/jev.seed50.eval.json-DV4z1E99.gz                      90.72 kB
+dist/assets/random-degraded.seed42.eval.json-BJb1UoXB.gz          92.10 kB
+dist/assets/jev.seed46.eval.json-CgK0DheA.gz                      92.39 kB
+dist/assets/jev.seed46.eval.json-BZeUYfsw.gz                      92.44 kB
+dist/assets/random.seed42.eval.json-DxNLdKUz.gz                   92.93 kB
+dist/assets/jev.seed51.eval.json-BM1YsQw9.gz                      94.21 kB
+dist/assets/jev.seed44.eval.json-Dlro1fXp.gz                      94.32 kB
+dist/assets/jev.seed47.eval.json-DzAKQpOc.gz                      94.38 kB
+dist/assets/random.seed42.eval.json-CyGr1MSC.gz                   94.45 kB
+dist/assets/jev.seed45.eval.json-oGLP4Wa5.gz                      94.51 kB
+dist/assets/jev.seed47.eval.json-BQHtNu9Z.gz                      94.88 kB
+dist/assets/jev.seed49.eval.json-CY5eArh6.gz                      95.23 kB
+dist/assets/jev.seed49.eval.json-BtTuOgKP.gz                      95.64 kB
+dist/assets/random.seed42.eval.json-CosxucQi.gz                   96.12 kB
+dist/assets/random.seed49.eval.json-DAWhVeAP.gz                   96.13 kB
+dist/assets/random.seed47.eval.json-Bx5-9gng.gz                   96.14 kB
+dist/assets/jev.seed42.eval.json-ghaNrh-r.gz                      97.20 kB
+dist/assets/random.seed44.eval.json-BjOTpiqd.gz                   97.44 kB
+dist/assets/random.seed49.eval.json-BbwI0tdB.gz                   97.56 kB
+dist/assets/random.seed51.eval.json-Bhc8Dc6o.gz                   97.61 kB
+dist/assets/random.seed50.eval.json-DnPXD7b7.gz                   97.70 kB
+dist/assets/random.seed44.eval.json-BiXgIZ3f.gz                   98.03 kB
+dist/assets/random-direct.seed44.eval.json-CyvtNBKN.gz            98.18 kB
+dist/assets/random.seed43.eval.json-CaBm_Oxc.gz                   98.26 kB
+dist/assets/random.seed43.eval.json-Sr7eP40j.gz                   98.43 kB
+dist/assets/random.seed47.eval.json-DelWRBL6.gz                   98.53 kB
+dist/assets/jev.seed45.eval.json-YzJo0I9C.gz                      99.12 kB
+dist/assets/jev.seed48.eval.json-C5HWXlZ_.gz                      99.68 kB
+dist/assets/jev.seed51.eval.json-DuHrLrtV.gz                     100.19 kB
+dist/assets/random-direct.seed43.eval.json-BUCkM9Fa.gz           100.39 kB
+dist/assets/jev.seed50.eval.json-YZgMqz2a.gz                     100.73 kB
+dist/assets/random.seed43.eval.json-BweMpopu.gz                  100.82 kB
+dist/assets/random.seed48.eval.json-zDpy153E.gz                  102.27 kB
+dist/assets/random-degraded.seed43.eval.json-BV-hbu3T.gz         102.64 kB
+dist/assets/random.seed46.eval.json-BhxesR_i.gz                  103.29 kB
+dist/assets/jev.seed44.eval.json-T-tW-iXm.gz                     103.86 kB
+dist/assets/random.seed45.eval.json-DUna-rJp.gz                  104.20 kB
+dist/assets/random-precision.seed42.eval.json-B4yOgWU5.gz        106.43 kB
+dist/assets/random.seed48.eval.json-CmofNtiA.gz                  106.50 kB
+dist/assets/random-degraded.seed44.eval.json-B26FDbR4.gz         106.93 kB
+dist/assets/jev.seed43.eval.json-u6ok6P50.gz                     106.97 kB
+dist/assets/random.seed46.eval.json-Deo_sUXP.gz                  107.87 kB
+dist/assets/random.seed50.eval.json-ErcEqswB.gz                  107.92 kB
+dist/assets/random-precision.seed44.eval.json-oos75nHD.gz        114.77 kB
+dist/assets/random-precision.seed43.eval.json-CaSjGH9Z.gz        115.13 kB
+dist/assets/random.seed44.eval.json-Dus0ZytX.gz                  115.95 kB
+dist/assets/flybody-lod0-Bo4lM7L6.json                           547.14 kB │ gzip: 193.53 kB
+dist/assets/experimentWorker-Cus35WRO.js                       1,345.28 kB
+dist/assets/Lop-Nur-Twin-Film-BxiEU1ny.mp4                     9,121.29 kB
+dist/assets/index-HQNp6U4V.css                                     1.05 kB │ gzip:   0.58 kB
+dist/assets/read-respond-oXXV4-TC.css                              2.91 kB │ gzip:   1.18 kB
+dist/assets/guide-D86ucWsA.css                                     6.23 kB │ gzip:   2.05 kB
+dist/assets/play-BF6NGjR0.css                                     10.30 kB │ gzip:   3.18 kB
+dist/assets/index-BgGSYSrQ.css                                   100.87 kB │ gzip:  18.62 kB
+dist/assets/safeUrl-CsuL9jES.js                                    0.18 kB │ gzip:   0.16 kB
+dist/assets/x-D6pz_puW.js                                          0.18 kB │ gzip:   0.17 kB
+dist/assets/play--CzM1orK.js                                       0.21 kB │ gzip:   0.19 kB
+dist/assets/ScrollRegion-DYsX8CzM.js                               0.23 kB │ gzip:   0.19 kB
+dist/assets/table-2-DOH5Uccj.js                                    0.24 kB │ gzip:   0.21 kB
+dist/assets/upload-DvvyeDRx.js                                     0.25 kB │ gzip:   0.21 kB
+dist/assets/download-bZRqZ9Jc.js                                   0.26 kB │ gzip:   0.21 kB
+dist/assets/check-BvUqN46L.js                                      0.29 kB │ gzip:   0.22 kB
+dist/assets/book-open-CvMyqS17.js                                  0.31 kB │ gzip:   0.24 kB
+dist/assets/box-BD3GCLCr.js                                        0.33 kB │ gzip:   0.24 kB
+dist/assets/units-CD-I9qhb.js                                      0.34 kB │ gzip:   0.21 kB
+dist/assets/shaderPatch-DmH9P7tA.js                                0.34 kB │ gzip:   0.26 kB
+dist/assets/earth-BbIAxP-s.js                                      0.44 kB │ gzip:   0.30 kB
+dist/assets/canonicalJson-Cw1cCvzv.js                              0.53 kB │ gzip:   0.33 kB
+dist/assets/index-Rbo3Wk7A.js                                      0.57 kB │ gzip:   0.38 kB
+dist/assets/FallbackPlan-BbpEvbc3.js                               0.63 kB │ gzip:   0.40 kB
+dist/assets/modulepreload-polyfill-P2Xu9kJm.js                     0.67 kB │ gzip:   0.38 kB
+dist/assets/manifest-D6W_bnLz.js                                   0.68 kB │ gzip:   0.44 kB
+dist/assets/manifest-Cmjohwsx.js                                   0.69 kB │ gzip:   0.45 kB
+dist/assets/scan-DEoySir3.js                                       0.69 kB │ gzip:   0.37 kB
+dist/assets/rolldown-runtime-XKyaHtl9.js                           0.72 kB │ gzip:   0.42 kB
+dist/assets/metrology-DINQDCyk.js                                  0.76 kB │ gzip:   0.44 kB
+dist/assets/live-CuYL2aHj.js                                       0.87 kB │ gzip:   0.50 kB
+dist/assets/CinematicRig-GZdkmtVf.js                               0.90 kB │ gzip:   0.50 kB
+dist/assets/gait-D8W7V5Ri.js                                       0.94 kB │ gzip:   0.49 kB
+dist/assets/manifestSchema-DHIYYbi5.js                             1.46 kB │ gzip:   0.73 kB
+dist/assets/programWarmup-BK3mYbyg.js                              1.52 kB │ gzip:   0.78 kB
+dist/assets/Effects-4NUfxWT6.js                                    1.91 kB │ gzip:   0.90 kB
+dist/assets/sha256-DpdXisJ3.js                                     2.11 kB │ gzip:   1.27 kB
+dist/assets/verification-cOXjfy8U.js                               2.49 kB │ gzip:   0.91 kB
+dist/assets/verification-CyOTNN3R.js                               2.51 kB │ gzip:   0.96 kB
+dist/assets/noise-C9mQe6by.js                                      2.54 kB │ gzip:   1.31 kB
+dist/assets/webgl-DYZd9rfo.js                                      3.66 kB │ gzip:   1.77 kB
+dist/assets/drawState-Cs8MKTn8.js                                  3.73 kB │ gzip:   1.52 kB
+dist/assets/neural-C7MjlN21.js                                     4.97 kB │ gzip:   1.81 kB
+dist/assets/ik-CTUIYV0C.js                                         6.24 kB │ gzip:   2.34 kB
+dist/assets/pose-BHbVrZ9z.js                                       6.60 kB │ gzip:   2.92 kB
+dist/assets/shadow-fuC67nh8.js                                     7.92 kB │ gzip:   1.29 kB
+dist/assets/FlyView-BpbDoS3i.js                                    8.11 kB │ gzip:   3.73 kB
+dist/assets/shadow-BxtMoa1k.js                                     9.68 kB │ gzip:   1.64 kB
+dist/assets/SitePlan-D2oPOFkY.js                                  12.24 kB │ gzip:   4.91 kB
+dist/assets/protocol-D-H8IgJs.js                                  13.41 kB │ gzip:   3.79 kB
+dist/assets/protocol-DKTmpZZK.js                                  13.41 kB │ gzip:   3.79 kB
+dist/assets/plate-math-CpyZ2wic.js                                13.72 kB │ gzip:   5.45 kB
+dist/assets/read-respond-B90iE_-6.js                              14.11 kB │ gzip:   5.20 kB
+dist/assets/figureMotion-DlrO8DLn.js                              14.12 kB │ gzip:   5.86 kB
+dist/assets/modelHistory-By_MVnxT.js                              14.17 kB │ gzip:   3.24 kB
+dist/assets/CombatEffects-C5M9EzLs.js                             14.19 kB │ gzip:   5.68 kB
+dist/assets/shadow-DV_-Hhm-.js                                    14.38 kB │ gzip:   2.32 kB
+dist/assets/cityFly-DObUuEDA.js                                   15.68 kB │ gzip:   6.78 kB
+dist/assets/params-BYpx8vCa.js                                    19.14 kB │ gzip:   7.76 kB
+dist/assets/MetrologyView-Cc838S9x.js                             19.44 kB │ gzip:   6.46 kB
+dist/assets/skeleton-D4g_7Ou1.js                                  21.47 kB │ gzip:   5.87 kB
+dist/assets/records-DQrK4bJE.js                                   23.54 kB │ gzip:   8.06 kB
+dist/assets/evaluation-DX7S7B5D.js                                24.21 kB │ gzip:   5.97 kB
+dist/assets/evaluation-DgGMjL0f.js                                24.93 kB │ gzip:   6.16 kB
+dist/assets/TwinCanvas-DPLMc5V1.js                                28.43 kB │ gzip:   9.78 kB
+dist/assets/compare-BxlP-Z7M.js                                   30.90 kB │ gzip:   8.72 kB
+dist/assets/params-CSvXIukj.js                                    31.47 kB │ gzip:  11.17 kB
+dist/assets/evidenceMode-CXq_fWAi.js                              33.56 kB │ gzip:  10.50 kB
+dist/assets/ClaimInspector-BSIbOMoD.js                            35.30 kB │ gzip:  11.36 kB
+dist/assets/evaluation-OzduHxs_.js                                36.86 kB │ gzip:   8.27 kB
+dist/assets/figures-cCuj9NQe.js                                   41.10 kB │ gzip:  16.16 kB
+dist/assets/LiveFly-BdjZ8nZ8.js                                   41.65 kB │ gzip:  14.87 kB
+dist/assets/evaluation-A6pnPB-0.js                                43.53 kB │ gzip:   9.28 kB
+dist/assets/r4-CIMJyJQx.js                                        46.00 kB │ gzip:  14.06 kB
+dist/assets/r3-CX3EoH4L.js                                        46.03 kB │ gzip:  14.08 kB
+dist/assets/r5-DMKwc5kH.js                                        46.03 kB │ gzip:  14.07 kB
+dist/assets/r2-uHoJLGBs.js                                        46.15 kB │ gzip:  14.13 kB
+dist/assets/r1-Cminieix.js                                        46.17 kB │ gzip:  14.15 kB
+dist/assets/Atmosphere-BGUnDFjW.js                                62.72 kB │ gzip:  22.23 kB
+dist/assets/noeterra-D_3wR7ek.js                                  64.78 kB │ gzip:  20.09 kB
+dist/assets/FlyPanel-C4BpH1qx.js                                  65.96 kB │ gzip:  22.57 kB
+dist/assets/analysis-COnvJuLe.js                                  67.76 kB │ gzip:  15.69 kB
+dist/assets/Diorama-Cf28onw6.js                                   75.11 kB │ gzip:  28.63 kB
+dist/assets/evaluation-Cw7Lf_1U.js                                76.79 kB │ gzip:  17.36 kB
+dist/assets/evaluation-CikEh5Q-.js                                77.78 kB │ gzip:  13.08 kB
+dist/assets/routes-BEzKhiXI.js                                    88.95 kB │ gzip:  26.80 kB
+dist/assets/flybody-lod1-BnTvx0e9.js                              89.57 kB │ gzip:  31.50 kB
+dist/assets/evaluation-DSUKRIsF.js                               106.22 kB │ gzip:  23.30 kB
+dist/assets/guide-BzOi-WHj.js                                    108.67 kB │ gzip:  31.76 kB
+dist/assets/evaluation-DIwEKmPc.js                               114.64 kB │ gzip:  31.01 kB
+dist/assets/people-C8gMeTOw.js                                   115.67 kB │ gzip:  42.81 kB
+dist/assets/streetscape-BoQC9EBp.js                              115.79 kB │ gzip:  25.93 kB
+dist/assets/Structures-Df0t4NSA.js                               119.91 kB │ gzip:  34.09 kB
+dist/assets/index-CNfBJRHe.js                                    136.48 kB │ gzip:  47.31 kB
+dist/assets/App-Cqw57mPp.js                                      154.59 kB │ gzip:  56.56 kB
+dist/assets/build-D545AMes.js                                    158.44 kB │ gzip:  73.59 kB
+dist/assets/postfx-D2b5QUMX.js                                   186.97 kB │ gzip:  93.37 kB
+dist/assets/r3f-B-YuLPxA.js                                      201.89 kB │ gzip:  63.42 kB
+dist/assets/framework-D9bptsSY.js                                221.17 kB │ gzip:  69.16 kB
+dist/assets/LabApp-DO-28kdi.js                                   389.33 kB │ gzip: 118.60 kB
+dist/assets/summary-CWhsFLR9.js                                  476.53 kB │ gzip:  44.91 kB
+dist/assets/flybody-lod0-BenTpDJf.js                             547.17 kB │ gzip: 193.58 kB
+dist/assets/summary-BX79k-Gx.js                                  574.36 kB │ gzip:  56.20 kB
+dist/assets/play-LhFv3GkR.js                                     578.79 kB │ gzip: 193.54 kB
+dist/assets/three-DPIm9hA-.js                                    762.84 kB │ gzip: 194.65 kB
+dist/assets/webgl-162dzMtY.js                                  1,116.75 kB │ gzip: 196.91 kB
+
+✓ built in 3.04s
+fly-film: 16 static files published to /workspace/scratch/960aa8b09a65/lop-nur-integrated/dist/film/
+scripts/toolchain.ts(28,28): error TS2532: Object is possibly 'undefined'.

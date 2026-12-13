@@ -1,0 +1,8 @@
+PASS fixed Node version and both platform checksums are unchanged
+PASS HEAD both-lock revision keeps npm despite dirty checkout; built release is reused unchanged
+PASS HEAD Bun-only revision ignores dirty npm decoy and bootstraps its own exact Bun pin
+PASS matching installed Bun is used without npm tool bootstrap
+PASS missing selected-release Bun pin fails before invoking an installer
+PASS missing HEAD lockfile fails before extraction or installation
+PASS replay selector prefers historical npm and reads Bun pin only from selected release; bad pin/missing lock fail
+Isolated source-extraction/selection fixtures with mocked npm, npx and Bun only. No VM, service, organism, checkpoint, installer or replay process was executed.

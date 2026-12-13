@@ -1,0 +1,15 @@
+{
+  "command": [
+    "bun",
+    "run",
+    "echo:calibration",
+    "--",
+    "--verify",
+    "docs/benchmarks/fly-echo-calibration-v1"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-calibration",
+  "commit": "35b8e8461370f0afcf2b88573e00e411ec781b5c",
+  "started": "2026-12-13T18:08:51.967726+00:00",
+  "elapsed_seconds": 0.6057473359996948,
+  "exit_code": 1
+}

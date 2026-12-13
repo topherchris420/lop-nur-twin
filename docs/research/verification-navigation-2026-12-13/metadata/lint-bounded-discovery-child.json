@@ -1,0 +1,18 @@
+{
+  "command": [
+    "env",
+    "NODE_OPTIONS=--max-old-space-size=2048",
+    "bun",
+    "run",
+    "lint"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-twin",
+  "commit": "edaa68ca28ba50eb569a0b124c68636ef25bebd5",
+  "started": "2026-12-13T19:01:52.547943+00:00",
+  "elapsed_seconds": 60.380421432999356,
+  "exit_code": 2,
+  "max_rss_kib": 2160440,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

@@ -1,0 +1,26 @@
+test_changed_estimate_reference_and_future_availability_rejected (test_components.IntegrityTests.test_changed_estimate_reference_and_future_availability_rejected) ... ok
+test_complete_paired_fixture_passes (test_components.IntegrityTests.test_complete_paired_fixture_passes) ... ok
+test_delivery_comparison_cannot_change_signal (test_components.IntegrityTests.test_delivery_comparison_cannot_change_signal) ... ok
+test_evidence_writer_refuses_overwrite (test_components.IntegrityTests.test_evidence_writer_refuses_overwrite) ... ok
+test_missing_window_duplicate_id_and_crossed_seed_rejected (test_components.IntegrityTests.test_missing_window_duplicate_id_and_crossed_seed_rejected) ... ok
+test_seed_leakage_rejected (test_components.IntegrityTests.test_seed_leakage_rejected) ... ok
+test_calibration_uses_only_clean_available_calibration (test_components.MetricTests.test_calibration_uses_only_clean_available_calibration) ... ok
+test_empty_risk_is_undefined_and_cannot_pass (test_components.MetricTests.test_empty_risk_is_undefined_and_cannot_pass) ... ok
+test_factorial_contains_all_eight_distinct_mechanisms (test_components.MetricTests.test_factorial_contains_all_eight_distinct_mechanisms) ... ok
+test_no_pulse_has_false_acceptance_without_inventing_bpm_error (test_components.MetricTests.test_no_pulse_has_false_acceptance_without_inventing_bpm_error) ... ok
+test_scheduled_available_accepted_are_separate (test_components.MetricTests.test_scheduled_available_accepted_are_separate) ... ok
+test_tolerance_boundary_is_correct_and_gate_ties_are_accepted (test_components.MetricTests.test_tolerance_boundary_is_correct_and_gate_ties_are_accepted) ... ok
+test_bootstrap_resamples_same_seed_blocks_for_both_arms (test_components.PairingTests.test_bootstrap_resamples_same_seed_blocks_for_both_arms) ... ok
+test_duplicate_false_and_late_matches_are_distinct (test_components.PairingTests.test_duplicate_false_and_late_matches_are_distinct) ... ok
+test_no_pulse_risk_contrast_is_not_applicable (test_components.PairingTests.test_no_pulse_risk_contrast_is_not_applicable) ... ok
+test_undefined_bootstrap_risk_is_counted_and_interval_withheld (test_components.PairingTests.test_undefined_bootstrap_risk_is_counted_and_interval_withheld) ... ok
+test_delay_keeps_raw_values_and_rejects_future_samples (test_components.PinnedInstrumentTests.test_delay_keeps_raw_values_and_rejects_future_samples) ... ok
+test_same_sample_becomes_available_later_without_moving_acquisition_cutoff (test_components.PinnedInstrumentTests.test_same_sample_becomes_available_later_without_moving_acquisition_cutoff) ... ok
+test_changed_native_threshold_rejected_even_with_updated_manifest (test_components.RecordedEvidenceTests.test_changed_native_threshold_rejected_even_with_updated_manifest) ... skipped 'Committed native record is not present yet'
+test_changed_summary_rejected_even_with_updated_manifest (test_components.RecordedEvidenceTests.test_changed_summary_rejected_even_with_updated_manifest) ... skipped 'Committed native record is not present yet'
+test_committed_result_recomputes (test_components.RecordedEvidenceTests.test_committed_result_recomputes) ... skipped 'Committed native record is not present yet'
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.142s
+
+OK (skipped=3)

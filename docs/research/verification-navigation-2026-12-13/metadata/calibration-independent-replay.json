@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-replay-diagnostic.mjs",
+    "docs/benchmarks/fly-echo-calibration-v1/events.json"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-calibration",
+  "commit": "35b8e8461370f0afcf2b88573e00e411ec781b5c",
+  "started": "2026-12-13T18:08:50.846005+00:00",
+  "elapsed_seconds": 54.66079582700013,
+  "exit_code": 0
+}

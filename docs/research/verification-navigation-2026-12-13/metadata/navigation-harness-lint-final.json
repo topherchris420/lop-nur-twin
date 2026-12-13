@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "tools/world-navigation.mjs"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-navigation",
+  "commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "started": "2026-12-13T18:39:57.139085+00:00",
+  "elapsed_seconds": 1.7083570400000099,
+  "exit_code": 0,
+  "max_rss_kib": 212052,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

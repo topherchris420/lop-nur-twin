@@ -1,0 +1,156 @@
+{
+  "schema": "lop-nur-phase-ci-handoff/v1",
+  "observed_at_utc": "2026-12-13T20:08:12Z",
+  "repository": "topherchris420/lop-nur-twin",
+  "phases": [
+    {
+      "phase": "claims",
+      "pr": 257,
+      "head_sha": "e92f8a29231d98cbb536306d5e011ca26346ec39",
+      "workflow_runs": [
+        {
+          "id": 49153341540,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1697,
+          "jobs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153341540/jobs",
+          "logs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153341540/logs",
+          "workflow_id": 327962729
+        },
+        {
+          "id": 49153341474,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1697,
+          "jobs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153341474/jobs",
+          "logs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153341474/logs",
+          "workflow_id": 327977713
+        }
+      ]
+    },
+    {
+      "phase": "calibration",
+      "pr": 258,
+      "head_sha": "b9d2cce9a8935aa8e54c2c53c1b59215bb39ce45",
+      "workflow_runs": [
+        {
+          "id": 49153457644,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1699,
+          "jobs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153457644/jobs",
+          "logs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153457644/logs",
+          "workflow_id": 327962729
+        },
+        {
+          "id": 49153457605,
+          "name": "Dependabot lockfile",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 50,
+          "jobs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153457605/jobs",
+          "logs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153457605/logs",
+          "workflow_id": 404588805
+        },
+        {
+          "id": 49153457682,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1699,
+          "jobs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153457682/jobs",
+          "logs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153457682/logs",
+          "workflow_id": 327977713
+        }
+      ]
+    },
+    {
+      "phase": "ablation",
+      "pr": 259,
+      "head_sha": "9849a5c77f471461a2923908b2332398ec78dd19",
+      "workflow_runs": [
+        {
+          "id": 49153506403,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1701,
+          "jobs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153506403/jobs",
+          "logs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153506403/logs",
+          "workflow_id": 327962729
+        },
+        {
+          "id": 49153506497,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1701,
+          "jobs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153506497/jobs",
+          "logs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153506497/logs",
+          "workflow_id": 327977713
+        },
+        {
+          "id": 49153506391,
+          "name": "R.A.I.N. cross-lab replication",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 21,
+          "jobs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153506391/jobs",
+          "logs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153506391/logs",
+          "workflow_id": 417879453
+        }
+      ]
+    },
+    {
+      "phase": "toolchain",
+      "pr": 261,
+      "head_sha": "5a494da4e5851b31307401c0f796fb62b3281896",
+      "workflow_runs": [
+        {
+          "id": 49153596282,
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1703,
+          "jobs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153596282/jobs",
+          "logs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153596282/logs",
+          "workflow_id": 327962729
+        },
+        {
+          "id": 49153596404,
+          "name": "ECHO continuity-preservation regression",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 59,
+          "jobs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153596404/jobs",
+          "logs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153596404/logs",
+          "workflow_id": 403769116
+        },
+        {
+          "id": 49153596274,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1703,
+          "jobs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153596274/jobs",
+          "logs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153596274/logs",
+          "workflow_id": 327977713
+        },
+        {
+          "id": 49153596280,
+          "name": "Live fly replay",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 89,
+          "jobs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153596280/jobs",
+          "logs_url": "https://api.github.com/repos/topherchris420/lop-nur-twin/actions/runs/49153596280/logs",
+          "workflow_id": 404271168
+        }
+      ]
+    }
+  ],
+  "scope": "The first four phase heads have completed successful CI/CodeQL. Calibration's unrelated guarded Dependabot workflow is skipped. This snapshot does not describe Worlds or a report-only follow-up."
+}

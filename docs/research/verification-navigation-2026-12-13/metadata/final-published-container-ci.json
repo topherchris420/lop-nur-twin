@@ -1,0 +1,22 @@
+{
+  "schema": "lop-nur-remote-ci-receipt/v1",
+  "repository": "topherchris420/lop-nur-twin",
+  "commit": "e5ac5ece7e20bf3b8a83c1b9892b4fc243bded51",
+  "run_id": 49157092164,
+  "job_id": 151217201170,
+  "conclusion": "success",
+  "url": "https://github.com/topherchris420/lop-nur-twin/actions/runs/49157092164/job/151217201170",
+  "log": "final-published-container-ci.log",
+  "observed_at_utc": "2026-12-13T20:07:00Z",
+  "scope": "Current concurrently integrated source: frozen Bun container production build including tsc --noEmit, built asset secret/frontdoor scans, static index and nginx configuration checks. Image not published.",
+  "commit_role": "Actual GitHub Actions pull-request merge checkout captured in raw job transcript.",
+  "pull_request_head": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+  "checkout_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+  "pull_request_head_tree": "8c50af4198e40d5c9a31061fbd21d543bc5d548b",
+  "local_source_commit": "c737a464c0e2f0330d3c3d44c9e8bb112775cab5",
+  "checkout_parents": [
+    "8d920b03fe738b9fbdb92d353cbf4f6e70a83ba1",
+    "c737a464c0e2f0330d3c3d44c9e8bb112775cab5"
+  ],
+  "source_equivalence_verification": "Fetched exact e5ac5e merge object through Git; its tree equals local and published c737a4."
+}

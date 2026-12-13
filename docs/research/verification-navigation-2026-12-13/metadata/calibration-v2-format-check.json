@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/tmp/lop-nur-tools/node_modules/.bin/bun",
+    "x",
+    "--no-install",
+    "prettier",
+    "--check",
+    "scripts/echo-calibration.ts",
+    "scripts/echo-calibration/artifact.ts",
+    "scripts/echo-calibration/artifact.test.ts",
+    "src/rain/scientific/flyEchoCalibration.ts",
+    "src/rain/scientific/flyEchoCalibration.test.ts",
+    "docs/ECHO_CALIBRATION_AUDIT.md"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-calibration",
+  "commit": "cd2417efee915bbac0b1dc3c8d536b5160e5aa17",
+  "started": "2026-12-13T18:17:00.454083+00:00",
+  "elapsed_seconds": 0.7921264990000054,
+  "exit_code": 0,
+  "max_rss_kib": 116756,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

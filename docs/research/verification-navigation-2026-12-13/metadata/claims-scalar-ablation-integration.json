@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/tmp/lop-nur-tools/node_modules/.bin/bun",
+    "run",
+    "claims:check"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-claims",
+  "commit": "bdcd494b4150756cab170bd0daa44c04ec2d3d02",
+  "started": "2026-12-13T19:29:00.473520+00:00",
+  "source_tree": "70c40cd5f5ad43ba10493cb1f5cbb97485f8e5ec",
+  "working_tree_at_execution": "clean",
+  "working_tree_status_before": "",
+  "working_tree_status_after": "",
+  "elapsed_seconds": 2.52417698499994,
+  "exit_code": 0,
+  "max_rss_kib": 296520,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

@@ -1,0 +1,9 @@
+PASS tablet: no HUD panel covers another: {"boxes":[{"name":"top bar","l":381.984375,"t":16,"r":752,"b":62},{"name":"telemetry","l":16,"t":16,"r":224,"b":200.328125},{"name":"legend","l":448,"t":913.5,"r":752,"b":1008},{"name":"timeline","l":16,"t":575.125,"r":304,"b":723},{"name":"site map","l":16,"t":731,"r":270,"b":1008},{"name":"pan-stick","l":640,"t":772.5,"r":752,"b":905.5}],"overlaps":[],"outside":[],"stick":true}
+PASS tablet: the pan-stick is offered
+PASS keyboard opening focuses current world
+PASS menu offers all seven destinations: ["Lop Nur","Bethesda","R.A.I.N. Lab","Noeterra","Blacksite","Eva's garden","ECHO"]
+PASS V hides trigger and open menu
+PASS hiding returns focus to Show panels
+PASS V restores trigger with menu closed
+PASS no research writes attempted: []
+PASS no uncaught browser errors: []

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "bun",
+    "run",
+    "claims:write"
+  ],
+  "cwd": "/workspace/scratch/960aa8b09a65/lop-nur-claims",
+  "commit": "2bd8d51fbb1003159229a82ff14d42aaf1f49ec7",
+  "started": "2026-12-13T19:24:52.756747+00:00",
+  "source_tree": "4d930519b5989c77646cf5c7dd461fc302421753",
+  "working_tree_at_execution": "dirty",
+  "working_tree_status_before": " M docs/RESEARCH_CLAIMS.md\n M docs/claims/README.md\n M docs/claims/bindings.json\n M docs/claims/verification.json\n M docs/claims/verification.md\n M scripts/claim-bindings.ts\n M scripts/claims/verification-report.ts\n M scripts/claims/verification.test.ts\n M scripts/claims/verification.ts\n",
+  "working_tree_status_after": " M docs/RESEARCH_CLAIMS.md\n M docs/claims/README.md\n M docs/claims/bindings.json\n M docs/claims/verification.json\n M docs/claims/verification.md\n M scripts/claim-bindings.ts\n M scripts/claims/verification-report.ts\n M scripts/claims/verification.test.ts\n M scripts/claims/verification.ts\n",
+  "elapsed_seconds": 3.1721805870001845,
+  "exit_code": 0,
+  "max_rss_kib": 296856,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2"
+  }
+}

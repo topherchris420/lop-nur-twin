@@ -1,0 +1,3 @@
+$ node scripts/run-ts.mjs scripts/echo-calibration.ts --replay --output "/workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-smoke" --cells development --arms full --seeds "1"
+[echo-calibration] development/full/2657626517
+[echo-calibration] wrote /workspace/scratch/960aa8b09a65/lop-nur-verification/calibration-smoke; 1 trials; archive agreement: true
