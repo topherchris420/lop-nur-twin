@@ -98,13 +98,13 @@ The archived studies remain unchanged; new evidence belongs in a fresh directory
 
 ## Reproduce
 
-Use Python 3.12, NumPy 2.3.5, and Rust 1.100.0. The runner verifies the exact
+Use Python 3.12, NumPy 2.3.5, jsonschema 4.26.0, and Rust 1.100.0. The runner verifies the exact
 revision and clean status of both sibling checkouts. The native TRIAD executable
 is built with its committed Cargo lockfile; a Python approximation cannot replace
 its receipt. From the repository root:
 
 ```sh
-python -m pip install numpy==2.3.5
+python -m pip install numpy==2.3.5 jsonschema==4.26.0
 rustup toolchain install 1.100.0 --profile minimal
 git clone https://github.com/topherchris420/circle.git ../circle
 git -C ../circle checkout --detach 0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da
