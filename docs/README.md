@@ -132,6 +132,10 @@ they ran, beside what they found: the replay diagnosis
 the collision repair ([`echo-collision/`](research/echo-collision/README.md)) and
 the store's commit cost ([`life-store/`](research/life-store/README.md)).
 
+The [wall test and R.A.I.N. observation audit](rea-research/sri-future-concepts/README.md)
+let you reproduce an individual wall crossing and ask how few observations
+would distinguish the archived control and treatment pairs.
+
 ## Method, governance and operations
 
 - **Method:** [evaluation philosophy](EVALUATION_PHILOSOPHY.md),

@@ -1,0 +1,528 @@
+.cl-page {
+  --ink: #132e30;
+  --quiet: #445956;
+  --line: #b9c1b6;
+  --accent: #a03513;
+  --paper: #f7f4ea;
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+  height: 100%;
+  overflow-y: auto;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.cl-wrap {
+  width: min(92%, 75rem);
+  margin: auto;
+  padding-bottom: 4rem;
+}
+.cl-page :is(a, button, select, summary, input) {
+  cursor: pointer;
+}
+.cl-page :is(a, button, select, summary, input):focus-visible {
+  outline: 3px solid #c95620;
+  outline-offset: 3px;
+}
+.cl-page :is(a, button):hover,
+.cl-files summary:hover {
+  color: var(--accent);
+}
+.cl-page nav,
+.cl-page header,
+.cl-controls,
+.cl-pager,
+.cl-files,
+.cl-tally,
+.cl-page figcaption,
+.cl-trial-head,
+.cl-decisions div {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.cl-page nav {
+  border-bottom: 1px solid var(--line);
+  height: 4.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.cl-page nav a,
+.cl-page nav span,
+.cl-page button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+}
+.cl-code,
+.cl-page label,
+.cl-tally,
+.cl-study thead {
+  font:
+    600 0.745rem/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cl-page header {
+  padding: 2.2rem 0 1.8rem;
+  align-items: end;
+  border-bottom: 1px solid var(--ink);
+}
+.cl-page header .cl-code,
+.cl-study .cl-code,
+.cl-page em,
+.cl-page .cl-warn {
+  color: var(--accent);
+}
+.cl-page h1,
+.cl-page h2,
+.cl-page h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.cl-page h1 {
+  font-size: clamp(3.4rem, 6.8vw, 6.4rem);
+  margin: 0.2rem 0 0;
+}
+.cl-page h1:focus {
+  outline: none;
+}
+.cl-page header p {
+  max-width: 30rem;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  margin-bottom: 0.25rem;
+  color: var(--quiet);
+}
+.cl-controls {
+  padding: 1.15rem 0;
+  align-items: end;
+  gap: 1.5rem;
+}
+.cl-page label {
+  display: grid;
+  gap: 0.33rem;
+  color: var(--quiet);
+}
+.cl-page select,
+.cl-controls button {
+  font:
+    600 0.925rem/1.2 system-ui,
+    sans-serif;
+  letter-spacing: normal;
+  color: var(--ink);
+  min-height: 44px;
+}
+.cl-page select {
+  border: 1px solid #879891;
+  padding: 0 0.8rem;
+  border-radius: 3px;
+  background: transparent;
+}
+.cl-controls label:first-child {
+  min-width: min(100%, 15rem);
+}
+.cl-controls [role="group"] {
+  display: flex;
+  margin-left: auto;
+}
+.cl-controls button {
+  padding: 0.35rem 1.2rem;
+  border: 1px solid #879891;
+  margin-left: -1px;
+}
+.cl-controls button:first-child {
+  border-radius: 3px 0 0 3px;
+}
+.cl-controls button:last-child {
+  border-radius: 0 3px 3px 0;
+}
+.cl-controls button[aria-pressed="true"],
+.cl-compare button[aria-pressed="true"],
+.cl-page .cl-primary {
+  color: #fffaf0;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.cl-bench {
+  display: grid;
+  grid-template-columns: 1.68fr 1fr;
+  align-items: stretch;
+}
+.cl-bench figure {
+  min-width: 0;
+  background: radial-gradient(ellipse at center, #193d43, #0b232a 80%);
+  color: #ebf3ed;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cl-tally {
+  margin: 0 1.5rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid #325256;
+  color: #bed4d1;
+  letter-spacing: 0.035em;
+}
+.cl-tally div {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.cl-tally b {
+  font:
+    500 clamp(1.4rem, 2.4vw, 2.2rem)/1.1 system-ui,
+    sans-serif;
+  color: #fbf6e5;
+  letter-spacing: -0.05em;
+}
+.cl-tally div:nth-child(2) b,
+.cl-page figcaption span:nth-child(2) i {
+  color: #ffac77;
+}
+.cl-tally div:nth-child(3) b,
+.cl-page figcaption i {
+  color: #7ae4cb;
+}
+.cl-plate {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  flex: auto;
+}
+.cl-page figcaption {
+  justify-content: start;
+  flex-wrap: wrap;
+  padding: 0.75rem 1.4rem;
+  color: #bed4d1;
+  font-size: 0.82rem;
+  gap: 0.4rem 1.2rem;
+}
+.cl-page figcaption i {
+  font-style: normal;
+  font-size: 1rem;
+}
+.cl-page figcaption a {
+  margin-left: auto;
+  font-size: 0.75rem;
+  text-decoration: underline;
+}
+.cl-page figcaption a:hover {
+  color: white;
+}
+.cl-inspector {
+  min-width: 0;
+  background: #edece0;
+  padding: 1.1rem clamp(1.2rem, 2.4vw, 2.4rem) 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+.cl-pager button {
+  border: 1px solid var(--line);
+  width: 44px;
+}
+.cl-pager button + button {
+  margin-left: -1px;
+}
+.cl-page input[type="range"] {
+  accent-color: var(--accent);
+  width: 100%;
+  height: 2rem;
+  margin: 0.25rem 0;
+}
+.cl-inspector h2 {
+  font-size: clamp(1.8rem, 2.65vw, 2.75rem);
+  margin: 0.75rem 0;
+}
+.cl-inspector p,
+.cl-files p,
+.cl-study p {
+  color: var(--quiet);
+  line-height: 1.6;
+}
+.cl-decisions {
+  margin: 1.2rem 0;
+  font-size: 0.9rem;
+}
+.cl-decisions div {
+  border-top: 1px solid var(--line);
+  padding: 0.65rem 0;
+}
+.cl-decisions dd {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cl-primary {
+  width: 100%;
+  border-radius: 3px;
+  margin-top: auto;
+  font-weight: 600;
+  padding: 0.8rem;
+}
+.cl-page .cl-primary:enabled:hover {
+  background: #254e4f;
+  color: white;
+}
+.cl-page .cl-primary:disabled {
+  cursor: default;
+  color: var(--quiet);
+  background: #dadccf;
+}
+.cl-files {
+  justify-content: start;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 0;
+  font-size: 0.92rem;
+}
+.cl-files button,
+.cl-files summary {
+  font-weight: 600;
+}
+.cl-files span:empty {
+  display: none;
+}
+.cl-files details {
+  margin-left: auto;
+}
+.cl-files details[open] {
+  flex: 1 0 100%;
+}
+.cl-files details p {
+  max-width: 82ch;
+  margin: 0.7rem 0;
+}
+.cl-files a,
+.cl-study a,
+.cl-table button {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cl-study {
+  border-top: 1px solid var(--ink);
+  margin-top: 2.8rem;
+  padding: 2.5rem 0 0;
+}
+.cl-study h2 {
+  font-size: clamp(2.3rem, 4vw, 4rem);
+  margin: 0.65rem 0 1.5rem;
+}
+.cl-prose {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.cl-trial-head {
+  margin: 1.75rem 0 0.5rem;
+  padding: 1.2rem 1.4rem;
+  gap: 2rem;
+  background: #e6e9de;
+}
+.cl-trial-head label:nth-child(2) {
+  flex: 1;
+}
+.cl-compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  margin: 1rem 0;
+}
+.cl-compare span {
+  margin-right: auto;
+}
+.cl-compare button {
+  padding: 0.4rem 0.8rem;
+  border-radius: 3px;
+  border: 1px solid #879891;
+}
+.cl-table {
+  overflow-x: auto;
+}
+.cl-table table {
+  width: 100%;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  text-align: left;
+}
+.cl-table :is(td, th) {
+  border-bottom: 1px solid var(--line);
+  padding: 0.3rem 0.55rem;
+  height: 54px;
+}
+.cl-table thead th {
+  letter-spacing: 0.02em;
+  font-size: 0.71rem;
+}
+.cl-table caption {
+  text-align: left;
+  font-size: 0.85rem;
+  white-space: normal;
+  color: var(--quiet);
+  padding: 0.8rem 0;
+}
+.cl-changed {
+  background: #e4efe6;
+}
+.cl-strip {
+  display: flex;
+  min-width: 12rem;
+  height: 1.3rem;
+  gap: 2px;
+}
+.cl-strip i {
+  flex: 1;
+  background: #cbd2c9;
+}
+.cl-strip i[data-diff="true"] {
+  background: #1e6867;
+}
+.cl-strip i[data-picked="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.cl-study h3 {
+  font-size: 2rem;
+  margin: 2.5rem 0 0.8rem;
+}
+.cl-study > p {
+  max-width: 78ch;
+  margin: 1rem 0;
+}
+@media (max-width: 1000px) {
+  .cl-page header p {
+    max-width: 24rem;
+    font-size: 1rem;
+  }
+  .cl-controls {
+    gap: 0.8rem;
+  }
+  .cl-controls label:first-child {
+    min-width: 0;
+  }
+  .cl-controls button {
+    padding: 0.4rem 0.75rem;
+  }
+  .cl-bench {
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .cl-tally {
+    font-size: 0.68rem;
+  }
+  .cl-tally div {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .cl-page figcaption a {
+    margin-left: 0;
+  }
+  .cl-pager {
+    gap: 0.25rem;
+  }
+  .cl-pager .cl-code {
+    max-width: 14ch;
+  }
+  .cl-decisions div {
+    gap: 0.4rem;
+  }
+}
+@media (max-width: 790px) {
+  .cl-page nav {
+    height: 3.6rem;
+  }
+  .cl-page header {
+    display: block;
+    padding: 1.5rem 0 0.9rem;
+  }
+  .cl-page header p {
+    max-width: 57ch;
+    margin-top: 0.9rem;
+  }
+  .cl-controls {
+    flex-wrap: wrap;
+  }
+  .cl-controls label {
+    flex: auto;
+  }
+  .cl-controls [role="group"] {
+    flex: 1 0 100%;
+  }
+  .cl-controls button {
+    flex: 1;
+    padding: 0.3rem;
+    font-size: 0.88rem;
+  }
+  .cl-bench,
+  .cl-prose {
+    grid-template-columns: 1fr;
+  }
+  .cl-tally {
+    margin: 0 1rem;
+    padding: 0.8rem 0;
+  }
+  .cl-page figcaption {
+    padding: 0.5rem 1rem;
+  }
+  .cl-pager .cl-code {
+    max-width: none;
+  }
+  .cl-inspector {
+    padding-bottom: 1.25rem;
+  }
+  .cl-files,
+  .cl-prose,
+  .cl-trial-head {
+    gap: 0.75rem;
+  }
+  .cl-files details {
+    margin-left: 0;
+  }
+  .cl-trial-head {
+    flex-wrap: wrap;
+    padding: 1rem;
+  }
+  .cl-trial-head label:nth-child(2) {
+    min-width: 8rem;
+  }
+  .cl-study {
+    margin-top: 1rem;
+  }
+}
+@media (max-width: 540px) {
+  .cl-page nav a:last-child {
+    display: none;
+  }
+  .cl-page nav .cl-code {
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+  }
+  .cl-controls label {
+    font-size: 0.65rem;
+  }
+  .cl-page select {
+    font-size: 0.84rem;
+    padding: 0 0.35rem;
+  }
+  .cl-page figcaption {
+    font-size: 0.75rem;
+  }
+  .cl-controls button {
+    font-size: 0.8rem;
+  }
+  .cl-tally {
+    gap: 0.5rem;
+    font-size: 0.61rem;
+  }
+}

@@ -119,6 +119,7 @@ for (const [path, expectedTitleFragment, settle] of [
   ["/play", "Blacksite", 6000],
   ["/noeterra", "Noeterra", 4000],
   ["/guide", "Field guide", 750],
+  ["/collision-lab", "ECHO collision lab", 750],
   ["/read-respond", "Read & Respond", 750],
   // Unlisted, and linked from the README: it reads only files built into it.
   ["/metrology", "metrology bench", 2500],
@@ -214,6 +215,74 @@ console.log("\n=== recorded moments and local verification ===");
   await page.close();
 }
 {
+  const { page, errors } = await open(`${previewOrigin}/collision-lab`, {
+    webgl: false,
+    viewport: { width: 390, height: 844 },
+    settle: 500,
+  });
+  await page.waitForSelector(".cl-plate");
+  const initial = await page.$eval(".cl-inspector input", (el) => el.value);
+  check(
+    "the wall lab opens on a disagreement without a renderer",
+    await page.evaluate(
+      () =>
+        document.querySelector(".cl-inspector h2").textContent.includes("missed") &&
+        document.querySelector("main").scrollWidth <= 390 &&
+        document.querySelectorAll(".cl-table tbody tr").length === 12 &&
+        performance
+          .getEntriesByType("resource")
+          .every(
+            ({ name }) =>
+              new URL(name).origin === location.origin &&
+              !/\/(three|r3f|TwinCanvas)-/.test(name),
+          ),
+    ),
+  );
+  const compare = await page.evaluate(async () => {
+    const buttons = document.querySelectorAll(".cl-compare button");
+    const counts = [];
+    for (const i of [0, 1, 0]) {
+      buttons[i].click();
+      await new Promise((done) => requestAnimationFrame(done));
+      counts.push(
+        [
+          document.querySelector(".cl-trial-head strong").textContent,
+          ...Array.from(
+            document.querySelectorAll(".cl-compare strong"),
+            (el) => el.textContent,
+          ),
+        ].join(" "),
+      );
+    }
+    return counts;
+  });
+  check(
+    "leaving out the late arrival changes which interval the lab selects",
+    compare.join(",") ===
+      "9 of 12 pairs differ 2,744 0,8 of 12 pairs differ 0 0,9 of 12 pairs differ 2,744 0",
+    compare.join(" → "),
+  );
+  await page.click(".cl-controls button:nth-child(2)");
+  await page.waitForFunction(() =>
+    document.querySelector(".cl-inspector h2").textContent.includes("Both stop"),
+  );
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector(".cl-inspector h2");
+  check(
+    "a matched control preserves its exact probe on refresh",
+    (await page.evaluate(
+      (n) =>
+        document.querySelector(".cl-inspector input").value === n &&
+        document
+          .querySelector(".cl-controls button:nth-child(2)")
+          .getAttribute("aria-pressed") === "true",
+      initial,
+    )) && !errors.length,
+    errors[0],
+  );
+  await page.close();
+}
+{
   const { page, errors } = await open(`${previewOrigin}/read-respond`, {
     webgl: false,
     settle: 500,
@@ -269,6 +338,7 @@ console.log("\n=== recorded moments and local verification ===");
 console.log("\n=== malformed and hostile query parameters ===");
 const HOSTILE = [
   "/guide?tick=1e309",
+  "/collision-lab?site=unknown&probe=1e309&density=-1&mode[]=exit",
   "/guide?tick[]=7664060&tick=-3",
   "/?quality=999999",
   "/?quality=-1&month=99",

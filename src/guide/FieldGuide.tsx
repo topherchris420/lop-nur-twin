@@ -224,6 +224,9 @@ function Replay({ tick }: { tick?: number }) {
           ))}
         </div>
         <p role="status">{chapters[chapter]!.note}</p>
+        <a className="fg-test" href="/collision-lab">
+          Test the collision repair <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
       </div>
       <figure className="fg-figure">
         <div className="fg-map-wrap">

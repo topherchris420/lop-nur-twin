@@ -1340,6 +1340,21 @@ _That definition after authorization, pre-registration with the runtime and
 a run on seeds 101, 202 and 303. In frame: its limitations, its provenance
 (provider none, model none) and the replay, arm by arm._
 
+### Observation audit
+
+In the Registry, select a completed experiment and **Verify by replay (no model)**.
+After a successful replay with matched initial states, expand **Observation audit**.
+The lab looks for the fewest metric and time combinations that would distinguish
+each differing seed pair at least once. It then hides each pair in turn and
+tests the schedule chosen without it. The shorter windows below use the
+original scoring rule. Only the full window has the planned duration.
+
+**Export observation audit** saves the measurements, proposed schedules,
+omitted seeds, window results and the source record’s digest. Keep the
+original sealed record for replay. This retrospective analysis cannot issue an
+authorization, change the registered result or start another experiment.
+See the [method, worked example and offline commands](rea-research/sri-future-concepts/README.md).
+
 ## Provenance
 
 Every record carries the R.A.I.N. runtime's revision — this repository's commit

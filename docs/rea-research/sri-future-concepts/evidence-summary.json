@@ -1,0 +1,104 @@
+{
+  "tool": "morluto/rea",
+  "version": "7.1.0",
+  "scope": "Public SRI technology descriptions only. Main document requests only. Local evidence IDs identify these particular captures. Each hash is of a selected accessible name in UTF-8 with no normalization.",
+  "observations": [
+    {
+      "url": "https://www.sri.com/fcd_technology/makesim/",
+      "browser": "Chrome/156.0.8078.79",
+      "evidence_id": "ev_541ae78c295ee4a2014536c2ad5b4add78c04fee769feae5a5bedb49bd77f41f",
+      "conditions": ["attach_limited", "policy_filtered"],
+      "validation": {
+        "imported": 1,
+        "unknowns_added": 0,
+        "total": 1
+      },
+      "anchors": [
+        {
+          "node_id": "1059",
+          "cue": "Spatial map of a manufacturing constraint",
+          "name_sha256": "6c2052ac550a7c068b72afe0957ec861faa850c5cbb245cab79aa3bb0a471b5b"
+        },
+        {
+          "node_id": "1061",
+          "cue": "Resolution at critical regions",
+          "name_sha256": "8d5ccf8f47d6d1adad5c95805c5bd949074462c31bfc32bd86c7415d81a90955"
+        },
+        {
+          "node_id": "1065",
+          "cue": "Small holes lost below process resolution",
+          "name_sha256": "76a45b0713b69bb992d173110cf3a64386bd7e00c016a8ccb4d5f3f110c45d05"
+        }
+      ]
+    },
+    {
+      "url": "https://www.sri.com/fcd_technology/iiot-system-analytics/",
+      "browser": "Chrome/156.0.8078.79",
+      "evidence_id": "ev_290b5a5ab3e76a4e98526fbbcf572863d36025c1319046bd6d9bdfe1e043bf7a",
+      "conditions": ["attach_limited", "policy_filtered"],
+      "validation": {
+        "imported": 1,
+        "unknowns_added": 0,
+        "total": 1
+      },
+      "anchors": [
+        {
+          "node_id": "2541",
+          "cue": "Anomaly, diagnosis and recommended action",
+          "name_sha256": "65493376ea6d59af1c2ec9999a0b6bb6ba3be7798221624b427c20677a70c388"
+        },
+        {
+          "node_id": "2576",
+          "cue": "Fault variants of a nominal model",
+          "name_sha256": "06abbdce3590e9f39b03b42682b5a2c4a69ed663d1534298c90f3ba91bc5187c"
+        },
+        {
+          "node_id": "2913",
+          "cue": "Diagnosis over selected time intervals",
+          "name_sha256": "94035355cd143efb006e6e66c23910615354ef623ff81f79325288c3c14276b8"
+        }
+      ]
+    },
+    {
+      "url": "https://www.sri.com/fcd_technology/modeling-and-simulation-of-cyber-physical-systems/",
+      "browser": "Chrome/156.0.8078.79",
+      "evidence_id": "ev_aef8fc000d253ca8928cc1c914e22e3016f6f40ecd0a156605bcbb806f14d5b6",
+      "conditions": ["attach_limited", "policy_filtered"],
+      "validation": {
+        "imported": 1,
+        "unknowns_added": 0,
+        "total": 1
+      },
+      "anchors": [
+        {
+          "node_id": "4399",
+          "cue": "Fault augmentation and incomplete models",
+          "name_sha256": "3ed29cda96db77691f2a3d16f525072c5743605c0976fdb3fcfe4d9adc4492e0"
+        }
+      ]
+    },
+    {
+      "url": "https://www.sri.com/fcd_technology/improving-railway-efficiency-with-iiot-system-analytics/",
+      "browser": "Chrome/156.0.8078.79",
+      "evidence_id": "ev_240853c765402bcfef201d0ea53303562699f938b9082fc08fbce81022a7264b",
+      "conditions": ["attach_limited", "policy_filtered"],
+      "validation": {
+        "imported": 1,
+        "unknowns_added": 0,
+        "total": 1
+      },
+      "anchors": [
+        {
+          "node_id": "5954",
+          "cue": "Available measurements and iterative dashboard design",
+          "name_sha256": "1dc18672853110653023323590ba60b94a5a562f6e28b6ef4afc7a4dc5fab55c"
+        },
+        {
+          "node_id": "5957",
+          "cue": "Maintenance pilot and visualization for engineers",
+          "name_sha256": "6a0ed01b07067c047d6c01ba42bb4093cb7c1e141be8e4d2d022b2d2af1bf661"
+        }
+      ]
+    }
+  ]
+}

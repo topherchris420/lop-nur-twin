@@ -62,6 +62,16 @@ const NARROW_VIEWPORT = { width: 390, height: 844 };
 /** `gate: true` means axe violations fail the run, not just get printed. */
 const ROUTES = [
   {
+    path: "/collision-lab",
+    label: "ECHO collision lab with method and paired trials",
+    gate: true,
+    settle: 300,
+    prepare: async (page) => {
+      await page.waitForSelector(".cl-files summary");
+      await page.click(".cl-files summary");
+    },
+  },
+  {
     path: "/guide?tick=7664060",
     label: "Field guide with the exit checkpoint and sources open",
     gate: true,

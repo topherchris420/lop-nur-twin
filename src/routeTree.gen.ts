@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnalysisRouteImport } from './routes/analysis'
+import { Route as CollisionLabRouteImport } from './routes/collision-lab'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as EvaluationRouteImport } from './routes/evaluation'
 import { Route as GuideRouteImport } from './routes/guide'
@@ -28,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const AnalysisRoute = AnalysisRouteImport.update({
   id: '/analysis',
   path: '/analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollisionLabRoute = CollisionLabRouteImport.update({
+  id: '/collision-lab',
+  path: '/collision-lab',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompareRoute = CompareRouteImport.update({
@@ -74,6 +80,7 @@ const ReadRespondRoute = ReadRespondRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/analysis': typeof AnalysisRoute
+  '/collision-lab': typeof CollisionLabRoute
   '/compare': typeof CompareRoute
   '/evaluation': typeof EvaluationRoute
   '/guide': typeof GuideRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/analysis': typeof AnalysisRoute
+  '/collision-lab': typeof CollisionLabRoute
   '/compare': typeof CompareRoute
   '/evaluation': typeof EvaluationRoute
   '/guide': typeof GuideRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/analysis': typeof AnalysisRoute
+  '/collision-lab': typeof CollisionLabRoute
   '/compare': typeof CompareRoute
   '/evaluation': typeof EvaluationRoute
   '/guide': typeof GuideRoute
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/analysis'
+    | '/collision-lab'
     | '/compare'
     | '/evaluation'
     | '/guide'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/analysis'
+    | '/collision-lab'
     | '/compare'
     | '/evaluation'
     | '/guide'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/analysis'
+    | '/collision-lab'
     | '/compare'
     | '/evaluation'
     | '/guide'
@@ -150,6 +162,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnalysisRoute: typeof AnalysisRoute
+  CollisionLabRoute: typeof CollisionLabRoute
   CompareRoute: typeof CompareRoute
   EvaluationRoute: typeof EvaluationRoute
   GuideRoute: typeof GuideRoute
@@ -174,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/analysis'
       fullPath: '/analysis'
       preLoaderRoute: typeof AnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collision-lab': {
+      id: '/collision-lab'
+      path: '/collision-lab'
+      fullPath: '/collision-lab'
+      preLoaderRoute: typeof CollisionLabRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compare': {
@@ -238,6 +258,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnalysisRoute: AnalysisRoute,
+  CollisionLabRoute: CollisionLabRoute,
   CompareRoute: CompareRoute,
   EvaluationRoute: EvaluationRoute,
   GuideRoute: GuideRoute,
