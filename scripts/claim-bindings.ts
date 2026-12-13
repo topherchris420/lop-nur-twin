@@ -19,6 +19,7 @@ import {
   verificationJson,
   VERIFICATION_JSON,
   VERIFICATION_MD,
+  VERIFICATION_KINDS,
 } from "./claims/verification.js";
 import { renderVerification } from "./claims/verification-report.js";
 
@@ -40,7 +41,10 @@ console.log(
 );
 for (const r of failed) console.error(`FAILED ${r.id}: ${r.problem}`);
 console.log(
-  `Verification kinds: ${verification.counts["script-derived"]} script-derived, ${verification.counts["external-source-locked"]} external-source-locked, ${verification.counts["prose-only"]} prose-only`,
+  `Quantity verification kinds: ${VERIFICATION_KINDS.map((kind) => `${verification.counts[kind]} ${kind}`).join(", ")}`,
+);
+console.log(
+  `Entry verification kinds: ${VERIFICATION_KINDS.map((kind) => `${verification.entry_counts[kind]} ${kind}`).join(", ")}`,
 );
 console.log(
   `${verification.entries.length} entries classified; ${verification.unresolved_quantities} numeric occurrences remain unresolved (citation locks are not proof)`,

@@ -10,6 +10,8 @@ import {
   BASELINE,
   VERIFICATION_JSON,
   VERIFICATION_MD,
+  VERIFICATION_KINDS,
+  entryVerification,
   verificationJson,
   verifyQuantities,
 } from "./verification";
@@ -48,9 +50,65 @@ describe("atomic claim verification", () => {
     expect(verified.entries).toHaveLength(25);
     expect(verified.entries.find((e) => e.id === "16")).toMatchObject({
       reported_outcome: "Mixed; two negatives",
-      verification_kind: ["script-derived", "external-source-locked"],
+      verification_kind: "external-source-locked",
+      verification_kinds: ["script-derived", "external-source-locked"],
       unresolved_quantities: 3,
     });
+  });
+
+  it("gives every entry one scalar kind while retaining mixed evidence and outcomes", () => {
+    expect(verified.schema).toBe("claim-verification/v2");
+    for (const entry of verified.entries) {
+      expect(typeof entry.verification_kind).toBe("string");
+      expect(VERIFICATION_KINDS).toContain(entry.verification_kind);
+      expect(entry.verification_scope).toContain("contextual identifiers");
+      expect(entry.verification_reason.length).toBeGreaterThan(0);
+    }
+    expect(verified.entries_total).toBe(25);
+    expect(verified.entry_counts).toEqual({
+      "script-derived": 16,
+      "external-source-locked": 9,
+      "prose-only": 0,
+    });
+    expect(verified.entries.find((e) => e.id === "1")).toMatchObject({
+      verification_kind: "external-source-locked",
+      verification_kinds: ["script-derived", "external-source-locked", "prose-only"],
+      unresolved_quantities: 10,
+    });
+    for (const id of ["15", "25"])
+      expect(verified.entries.find((e) => e.id === id)).toMatchObject({
+        verification_kind: "script-derived",
+        verification_kinds: ["script-derived", "prose-only"],
+      });
+    expect(verified.entries.find((e) => e.id === "9")).toMatchObject({
+      verification_kind: "script-derived",
+      reported_outcome: "Negative",
+    });
+  });
+
+  it("reserves an entry's prose-only kind for entirely contextual or narrative content", () => {
+    const identifier = verified.quantities.find((q) => q.id === "15.q1")!;
+    const computed = verified.quantities.find(
+      (q) => q.verification_kind === "script-derived",
+    )!;
+    const locked = verified.quantities.find((q) => q.id === "16.q22")!;
+    expect(entryVerification([identifier])).toMatchObject({
+      verification_kind: "prose-only",
+      verification_kinds: ["prose-only"],
+    });
+    expect(entryVerification([]).verification_kind).toBe("prose-only");
+    expect(entryVerification([identifier, computed]).verification_kind).toBe(
+      "script-derived",
+    );
+    expect(entryVerification([identifier, computed, locked]).verification_kind).toBe(
+      "external-source-locked",
+    );
+    expect(verified.counts).toEqual({
+      "script-derived": 309,
+      "external-source-locked": 36,
+      "prose-only": 4,
+    });
+    expect(verified.unresolved_quantities).toBe(29);
   });
 
   it("accounts for all 103 original gaps and keeps identifiers in the denominator", () => {
