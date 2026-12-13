@@ -1,8 +1,8 @@
 {
-  "schema": "claim-verification/v1",
+  "schema": "claim-verification/v2",
   "generated_by": "bun run claims:write",
   "document": "docs/RESEARCH_CLAIMS.md",
-  "scope": "All counted numeric occurrences in the register, including its summary table. Entry kinds are derived sets; each atomic quantity has exactly one kind. Narrative summaries are separate and do not enter numeric counts.",
+  "scope": "All counted numeric occurrences in the register, including its summary table. Each entry and atomic quantity has one scalar verification_kind. Entry verification_kinds retain all kinds present in the quantities; validated contextual identifiers do not determine the scalar entry kind. Narrative summaries are separate and do not enter numeric counts.",
   "note": "A citation lock checks its bytes and quotation. It does not establish that the source supports the claim. Read resolution_status and unresolved_reason separately from reported_outcome.",
   "quantities_total": 349,
   "counts": {
@@ -11,16 +11,25 @@
     "prose-only": 4
   },
   "unresolved_quantities": 29,
+  "entries_total": 25,
+  "entry_counts": {
+    "script-derived": 16,
+    "external-source-locked": 9,
+    "prose-only": 0
+  },
   "entries": [
     {
       "id": "1",
       "title": "ECHO's recent history can be recomputed independently",
       "reported_outcome": "361 of 361 seals, #2,566–#2,927",
-      "verification_kind": [
+      "verification_kind": "external-source-locked",
+      "verification_kinds": [
         "script-derived",
         "external-source-locked",
         "prose-only"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "At least one numeric result, parameter or threshold is citation-locked rather than recomputed. Other quantities may be script-derived. Read each quantity's resolution status; a citation lock does not establish support.",
       "counts": {
         "script-derived": 2,
         "external-source-locked": 10,
@@ -51,9 +60,12 @@
       "id": "2",
       "title": "Engine changes reached ECHO without replacing it",
       "reported_outcome": "4 recorded continuations",
-      "verification_kind": [
+      "verification_kind": "external-source-locked",
+      "verification_kinds": [
         "external-source-locked"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "At least one numeric result, parameter or threshold is citation-locked rather than recomputed. Other quantities may be script-derived. Read each quantity's resolution status; a citation lock does not establish support.",
       "counts": {
         "script-derived": 0,
         "external-source-locked": 3,
@@ -74,9 +86,12 @@
       "id": "3",
       "title": "The old physics trapped flies in buildings; `digital-fly/9` fixes it",
       "reported_outcome": "9 of 12 trapped → 0 of 12",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 31,
         "external-source-locked": 0,
@@ -125,9 +140,12 @@
       "id": "4",
       "title": "The repaired physics let the deployed ECHO out",
       "reported_outcome": "Left; first meal 8 h later",
-      "verification_kind": [
+      "verification_kind": "external-source-locked",
+      "verification_kinds": [
         "external-source-locked"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "At least one numeric result, parameter or threshold is citation-locked rather than recomputed. Other quantities may be script-derived. Read each quantity's resolution status; a citation lock does not establish support.",
       "counts": {
         "script-derived": 0,
         "external-source-locked": 5,
@@ -150,9 +168,12 @@
       "id": "5",
       "title": "The self-model compensates for a hidden impairment (ECHO-01)",
       "reported_outcome": "Supported",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 14,
         "external-source-locked": 0,
@@ -184,9 +205,12 @@
       "id": "6",
       "title": "The self-model attributes hidden changes better than simpler rules (ECHO-02)",
       "reported_outcome": "Supported, still overconfident",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 14,
         "external-source-locked": 0,
@@ -218,9 +242,12 @@
       "id": "7",
       "title": "Memory, workspace and second look tests were inconclusive (ECHO-03–05)",
       "reported_outcome": "Inconclusive (all three)",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 15,
         "external-source-locked": 0,
@@ -253,10 +280,13 @@
       "id": "8",
       "title": "Individuals from one genesis acquire distinct, persistent preferences",
       "reported_outcome": "Supported in the yard",
-      "verification_kind": [
+      "verification_kind": "external-source-locked",
+      "verification_kinds": [
         "script-derived",
         "external-source-locked"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "At least one numeric result, parameter or threshold is citation-locked rather than recomputed. Other quantities may be script-derived. Read each quantity's resolution status; a citation lock does not establish support.",
       "counts": {
         "script-derived": 11,
         "external-source-locked": 1,
@@ -286,9 +316,12 @@
       "id": "9",
       "title": "Memory did not improve feeding when food moved",
       "reported_outcome": "Negative",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 6,
         "external-source-locked": 0,
@@ -312,9 +345,12 @@
       "id": "10",
       "title": "A learning circuit makes behaviour depend on the fly's own history",
       "reported_outcome": "Supported for extinction only",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 11,
         "external-source-locked": 0,
@@ -343,9 +379,12 @@
       "id": "11",
       "title": "A learned search preference transferred; feeding benefit was not shown",
       "reported_outcome": "Transfers; benefit not shown",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 21,
         "external-source-locked": 0,
@@ -384,9 +423,12 @@
       "id": "12",
       "title": "A fixed wide search beat the learner in development",
       "reported_outcome": "Negative: fixed wins",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 6,
         "external-source-locked": 0,
@@ -410,9 +452,12 @@
       "id": "13",
       "title": "One held-out calibration rule passed on published summary data",
       "reported_outcome": "Narrow pass for v2",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 9,
         "external-source-locked": 0,
@@ -439,9 +484,12 @@
       "id": "14",
       "title": "Commanded walking failed the physical simulation gate",
       "reported_outcome": "Failed (on `digital-fly/4`)",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 8,
         "external-source-locked": 0,
@@ -467,10 +515,13 @@
       "id": "15",
       "title": "Published connectome predictions reproduce (FAFB v783)",
       "reported_outcome": "10 of 12 criteria",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived",
         "prose-only"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 6,
         "external-source-locked": 0,
@@ -496,10 +547,13 @@
       "id": "16",
       "title": "Connectome-level learning, discrimination and control",
       "reported_outcome": "Mixed; two negatives",
-      "verification_kind": [
+      "verification_kind": "external-source-locked",
+      "verification_kinds": [
         "script-derived",
         "external-source-locked"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "At least one numeric result, parameter or threshold is citation-locked rather than recomputed. Other quantities may be script-derived. Read each quantity's resolution status; a citation lock does not establish support.",
       "counts": {
         "script-derived": 22,
         "external-source-locked": 3,
@@ -542,9 +596,12 @@
       "id": "17",
       "title": "Research flies responded across worlds; recognition was not shown",
       "reported_outcome": "Perception yes; recognition negative",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 4,
         "external-source-locked": 0,
@@ -566,9 +623,12 @@
       "id": "18",
       "title": "Research infrastructure results",
       "reported_outcome": "Inconclusive; simulator-only",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 3,
         "external-source-locked": 0,
@@ -589,9 +649,12 @@
       "id": "19",
       "title": "Every claim in the Lop Nur twin carries its evidence",
       "reported_outcome": "37 rules, each tested",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 4,
         "external-source-locked": 0,
@@ -613,10 +676,13 @@
       "id": "20",
       "title": "The image-based looming detector was more selective, not better overall",
       "reported_outcome": "Negative overall; selective",
-      "verification_kind": [
+      "verification_kind": "external-source-locked",
+      "verification_kinds": [
         "script-derived",
         "external-source-locked"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "At least one numeric result, parameter or threshold is citation-locked rather than recomputed. Other quantities may be script-derived. Read each quantity's resolution status; a citation lock does not establish support.",
       "counts": {
         "script-derived": 24,
         "external-source-locked": 1,
@@ -659,9 +725,12 @@
       "id": "21",
       "title": "A world that lives on its own, changed by a fly only through records",
       "reported_outcome": "Passed (deterministic; books close)",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 3,
         "external-source-locked": 0,
@@ -682,10 +751,13 @@
       "id": "22",
       "title": "Hydration feedback missed its primary held-out criterion",
       "reported_outcome": "Primary failed; 3 of 6",
-      "verification_kind": [
+      "verification_kind": "external-source-locked",
+      "verification_kinds": [
         "script-derived",
         "external-source-locked"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "At least one numeric result, parameter or threshold is citation-locked rather than recomputed. Other quantities may be script-derived. Read each quantity's resolution status; a citation lock does not establish support.",
       "counts": {
         "script-derived": 22,
         "external-source-locked": 1,
@@ -726,10 +798,13 @@
       "id": "23",
       "title": "A reduced FlyWire circuit preserved the modeled sugar response within tolerance",
       "reported_outcome": "Passed (3 of 3)",
-      "verification_kind": [
+      "verification_kind": "external-source-locked",
+      "verification_kinds": [
         "script-derived",
         "external-source-locked"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "At least one numeric result, parameter or threshold is citation-locked rather than recomputed. Other quantities may be script-derived. Read each quantity's resolution status; a citation lock does not establish support.",
       "counts": {
         "script-derived": 10,
         "external-source-locked": 2,
@@ -759,10 +834,13 @@
       "id": "24",
       "title": "Shadow mode preserved research-copy behavior; an active benefit was not shown",
       "reported_outcome": "Shadow identical; no benefit",
-      "verification_kind": [
+      "verification_kind": "external-source-locked",
+      "verification_kinds": [
         "script-derived",
         "external-source-locked"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "At least one numeric result, parameter or threshold is citation-locked rather than recomputed. Other quantities may be script-derived. Read each quantity's resolution status; a citation lock does not establish support.",
       "counts": {
         "script-derived": 20,
         "external-source-locked": 4,
@@ -804,10 +882,13 @@
       "id": "25",
       "title": "Held-out metrology did not demonstrate a plasticity benefit",
       "reported_outcome": "Inconclusive; small regression when severe",
-      "verification_kind": [
+      "verification_kind": "script-derived",
+      "verification_kinds": [
         "script-derived",
         "prose-only"
       ],
+      "verification_scope": "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+      "verification_reason": "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
       "counts": {
         "script-derived": 32,
         "external-source-locked": 0,

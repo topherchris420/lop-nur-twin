@@ -80,12 +80,40 @@ export interface VerifiedQuantity {
   unresolved_reason?: string;
   next_step?: string;
 }
+/** Classify an entry from validated quantities, without letting identifiers lower its kind. */
+export function entryVerification(quantities: readonly VerifiedQuantity[]) {
+  const verification_kind: VerificationKind = quantities.some(
+    (q) => q.verification_kind === "external-source-locked",
+  )
+    ? "external-source-locked"
+    : quantities.some((q) => q.verification_kind === "script-derived")
+      ? "script-derived"
+      : "prose-only";
+  const reasons: Record<VerificationKind, string> = {
+    "script-derived":
+      "Every numeric result, parameter and threshold is recomputed by successful bindings. Contextual identifiers do not change this entry classification.",
+    "external-source-locked":
+      "At least one numeric result, parameter or threshold is citation-locked rather than recomputed. Other quantities may be script-derived. Read each quantity's resolution status; a citation lock does not establish support.",
+    "prose-only":
+      "The entry has only contextual identifiers or narrative text, with no numeric result, parameter or threshold to recompute.",
+  };
+  return {
+    verification_kind,
+    verification_kinds: VERIFICATION_KINDS.filter((kind) =>
+      quantities.some((q) => q.verification_kind === kind),
+    ),
+    verification_scope:
+      "Numeric results, parameters and thresholds. Validated contextual identifiers remain in the occurrence counts and verification_kinds, but do not determine this scalar entry kind. Narrative interpretation and reported outcome remain separate.",
+    verification_reason: reasons[verification_kind],
+  };
+}
+
 const emptyCounts = (): Record<VerificationKind, number> => ({
   "script-derived": 0,
   "external-source-locked": 0,
   "prose-only": 0,
 });
-const count = (qs: VerifiedQuantity[]) => {
+const count = (qs: readonly Pick<VerifiedQuantity, "verification_kind">[]) => {
   const counts = emptyCounts();
   for (const q of qs) counts[q.verification_kind]++;
   return counts;
@@ -332,9 +360,7 @@ export function verifyQuantities(report: Report, inputs: VerificationInputs = {}
         id: s.key,
         title: s.title,
         reported_outcome: outcome ?? null,
-        verification_kind: VERIFICATION_KINDS.filter((kind) =>
-          qs.some((q) => q.verification_kind === kind),
-        ),
+        ...entryVerification(qs),
         counts: count(qs),
         unresolved_quantities: qs.filter((q) => q.resolution_status === "unresolved")
           .length,
@@ -362,16 +388,18 @@ export function verifyQuantities(report: Report, inputs: VerificationInputs = {}
     };
   });
   return {
-    schema: "claim-verification/v1",
+    schema: "claim-verification/v2",
     generated_by: "bun run claims:write",
     document: REGISTER,
     scope:
-      "All counted numeric occurrences in the register, including its summary table. Entry kinds are derived sets; each atomic quantity has exactly one kind. Narrative summaries are separate and do not enter numeric counts.",
+      "All counted numeric occurrences in the register, including its summary table. Each entry and atomic quantity has one scalar verification_kind. Entry verification_kinds retain all kinds present in the quantities; validated contextual identifiers do not determine the scalar entry kind. Narrative summaries are separate and do not enter numeric counts.",
     note: "A citation lock checks its bytes and quotation. It does not establish that the source supports the claim. Read resolution_status and unresolved_reason separately from reported_outcome.",
     quantities_total: register.quantities,
     counts,
     unresolved_quantities: quantities.filter((q) => q.resolution_status === "unresolved")
       .length,
+    entries_total: entries.length,
+    entry_counts: count(entries),
     entries,
     quantities,
     sources: [...sources.values()],
