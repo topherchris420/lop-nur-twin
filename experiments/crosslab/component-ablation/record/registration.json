@@ -1,0 +1,117 @@
+{
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "protocol": {
+    "arm_mapping": {
+      "circle_alone": "same CIRCLE estimator with IMU beat exclusion, accept all available estimates, freshness off",
+      "circle_plus_triad": "motion-masked CIRCLE estimates with native TRIAD calibrated acceptance, freshness off",
+      "freshness_pairs": "repeat each of the four arms with the same 0.5-second freshness requirement",
+      "reference": "unmasked CIRCLE detector and interval estimator, accept all available estimates, freshness off",
+      "triad_with_fixed_estimator": "unmasked CIRCLE baseline estimates with native TRIAD calibrated acceptance, freshness off"
+    },
+    "beat_matching_tolerance_seconds": 0.15,
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 129991,
+    "calibration_seeds": [
+      127001,
+      127002,
+      127003,
+      127004
+    ],
+    "calibration_target": 0.8,
+    "comparisons": "Within each generator and test family, compare motion_masked minus unmasked at each gate/freshness setting, triad_calibrated minus accept_available at each reconstruction/freshness setting, and freshness on minus off at each reconstruction/gate setting. Report the reconstruction-by-gate interaction in correct accepted yield and harmful acceptance per scheduled window.",
+    "decision_rule": "Report all contrasts and failures. Advance only as a candidate for independent replication when a useful tradeoff is observed; do not declare a global winner from pointwise intervals. A vanished freshness effect under timely delivery is a negative control. Complete withholding under delayed delivery leaves error among accepted answers unidentified.",
+    "delivery_delay_seconds": 3,
+    "detection_diagnostics": "Match GOOD detected beats to reference beats in the HR window, within 0.15 device seconds, greedily in time with one-to-one matching. Unmatched detections are false; unmatched reference beats are missed. A second causal view at decision time plus three seconds probes which previously missed reference beats become detectable. This is bounded probe latency, not first detection latency, and never changes the original decision's inputs or acceptance.",
+    "error_bpm": 3,
+    "evidence_class": "synthetic",
+    "factors": {
+      "freshness": [
+        "off",
+        "on"
+      ],
+      "gate": [
+        "accept_available",
+        "triad_calibrated"
+      ],
+      "reconstruction": [
+        "unmasked",
+        "motion_masked"
+      ]
+    },
+    "generators": [
+      "circle",
+      "independent_pulse"
+    ],
+    "late_probe_seconds": 3,
+    "limits": [
+      "All arms share CIRCLE acquisition, beat detection and interval-rate machinery. This isolates named mechanisms, not entire branded systems.",
+      "The alternative waveform retains CIRCLE's acquisition grid and IMU. It is a generator variation, not an independent instrument or laboratory.",
+      "Twelve held-out seeds per stratum support a descriptive investigation, not a powered claim of safety or general robustness.",
+      "No physical sensor, human participant, live model, original fly, or production runtime is involved.",
+      "The archived negative assumption challenge remains unchanged and is not rescued by this follow-up."
+    ],
+    "maximum_accepted_error": 0.05,
+    "maximum_sample_age_seconds": 0.5,
+    "minimum_coverage": 0.25,
+    "no_pulse_control": "Replace optical channels by fixed DC plus the registered seeded Gaussian noise. No reference pulse exists. Any accepted rate is a false positive; a BPM error and accepted-error risk are undefined. Retain false detections and false accepted counts.",
+    "noise_seed_offset": 300000,
+    "noise_standard_deviation_counts": 180,
+    "primary_readout": [
+      "correct_accepted_per_scheduled",
+      "incorrect_accepted_per_scheduled",
+      "coverage",
+      "accepted_error_risk"
+    ],
+    "question": "What do motion-based beat exclusion, calibrated acceptance, and freshness each contribute to useful pulse estimates under motion and delayed noisy delivery?",
+    "reference_target": "Retrospective mean beat-interval rate over the existing CIRCLE HR window, using exactly the replication study's truth_rate rule. Never replace it with instantaneous heart rate.",
+    "revisions": {
+      "circle": "0f231ec41f3a1bd0cf47d347dc2b6068dc5fb7da",
+      "triad": "0b9867c280f1ffbc1b958eaae44b7e85988a8674"
+    },
+    "schema": "rain-component-ablation-protocol/v1",
+    "screen": "For pulse-present families, describe whether coverage is at least 0.25 and accepted error risk at most 0.05, separately in every stratum. This empirical screen is not a population guarantee. Compare correct yield and harmful acceptance together; withholding everything cannot pass coverage.",
+    "test_families": [
+      "motion_heavy",
+      "motion_contact_loss",
+      "noisy_trace",
+      "delayed_noisy_trace",
+      "no_pulse"
+    ],
+    "test_seeds": [
+      128001,
+      128002,
+      128003,
+      128004,
+      128005,
+      128006,
+      128007,
+      128008,
+      128009,
+      128010,
+      128011,
+      128012
+    ],
+    "uncertainty": "Paired percentile bootstrap over the twelve whole seed traces, 1000 draws, fixed RNG seed. Keep every window and arm within a sampled seed together. Intervals are descriptive and pointwise, not simultaneous certificates. Undefined ratio replicates invalidate that ratio's interval and are counted explicitly. No power claim.",
+    "window_start_seconds": 230,
+    "window_stop_seconds": 330,
+    "windows_per_session": 20
+  },
+  "protocol_commit": "d1910f94068f9a939250d5407c2cbcd8d8bc2868",
+  "protocol_sha256": "14b63a7596b68196eb3f795e1805de0a6b6751ea317f7797f1dc3f64acd3d238",
+  "python": "3.12.16",
+  "registered_at": "2026-12-13T18:06:28.255786+00:00",
+  "registration_scope": "Local Git protocol commit before execution; not admission to the R.A.I.N. runtime registry",
+  "runner_commit": "a9d7259bd22ec76595138d8474e3c85f8ae7f0c6",
+  "schema": "rain-component-ablation-registration/v1",
+  "source_files": {
+    "experiments/crosslab/component-ablation/acquire.py": "6e5870899b0687793c248060266a5828529a780d67040a851e3f4306a10d943b",
+    "experiments/crosslab/component-ablation/analysis.py": "f7470bec040febda255d11ac965e590678b064d9cd6e9cb7fe4a9e48f28c827a",
+    "experiments/crosslab/component-ablation/protocol.json": "14b63a7596b68196eb3f795e1805de0a6b6751ea317f7797f1dc3f64acd3d238",
+    "experiments/crosslab/component-ablation/run.py": "0a23c7ccfd341b5dfa1ae76a686f26c4cc747de7ca10c4ffcb5836d49d30046a",
+    "experiments/crosslab/replication/acquisition.py": "ad8bb6d8b870e7569061a663472f732d4b1a08ed1965ce018e89d1769cbe33e2"
+  },
+  "triad_lock_sha256": "110157b4ab5b55f721eb0378ec1e763ae835407c2ad0139368d6550926a95e51",
+  "triad_source_sha256": "ec3272d3323f822ed7b7aa26610d1b726d6154881ccf9eedfb704d0a28ced24c"
+}

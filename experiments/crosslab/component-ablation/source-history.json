@@ -1,0 +1,17 @@
+{
+  "schema": "research-source-history/v1",
+  "created_at": "2026-12-13T18:22:16.020259+00:00",
+  "base_commit": "5a2823bcb1757d35e36271dd99b8c49e5915c224",
+  "bundle": "source-history.bundle",
+  "sha256": "7053b5cdd5e7785c34c768b2026fa214c80a33d4e68363c5b4197f5f92fc27a9",
+  "bytes": 884615,
+  "refs": {
+    "refs/heads/codex/lop-nur-component-ablation": "5dc34312cba17b5ffdaf00e62574a2f6be20e717"
+  },
+  "commits": [
+    "d1910f94068f9a939250d5407c2cbcd8d8bc2868",
+    "a9d7259bd22ec76595138d8474e3c85f8ae7f0c6",
+    "5dc34312cba17b5ffdaf00e62574a2f6be20e717"
+  ],
+  "purpose": "Preserve the exact locally committed protocol and producer revisions named in the immutable study record across connector-created publication commits."
+}
