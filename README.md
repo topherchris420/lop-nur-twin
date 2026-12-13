@@ -53,9 +53,16 @@ Two text views work without WebGL. **Analysis** links a claim to its sources and
 
 </details>
 
-[![A player faces an opponent between buildings during a fictional Blacksite match.](docs/media/readme/gallery/blacksite.jpg)](docs/screenshot-blacksite.png)
+### Blacksite by day and night
 
-_Blacksite during a match. The game borrows the reconstruction’s geometry. Its characters and events are fictional. [Full-size gameplay capture](docs/screenshot-blacksite.png)._
+[![Blacksite match from the player’s view, with the hangars on the left and mountains across the apron.](docs/media/readme/gallery/blacksite.jpg)](docs/screenshot-blacksite.png)
+
+_A fictional match on the reconstructed airfield, captured in the browser at Ultra quality. [Open the full-size frame](docs/screenshot-blacksite.png)._
+
+<a href="docs/media/readme/gallery/blacksite-lobby.jpg"><img src="docs/media/readme/gallery/blacksite-lobby.jpg" width="49%" alt="Daylight match setup with the striped control tower and a windsock above the hangar."></a>
+<a href="docs/media/readme/gallery/blacksite-night.jpg"><img src="docs/media/readme/gallery/blacksite-night.jpg" width="49%" alt="The same tower after dark, with the control room and hangar lights glowing beneath the stars."></a>
+
+[Open the daylight lobby](https://lop-nur-twin.vercel.app/play?quality=3) · [Visit the airfield at night](https://lop-nur-twin.vercel.app/play?quality=3&night=1)
 
 <details>
 <summary>A field note from Eva’s garden</summary>
