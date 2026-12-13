@@ -1,0 +1,18 @@
+{
+  "REPORT.md": "978b4a32a2d4953503c6b7beec955623573519424fcd1819c8122cd8985708a3",
+  "circle-motion_masked-input.json": "820e47c4527e05d685ac3e31bca4ba41e76e6a9bc03ee4fc419a8b9678798188",
+  "circle-motion_masked-triad.json": "8cbf374b7d42ad523bd4379844fd8a14502aaaada473f345d806cae4969abd37",
+  "circle-motion_masked-triad.md": "244a52424589d6a79b9ed486988662cff1e8e0c4208197c07179766aefb07527",
+  "circle-unmasked-input.json": "bfbbe90dac57c429698a21e6632081b566a13f03f9c046a058b0c7bb950bc42f",
+  "circle-unmasked-triad.json": "39979a6a29f1598aa214f171ef270c5dbc526df4f8a6688e78aeb2d72583c4bf",
+  "circle-unmasked-triad.md": "2f6b1853d7827c7526faba53a8b563a812e160708f2e4ce35572f4b2bdd327d5",
+  "independent_pulse-motion_masked-input.json": "d28cf6019cc12566108130d2df1347c3625afca57aa76a812f93f7c6cff9d6d2",
+  "independent_pulse-motion_masked-triad.json": "d62157ae67fe3e305432639fea810f8ea48f679af5c4d9462dc85c3b2371e774",
+  "independent_pulse-motion_masked-triad.md": "78537df7692cb46c773bc93dd574b47822aa4c1bad0c9fa0034cb9f3360cce0e",
+  "independent_pulse-unmasked-input.json": "8026730dc8758279fcf2a8b16ac7dab4f1f9bea8265d093ee8773b3941c99c37",
+  "independent_pulse-unmasked-triad.json": "acdd5d521cc66eed724ed50925b1046b237048a4f53b1236ad4c93f07431f6f4",
+  "independent_pulse-unmasked-triad.md": "febc4e2075536db109c4b0458393d6f3c52a4a1fdd7b7f123844877a94d27fd4",
+  "measurements.jsonl": "19ee72a1e86b07c67e7aa1cccc028e51a1af46d5b1735de84a8e2ab7d82a44cf",
+  "registration.json": "30fef2948dfa7b597dfa2bc80ea82f6193b27dc523a28bb2a21387af89d28e0b",
+  "result.json": "51bc1626296be85833a93b8cab8ddc2f60d7a3c6ba854d1f713e9c10e0da5750"
+}
