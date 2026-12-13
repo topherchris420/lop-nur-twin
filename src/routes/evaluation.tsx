@@ -855,40 +855,42 @@ function EvaluationBody({
           title={e.primaryMetric.label}
         />
         {evaluation.comparisons.length > 0 ? (
-          <table className="mt-4 border-collapse text-left text-xs">
-            <caption className="text-muted-foreground pb-2 text-left text-xs">
-              Paired differences, arm minus reference, by seed.{" "}
-              {evaluation.comparisons[0]!.difference.caveat}
-            </caption>
-            <thead>
-              <tr className="border-border border-b">
-                <Th>Metric</Th>
-                <Th>Arm − reference</Th>
-                <Th>Mean difference [95%]</Th>
-                <Th>Seeds</Th>
-              </tr>
-            </thead>
-            <tbody className="font-mono tabular-nums">
-              {evaluation.comparisons.map((c) => (
-                <tr
-                  key={`${c.metric}-${c.arm}-${c.reference}`}
-                  className="border-border border-b"
-                >
-                  <td className="px-2 py-1">{c.metric}</td>
-                  <th scope="row" className="px-2 py-1 text-left font-medium">
-                    {c.arm} − {c.reference}
-                  </th>
-                  <td className="px-2 py-1">
-                    {formatValue(c.difference.meanDifference, 3)}
-                    {c.difference.ci95
-                      ? ` [${formatValue(c.difference.ci95.lo, 3)}, ${formatValue(c.difference.ci95.hi, 3)}]`
-                      : " (no interval)"}
-                  </td>
-                  <td className="px-2 py-1">{c.difference.n}</td>
+          <ScrollRegion label="Paired differences" className="mt-4 overflow-x-auto">
+            <table className="border-collapse text-left text-xs">
+              <caption className="text-muted-foreground pb-2 text-left text-xs">
+                Paired differences, arm minus reference, by seed.{" "}
+                {evaluation.comparisons[0]!.difference.caveat}
+              </caption>
+              <thead>
+                <tr className="border-border border-b">
+                  <Th>Metric</Th>
+                  <Th>Arm − reference</Th>
+                  <Th>Mean difference [95%]</Th>
+                  <Th>Seeds</Th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="font-mono tabular-nums">
+                {evaluation.comparisons.map((c) => (
+                  <tr
+                    key={`${c.metric}-${c.arm}-${c.reference}`}
+                    className="border-border border-b"
+                  >
+                    <td className="px-2 py-1">{c.metric}</td>
+                    <th scope="row" className="px-2 py-1 text-left font-medium">
+                      {c.arm} − {c.reference}
+                    </th>
+                    <td className="px-2 py-1">
+                      {formatValue(c.difference.meanDifference, 3)}
+                      {c.difference.ci95
+                        ? ` [${formatValue(c.difference.ci95.lo, 3)}, ${formatValue(c.difference.ci95.hi, 3)}]`
+                        : " (no interval)"}
+                    </td>
+                    <td className="px-2 py-1">{c.difference.n}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </ScrollRegion>
         ) : null}
       </Section>
 

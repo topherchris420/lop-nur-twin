@@ -260,6 +260,9 @@ jobs:
       - name: Accessibility and content-security-policy checks
         run: bun run a11y
 
+      - name: Recorded decision highlights and keyboard context
+        run: bun run verify:decision-highlights
+
       # Direct loads, refreshes, hostile query parameters, keyboard order,
       # evidence filtering, deep links and a 390 px viewport.
       - name: Route, parameter and interaction checks
@@ -273,6 +276,7 @@ jobs:
           path: |
             /tmp/dev-server.log
             /tmp/preview-server.log
+            shots/decision-highlights/
           if-no-files-found: ignore
 
   # The hidden city and its lab, in a job of their own. They are the longest

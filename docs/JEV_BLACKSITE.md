@@ -840,6 +840,12 @@ reason is recorded. An archived evaluation opens its episodes' decision files
 in place; they ship as static files and are fetched from the site only when one
 is opened.
 
+The [recorded highlight index](DECISION_HIGHLIGHTS.md) offers another way into
+those same records: unusual measured latency and selected recorded validation
+or outcome facts, each with its selection rule and source fields. Highlights
+open the existing inspector and preserve access to surrounding decisions and
+the full trace. They do not supply an explanation of why a brain chose an action.
+
 The decision loop itself refuses an answer whose frame names an option the
 observation did not offer, whoever produced it, as an `invalid` failure.
 Providers validate their own output as well; the host does not rely on it.
