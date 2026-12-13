@@ -6,6 +6,7 @@ import type { AxisConfidence, DecisionRecord } from "../records";
 import { disjointWindows, overlapCounts, windowSpans } from "../windows";
 import { VIZ, formatValue } from "./charts";
 import { DecisionInspector, changedAxes } from "./DecisionInspector";
+import { DecisionHighlights } from "./DecisionHighlights.js";
 import { ScrollRegion } from "@/components/ui/ScrollRegion";
 
 /**
@@ -197,9 +198,13 @@ export function DecisionTrace({
   const [selected, setSelected] = useState<{
     records: EpisodeRecords;
     sequence: number;
+    /** A highlight browses the whole trace and returns to its own button. */
+    highlightButtonId: string | null;
   } | null>(null);
-  const selectedSequence = selected?.records === records ? selected.sequence : null;
+  const currentSelection = selected?.records === records ? selected : null;
+  const selectedSequence = currentSelection?.sequence ?? null;
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const traceHeadingRef = useRef<HTMLHeadingElement>(null);
   const focusOnOpen = useRef(false);
   const sorted = useMemo(
     () => [...records.decisions].sort((a, b) => a.sequence - b.sequence),
@@ -237,9 +242,13 @@ export function DecisionTrace({
     .slice(0, 2000);
   const axis = contract?.calibrationAxis ?? null;
 
-  const open = (sequence: number, focus: boolean): void => {
+  const open = (
+    sequence: number,
+    focus: boolean,
+    highlightButtonId: string | null = null,
+  ): void => {
     focusOnOpen.current = focus;
-    setSelected({ records, sequence });
+    setSelected({ records, sequence, highlightButtonId });
   };
   // Opening from the table moves focus to the inspector, so a keyboard user
   // lands on what they opened; stepping keeps focus on the step buttons.
@@ -248,22 +257,36 @@ export function DecisionTrace({
       focusOnOpen.current = false;
       headingRef.current?.focus();
     }
-  }, [selectedSequence]);
+  }, [selected, selectedSequence]);
 
   const selectedRow =
     selectedSequence === null
       ? null
       : (rows.find((row) => row.r.sequence === selectedSequence) ?? null);
-  const step = selectedRow
+  const tablePosition = selectedRow
     ? neighbours(
         shown.map((row) => row.r.sequence),
         selectedRow.r.sequence,
       )
     : null;
+  const fullTrace =
+    currentSelection !== null && currentSelection.highlightButtonId !== null;
+  const step =
+    selectedRow && fullTrace
+      ? neighbours(
+          sorted.map((r) => r.sequence),
+          selectedRow.r.sequence,
+        )
+      : tablePosition;
+  const stepTo = (sequence: number): void => {
+    open(sequence, false, currentSelection?.highlightButtonId ?? null);
+  };
 
   return (
     <div className="mt-4">
-      <h3 className="text-base font-semibold">Decision trace</h3>
+      <h3 ref={traceHeadingRef} tabIndex={-1} className="text-base font-semibold">
+        Decision trace
+      </h3>
       <p className="text-muted-foreground text-xs">
         Episode <span className="font-mono">{records.episodeId}</span> · brain{" "}
         <span className="font-mono">{records.brain?.id ?? "unknown"}</span>
@@ -275,6 +298,12 @@ export function DecisionTrace({
         ) : null}{" "}
         · {records.decisions.length} decisions, {records.failures.length} failed requests
       </p>
+      <DecisionHighlights
+        records={records}
+        selectedSequence={selectedSequence}
+        inspectorId={inspectorId}
+        onOpen={(sequence, buttonId) => open(sequence, true, buttonId)}
+      />
       <ExposureTimeline records={sorted} contract={contract} />
       {contract ? (
         <label className="mt-2 flex items-center gap-2 text-xs">
@@ -428,7 +457,14 @@ export function DecisionTrace({
           </tbody>
         </table>
       </ScrollRegion>
-      {selectedRow && step ? (
+      {selectedRow && step && fullTrace ? (
+        <p role="status" className="border-border mt-4 border-l-2 pl-3 text-xs">
+          Browsing the full trace: record {(step.index ?? 0) + 1} of {sorted.length}.
+          Previous and Next include every recorded decision, including records hidden by
+          the table filters or its display limit. Close returns to the highlight.
+        </p>
+      ) : null}
+      {selectedRow && step && tablePosition ? (
         <DecisionInspector
           id={inspectorId}
           headingRef={headingRef}
@@ -437,15 +473,20 @@ export function DecisionTrace({
           overlap={overlaps.get(selectedRow.r.sequence) ?? null}
           contract={contract}
           position={
-            step.index === null ? null : { index: step.index, total: shown.length }
+            tablePosition.index === null
+              ? null
+              : { index: tablePosition.index, total: shown.length }
           }
-          onPrevious={step.previous === null ? null : () => open(step.previous!, false)}
-          onNext={step.next === null ? null : () => open(step.next!, false)}
+          onPrevious={step.previous === null ? null : () => stepTo(step.previous!)}
+          onNext={step.next === null ? null : () => stepTo(step.next!)}
           onClose={() => {
             const sequence = selectedRow.r.sequence;
+            const returnId = currentSelection?.highlightButtonId ?? rowButtonId(sequence);
             setSelected(null);
-            // Back to the row it was opened from, when that row is shown.
-            document.getElementById(rowButtonId(sequence))?.focus();
+            // A highlighted record may be outside the filters or table limit.
+            const trigger = document.getElementById(returnId);
+            if (trigger) trigger.focus();
+            else traceHeadingRef.current?.focus();
           }}
         />
       ) : null}
