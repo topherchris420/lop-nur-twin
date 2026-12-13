@@ -13,8 +13,9 @@ abstract: >-
   its research register are bound to committed records and can be replayed
   from the same seeds.
 authors:
-  - name: "Vers3Dynamics"
-    website: "https://vers3dynamics.com"
+  - family-names: "Woodyard"
+    given-names: "Christopher"
+    affiliation: "Vers3Dynamics"
 version: "0.1.0"
 license: Apache-2.0
 repository-code: "https://github.com/topherchris420/lop-nur-twin"
