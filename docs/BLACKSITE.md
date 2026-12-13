@@ -23,7 +23,7 @@ The one thing they share is geometry. `/play` mounts the twin's `Terrain`,
 of the rendered scene graph, so the map and the twin cannot drift apart. That is
 also why a change to `layout.ts` moves the fight with it.
 
-![Blacksite — an engagement between two buildings, looking west-northwest across open ground](screenshot-blacksite.png)
+![Blacksite match from the player’s view, with the hangars on the left and mountains across the apron.](screenshot-blacksite.png)
 
 A team deathmatch on the airfield. It exists because the most direct way to
 understand a place's scale is to have to cross it under fire: the assembly

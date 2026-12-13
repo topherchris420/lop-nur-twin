@@ -14,6 +14,8 @@ These are **screenshots of running interfaces**, not illustrations of proposed f
 | [Research journal](https://lop-nur-twin.vercel.app/research-memory/) | [![Research events in the public evidence journal.](gallery/research-journal.jpg)](gallery/research-journal.jpg)            | Traceable experiment and review history                                                                                            |
 | [Model comparison](https://lop-nur-twin.vercel.app/compare)          | [![Two model revisions compared in the accessible text view.](gallery/model-history.jpg)](gallery/model-history.jpg)        | Recorded differences between model revisions                                                                                       |
 
+The [Blacksite lobby](gallery/blacksite-lobby.jpg) and [night preview](gallery/blacksite-night.jpg) show the same central tower from the first camera position. The gameplay image above comes from a separate match.
+
 ## Retaking the screenshots
 
 From a working checkout, install dependencies and run the local development server in one terminal:
@@ -23,15 +25,18 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-In a second terminal, capture **Blacksite gameplay first**, then regenerate the gallery stills and the opening composition:
+To reproduce the opening match frame, open [Blacksite on Ultra](http://localhost:5173/play?quality=3) in a 1600 × 900 viewport at 1× scale. Choose **Deploy**, wait for the score and scenery to appear and save the full viewport as `docs/screenshot-blacksite.png`. Keep the initial view across the apron and the simulation label visible.
+
+For an alternative close-up during a match, run `node tools/shots.mjs --only blacksite` in a second terminal. This replaces the gameplay PNG. In either case, regenerate the gallery and the opening composition with these commands.
 
 ```bash
-node tools/shots.mjs --only blacksite
 node tools/readme-media.mjs --only gallery
 node tools/readme-media.mjs --only tour
 ```
 
-The gameplay frame is `docs/screenshot-blacksite.png`. The gallery derives `docs/media/readme/gallery/blacksite.jpg` from **that same frame**, so the preview does not silently regress to a menu. The screenshot tool frames an active opponent and validates the line of sight before photographing the renderer.
+The gallery derives `docs/media/readme/gallery/blacksite.jpg` directly from the gameplay PNG. Verify that the full-size image and the preview show the same match frame.
+
+For the two additional Blacksite views, set the browser viewport to 1200 × 675 at 1× scale and enable reduced motion. Open [the Ultra lobby](https://lop-nur-twin.vercel.app/play?quality=3), wait for **Deploy** to become available and capture **Central tower** as `gallery/blacksite-lobby.jpg`. Select **Preview airfield**, switch from **Day** to **Night** and wait for the lights to settle. Capture the same view as `gallery/blacksite-night.jpg`. Keep the simulation label in both frames.
 
 The gallery also reads the deployed ECHO observer, the separate Eva garden and the deployed Noeterra workbench. Those services must be reachable. A failure stops the staged capture without replacing the existing gallery. Some snapshots change naturally from one visit to the next; check that an organism is visible and the viewer reports a live observation before publishing.
 
