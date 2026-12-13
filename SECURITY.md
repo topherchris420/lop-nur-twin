@@ -103,23 +103,32 @@ any kind.
 
 ## Dependency policy
 
-- Dependencies are installed from a committed lockfile. `npm ci` and
-  `bun install --frozen-lockfile` are the only supported install paths in CI
-  and in the container build, so a build cannot silently resolve a different
-  tree.
-- Dependabot proposes grouped updates weekly and security updates as soon as an
-  advisory is published (`.github/dependabot.yml`). It does not update `bun.lock`,
-  so `.github/workflows/dependabot-lockfile.yml` does, on Dependabot's own branch,
-  without running any of the update's code, and then asks for CI on the result.
+- Current dependencies are installed with `bun install --frozen-lockfile` from
+  the sole current JavaScript lockfile, `bun.lock`, in CI and the container build.
+  Historical replay worktrees retain the npm lockfile and Node runtime from
+  their producing release. They do not resolve from the current tree.
+- Dependabot proposes grouped Bun version updates weekly and updates `bun.lock`
+  directly (`.github/dependabot.yml`). GitHub currently does not support automatic
+  Bun security-update pull requests. A vulnerability still needs a reviewed
+  dependency update even if it arrives between scheduled version updates; the
+  checks below remain the gates. See the upstream support references in
+  [TOOLCHAIN.md](docs/TOOLCHAIN.md).
 - Every pull request runs `bun audit --prod --audit-level=high`, a Trivy
   vulnerability and secret scan, GitHub dependency review, and CodeQL static
   analysis. A high or critical advisory with a fix available blocks the merge.
+  Bun audit and Trivy inspect the resolved Bun runtime dependency tree, including
+  transitive packages. GitHub dependency review covers supported static manifests,
+  including `package.json` and `Cargo.lock`; it does not establish coverage of
+  `bun.lock`'s transitive graph. This workflow does not submit dependency snapshots
+  or grant repository-write tokens to pull requests.
   Dependency review depends on the repository's dependency graph remaining
   enabled (_Settings → Code security and analysis_); if it is ever turned off
   the check reports "not supported on this repository", and the fix is the
   setting, not muting the check.
-- An SBOM is generated per run in both CycloneDX JSON and SPDX JSON and
-  attached to the workflow run.
+- A single pinned Syft scan generates both CycloneDX JSON and SPDX JSON from
+  `bun.lock` and the installed tree, with development dependencies included.
+  CI rejects either report if it omits a locked npm package version and attaches
+  both reports to the workflow run. No second npm resolution is generated.
 - Runtime dependencies are kept deliberately small, and nothing is fetched from
   a CDN at runtime. Drei helpers that download assets are prohibited by
   `AGENTS.md`, which keeps the deployed page free of third-party origins.

@@ -11,6 +11,8 @@
 # would publish a page that cannot run.
 set -euo pipefail
 
+bash scripts/run-pinned-bun.sh run toolchain:check
+
 if ! command -v cargo >/dev/null 2>&1; then
   echo "noeterra: installing a minimal Rust toolchain for the WebAssembly target"
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs |
@@ -22,8 +24,4 @@ rustup target add wasm32-unknown-unknown
 cargo build --manifest-path noeterra/Cargo.toml --release --lib --no-default-features \
   --target wasm32-unknown-unknown
 
-if command -v bun >/dev/null 2>&1; then
-  exec bun run build
-else
-  exec npm run build
-fi
+exec bash scripts/run-pinned-bun.sh run build

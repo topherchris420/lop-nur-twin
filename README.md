@@ -169,7 +169,7 @@ The FlyWire FAFB v783 dataset used here contains **139,255 neurons** and **54,49
 
 ## 07. Reproduce the work
 
-Use **Node.js 22.18+** and **Bun 1.3+**. The base app runs without an account, API keys or a model server.
+Use **Node.js 22.18+** and **Bun 1.3+**, selecting the exact release pinned in `package.json`. The base app runs without an account, API keys or a model server.
 
 ```sh
 git clone https://github.com/topherchris420/lop-nur-twin.git
@@ -178,13 +178,13 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open [localhost:5173](http://localhost:5173). With npm, use `npm ci` and `npm run dev`. For local Noeterra play, [build the Rust/WebAssembly engine](docs/GETTING_STARTED.md#build-noeterras-civilization-engine) before starting the server.
+Open [localhost:5173](http://localhost:5173). `bun.lock` is the sole current JavaScript lockfile; the [toolchain boundaries](docs/TOOLCHAIN.md) document the retained Node script runtime and separate historical-release installs. For local Noeterra play, [build the Rust/WebAssembly engine](docs/GETTING_STARTED.md#build-noeterras-civilization-engine) before starting the server.
 
 | To check                                                                | Run from the repository root                                                        |
 | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | ECHO’s exit figure against the recorded positions                       | `node scripts/run-ts.mjs scripts/echo-exit-figure.ts --check`                       |
 | Published numbers against their source records                          | `bun run claims:check`                                                              |
-| Both archived Bethesda experiments and their journal                    | `npm run rain:discovery-demo -- --verify docs/benchmarks/rain-discovery-validation` |
+| Both archived Bethesda experiments and their journal                    | `bun run rain:discovery-demo -- --verify docs/benchmarks/rain-discovery-validation` |
 | The app’s formatting, lint, tests, evidence checks and production build | `bun run check` (requires Bun)                                                      |
 | Recorded model revisions                                                | `bun run model:verify` (requires full Git history)                                  |
 | The Noeterra engine tests                                               | `bun run noeterra:test` (requires Rust)                                             |

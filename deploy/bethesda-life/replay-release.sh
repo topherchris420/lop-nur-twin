@@ -34,6 +34,15 @@ here=$(git rev-parse --show-toplevel)
 git worktree add --quiet --detach "$dir" "$commit"
 cp "$here/scripts/bethesda-life-replay.ts" "$dir/scripts/bethesda-life-replay.ts"
 cp "$here/src/bethesda/life/replay.ts" "$dir/src/bethesda/life/replay.ts"
-(cd "$dir" && PUPPETEER_SKIP_DOWNLOAD=1 npm ci --omit=dev --ignore-scripts --no-audit \
-  --no-fund --loglevel=error)
+if [ -f "$dir/package-lock.json" ]; then
+  # Keep historical installation unchanged, including releases with both locks.
+  (cd "$dir" && PUPPETEER_SKIP_DOWNLOAD=1 npm ci --omit=dev --ignore-scripts --no-audit \
+    --no-fund --loglevel=error)
+elif [ -f "$dir/bun.lock" ]; then
+  # Read the selected release's packageManager, not the current branch's pin.
+  (cd "$dir" && PUPPETEER_SKIP_DOWNLOAD=1 \
+    bash "$here/scripts/run-pinned-bun.sh" install --frozen-lockfile --production --ignore-scripts)
+else
+  die "$commit has neither package-lock.json nor bun.lock"
+fi
 sed -n 's/^NODE_VERSION=//p' "$dir/deploy/bethesda-life/install.sh"

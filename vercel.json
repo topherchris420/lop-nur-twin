@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "dist",
+  "installCommand": "bash scripts/run-pinned-bun.sh install --frozen-lockfile",
   "buildCommand": "bash scripts/vercel-build.sh",
   "functions": {
     "api/jev/decision.ts": {

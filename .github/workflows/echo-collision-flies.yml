@@ -57,12 +57,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
       - name: Choose the fly
         env:
           FLY: ${{ matrix.fly }}
         run: |
-          if [ "$FLY" = control ]; then git checkout --quiet --detach "$CONTROL_COMMIT"; fi
-          PUPPETEER_SKIP_DOWNLOAD=1 npm ci --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error
+          if [ "$FLY" = control ]; then
+            # The historical control keeps its producing release's npm lockfile.
+            git checkout --quiet --detach "$CONTROL_COMMIT"
+            PUPPETEER_SKIP_DOWNLOAD=1 npm ci --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error
+          else
+            PUPPETEER_SKIP_DOWNLOAD=1 bun install --frozen-lockfile --production --ignore-scripts
+          fi
       - name: Live 96 simulated hours each
         timeout-minutes: 320
         env:
