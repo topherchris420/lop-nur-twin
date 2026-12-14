@@ -1625,6 +1625,36 @@ challenge; the host runs experiments; `rain-criteria/v1` decides.**
   `node scripts/run-ts.mjs scripts/interop-fixtures.ts` and update
   `AGENT_INTEROP_V1_MANIFEST_SHA256` in both repositories together.
 
+### The invention workshop (`tools/rain-workshop/`)
+
+Offline, dependency-free benches where R.A.I.N. invents instruments and tests
+them; read the briefs in `docs/research/the-missing-instrument/`,
+`docs/research/work-receipts/` and `docs/research/invention-engine/` first.
+Nothing here reads or writes the live lab, the garden, an organism, a sealed
+experiment or production, and nothing calls a model or the network. The rule
+it keeps: **the lab may invent freely; an invention never approves itself.**
+
+- **Cards are data in a closed language.** `engine/language.mjs` interprets a
+  bounded JSON tree of reviewed operators and never evaluates, imports or runs
+  what a card says. A new operator is a reviewed change to that file with a
+  test designed to break it, never something a search, a model or a card adds.
+- **Prior art is transcribed exactly.** `engine/prior-art.mjs` re-expresses
+  briefs 001 and 002, and `engine/self-check.mjs` fails unless every
+  transcription alarms on the same ticks as the original on that brief's own
+  bench. Earlier briefs, including their negative results, are never edited.
+- **Held out means unreachable.** The search's world refuses held-out
+  families; selection uses training episodes only; the archive and lead are
+  sealed by digest before the held-out set is generated. Never tune weights,
+  bounds or operators after reading a held-out result without saying so in
+  the brief and re-sealing.
+- **Score what the sensors could see.** A fault indistinguishable from its
+  healthy twin on a card's channels is reported as blind, and an alarm on it
+  as luck, never as a catch.
+- **The record writes the tables.** `docs/research/invention-engine/results.json`
+  and the README's tables come from `node tools/rain-workshop/engine/cli.mjs
+write`, and `verify` (run by the self-check) must reproduce both under Node
+  and Bun. Never edit either by hand.
+
 ## The live fly garden's exhibit (`src/garden/`)
 
 The clay exhibit page for the live fly garden (<http://150.136.49.49/>), whose

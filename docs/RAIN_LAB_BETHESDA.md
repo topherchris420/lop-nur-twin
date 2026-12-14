@@ -22,6 +22,8 @@ Music: “Supernova” by Scott Buckley,
 
 **Invention brief 002:** [Did anything actually finish?](research/work-receipts/README.md) swaps a progress proxy for committed-work receipts under the same measurement budget, and exports a portable replay kit.
 
+**Invention brief 003:** [The Invention Engine](research/invention-engine/README.md) lets the lab compose mechanisms nobody wrote from a closed, reviewed operator language. A red team invents the scenarios that break them, and each sensor set is mapped to what it can see at all. Everything is judged against the lab's own prior art on fault families the search never saw. Offline and synthetic; a person still decides.
+
 Behind an unmarked door in the Bethesda anomaly is a research lab where the four
 perspectives of R.A.I.N. — James, Jasmine, Luca and Elena — investigate
 questions about the city, and where their hypotheses become experiments that
