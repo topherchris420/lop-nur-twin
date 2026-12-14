@@ -1,8 +1,16 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   BookOpen,
+  Compass,
   ChevronsRight,
   Download,
   FastForward,
@@ -17,11 +25,13 @@ import {
   Upload,
   X,
 } from "lucide-react";
+import { readGuideOfferContext, shouldOfferGuide } from "@/lib/guide";
 import { cn } from "@/lib/utils";
 import type { BrowserEngine } from "./engine";
 import { describeTerms } from "./engine";
 import type { Action, Civ, GameEvent, GameState, Geometry, Mind, Offer } from "./types";
 import { WorldMap, shortName } from "./WorldMap";
+import { NOETERRA_GUIDE_KEY, NoeterraGuide } from "./FirstVisitGuide";
 import {
   CATEGORY_STYLE,
   TRAITS,
@@ -206,6 +216,28 @@ export function Game({ engine, session, you, onExit, onReplace, notice }: GamePr
     if (!on) setFocusCiv(you);
   };
   const fileRef = useRef<HTMLInputElement>(null);
+  // The first-visit guide: offered once per browser, opened again from Tools.
+  const [guide, setGuide] = useState<null | "offered" | "requested">(() =>
+    shouldOfferGuide(readGuideOfferContext(NOETERRA_GUIDE_KEY)) ? "offered" : null,
+  );
+  // How much of the bottom the guide takes, so the side panels stop above it.
+  const [guideClear, setGuideClear] = useState(0);
+  const guideBoxRef = useRef<HTMLDivElement>(null);
+  const drawn = state !== null;
+  useEffect(() => {
+    const box = guideBoxRef.current;
+    if (guide === null || box === null || typeof ResizeObserver === "undefined") return;
+    const measure = () =>
+      setGuideClear(Math.ceil(window.innerHeight - box.getBoundingClientRect().top));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [guide, drawn]);
 
   const refresh = useCallback(() => {
     const st = engine.state(session, 0, geometry === null);
@@ -339,6 +371,15 @@ export function Game({ engine, session, you, onExit, onReplace, notice }: GamePr
     [state, busy, you, human, answers, picked, letters, engine, session, refresh],
   );
 
+  const verifyReplay = () => {
+    const r = engine.verify(session);
+    setToast(
+      r.ok
+        ? `Replay verified: ${r.turns_checked} seasons reproduce every recorded state hash.`
+        : `Replay diverged at season ${r.first_divergence ?? "?"}: ${r.reason ?? ""}`,
+    );
+  };
+
   const shownEvents = playback ? playback.events.slice(0, playback.shown) : [];
   const focus =
     playback && playback.shown > 0
@@ -400,7 +441,10 @@ export function Game({ engine, session, you, onExit, onReplace, notice }: GamePr
   };
 
   return (
-    <div className="noeterra-game relative h-full w-full overflow-hidden bg-[#081a20]">
+    <div
+      className="noeterra-game relative h-full w-full overflow-hidden bg-[#081a20]"
+      style={{ "--nt-guide-clear": `${guideClear}px` } as CSSProperties}
+    >
       <h1 className="sr-only">
         Noeterra — {state.scenario.name}, {state.date}
       </h1>
@@ -537,7 +581,7 @@ export function Game({ engine, session, you, onExit, onReplace, notice }: GamePr
           aria-labelledby="nt-events"
           className={cn(
             glass,
-            "absolute top-32 left-3 z-10 flex max-h-[calc(100%-13rem)] w-[340px] max-w-[calc(100vw-1.5rem)] flex-col sm:top-20 sm:max-h-[calc(100%-10rem)]",
+            "nt-events absolute top-32 left-3 z-10 flex max-h-[calc(100%-13rem)] w-[340px] max-w-[calc(100vw-1.5rem)] flex-col sm:top-20 sm:max-h-[calc(100%-10rem)]",
           )}
         >
           <header className="flex items-start justify-between border-b border-white/10 px-4 py-3">
@@ -628,7 +672,7 @@ export function Game({ engine, session, you, onExit, onReplace, notice }: GamePr
           aria-label="Nation"
           className={cn(
             glass,
-            "absolute top-32 right-3 bottom-20 z-10 flex w-[380px] max-w-[calc(100vw-1.5rem)] flex-col sm:top-16",
+            "nt-nation absolute top-32 right-3 bottom-20 z-10 flex w-[380px] max-w-[calc(100vw-1.5rem)] flex-col sm:top-16",
           )}
         >
           <div
@@ -1004,19 +1048,7 @@ export function Game({ engine, session, you, onExit, onReplace, notice }: GamePr
           [
             ["Events", ScrollText, () => setLeftOpen(!leftOpen), false],
             ["Nation panel", PanelRight, () => setRightOpen(!rightOpen), false],
-            [
-              "Verify replay",
-              ShieldCheck,
-              () => {
-                const r = engine.verify(session);
-                setToast(
-                  r.ok
-                    ? `Replay verified: ${r.turns_checked} seasons reproduce every recorded state hash.`
-                    : `Replay diverged at season ${r.first_divergence ?? "?"}: ${r.reason ?? ""}`,
-                );
-              },
-              true,
-            ],
+            ["Verify replay", ShieldCheck, verifyReplay, true],
             [
               "Save history",
               Download,
@@ -1033,6 +1065,9 @@ export function Game({ engine, session, you, onExit, onReplace, notice }: GamePr
               true,
             ],
             ["Load history", Upload, () => fileRef.current?.click(), true],
+            ...(guide === null
+              ? ([["Guide", Compass, () => setGuide("requested"), false]] as const)
+              : []),
           ] as const
         ).map(([label, Icon, run, usesEngine]) => (
           <button
@@ -1131,6 +1166,45 @@ export function Game({ engine, session, you, onExit, onReplace, notice }: GamePr
       >
         {toast}
       </div>
+
+      {guide !== null && !(fallen && !watching) && (
+        <div
+          ref={guideBoxRef}
+          className="pointer-events-none absolute inset-x-3 bottom-24 z-30 flex justify-center sm:bottom-16"
+        >
+          <NoeterraGuide
+            requested={guide === "requested"}
+            nation={youCiv && !fallen ? youCiv.name : null}
+            turn={state.turn}
+            busy={busy}
+            ordersShown={rightOpen && tab === "orders"}
+            mindShown={rightOpen && tab === "advisor"}
+            onShowOrders={() => {
+              setRightOpen(true);
+              setTab("orders");
+            }}
+            onShowMind={() => {
+              setRightOpen(true);
+              setTab("advisor");
+            }}
+            onJump={() => jump(1)}
+            onVerify={() => {
+              try {
+                verifyReplay();
+              } catch (e) {
+                setToast(e instanceof Error ? e.message : "The engine refused.");
+              }
+            }}
+            onClose={() => setGuide(null)}
+            // On a phone the card stops below the zoom buttons (top-36 plus
+            // three buttons), and its text scrolls instead.
+            className={cn(
+              glass,
+              "noeterra-guide w-[min(28rem,100%)] p-4 max-sm:max-h-[calc(100dvh-23rem)]",
+            )}
+          />
+        </div>
+      )}
 
       {fallen && !watching && (
         <div

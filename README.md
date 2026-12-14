@@ -10,6 +10,8 @@ The meal count concealed the failure. A record of time spent inside a building r
 
 **[Open the twin](https://lop-nur-twin.vercel.app/)** · [Explore the worlds](#02-explore-the-worlds) · [Try the wall test](https://lop-nur-twin.vercel.app/collision-lab) · [Follow ECHO’s escape](#echos-collision-repair) · [Run locally](#07-reproduce-the-work)
 
+**First release: [v0.1.0](https://github.com/topherchris420/lop-nur-twin/releases/tag/v0.1.0).** Each world now offers a short guide on a first visit, and you can [host your own copy](docs/DEPLOYMENT.md#self-hosting) from a verified archive or container image. [Release notes](CHANGELOG.md)
+
 **[Watch _The World Kept the Record_](https://lop-nur-twin.vercel.app/film/tour/)** · 2 min 13 sec · [Download the MP4](https://github.com/topherchris420/lop-nur-twin/raw/refs/heads/main/docs/media/Lop-Nur-Twin-Film.mp4)
 
 <picture>
@@ -228,6 +230,8 @@ Open [localhost:5173](http://localhost:5173). For local Noeterra play, [build th
 | Recorded model revisions                                                | `bun run model:verify` (requires full Git history)                                  |
 | The Noeterra engine tests                                               | `bun run noeterra:test` (requires Rust)                                             |
 
+**Host your own copy** with `docker compose up -d`. The static site needs no keys, database or outbound network access. [Self-hosting guide](docs/DEPLOYMENT.md#self-hosting)
+
 [Full setup](docs/GETTING_STARTED.md) · [Validation guide](docs/VALIDATION.md) · [Contributing](CONTRIBUTING.md) · [Recreate the screenshots](docs/media/readme/GALLERY.md#retaking-the-screenshots)
 
 <a id="08-the-laboratory-procedure"></a>
@@ -261,6 +265,6 @@ _A fictional match on the reconstructed airfield, captured in the browser at Ult
 
 ## 10. License and research use
 
-The code and documentation use the [Apache License 2.0](LICENSE). Bethesda geography, FlyBody materials, FlyWire, and BANC have their own attributions and terms. [Third-party notices](NOTICE) · [Security reporting](SECURITY.md).
+The code and documentation use the [Apache License 2.0](LICENSE). Bethesda geography, FlyBody materials, FlyWire, and BANC have their own attributions and terms. [Third-party notices](NOTICE) · [Security reporting](SECURITY.md) · [Getting help](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Governance and releases](GOVERNANCE.md) · [Changelog](CHANGELOG.md).
 
 Built by Christopher Woodyard at [Vers3Dynamics](https://vers3dynamics.com).

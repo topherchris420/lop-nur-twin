@@ -30,6 +30,7 @@ new interpretations separate from the frozen primary records.
 | See where Eva and ECHO could go next       | [Project Genesis](PROJECT_GENESIS.md), [research compound eye](FLY_VISION.md)                                                                                          |
 | Contribute code                            | [CONTRIBUTING.md](../CONTRIBUTING.md), [AGENTS.md](../AGENTS.md), [architecture](SYSTEM_ARCHITECTURE.md), [validation](VALIDATION.md)                                  |
 | Run it locally, with the optional parts    | [Getting started](GETTING_STARTED.md)                                                                                                                                  |
+| Host your own copy                         | [Self-hosting](DEPLOYMENT.md#self-hosting), [getting help](../SUPPORT.md), [releases](../GOVERNANCE.md#versions-and-releases)                                          |
 
 ## What runs today
 

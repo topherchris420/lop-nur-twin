@@ -173,6 +173,11 @@ body {
   isolation: isolate;
 }
 
+/* The first-visit guide sits above the timeline in the dock's centre cell. */
+.first-visit-guide {
+  width: min(26rem, 100%);
+}
+
 .evidence-legend {
   width: 100%;
   max-height: calc(100dvh - 5.5rem);
@@ -181,6 +186,13 @@ body {
 
 /* Opened on a phone, the legend is a sheet over the dock until it is hidden. */
 @media (max-width: 639px) {
+  /* A phone has room for the guide and the timeline it teaches, not for the
+     map, pan-stick and telemetry as well: they step aside while it is open. */
+  .hud-dock:has(.first-visit-guide) :is(.hud-dock-map, .hud-dock-side),
+  main:has(.first-visit-guide) .telemetry-panel {
+    display: none;
+  }
+
   .evidence-legend[data-open] {
     position: absolute;
     right: 0.5rem;
@@ -564,6 +576,25 @@ body {
 
 .nt-jump:hover:not(:disabled) {
   filter: brightness(1.12);
+}
+
+/* While the first-visit guide sits at the bottom, the side panels stop above
+   it (the game sets --nt-guide-clear to the guide's distance from the bottom).
+   From xl the panels sit either side of it and need no room. */
+@media (max-width: 1279px) {
+  .noeterra-game:has(.noeterra-guide) .nt-nation {
+    bottom: calc(var(--nt-guide-clear) + 0.5rem);
+  }
+
+  .noeterra-game:has(.noeterra-guide) .nt-events {
+    max-height: calc(100% - 8.5rem - var(--nt-guide-clear));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1279px) {
+  .noeterra-game:has(.noeterra-guide) .nt-events {
+    max-height: calc(100% - 5.5rem - var(--nt-guide-clear));
+  }
 }
 
 .nt-globe .nt-halo {

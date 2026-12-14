@@ -81,6 +81,19 @@ export function readFlag(name: string): boolean {
   return parseBooleanValue(rawParam(name)) === true;
 }
 
+/**
+ * `?flag=1|true` is true, `?flag=0|false` is false; a missing or malformed
+ * value is null, so a caller can tell "asked for off" from "said nothing".
+ */
+export function readBooleanParam(name: string): boolean | null {
+  return parseBooleanValue(rawParam(name));
+}
+
+/** Whether the parameter is present at all, whatever its value. */
+export function hasParam(name: string): boolean {
+  return rawParam(name) !== null;
+}
+
 /** Parse an explicitly encoded boolean without JavaScript truthiness. */
 export function parseBooleanValue(value: unknown): boolean | null {
   const raw = boundedString(value);

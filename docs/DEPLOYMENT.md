@@ -1,8 +1,9 @@
 # Deployment
 
 Two supported deployments: the public demo on Vercel, and a container image for
-evaluation on an evaluator's own infrastructure. Both serve the same static
-`dist/` output with the same security headers.
+anyone who wants to run their own copy. Both serve the same static `dist/` output
+with the same security headers. To run your own copy without building it, start
+with [Self-hosting](#self-hosting).
 
 ## Build settings
 
@@ -227,6 +228,59 @@ curl -s https://lop-nur-twin.vercel.app/model-manifest.json | grep generatedAt
 and the Blacksite menu, which prints `build <commit>` under the controls line
 when the bundle was built on Vercel or GitHub Actions.
 
+## Self-hosting
+
+Each release publishes a ready-built image for `linux/amd64` and `linux/arm64`
+to the GitHub Container Registry. It needs no account, API key, database or
+outbound network access:
+
+```sh
+docker run -d --name lop-nur-twin -p 8080:8080 --restart unless-stopped \
+  ghcr.io/topherchris420/lop-nur-twin:latest
+```
+
+Or, from a checkout, with the hardening below already applied:
+
+```sh
+docker compose up -d            # the published image
+docker compose up -d --build    # built from this checkout
+```
+
+Open <http://localhost:8080>. `compose.yaml` runs the container with a read-only
+root filesystem, a `tmpfs` at `/tmp` for nginx's temporary files, every Linux
+capability dropped and `no-new-privileges`. Set `LOP_NUR_PORT` to publish a
+different port and `LOP_NUR_TAG` to pin a release, for example
+`LOP_NUR_TAG=0.1.0`. Pin a release, or its digest, anywhere a silent upgrade
+would matter.
+
+Before the first tagged release, no image is published yet. Until then, use
+`docker compose up -d --build`.
+
+**Without Docker,** download `lop-nur-twin-X.Y.Z-site.tar.gz` from a
+[GitHub release](https://github.com/topherchris420/lop-nur-twin/releases). Check
+it against `SHA256SUMS` and serve the extracted folder from any static web
+server. The server must send every unmatched path to `index.html`, as
+`deploy/nginx.conf` does, and must send the security headers in
+`deploy/security-headers.conf`. Without the fallback, a link such as
+`/analysis` returns 404 when it is opened directly.
+
+To check that an archive came from this repository's release workflow:
+
+```sh
+gh attestation verify lop-nur-twin-X.Y.Z-site.tar.gz --repo topherchris420/lop-nur-twin
+gh attestation verify oci://ghcr.io/topherchris420/lop-nur-twin:X.Y.Z --repo topherchris420/lop-nur-twin
+```
+
+**What a self-hosted copy leaves out.** The image and the archive serve the
+static site, including the Lop Nur twin, `/analysis`, `/compare` and the
+recorded archives the site reads at build time. The model-backed features are
+Vercel functions and are not included: `/play?brain=jev|glide|llm` and the
+R.A.I.N. Lab's live research runtime. [Container image](#container-image) lists
+how each one reports that it is absent. The archive includes the Noeterra engine, but the image does
+not yet, because its builder has no Rust toolchain. In the image, `/noeterra`
+says the engine is not part of the build. Deploy to Vercel (below) to get the
+functions.
+
 ## Container image
 
 ```sh
@@ -238,10 +292,10 @@ open http://localhost:8080/analysis
 
 Properties:
 
-- **Multi-stage.** A `node:26.11-alpine` builder runs the same
+- **Multi-stage.** A `node:26.13-alpine` builder runs the same
   validate → manifest → build → typecheck pipeline as CI; the runtime stage
   copies only `dist/`.
-- **Minimal runtime.** `nginxinc/nginx-unprivileged:1.29-alpine` — no Node, no
+- **Minimal runtime.** `nginxinc/nginx-unprivileged:1.31-alpine` — no Node, no
   npm, no source, no development dependencies, no shell tooling beyond
   BusyBox.
 - **Non-root.** Runs as uid 101 and listens on 8080. No capability beyond
@@ -296,7 +350,8 @@ there, and make sure the proxy does not strip the Content-Security-Policy.
 Not required, and not recommended for a static site — see
 `docs/FUTURE_BACKEND.md`. If an agency platform already runs Kubernetes, the
 image is the deployment unit: a Deployment with a non-root `securityContext`
-(uid 101), `readOnlyRootFilesystem` where the nginx temp paths allow it,
+(uid 101), `readOnlyRootFilesystem: true` with an `emptyDir` mounted at `/tmp`
+(the arrangement `compose.yaml` uses), all capabilities dropped,
 resource limits, a readiness and liveness probe on `/healthz`, and an Ingress
 that preserves the security headers.
 

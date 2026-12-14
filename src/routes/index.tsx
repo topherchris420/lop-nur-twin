@@ -12,6 +12,7 @@ import { EvidenceLegend } from "@/components/hud/EvidenceLegend";
 import { HelpOverlay } from "@/components/hud/HelpOverlay";
 import { CinematicCaption } from "@/components/hud/CinematicCaption";
 import { IntroOverlay } from "@/components/hud/IntroOverlay";
+import { FirstVisitGuide } from "@/components/hud/FirstVisitGuide";
 import { TouchControls } from "@/components/hud/TouchControls";
 import { OrbitJoystick } from "@/components/hud/OrbitJoystick";
 import { TimelineControl } from "@/components/hud/TimelineControl";
@@ -103,6 +104,7 @@ function TwinView() {
           <div className="hud-dock">
             <div className="hud-dock-map">{!compact && <Minimap />}</div>
             <div className="hud-dock-center">
+              <FirstVisitGuide />
               <CinematicCaption />
               <ModeHint />
               {!compact && <TimelineControl />}

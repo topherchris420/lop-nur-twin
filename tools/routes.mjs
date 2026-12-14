@@ -1060,7 +1060,7 @@ console.log("\n=== ?liveTraffic= stays opt-in ===");
 
 if (devOrigin !== "-") {
   console.log(
-    "\n=== ?year=, ?compare=, ?night=, ?uncertainty=, ?lens=, ?at= (dev build) ===",
+    "\n=== ?year=, ?compare=, ?night=, ?uncertainty=, ?lens=, ?at=, ?tour= (dev build) ===",
   );
   const earliest = TEMPORAL_SNAPSHOT_DATES[0];
   const edge = SITE_SIZE / 2;
@@ -1072,16 +1072,19 @@ if (devOrigin !== "-") {
     showUncertainty: false,
     showLens: false,
     target: null,
+    // This browser is automated, so only an explicit `?tour=1` opens the guide.
+    guideOpen: false,
   };
   // Each case is one cold load; every expectation in it is its own check.
   // `target` is the camera target of the last fly-to the load requested.
   const CASES = [
     {
-      query: "year=1e309&compare=2025-02-30&night=yes&uncertainty=yes&lens=yes&at=1,foo",
+      query:
+        "year=1e309&compare=2025-02-30&night=yes&uncertainty=yes&lens=yes&at=1,foo&tour=yes",
       expect: DEFAULTS,
     },
     {
-      query: `year=2021.5&compare=${enc("<script>")}&night=TRUE&uncertainty=TRUE&lens=TRUE&at=${enc("<script>")}`,
+      query: `year=2021.5&compare=${enc("<script>")}&night=TRUE&uncertainty=TRUE&lens=TRUE&at=${enc("<script>")}&tour=TRUE`,
       expect: DEFAULTS,
     },
     {
@@ -1101,6 +1104,11 @@ if (devOrigin !== "-") {
     {
       query: `year=99999&compare=${earliest}`,
       expect: { snapshotDate: null, comparisonDate: earliest },
+    },
+    {
+      // The first-visit guide opens after the first frame when asked for.
+      query: "tour=1",
+      expect: { guideOpen: true, selectedId: null },
     },
     {
       // An invalid snapshot falls through to the legacy year (one that is
@@ -1143,6 +1151,7 @@ if (devOrigin !== "-") {
           showLens: s.showLens,
           selectedId: s.selectedId,
           target: s.flyTo ? [...s.flyTo.target] : null,
+          guideOpen: s.guideOpen,
         };
       });
     // A fly-to is requested from an effect after mount: give it a moment.
@@ -1150,6 +1159,15 @@ if (devOrigin !== "-") {
     for (
       let i = 0;
       state && expect.target && !sameTarget(state.target, expect.target) && i < 20;
+      i += 1
+    ) {
+      await sleep(250);
+      state = await read();
+    }
+    // The guide is offered only once the scene has drawn its first frame.
+    for (
+      let i = 0;
+      state && expect.guideOpen === true && !state.guideOpen && i < 40;
       i += 1
     ) {
       await sleep(250);
@@ -1179,7 +1197,7 @@ if (devOrigin !== "-") {
   }
 } else {
   console.log(
-    "\n=== ?year=, ?compare=, ?night=, ?uncertainty=, ?lens=, ?at= (dev build) === skipped",
+    "\n=== ?year=, ?compare=, ?night=, ?uncertainty=, ?lens=, ?at=, ?tour= (dev build) === skipped",
   );
 }
 

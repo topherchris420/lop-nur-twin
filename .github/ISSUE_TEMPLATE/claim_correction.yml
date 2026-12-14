@@ -1,0 +1,45 @@
+name: Evidence or claim correction
+description: A classification, source, date, measurement or published number looks wrong.
+labels: ["evidence", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The twin publishes claims about real places and recorded experiments, so a
+        correction is as important as a bug fix. Cite what you can; an unsourced
+        objection is still welcome, but say that it is unsourced.
+  - type: input
+    id: subject
+    attributes:
+      label: Subject or claim
+      description: A structure id, a page section, a row of the claims register or a README number.
+      placeholder: crew-block-a
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What the project says now
+      description: Quote it and link to where it appears.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: What you think it should say, and why
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: >-
+        Public sources with their publication dates. If a source is behind a
+        paywall or licence, say so rather than pasting it.
+  - type: checkboxes
+    id: care
+    attributes:
+      label: Before you submit
+      options:
+        - label: The report contains no personal information about private individuals.
+          required: true

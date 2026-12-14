@@ -33,6 +33,7 @@ const SHORTCUTS: Array<[string, string]> = [
 export function HelpOverlay() {
   const showHelp = useTwinStore((s) => s.showHelp);
   const toggleHelp = useTwinStore((s) => s.toggleHelp);
+  const setGuideOpen = useTwinStore((s) => s.setGuideOpen);
   const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -132,6 +133,19 @@ export function HelpOverlay() {
             remains unknown in the analysis table. These controls never change the
             underlying evidence.
           </CardDescription>
+          <div>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-1"
+              onClick={() => {
+                toggleHelp();
+                setGuideOpen(true);
+              }}
+            >
+              Replay the introduction
+            </Button>
+          </div>
         </CardHeader>
         <CardContent>
           <section aria-labelledby="help-evidence" className="mb-4 text-xs">

@@ -55,6 +55,20 @@ Click any building for a dossier. **Evidence view**
 replaces detailing with massing tinted by evidence class. Field notes, the map,
 scenarios, simulation and replay keep working when WebGL fails.
 
+## First-visit guide
+
+A newcomer's first visit offers a short guide
+(`src/bethesda/FirstVisitGuide.tsx`) that uses the city's own controls: Survey,
+then Evidence view, then one event through scenario telemetry. Its last step
+points to the R.A.I.N. Lab as the project's research and development lab. The guide fills
+in an example sentence; the visitor sends it, and the step answers only when the
+run's command log records a scenario. It never writes simulation state itself.
+It is offered once per browser (`lop-nur-twin:bethesda-guide:v1`), not to
+automated browsers or when the R.A.I.N. Lab opens on arrival, and the
+**Guide** button in the top navigation reopens it. `?tour=` forces or
+suppresses it. It shares only the card and the offer rules with the rest of the
+app, so the city stays removable.
+
 ## Scenario telemetry
 
 Backtick inside the city (or `~ telemetry`) opens the console. Requests are
