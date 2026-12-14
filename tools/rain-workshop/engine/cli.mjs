@@ -110,7 +110,7 @@ export function tables(r) {
       "Beaten on held-out by",
     ],
     useful.map((i) => [
-      i.cell.replace("|", " · "),
+      i.cell.replaceAll("|", " · "),
       code(i.formula),
       `${i.kind} (${i.nearestPriorArt.distance} vs ${i.nearestPriorArt.id})`,
       rate(i.heldOut),
