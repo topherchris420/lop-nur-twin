@@ -17,6 +17,13 @@ export interface GuideCardProps {
   stepKey: string;
   /** Take focus when first shown: true when the visitor asked for the guide. */
   takeFocusOnOpen?: boolean;
+  /**
+   * Hides the body and leaves the heading and actions, for a small screen where
+   * the step's own panel needs the room. Pair it with `onToggleDetails`, which
+   * adds a Details button so the text is never out of reach.
+   */
+  collapsed?: boolean;
+  onToggleDetails?: () => void;
   className?: string;
   /** Classes for the step label, body and close button, to match the world. */
   labelClassName?: string;
@@ -44,6 +51,8 @@ export function GuideCard({
   onClose,
   stepKey,
   takeFocusOnOpen = false,
+  collapsed = false,
+  onToggleDetails,
   className,
   labelClassName,
   bodyClassName,
@@ -118,7 +127,9 @@ export function GuideCard({
         </button>
       </div>
       <div
+        id={`${id}-body`}
         aria-live="polite"
+        hidden={collapsed}
         className={cn(
           "mt-2 space-y-2 leading-relaxed [&_kbd]:rounded [&_kbd]:border [&_kbd]:border-current/30 [&_kbd]:px-1 [&_kbd]:font-mono [&_kbd]:text-xs",
           bodyClassName,
@@ -126,7 +137,22 @@ export function GuideCard({
       >
         {children}
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2">{actions}</div>
+      <div
+        className={cn("flex flex-wrap items-center gap-2", collapsed ? "mt-2" : "mt-3")}
+      >
+        {actions}
+        {onToggleDetails ? (
+          <button
+            type="button"
+            aria-expanded={!collapsed}
+            aria-controls={`${id}-body`}
+            onClick={onToggleDetails}
+            className="rounded-md px-2 py-1.5 text-xs underline-offset-2 opacity-80 hover:underline focus-visible:ring-2 focus-visible:outline-none max-sm:min-h-11"
+          >
+            {collapsed ? "Details" : "Hide details"}
+          </button>
+        ) : null}
+      </div>
     </section>
   );
 }

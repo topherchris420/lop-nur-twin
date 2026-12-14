@@ -153,7 +153,9 @@ season played with the game's own jump and the orders the visitor picked, then
 is offered once per browser (`lop-nur-twin:noeterra-guide:v1`), even on a
 shared `?scenario=…&play=…` link, but not to automated browsers. The **Guide**
 tool at the bottom reopens it and `?tour=` forces or suppresses it. While it is
-open below the `xl` breakpoint, the side panels stop above it.
+open below the `xl` breakpoint, the side panels stop above it. On a phone, when the visitor
+does a step's action (opens Orders or a Mind, plays the season), the card folds
+to its heading and **Next** so the panel has room; **Details** unfolds it.
 
 ## Architecture
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { GuideCard } from "@/components/ui/GuideCard";
 import { writeGuideOutcome } from "@/lib/guide";
 import { cn } from "@/lib/utils";
@@ -40,6 +40,21 @@ export interface NoeterraGuideProps {
   className?: string;
 }
 
+/** Below Tailwind's `sm` breakpoint, as the game's own panels count it. */
+function useNarrowScreen(): boolean {
+  const query = "(max-width: 639px)";
+  const [narrow, setNarrow] = useState(() => window.matchMedia?.(query).matches === true);
+  useEffect(() => {
+    const list = window.matchMedia?.(query);
+    if (!list) return;
+    const update = () => setNarrow(list.matches);
+    update();
+    list.addEventListener("change", update);
+    return () => list.removeEventListener("change", update);
+  }, []);
+  return narrow;
+}
+
 const BUTTON =
   "rounded-lg px-3 py-1.5 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-amber-200 focus-visible:outline-none max-sm:min-h-11";
 
@@ -64,8 +79,15 @@ export function NoeterraGuide({
   const counted = steps.slice(1);
   const [step, setStep] = useState<Step>("welcome");
   const [verified, setVerified] = useState(false);
+  // On a phone the card and the panel a step opens cannot both fit, so when the
+  // visitor does the step's action the card folds to its heading and Next;
+  // Details brings the text back. A step whose panel is already open when it
+  // begins keeps its text, so it is read once, and can be folded by hand.
+  const narrow = useNarrowScreen();
+  const [details, setDetails] = useState<boolean | null>(null);
   const turnAtStep = useRef(turn);
-  useEffect(() => {
+  // A layout effect, so the baseline is set before the fold below reads it.
+  useLayoutEffect(() => {
     if (step === "jump") turnAtStep.current = turn;
     // Only the moment the step begins counts as its baseline.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -209,6 +231,14 @@ export function NoeterraGuide({
       break;
   }
 
+  const done =
+    (step === "orders" && ordersShown) ||
+    (step === "mind" && mindShown) ||
+    (step === "jump" && turn > turnAtStep.current);
+  useLayoutEffect(() => setDetails(done ? true : null), [step]); // eslint-disable-line react-hooks/exhaustive-deps -- only the step's start counts
+  const foldable = narrow && done;
+  const collapsed = foldable && details !== true;
+
   const position = counted.indexOf(step);
   return (
     <GuideCard
@@ -217,8 +247,12 @@ export function NoeterraGuide({
         position >= 0 ? `Guide · step ${position + 1} of ${counted.length}` : "Welcome"
       }
       title={title}
-      stepKey={step}
+      // A step's answer (the season resolved, the replay checked) re-announces
+      // the card and takes focus back from the button that disabled itself.
+      stepKey={`${step}:${done}:${verified}`}
       takeFocusOnOpen={requested}
+      collapsed={collapsed}
+      onToggleDetails={foldable ? () => setDetails(collapsed) : undefined}
       onClose={() => close(step === "next" ? "finished" : "dismissed")}
       className={className}
       labelClassName="text-amber-200 opacity-100"
