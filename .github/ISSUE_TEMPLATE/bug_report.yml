@@ -1,0 +1,71 @@
+name: Bug report
+description: Something in the app, a script or a build does not work as documented.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting this. A report we can reproduce gets fixed first.
+        For a vulnerability, use the private security advisory form instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Lop Nur twin (3D scene, evidence lens, timeline)
+        - /analysis or /compare
+        - Bethesda
+        - R.A.I.N. Lab
+        - Noeterra
+        - Blacksite (/play, /evaluation)
+        - ECHO, Eva or the field guide
+        - Local setup, build or tests
+        - Docker image or self-hosting
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: URL or command
+      description: The page address (with its query string) or the exact command you ran.
+      placeholder: https://lop-nur-twin.vercel.app/analysis?structure=crew-block-a
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Press …
+        3. See …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened instead
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: >-
+        A release tag or commit for a local copy. For a website, the date you
+        used it and the `modelVersion` and `geometryHash` fields of
+        /model-manifest.json. Write "unknown" if you cannot find it.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, operating system and device
+      placeholder: Firefox 133, macOS 15, MacBook Air M2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output or logs
+      description: Remove any API key or token before pasting.
+      render: text

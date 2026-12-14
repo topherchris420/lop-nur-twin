@@ -1,0 +1,27 @@
+# Run your own copy of the twin:
+#
+#   docker compose up -d                  # pull the latest published image
+#   docker compose up -d --build          # or build it from this checkout
+#
+# Then open http://localhost:8080. Change the published port with
+# LOP_NUR_PORT=9000 docker compose up -d.
+#
+# The image serves the static site only: no API keys, no database and no outbound
+# network access are needed. The optional model-backed features (Jev, Glide, the
+# LLM seat and the R.A.I.N. Lab's live runtime) are Vercel functions and are not
+# part of it. docs/DEPLOYMENT.md#self-hosting explains what that leaves out.
+services:
+  twin:
+    image: ghcr.io/topherchris420/lop-nur-twin:${LOP_NUR_TAG:-latest}
+    build:
+      context: .
+    ports:
+      - "${LOP_NUR_PORT:-8080}:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

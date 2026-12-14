@@ -1,0 +1,13 @@
+# Blank issues stay off so every report arrives with what a maintainer needs to
+# reproduce it. Security problems never go in a public issue.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/topherchris420/lop-nur-twin/security/advisories/new
+    about: Report it privately. SECURITY.md describes what is in scope.
+  - name: Ask a question
+    url: https://github.com/topherchris420/lop-nur-twin/blob/main/SUPPORT.md
+    about: Where to look first, and how to ask so someone can answer.
+  - name: Read the documentation index
+    url: https://github.com/topherchris420/lop-nur-twin/blob/main/docs/README.md
+    about: Find a guide by what you came to do.

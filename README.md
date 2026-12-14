@@ -228,6 +228,8 @@ Open [localhost:5173](http://localhost:5173). For local Noeterra play, [build th
 | Recorded model revisions                                                | `bun run model:verify` (requires full Git history)                                  |
 | The Noeterra engine tests                                               | `bun run noeterra:test` (requires Rust)                                             |
 
+**Host your own copy** with `docker compose up -d`. The static site needs no keys, database or outbound network access. [Self-hosting guide](docs/DEPLOYMENT.md#self-hosting)
+
 [Full setup](docs/GETTING_STARTED.md) · [Validation guide](docs/VALIDATION.md) · [Contributing](CONTRIBUTING.md) · [Recreate the screenshots](docs/media/readme/GALLERY.md#retaking-the-screenshots)
 
 <a id="08-the-laboratory-procedure"></a>
@@ -261,6 +263,6 @@ _A fictional match on the reconstructed airfield, captured in the browser at Ult
 
 ## 10. License and research use
 
-The code and documentation use the [Apache License 2.0](LICENSE). Bethesda geography, FlyBody materials, FlyWire, and BANC have their own attributions and terms. [Third-party notices](NOTICE) · [Security reporting](SECURITY.md).
+The code and documentation use the [Apache License 2.0](LICENSE). Bethesda geography, FlyBody materials, FlyWire, and BANC have their own attributions and terms. [Third-party notices](NOTICE) · [Security reporting](SECURITY.md) · [Getting help](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Governance and releases](GOVERNANCE.md) · [Changelog](CHANGELOG.md).
 
 Built by Christopher Woodyard at [Vers3Dynamics](https://vers3dynamics.com).
