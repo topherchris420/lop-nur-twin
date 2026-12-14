@@ -28,6 +28,7 @@ import {
   sha256,
 } from "./language.mjs";
 import { PRIOR_ART } from "./prior-art.mjs";
+import { STRESSES, STRESS_NAMES, stressedSet } from "./stress.mjs";
 import {
   FAMILIES,
   HELD_OUT_FAULTS,
@@ -809,6 +810,35 @@ function sealedSummary(run, held) {
   };
 }
 
+// Prior art and inventions on the held-out genomes, rewritten by each stress.
+function stressReport(rows, genomes) {
+  const brief = (r) => {
+    const x = summary(r);
+    delete x.byFamily;
+    delete x.episodes;
+    return x;
+  };
+  return {
+    note: "after sealing; each stress rewrites the held-out episodes and their healthy twins alike",
+    stresses: Object.fromEntries(
+      STRESS_NAMES.map((name) => {
+        const set = stressedSet(genomes, name);
+        return [
+          name,
+          {
+            note: STRESSES[name].note,
+            episodes: set.episodes.length,
+            unobservableNotScored: set.unobservable,
+            cards: Object.fromEntries(
+              rows.map((r) => [r.id, brief(evaluate(r.card, set.episodes))]),
+            ),
+          },
+        ];
+      }),
+    ),
+  };
+}
+
 export function report(options = {}) {
   const run = invent(options);
   // Independent searches: the same episodes, different seeds. Each is sealed
@@ -938,6 +968,15 @@ export function report(options = {}) {
         }
       : null,
     leadAblations: leadRow ? ablations(leadRow.card, run.dev.episodes) : [],
+    stress: stressReport(
+      [
+        ...prior,
+        ...inventions.filter(
+          (i) => !i.isPriorArt && i.kind !== "silent" && i.trainingFitness > 0,
+        ),
+      ],
+      held.episodes.map((e) => e.genome),
+    ),
     replication: {
       note: "independent searches with other seeds on the same episodes; each sealed before the held-out set was generated",
       runs: [run, ...others].map((r) => sealedSummary(r, held)),

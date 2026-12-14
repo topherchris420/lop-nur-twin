@@ -24,6 +24,7 @@ import {
   invent,
   prune,
 } from "./engine.mjs";
+import { STRESSES, STRESS_NAMES, stressedSet } from "./stress.mjs";
 import { LIMITS, cardFor, compile, explain, parseCard, replay } from "./language.mjs";
 import {
   PRIOR_ART,
@@ -178,6 +179,31 @@ test("a sensor that cannot see a fault is reported as blind, not counted as a mi
         observableOn(ep, episode(twinOf(ep.genome)), ["activity", "progress", "receipt"]),
       );
     }
+  }
+});
+
+test("a stress rewrites a fault and its twin alike, and touches nothing it was given", () => {
+  const genomes = heldOutSet().episodes.map((e) => e.genome);
+  for (const name of STRESS_NAMES) {
+    const g = genomes.find((x) => x.family === "reset" && x.onset > 30);
+    const before = JSON.stringify(episode(g).frames);
+    const frames = episode(g).frames.map(Object.freeze);
+    const once = STRESSES[name].apply(frames, g.seed);
+    assert.deepEqual(
+      STRESSES[name].apply(frames, g.seed),
+      once,
+      `${name} is deterministic`,
+    );
+    assert.equal(JSON.stringify(frames), before, `${name} leaves its input alone`);
+    const twin = STRESSES[name].apply(episode(twinOf(g)).frames, g.seed);
+    assert.deepEqual(
+      twin.slice(0, g.onset),
+      once.slice(0, g.onset),
+      `${name} draws alike`,
+    );
+    const set = stressedSet(genomes.slice(0, 40), name);
+    for (const ep of set.episodes)
+      assert.ok(ep.visible === null || typeof ep.visible.receipt === "boolean");
   }
 });
 

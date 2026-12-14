@@ -7096,6 +7096,679 @@
       "meanDelay": -7.617
     }
   ],
+  "stress": {
+    "note": "after sealing; each stress rewrites the held-out episodes and their healthy twins alike",
+    "stresses": {
+      "progress noise ×4": {
+        "note": "progress sensor noise up to ±0.012 on top of the episode's own",
+        "episodes": 208,
+        "unobservableNotScored": 0,
+        "cards": {
+          "prior-idle-5": {
+            "faults": 32,
+            "detections": 0,
+            "falseOrEarly": 27,
+            "meanDelay": null,
+            "blind": 72,
+            "lucky": 0
+          },
+          "prior-flatline-8-10": {
+            "faults": 72,
+            "detections": 30,
+            "falseOrEarly": 47,
+            "meanDelay": 18.4,
+            "blind": 32,
+            "lucky": 1
+          },
+          "prior-debt-8-10": {
+            "faults": 72,
+            "detections": 14,
+            "falseOrEarly": 188,
+            "meanDelay": 4.929,
+            "blind": 32,
+            "lucky": 4
+          },
+          "prior-receipt-fixed-9": {
+            "faults": 104,
+            "detections": 60,
+            "falseOrEarly": 99,
+            "meanDelay": 7.533,
+            "blind": 0,
+            "lucky": 0
+          },
+          "prior-receipt-fixed-16": {
+            "faults": 104,
+            "detections": 96,
+            "falseOrEarly": 19,
+            "meanDelay": 14.948,
+            "blind": 0,
+            "lucky": 0
+          },
+          "prior-receipt-cadence": {
+            "faults": 104,
+            "detections": 84,
+            "falseOrEarly": 39,
+            "meanDelay": 11.452,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-cd3e0ea25c7b": {
+            "faults": 104,
+            "detections": 59,
+            "falseOrEarly": 39,
+            "meanDelay": 11.864,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-be08916881ee": {
+            "faults": 104,
+            "detections": 59,
+            "falseOrEarly": 10,
+            "meanDelay": 15.661,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-d7df3c9c03c8": {
+            "faults": 72,
+            "detections": 51,
+            "falseOrEarly": 48,
+            "meanDelay": 21.706,
+            "blind": 32,
+            "lucky": 7
+          },
+          "inv-283f198578d2": {
+            "faults": 104,
+            "detections": 62,
+            "falseOrEarly": 20,
+            "meanDelay": 5.032,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-39da5bff0bed": {
+            "faults": 32,
+            "detections": 28,
+            "falseOrEarly": 37,
+            "meanDelay": 0.536,
+            "blind": 72,
+            "lucky": 0
+          },
+          "inv-bd1691cb7f72": {
+            "faults": 32,
+            "detections": 31,
+            "falseOrEarly": 2,
+            "meanDelay": 20.742,
+            "blind": 72,
+            "lucky": 2
+          },
+          "inv-7a0627f9c239": {
+            "faults": 104,
+            "detections": 63,
+            "falseOrEarly": 45,
+            "meanDelay": 12.381,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-7aa0df62764f": {
+            "faults": 104,
+            "detections": 62,
+            "falseOrEarly": 11,
+            "meanDelay": 15.403,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-cf7ed86cb5aa": {
+            "faults": 72,
+            "detections": 61,
+            "falseOrEarly": 48,
+            "meanDelay": 9.918,
+            "blind": 32,
+            "lucky": 3
+          },
+          "inv-b5fbec08312a": {
+            "faults": 72,
+            "detections": 50,
+            "falseOrEarly": 100,
+            "meanDelay": 7.4,
+            "blind": 32,
+            "lucky": 6
+          },
+          "inv-021270fa3bed": {
+            "faults": 72,
+            "detections": 62,
+            "falseOrEarly": 12,
+            "meanDelay": 13.871,
+            "blind": 32,
+            "lucky": 1
+          },
+          "inv-cf282f30e763": {
+            "faults": 104,
+            "detections": 95,
+            "falseOrEarly": 22,
+            "meanDelay": 12.095,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-193257bf561f": {
+            "faults": 104,
+            "detections": 62,
+            "falseOrEarly": 20,
+            "meanDelay": 5.032,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-cb11559472eb": {
+            "faults": 104,
+            "detections": 93,
+            "falseOrEarly": 11,
+            "meanDelay": 19.151,
+            "blind": 0,
+            "lucky": 0
+          }
+        }
+      },
+      "progress at half scale": {
+        "note": "every progress movement halved: slower healthy work and shallower faults",
+        "episodes": 208,
+        "unobservableNotScored": 0,
+        "cards": {
+          "prior-idle-5": {
+            "faults": 32,
+            "detections": 0,
+            "falseOrEarly": 27,
+            "meanDelay": null,
+            "blind": 72,
+            "lucky": 0
+          },
+          "prior-flatline-8-10": {
+            "faults": 72,
+            "detections": 14,
+            "falseOrEarly": 174,
+            "meanDelay": 7.5,
+            "blind": 32,
+            "lucky": 3
+          },
+          "prior-debt-8-10": {
+            "faults": 72,
+            "detections": 2,
+            "falseOrEarly": 206,
+            "meanDelay": 7.5,
+            "blind": 32,
+            "lucky": 0
+          },
+          "prior-receipt-fixed-9": {
+            "faults": 104,
+            "detections": 60,
+            "falseOrEarly": 99,
+            "meanDelay": 7.533,
+            "blind": 0,
+            "lucky": 0
+          },
+          "prior-receipt-fixed-16": {
+            "faults": 104,
+            "detections": 96,
+            "falseOrEarly": 19,
+            "meanDelay": 14.948,
+            "blind": 0,
+            "lucky": 0
+          },
+          "prior-receipt-cadence": {
+            "faults": 104,
+            "detections": 84,
+            "falseOrEarly": 39,
+            "meanDelay": 11.452,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-cd3e0ea25c7b": {
+            "faults": 104,
+            "detections": 52,
+            "falseOrEarly": 2,
+            "meanDelay": 11.25,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-be08916881ee": {
+            "faults": 104,
+            "detections": 50,
+            "falseOrEarly": 1,
+            "meanDelay": 14.52,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-d7df3c9c03c8": {
+            "faults": 72,
+            "detections": 45,
+            "falseOrEarly": 77,
+            "meanDelay": 17.911,
+            "blind": 32,
+            "lucky": 9
+          },
+          "inv-283f198578d2": {
+            "faults": 104,
+            "detections": 62,
+            "falseOrEarly": 20,
+            "meanDelay": 5.032,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-39da5bff0bed": {
+            "faults": 32,
+            "detections": 28,
+            "falseOrEarly": 37,
+            "meanDelay": 0.536,
+            "blind": 72,
+            "lucky": 0
+          },
+          "inv-bd1691cb7f72": {
+            "faults": 32,
+            "detections": 31,
+            "falseOrEarly": 2,
+            "meanDelay": 20.742,
+            "blind": 72,
+            "lucky": 2
+          },
+          "inv-7a0627f9c239": {
+            "faults": 104,
+            "detections": 52,
+            "falseOrEarly": 3,
+            "meanDelay": 11.173,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-7aa0df62764f": {
+            "faults": 104,
+            "detections": 51,
+            "falseOrEarly": 1,
+            "meanDelay": 14.176,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-cf7ed86cb5aa": {
+            "faults": 72,
+            "detections": 53,
+            "falseOrEarly": 3,
+            "meanDelay": 11.038,
+            "blind": 32,
+            "lucky": 0
+          },
+          "inv-b5fbec08312a": {
+            "faults": 72,
+            "detections": 33,
+            "falseOrEarly": 131,
+            "meanDelay": 4.879,
+            "blind": 32,
+            "lucky": 11
+          },
+          "inv-021270fa3bed": {
+            "faults": 72,
+            "detections": 50,
+            "falseOrEarly": 2,
+            "meanDelay": 13.24,
+            "blind": 32,
+            "lucky": 0
+          },
+          "inv-cf282f30e763": {
+            "faults": 104,
+            "detections": 95,
+            "falseOrEarly": 22,
+            "meanDelay": 12.095,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-193257bf561f": {
+            "faults": 104,
+            "detections": 62,
+            "falseOrEarly": 20,
+            "meanDelay": 5.032,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-cb11559472eb": {
+            "faults": 104,
+            "detections": 93,
+            "falseOrEarly": 11,
+            "meanDelay": 19.151,
+            "blind": 0,
+            "lucky": 0
+          }
+        }
+      },
+      "progress dropout 15%": {
+        "note": "about one progress sample in seven is missing",
+        "episodes": 208,
+        "unobservableNotScored": 0,
+        "cards": {
+          "prior-idle-5": {
+            "faults": 32,
+            "detections": 0,
+            "falseOrEarly": 27,
+            "meanDelay": null,
+            "blind": 72,
+            "lucky": 0
+          },
+          "prior-flatline-8-10": {
+            "faults": 72,
+            "detections": 24,
+            "falseOrEarly": 83,
+            "meanDelay": 18.667,
+            "blind": 32,
+            "lucky": 1
+          },
+          "prior-debt-8-10": {
+            "faults": 72,
+            "detections": 26,
+            "falseOrEarly": 164,
+            "meanDelay": 8.692,
+            "blind": 32,
+            "lucky": 4
+          },
+          "prior-receipt-fixed-9": {
+            "faults": 104,
+            "detections": 60,
+            "falseOrEarly": 99,
+            "meanDelay": 7.533,
+            "blind": 0,
+            "lucky": 0
+          },
+          "prior-receipt-fixed-16": {
+            "faults": 104,
+            "detections": 96,
+            "falseOrEarly": 19,
+            "meanDelay": 14.948,
+            "blind": 0,
+            "lucky": 0
+          },
+          "prior-receipt-cadence": {
+            "faults": 104,
+            "detections": 84,
+            "falseOrEarly": 39,
+            "meanDelay": 11.452,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-cd3e0ea25c7b": {
+            "faults": 104,
+            "detections": 45,
+            "falseOrEarly": 2,
+            "meanDelay": 20.911,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-be08916881ee": {
+            "faults": 104,
+            "detections": 39,
+            "falseOrEarly": 1,
+            "meanDelay": 25.436,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-d7df3c9c03c8": {
+            "faults": 72,
+            "detections": 52,
+            "falseOrEarly": 32,
+            "meanDelay": 24.154,
+            "blind": 32,
+            "lucky": 2
+          },
+          "inv-283f198578d2": {
+            "faults": 104,
+            "detections": 62,
+            "falseOrEarly": 20,
+            "meanDelay": 5.032,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-39da5bff0bed": {
+            "faults": 32,
+            "detections": 28,
+            "falseOrEarly": 37,
+            "meanDelay": 0.536,
+            "blind": 72,
+            "lucky": 0
+          },
+          "inv-bd1691cb7f72": {
+            "faults": 32,
+            "detections": 31,
+            "falseOrEarly": 2,
+            "meanDelay": 20.742,
+            "blind": 72,
+            "lucky": 2
+          },
+          "inv-7a0627f9c239": {
+            "faults": 104,
+            "detections": 48,
+            "falseOrEarly": 3,
+            "meanDelay": 18.979,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-7aa0df62764f": {
+            "faults": 104,
+            "detections": 44,
+            "falseOrEarly": 0,
+            "meanDelay": 23.614,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-cf7ed86cb5aa": {
+            "faults": 72,
+            "detections": 49,
+            "falseOrEarly": 3,
+            "meanDelay": 18.714,
+            "blind": 32,
+            "lucky": 0
+          },
+          "inv-b5fbec08312a": {
+            "faults": 72,
+            "detections": 57,
+            "falseOrEarly": 51,
+            "meanDelay": 11.912,
+            "blind": 32,
+            "lucky": 5
+          },
+          "inv-021270fa3bed": {
+            "faults": 72,
+            "detections": 43,
+            "falseOrEarly": 1,
+            "meanDelay": 23.674,
+            "blind": 32,
+            "lucky": 0
+          },
+          "inv-cf282f30e763": {
+            "faults": 104,
+            "detections": 95,
+            "falseOrEarly": 22,
+            "meanDelay": 12.095,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-193257bf561f": {
+            "faults": 104,
+            "detections": 62,
+            "falseOrEarly": 20,
+            "meanDelay": 5.032,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-cb11559472eb": {
+            "faults": 104,
+            "detections": 93,
+            "falseOrEarly": 11,
+            "meanDelay": 19.151,
+            "blind": 0,
+            "lucky": 0
+          }
+        }
+      },
+      "undeclared waits": {
+        "note": "the controller fails to report a wait: the idle stretch is labelled work",
+        "episodes": 208,
+        "unobservableNotScored": 0,
+        "cards": {
+          "prior-idle-5": {
+            "faults": 32,
+            "detections": 0,
+            "falseOrEarly": 27,
+            "meanDelay": null,
+            "blind": 72,
+            "lucky": 0
+          },
+          "prior-flatline-8-10": {
+            "faults": 72,
+            "detections": 19,
+            "falseOrEarly": 138,
+            "meanDelay": 11.316,
+            "blind": 32,
+            "lucky": 7
+          },
+          "prior-debt-8-10": {
+            "faults": 72,
+            "detections": 10,
+            "falseOrEarly": 194,
+            "meanDelay": 4.1,
+            "blind": 32,
+            "lucky": 4
+          },
+          "prior-receipt-fixed-9": {
+            "faults": 104,
+            "detections": 50,
+            "falseOrEarly": 130,
+            "meanDelay": 6.52,
+            "blind": 0,
+            "lucky": 0
+          },
+          "prior-receipt-fixed-16": {
+            "faults": 104,
+            "detections": 92,
+            "falseOrEarly": 46,
+            "meanDelay": 12.75,
+            "blind": 0,
+            "lucky": 0
+          },
+          "prior-receipt-cadence": {
+            "faults": 104,
+            "detections": 74,
+            "falseOrEarly": 73,
+            "meanDelay": 10.27,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-cd3e0ea25c7b": {
+            "faults": 104,
+            "detections": 49,
+            "falseOrEarly": 43,
+            "meanDelay": 12.51,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-be08916881ee": {
+            "faults": 104,
+            "detections": 48,
+            "falseOrEarly": 34,
+            "meanDelay": 14.979,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-d7df3c9c03c8": {
+            "faults": 72,
+            "detections": 52,
+            "falseOrEarly": 54,
+            "meanDelay": 18.365,
+            "blind": 32,
+            "lucky": 7
+          },
+          "inv-283f198578d2": {
+            "faults": 104,
+            "detections": 70,
+            "falseOrEarly": 44,
+            "meanDelay": 5.457,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-39da5bff0bed": {
+            "faults": 32,
+            "detections": 27,
+            "falseOrEarly": 38,
+            "meanDelay": 0,
+            "blind": 72,
+            "lucky": 0
+          },
+          "inv-bd1691cb7f72": {
+            "faults": 32,
+            "detections": 32,
+            "falseOrEarly": 2,
+            "meanDelay": 19.188,
+            "blind": 72,
+            "lucky": 3
+          },
+          "inv-7a0627f9c239": {
+            "faults": 104,
+            "detections": 52,
+            "falseOrEarly": 50,
+            "meanDelay": 12.365,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-7aa0df62764f": {
+            "faults": 104,
+            "detections": 54,
+            "falseOrEarly": 35,
+            "meanDelay": 14.963,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-cf7ed86cb5aa": {
+            "faults": 72,
+            "detections": 47,
+            "falseOrEarly": 51,
+            "meanDelay": 9.83,
+            "blind": 32,
+            "lucky": 5
+          },
+          "inv-b5fbec08312a": {
+            "faults": 72,
+            "detections": 43,
+            "falseOrEarly": 105,
+            "meanDelay": 4.86,
+            "blind": 32,
+            "lucky": 9
+          },
+          "inv-021270fa3bed": {
+            "faults": 72,
+            "detections": 46,
+            "falseOrEarly": 42,
+            "meanDelay": 12.196,
+            "blind": 32,
+            "lucky": 5
+          },
+          "inv-cf282f30e763": {
+            "faults": 104,
+            "detections": 86,
+            "falseOrEarly": 57,
+            "meanDelay": 10.767,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-193257bf561f": {
+            "faults": 104,
+            "detections": 70,
+            "falseOrEarly": 44,
+            "meanDelay": 5.457,
+            "blind": 0,
+            "lucky": 0
+          },
+          "inv-cb11559472eb": {
+            "faults": 104,
+            "detections": 98,
+            "falseOrEarly": 28,
+            "meanDelay": 17.408,
+            "blind": 0,
+            "lucky": 0
+          }
+        }
+      }
+    }
+  },
   "replication": {
     "note": "independent searches with other seeds on the same episodes; each sealed before the held-out set was generated",
     "runs": [

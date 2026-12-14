@@ -159,6 +159,17 @@ export function tables(r) {
       a.meanDelay,
     ]),
   );
+  const names = Object.keys(r.stress.stresses);
+  const stressRow = (x) => `${x.detections}/${x.faults} · ${x.falseOrEarly}`;
+  const stressed = [...r.priorArt, ...useful];
+  const stress = table(
+    ["Card", "Held-out as generated", ...names],
+    stressed.map((x) => [
+      code(x.formula),
+      stressRow(x.heldOut),
+      ...names.map((n) => stressRow(r.stress.stresses[n].cards[x.id])),
+    ]),
+  );
   const lineage = table(
     ["Generation", "Variation", "Card"],
     [...r.lead.ancestry]
@@ -185,6 +196,10 @@ export function tables(r) {
     replication,
     "",
     motifs,
+    "",
+    "#### Outside the world contract (faults caught of those visible · false or early alarms)",
+    "",
+    stress,
     "",
     "#### The lead invention, taken apart (development episodes only)",
     "",

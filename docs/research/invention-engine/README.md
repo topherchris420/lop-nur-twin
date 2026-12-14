@@ -26,6 +26,8 @@ This is an independent Vers3Dynamics workshop, not an SRI, PARC or Bell Labs aff
 
 **An honest correction to the old scoring.** Briefs 001 and 002 counted any alarm after onset as a catch. Here a fault the card's sensors cannot see is not scored, and an alarm on one is labelled luck: brief 001's flatline and debt each have such alarms. The red team works the same way. A champion is "fooled" only by a false alarm, or by missing a fault its own sensors could see.
 
+**Outside the world contract, the frontier timer is scale-free but noise-fragile.** After sealing, four stresses rewrite the held-out episodes and their healthy twins alike, from brief 001's own unfinished list: noisier progress, progress at half scale, missing progress samples, and waits the controller fails to declare ([`stress.mjs`](../../../tools/rain-workshop/engine/stress.mjs)). Halving every progress movement leaves `staleness(progress) >= 6` exactly where it was, because it asks only whether progress set a new high, never by how much. Under the same stress, brief 001's debt instrument catches 2 of 72 with 206 false or early alarms, and the engine's own magnitude threshold, `run(gain(progress) < 0.005) >= 6`, falls from 56 to 33 catches. Four times the sensor noise is another matter: the frontier timer's false or early alarms go from 3 to 48, because one high spike sets a mark that real progress cannot beat for a while. Undeclared waits raise false alarms for every card, prior art included. That is a limit of the controller contract, not of any one invention.
+
 **No overall winner.** Brief 002's long fixed receipt timer still catches the most held-out faults, 96 of 104. Every invention trades catches, false alarms and delay differently, and none is a release candidate. The lead is the card that makes the best use of what its own sensors can see, not the one that sees the most. The niche table keeps both kinds in view. This bench was designed by the people who wrote the engine, so it is designed evidence, not independent validation.
 
 ## Run it
@@ -104,6 +106,31 @@ Faults are counted per episode and alarms are first alarms. An alarm before onse
 | `staleness(progress)`                                     | 4 of 4 |
 | `ge(staleness(progress),k)`                               | 4 of 4 |
 
+#### Outside the world contract (faults caught of those visible · false or early alarms)
+
+| Card                                                                           | Held-out as generated | progress noise ×4 | progress at half scale | progress dropout 15% | undeclared waits |
+| ------------------------------------------------------------------------------ | --------------------- | ----------------- | ---------------------- | -------------------- | ---------------- |
+| `(run((activity < 0.15)) >= 5)`                                                | 0/32 · 27             | 0/32 · 27         | 0/32 · 27              | 0/32 · 27            | 0/32 · 27        |
+| `(run((delta(progress) < 0.01)) >= 8)`                                         | 19/72 · 115           | 30/72 · 47        | 14/72 · 174            | 24/72 · 83           | 19/72 · 138      |
+| `(bucket(1, min(8, (gain(progress) / 0.01))) >= 8)`                            | 16/72 · 186           | 14/72 · 188       | 2/72 · 206             | 26/72 · 164          | 10/72 · 194      |
+| `(staleness(receipt) >= 9)`                                                    | 60/104 · 99           | 60/104 · 99       | 60/104 · 99            | 60/104 · 99          | 50/104 · 130     |
+| `(staleness(receipt) >= 16)`                                                   | 96/104 · 19           | 96/104 · 19       | 96/104 · 19            | 96/104 · 19          | 92/104 · 46      |
+| `(staleness(receipt) >= (else(min(16, max(10, cadence(receipt))), 10) + 3))`   | 84/104 · 39           | 84/104 · 39       | 84/104 · 39            | 84/104 · 39          | 74/104 · 73      |
+| `((staleness(progress) >= 6) - min(receipt, ((progress - 0.01) >= activity)))` | 49/104 · 2            | 59/104 · 39       | 52/104 · 2             | 45/104 · 2           | 49/104 · 43      |
+| `((staleness(progress) >= 8) - min(receipt, ((progress - 0.01) >= activity)))` | 47/104 · 1            | 59/104 · 10       | 50/104 · 1             | 39/104 · 1           | 48/104 · 34      |
+| `(bucket(activity, (gain(progress) / 0.01)) >= 16)`                            | 51/72 · 46            | 51/72 · 48        | 45/72 · 77             | 52/72 · 32           | 52/72 · 54       |
+| `min((staleness(receipt) - cadence(receipt)), activity)`                       | 62/104 · 20           | 62/104 · 20       | 62/104 · 20            | 62/104 · 20          | 70/104 · 44      |
+| `bucket(activity, 0.896)`                                                      | 28/32 · 37            | 28/32 · 37        | 28/32 · 37             | 28/32 · 37           | 27/32 · 38       |
+| `(bucket(bucket(activity, 0.873), activity) >= 5.731)`                         | 31/32 · 2             | 31/32 · 2         | 31/32 · 2              | 31/32 · 2            | 32/32 · 2        |
+| `((staleness(progress) >= 6) - min(receipt, 0.5))`                             | 52/104 · 3            | 63/104 · 45       | 52/104 · 3             | 48/104 · 3           | 52/104 · 50      |
+| `((staleness(progress) >= 7.585) - (progress >= receipt))`                     | 51/104 · 1            | 62/104 · 11       | 51/104 · 1             | 44/104 · 0           | 54/104 · 35      |
+| `(staleness(progress) >= 6)`                                                   | 53/72 · 3             | 61/72 · 48        | 53/72 · 3              | 49/72 · 3            | 47/72 · 51       |
+| `(run((gain(progress) < 0.005)) >= 6)`                                         | 56/72 · 64            | 50/72 · 100       | 33/72 · 131            | 57/72 · 51           | 43/72 · 105      |
+| `(staleness(progress) >= 7.536)`                                               | 50/72 · 2             | 62/72 · 12        | 50/72 · 2              | 43/72 · 1            | 46/72 · 42       |
+| `(staleness(receipt) >= 13.522)`                                               | 95/104 · 22           | 95/104 · 22       | 95/104 · 22            | 95/104 · 22          | 86/104 · 57      |
+| `(staleness(receipt) - cadence(receipt))`                                      | 62/104 · 20           | 62/104 · 20       | 62/104 · 20            | 62/104 · 20          | 70/104 · 44      |
+| `min(receipt, (staleness(receipt) >= 19.758))`                                 | 93/104 · 11           | 93/104 · 11       | 93/104 · 11            | 93/104 · 11          | 98/104 · 28      |
+
 #### The lead invention, taken apart (development episodes only)
 
 | Lead with this part removed | Δ faults caught | Δ false alarms | Δ mean delay |
@@ -131,4 +158,4 @@ Faults are counted per episode and alarms are first alarms. An alarm before onse
 - **The red team is bounded by the genome.** It can only stress what the world contract allows, and a healthy worker slowed to one commit every 42 ticks is legitimately hard to tell from a stall.
 - **Nothing here is approved for a live system.** A card that alarms is a prompt for a person to inspect, never an instruction to act.
 
-Next: give the language and a frozen card to an outside builder with outcome-labelled logs, run the progress frontier timer and the guarded receipt timer against their own fixed timeouts at the same measurement budget, and add an operator only after a test designed to break it. Briefs 001 and 002, with their negative results, stay as they are.
+Next: widen the world contract to the noise that broke the frontier timer, search again under a new seal, and see whether the engine invents a spike-proof frontier (the language already has `winmin` and `ema`); then give the language and a frozen card to an outside builder with outcome-labelled logs, run the progress frontier timer and the guarded receipt timer against their own fixed timeouts at the same measurement budget, and add an operator only after a test designed to break it. Briefs 001 and 002, with their negative results, stay as they are.
