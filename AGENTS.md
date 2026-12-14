@@ -63,6 +63,13 @@ Guidance for coding agents (and humans) working on this repo.
   `drawState.ts`, and it decides neither, so a new structure appears on it
   without a change there. The fallback loads it with `import()` and hands it
   the router's navigation, so `/` downloads none of it.
+- **The first-visit guide teaches with the model, never about it.**
+  `src/lib/onboarding.ts` takes its example building, class and rewind date
+  from the ledger, and drops a step the model cannot support rather than
+  inventing one. Keep it a dock card, not a modal; keep it closed for shared
+  links and automated browsers; read `?tour=` through `params.ts`. Changing
+  what it teaches means bumping `GUIDE_STORAGE_KEY` so returning visitors are
+  offered it again. See `docs/EXPERIENCE_DESIGN.md`.
 - **A measurement states only the error its own evidence documents.** Each
   endpoint's positional error comes from the subject that positions it
   (`positionalStatement()` in `measure.ts`); the runway's ±40 m belongs to the

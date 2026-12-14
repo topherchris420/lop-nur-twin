@@ -28,6 +28,38 @@ This is not one game with one universal fantasy. Its worlds have different claim
 3. **Discover:** expose the visible or measured consequence, supporting record, limitations, and a natural next question.
 4. **Explore again:** preserve state when appropriate and make the next comparison reachable without repeating the opening.
 
+## The first-visit guide
+
+The twin opens with a dense instrument panel, so a newcomer's first visit to `/`
+offers a short guide (`src/components/hud/FirstVisitGuide.tsx`, logic in
+`src/lib/onboarding.ts`). It is the first-visit loop above, done with the twin's
+own controls rather than described:
+
+| Step     | The visitor                                     | What it teaches                                     |
+| -------- | ----------------------------------------------- | --------------------------------------------------- |
+| Welcome  | chooses the guide or to explore alone           | everything here records how it is known             |
+| Lens     | turns on the evidence lens                      | the four classes, painted on the scene              |
+| Claim    | opens Crew accommodation A's record             | a claim opens to its sources and what is unknown    |
+| Timeline | rewinds to the last date it was not established | an outline is absence of evidence, not of the thing |
+| Next     | is pointed to selection, Worlds and `/analysis` | where to go on their own                            |
+
+Rules it keeps:
+
+- **Never fabricated.** The building, its class and the rewind date come from the
+  ledger through `drawState.ts`. A step the model can no longer support is left
+  out, and `onboarding.test.ts` fails if the example stops being an outline at
+  its date.
+- **Never in the way.** It is a card in the bottom dock, not a modal. The scene
+  and shortcuts keep working, Escape closes only the guide, and every step can be
+  done by hand. On phones the map, pan-stick and telemetry step aside while it is
+  open, so the guide and the timeline fit together.
+- **Offered once.** It opens after the first frame on an undirected first visit.
+  It stays closed for a shared link (`?structure=`, `?at=`, `?snapshot=`, `?lens=`
+  and the other view parameters), for an automated browser and after the visitor
+  finishes or dismisses it. That choice is stored in this browser only.
+  `?tour=1` and `?tour=0` override all of this. Help's **Replay the
+  introduction** reopens it.
+
 ## Review criteria
 
 A newcomer should be able to name the chosen world's purpose, perform its central action on desktop or mobile, tell simulation from evidence, and reach a checkable record. No fake discoveries, fabricated measurements, invented provenance, or cosmetic interactivity. Respect determinism, model history, accessibility, and the existing route contracts.

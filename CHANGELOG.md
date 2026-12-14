@@ -9,6 +9,10 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Added
 
+- A first-visit guide on the 3D twin. A newcomer turns on the evidence lens,
+  opens one building's record and rewinds the timeline to before its evidence,
+  using the app's own controls. It is offered once per browser, never over a
+  shared link, and can be replayed from Help or with `?tour=1`.
 - Community files: a code of conduct, a support guide and a governance and
   release policy.
 - Issue forms for bug reports, evidence corrections and feature requests, and

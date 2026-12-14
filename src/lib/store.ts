@@ -82,6 +82,12 @@ interface TwinState {
   toggleHelp: () => void;
   showResearch: boolean;
   toggleResearch: () => void;
+  /**
+   * Whether the first-visit guide (`onboarding.ts`) is on screen. The guide
+   * opens itself once per browser; Help's "Replay the introduction" reopens it.
+   */
+  guideOpen: boolean;
+  setGuideOpen: (open: boolean) => void;
 
   /** When true, minimap clicks drop measurement vertices instead of flying. */
   measureMode: boolean;
@@ -240,6 +246,8 @@ export const useTwinStore = create<TwinState>()((set) => ({
   toggleHelp: () => set((s) => ({ showHelp: !s.showHelp })),
   showResearch: false,
   toggleResearch: () => set((s) => ({ showResearch: !s.showResearch, showIndex: false })),
+  guideOpen: false,
+  setGuideOpen: (guideOpen) => set({ guideOpen }),
 
   measureMode: false,
   toggleMeasureMode: () =>

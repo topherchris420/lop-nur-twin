@@ -105,6 +105,7 @@ checks what the state ones actually set, and proves that no value but `1` or
 | `?structure=<id>`      | Opens that dossier on `/`, or highlights that row on `/analysis`.                     |
 | `?at=<x>,<z>`          | Frames the camera on that point, in local metres, clamped to the site.                |
 | `?liveTraffic=1`       | Opt-in only (`1` or `true`). The single third-party request the application can make. |
+| `?tour=1` / `?tour=0`  | Opens or suppresses the first-visit guide, whatever this browser remembers.           |
 
 A **shareable bookmark link** is built from this set and nothing else. The
 analyst note, the tags and the measurement path are never placed in a URL — see
