@@ -26,6 +26,7 @@ import {
   measure,
   parseExpr,
   sha256,
+  LANGUAGE_VERSIONS,
 } from "./language.mjs";
 import { PRIOR_ART } from "./prior-art.mjs";
 import { STRESSES, STRESS_NAMES, stressedSet } from "./stress.mjs";
@@ -65,6 +66,8 @@ const HELD_OUT_STREAM = 7700003;
 // held-out results motivated round two, so it is judged on episodes nobody
 // has looked at.
 const ROUND_TWO_STREAM = 9900017;
+// Round three's, fixed before round three first ran, after round two's results.
+const ROUND_THREE_STREAM = 13300031;
 export const ROUND_TWO_STRESS = "progress noise ×4";
 const SEARCH_FAMILIES = Object.freeze(["none", ...VISIBLE_FAULTS]);
 
@@ -244,7 +247,10 @@ export function effectiveChannels(card, episodes, baseline) {
 const CONSTANTS = [
   0, 0.01, 0.02, 0.05, 0.1, 0.15, 0.3, 0.5, 1, 2, 3, 4, 6, 8, 12, 16, 24,
 ];
-const OPS = Object.keys(OPERATORS);
+// The operators the running search may draw, in drawing order. Set by
+// invent() for its language version and restored afterwards: version 1 is
+// exactly the original list, so earlier rounds draw exactly as they did.
+let OPS = LANGUAGE_VERSIONS[1];
 const pick = (next, list) => list[Math.floor(next() * list.length)];
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
@@ -482,7 +488,19 @@ function fooled(card, ep) {
 }
 
 export function invent(options = {}) {
-  const { trainingStress = null, ...numbers } = options;
+  const { trainingStress = null, language = 1, ...numbers } = options;
+  if (!Object.hasOwn(LANGUAGE_VERSIONS, language))
+    throw new RangeError("unknown language version");
+  const previous = OPS;
+  OPS = LANGUAGE_VERSIONS[language];
+  try {
+    return search(trainingStress, language, numbers);
+  } finally {
+    OPS = previous;
+  }
+}
+
+function search(trainingStress, language, numbers) {
   if (trainingStress !== null && !STRESS_NAMES.includes(trainingStress)) {
     throw new RangeError("trainingStress must name a stress");
   }
@@ -640,6 +658,7 @@ export function invent(options = {}) {
   const sealed = {
     config,
     trainingStress,
+    ...(language === 1 ? {} : { language }),
     weights: WEIGHTS,
     elites: elites.map((e) => e.card),
     lead: lead?.card.id ?? null,
@@ -648,6 +667,7 @@ export function invent(options = {}) {
   return {
     config,
     trainingStress,
+    language,
     dev,
     training,
     elites,
@@ -865,16 +885,17 @@ function stressReport(rows, genomes) {
 // Round two: the stress that broke round one's frontier timer joins the
 // training world, searches run again under new seals, and everything is judged
 // on a fresh held-out stream as generated, under that stress and at half scale.
-function roundTwo(options, roundOneLead) {
+function laterRound(options, earlier, round) {
   const runs = Array.from({ length: options.replicates + 1 }, (_, i) =>
     invent({
       ...options,
       replicates: 0,
       seed: options.seed + 1000 * i,
       trainingStress: ROUND_TWO_STRESS,
+      language: round.language,
     }),
   );
-  const held = heldOutSet(ROUND_TWO_STREAM);
+  const held = heldOutSet(round.stream);
   const genomes = held.episodes.map((e) => e.genome);
   const conditions = {
     "as generated": held.episodes,
@@ -888,12 +909,12 @@ function roundTwo(options, roundOneLead) {
       contenders.set(id, { id, formula: explain(card.expr), card, roles: [] });
     contenders.get(id).roles.push(role);
   };
-  if (roundOneLead) add(roundOneLead.card, `round one lead (seed ${options.seed})`);
+  for (const e of earlier) add(e.card, e.role);
   for (const p of PRIOR_ART)
     if (p.brief === "001" || p.source === "receipt-fixed-long")
       add(p.card, `prior art, brief ${p.brief}`);
   for (const r of runs)
-    if (r.lead) add(r.lead.card, `round two lead (seed ${r.config.seed})`);
+    if (r.lead) add(r.lead.card, `${round.name} lead (seed ${r.config.seed})`);
   const brief = (x) => {
     const y = summary(x);
     delete y.byFamily;
@@ -901,9 +922,12 @@ function roundTwo(options, roundOneLead) {
     return y;
   };
   const base = (r) => r.training.slice(0, r.training.length - r.hall.length);
-  return {
-    note: "round one's stress result motivated this round; it is judged on a held-out stream generated only after its searches were sealed",
+  const uses = (expr, op) =>
+    "op" in expr && (expr.op === op || expr.args.some((arg) => uses(arg, op)));
+  const record = {
+    note: round.note,
     trainingStress: ROUND_TWO_STRESS,
+    language: round.language,
     digests: { heldOut: sha256(genomes) },
     runs: runs.map((r) => ({
       seed: r.config.seed,
@@ -925,10 +949,59 @@ function roundTwo(options, roundOneLead) {
       ),
     })),
   };
+  if (round.newOperator) {
+    // Did the searches take up the new operator at all, and where?
+    record.newOperator = {
+      operator: round.newOperator,
+      elitesUsingIt: runs.flatMap((r) =>
+        r.elites
+          .filter(
+            (e) =>
+              e.fitness > 0 &&
+              e.training.detections &&
+              uses(e.card.expr, round.newOperator),
+          )
+          .map((e) => ({
+            seed: r.config.seed,
+            cell: e.cell,
+            formula: explain(e.card.expr),
+          })),
+      ),
+      usefulElites: runs.reduce(
+        (n, r) =>
+          n + r.elites.filter((e) => e.fitness > 0 && e.training.detections).length,
+        0,
+      ),
+    };
+  }
+  return {
+    record,
+    leads: runs.flatMap((r) =>
+      r.lead
+        ? [{ card: r.lead.card, role: `${round.name} lead (seed ${r.config.seed})` }]
+        : [],
+    ),
+  };
 }
 
 export function report(options = {}) {
   const run = invent(options);
+  const roundOne = run.lead
+    ? [{ card: run.lead.card, role: `round one lead (seed ${run.config.seed})` }]
+    : [];
+  const two = laterRound(run.config, roundOne, {
+    name: "round two",
+    stream: ROUND_TWO_STREAM,
+    language: 1,
+    note: "round one's stress result motivated this round; it is judged on a held-out stream generated only after its searches were sealed",
+  });
+  const three = laterRound(run.config, [...roundOne, ...two.leads], {
+    name: "round three",
+    stream: ROUND_THREE_STREAM,
+    language: 2,
+    newOperator: "winmed",
+    note: "round two showed that patience, not a new idea, bought noise robustness; one reviewed operator (winmed) is added and the searches run again under new seals, judged on a held-out stream generated only after them",
+  });
   // Independent searches: the same episodes, different seeds. Each is sealed
   // before the held-out set exists.
   const others = Array.from({ length: run.config.replicates }, (_, i) =>
@@ -1006,10 +1079,19 @@ export function report(options = {}) {
     config: run.config,
     weights: WEIGHTS,
     language: {
-      operators: Object.keys(OPERATORS),
+      operators: LANGUAGE_VERSIONS[1],
+      addedInVersion2: LANGUAGE_VERSIONS[2].filter(
+        (op) => !LANGUAGE_VERSIONS[1].includes(op),
+      ),
       channels: CHANNELS,
       limits: LIMITS,
-      digest: sha256({ operators: OPERATORS, channels: CHANNELS, limits: LIMITS }),
+      digest: sha256({
+        operators: Object.fromEntries(
+          LANGUAGE_VERSIONS[1].map((op) => [op, OPERATORS[op]]),
+        ),
+        channels: CHANNELS,
+        limits: LIMITS,
+      }),
     },
     digests: {
       development: sha256(run.dev.episodes.map((e) => e.genome)),
@@ -1056,7 +1138,8 @@ export function report(options = {}) {
         }
       : null,
     leadAblations: leadRow ? ablations(leadRow.card, run.dev.episodes) : [],
-    roundTwo: roundTwo(run.config, run.lead),
+    roundTwo: two.record,
+    roundThree: three.record,
     stress: stressReport(
       [
         ...prior,

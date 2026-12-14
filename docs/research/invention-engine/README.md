@@ -30,6 +30,8 @@ This is an independent Vers3Dynamics workshop, not an SRI, PARC or Bell Labs aff
 
 **Round two: robustness bought with patience, not invented.** Round one's noise result motivated a second round. Noisy copies of the development episodes join the training world, four searches run under new seals, and everything is judged on a held-out stream generated only afterwards. On that fresh stream, round one's frontier timer gives 51 false or early alarms under four times the noise. Three round-two leads are frontier timers again, with thresholds of 8 to 10 ticks instead of 6, and give 6 to 12. The fourth fell back to a receipt timer. One lead smooths progress first (`staleness(ema(progress, 0.908)) >= 10`), which looked like the spike-proof frontier this brief asked for. Its own ablation says otherwise: without the smoothing it catches one fault fewer, with no more false alarms, on its training world. The robustness came from waiting longer. On the fresh episodes as generated, mean delay rises by 2.4 to 3.6 ticks, and five or six fewer faults are caught. The engine re-tuned an old idea rather than inventing a new one, and the record says so. A spike-proof frontier is still open.
 
+**Round three: one reviewed operator offered, and declined.** Round two left a spike-proof frontier open, so one primitive was proposed after reading it: `winmed`, the lower median of the last few readings. It went in as version 2 of the language, through the reviewed path, with a test designed to break it. That test checks that a lone spike on a flat line never reaches the output, that every output is a reading the operator was given, that it cannot see ahead, that a step shows exactly half a window late, rounded down, and that a missing reading is skipped rather than read as zero. Rounds one and two are pinned to version 1, and their records are unchanged. Four searches then ran with the same noisy training world under new seals, judged on a third held-out stream generated afterwards. Only 3 of 39 useful elites use the median, all of them on activity, none on progress, and no lead uses it. Three leads are progress frontier timers again, with thresholds of 9.0, 9.4 and 13 ticks. Staleness counts whole ticks, so the 9.0 lead (`>= 8.997`) is the same instrument as round two's `>= 8.001`, with identical results. The most patient gives one false or early alarm under four times the noise, where round one's lead gives 41, but catches 53 faults to 63 and waits 19.0 ticks to 11.7. The fourth lead is a receipt timer that can only alarm on a frame whose receipt reading is a non-zero number (`(staleness(receipt) >= (15 + 3)) and receipt`). It catches 99 of 104, the most of any card in this round, with 19 false or early alarms to brief 002's 23, but takes 16.1 ticks to 13.9, so it does not dominate. Occam's pass does not fold constants, which is why `15 + 3` survives. Given the median, the searches did not use it to protect the frontier. That is what these runs show, not that no spike-proof frontier exists.
+
 **No overall winner.** Brief 002's long fixed receipt timer still catches the most held-out faults, 96 of 104. Every invention trades catches, false alarms and delay differently, and none is a release candidate. The lead is the card that makes the best use of what its own sensors can see, not the one that sees the most. The niche table keeps both kinds in view. This bench was designed by the people who wrote the engine, so it is designed evidence, not independent validation.
 
 ## Run it
@@ -162,6 +164,47 @@ Faults are counted per episode and alarms are first alarms. An alarm before onse
 | `(staleness(receipt) >= 19.561)`             | `staleness(receipt)`               | -122            | 242            | —            |
 | `(staleness(receipt) >= 19.561)`             | `(receipt >= 19.561)`              | -122            | 6              | —            |
 
+#### Round three: the same, with one reviewed operator added (caught of visible · false or early alarms)
+
+| Card                                                | Why it is here               | as generated | progress noise ×4 | progress at half scale |
+| --------------------------------------------------- | ---------------------------- | ------------ | ----------------- | ---------------------- |
+| `(staleness(progress) >= 6)`                        | round one lead (seed 3)      | 57/72 · 1    | 63/72 · 41        | 57/72 · 1              |
+| `(staleness(progress) >= 8.001)`                    | round two lead (seed 3)      | 49/72 · 0    | 64/72 · 14        | 49/72 · 0              |
+| `(staleness(ema(progress, 0.908)) >= 10)`           | round two lead (seed 1003)   | 50/72 · 0    | 60/72 · 5         | 50/72 · 0              |
+| `(staleness(progress) > (7.784 + activity))`        | round two lead (seed 2003)   | 49/72 · 0    | 64/72 · 15        | 49/72 · 0              |
+| `(staleness(receipt) >= 19.561)`                    | round two lead (seed 3003)   | 97/104 · 17  | 97/104 · 17       | 97/104 · 17            |
+| `(run((activity < 0.15)) >= 5)`                     | prior art, brief 001         | 0/32 · 26    | 0/32 · 26         | 0/32 · 26              |
+| `(run((delta(progress) < 0.01)) >= 8)`              | prior art, brief 001         | 27/72 · 105  | 25/72 · 41        | 13/72 · 176            |
+| `(bucket(1, min(8, (gain(progress) / 0.01))) >= 8)` | prior art, brief 001         | 10/72 · 193  | 10/72 · 195       | 0/72 · 208             |
+| `(staleness(receipt) >= 16)`                        | prior art, brief 002         | 97/104 · 23  | 97/104 · 23       | 97/104 · 23            |
+| `(staleness(progress) >= 13)`                       | round three lead (seed 3)    | 46/72 · 0    | 53/72 · 1         | 46/72 · 0              |
+| `((staleness(receipt) >= (15 + 3)) and receipt)`    | round three lead (seed 1003) | 99/104 · 19  | 99/104 · 19       | 99/104 · 19            |
+| `(staleness(progress) >= 9.357)`                    | round three lead (seed 2003) | 49/72 · 0    | 62/72 · 7         | 49/72 · 0              |
+| `(staleness(progress) >= 8.997)`                    | round three lead (seed 3003) | 49/72 · 0    | 64/72 · 14        | 49/72 · 0              |
+
+| Round three lead                                 | With this part removed                     | Δ faults caught | Δ false alarms | Δ mean delay |
+| ------------------------------------------------ | ------------------------------------------ | --------------- | -------------- | ------------ |
+| `(staleness(progress) >= 13)`                    | `staleness(progress)`                      | -90             | 250            | -21.033      |
+| `(staleness(progress) >= 13)`                    | `(progress >= 13)`                         | -91             | -1             | —            |
+| `((staleness(receipt) >= (15 + 3)) and receipt)` | `(staleness(receipt) >= (15 + 3))`         | -2              | 4              | 0.1          |
+| `((staleness(receipt) >= (15 + 3)) and receipt)` | `(staleness(receipt) and receipt)`         | -122            | 240            | -15.706      |
+| `((staleness(receipt) >= (15 + 3)) and receipt)` | `((15 + 3) and receipt)`                   | -122            | 240            | -16.706      |
+| `((staleness(receipt) >= (15 + 3)) and receipt)` | `((receipt >= (15 + 3)) and receipt)`      | -126            | 14             | —            |
+| `((staleness(receipt) >= (15 + 3)) and receipt)` | `((staleness(receipt) >= 15) and receipt)` | 0               | 12             | -3.412       |
+| `((staleness(receipt) >= (15 + 3)) and receipt)` | `((staleness(receipt) >= 3) and receipt)`  | -108            | 216            | -14.428      |
+| `(staleness(progress) >= 9.357)`                 | `staleness(progress)`                      | -93             | 249            | -15.383      |
+| `(staleness(progress) >= 9.357)`                 | `(progress >= 9.357)`                      | -94             | -2             | —            |
+| `(staleness(progress) >= 8.997)`                 | `staleness(progress)`                      | -93             | 247            | -13.309      |
+| `(staleness(progress) >= 8.997)`                 | `(progress >= 8.997)`                      | -94             | -4             | —            |
+
+3 of 39 useful round-three elites use `winmed`.
+
+| Seed | Niche                    | Useful elite that uses `winmed`                                                 |
+| ---- | ------------------------ | ------------------------------------------------------------------------------- |
+| 3    | activity+progress · slow | `(staleness((progress - gain(winmed(activity, 2)))) >= 14.802)`                 |
+| 2003 | activity · patient       | `(winmed((-0.011 + activity), 27) >= 0.693)`                                    |
+| 3003 | activity+receipt · slow  | `(staleness(receipt) > (min(17, max(10, staleness(winmed(activity, 3)))) + 3))` |
+
 #### The lead invention, taken apart (development episodes only)
 
 | Lead with this part removed | Δ faults caught | Δ false alarms | Δ mean delay |
@@ -190,4 +233,4 @@ Faults are counted per episode and alarms are first alarms. An alarm before onse
 - **The red team is bounded by the genome.** It can only stress what the world contract allows, and a healthy worker slowed to one commit every 42 ticks is legitimately hard to tell from a stall.
 - **Nothing here is approved for a live system.** A card that alarms is a prompt for a person to inspect, never an instruction to act.
 
-Next: a spike-proof frontier probably needs a primitive the language lacks, such as a rolling median. Propose it as a reviewed operator with a test designed to break it, and let a sealed round three decide whether the engine uses it. Then give the language and a frozen card to an outside builder with outcome-labelled logs, run the progress frontier timer and the guarded receipt timer against their own fixed timeouts at the same measurement budget, and add an operator only after a test designed to break it. Briefs 001 and 002, with their negative results, stay as they are.
+Next: give the language and a frozen card to an outside builder with outcome-labelled logs, and run the progress frontier timer and the guarded receipt timer against their own fixed timeouts at the same measurement budget. A spike-proof frontier stays open; the next candidate should come from a failure in those logs, not from this bench. Briefs 001 and 002, with their negative results, stay as they are.

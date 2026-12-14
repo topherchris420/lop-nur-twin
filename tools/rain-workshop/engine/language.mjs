@@ -251,6 +251,17 @@ const STATE = {
     params: { 1: { min: 2, max: 32, integer: true } },
     make: window(Math.min),
   },
+  // Language v2. The lower median of the last w samples, w a constant 2–32:
+  // always a value that was actually observed, so a lone spike in a window of
+  // three or more can never reach the output. The price is lag: a genuine
+  // step shows only once it holds the majority of the window. Proposed after
+  // round two, where noise spikes broke `staleness(progress)`; self-check.mjs
+  // holds the tests written to break it.
+  winmed: {
+    arity: 2,
+    params: { 1: { min: 2, max: 32, integer: true } },
+    make: window((...xs) => xs.sort((a, b) => a - b)[Math.floor((xs.length - 1) / 2)]),
+  },
 };
 
 function window(pick) {
@@ -283,6 +294,14 @@ export const OPERATORS = Object.freeze(
     ]),
   ]),
 );
+
+// The vocabulary each round of the engine may draw from, in drawing order.
+// Version 1 is the brief as first sealed; version 2 adds one reviewed operator.
+// A card may use any operator above; a search only those of its version.
+export const LANGUAGE_VERSIONS = Object.freeze({
+  1: Object.freeze(Object.keys(OPERATORS).filter((op) => op !== "winmed")),
+  2: Object.freeze(Object.keys(OPERATORS)),
+});
 
 const exact = (x, names) =>
   x !== null &&

@@ -48,6 +48,9 @@
       "winmax",
       "winmin"
     ],
+    "addedInVersion2": [
+      "winmed"
+    ],
     "channels": [
       "activity",
       "progress",
@@ -7107,6 +7110,7 @@
   "roundTwo": {
     "note": "round one's stress result motivated this round; it is judged on a held-out stream generated only after its searches were sealed",
     "trainingStress": "progress noise ×4",
+    "language": 1,
     "digests": {
       "heldOut": "437c90bb9d9c629449621b2adaab658a42d3d1a046c776dd141dad4de2b6410e"
     },
@@ -7539,6 +7543,596 @@
         }
       }
     ]
+  },
+  "roundThree": {
+    "note": "round two showed that patience, not a new idea, bought noise robustness; one reviewed operator (winmed) is added and the searches run again under new seals, judged on a held-out stream generated only after them",
+    "trainingStress": "progress noise ×4",
+    "language": 2,
+    "digests": {
+      "heldOut": "48b874b947411d906fff163e2fd8ec802879b35e7d48517f6a9f4c09a31d971e"
+    },
+    "runs": [
+      {
+        "seed": 3,
+        "search": "e9582575a90fe5f4fba1a8a002185590464e4750e561b45b0a068ae6a9531dbc",
+        "lead": "(staleness(progress) >= 13)",
+        "leadCell": "progress|slow",
+        "leadAblations": [
+          {
+            "replaced": "(staleness(progress) >= 13)",
+            "with": "staleness(progress)",
+            "formula": "staleness(progress)",
+            "detections": -90,
+            "falseOrEarly": 250,
+            "meanDelay": -21.033
+          },
+          {
+            "replaced": "staleness(progress)",
+            "with": "progress",
+            "formula": "(progress >= 13)",
+            "detections": -91,
+            "falseOrEarly": -1,
+            "meanDelay": null
+          }
+        ]
+      },
+      {
+        "seed": 1003,
+        "search": "583e755316df88e2777ae8d58fe54a8dc15ce314a5ff5190585996b892379810",
+        "lead": "((staleness(receipt) >= (15 + 3)) and receipt)",
+        "leadCell": "receipt|slow",
+        "leadAblations": [
+          {
+            "replaced": "((staleness(receipt) >= (15 + 3)) and receipt)",
+            "with": "(staleness(receipt) >= (15 + 3))",
+            "formula": "(staleness(receipt) >= (15 + 3))",
+            "detections": -2,
+            "falseOrEarly": 4,
+            "meanDelay": 0.1
+          },
+          {
+            "replaced": "(staleness(receipt) >= (15 + 3))",
+            "with": "staleness(receipt)",
+            "formula": "(staleness(receipt) and receipt)",
+            "detections": -122,
+            "falseOrEarly": 240,
+            "meanDelay": -15.706
+          },
+          {
+            "replaced": "(staleness(receipt) >= (15 + 3))",
+            "with": "(15 + 3)",
+            "formula": "((15 + 3) and receipt)",
+            "detections": -122,
+            "falseOrEarly": 240,
+            "meanDelay": -16.706
+          },
+          {
+            "replaced": "staleness(receipt)",
+            "with": "receipt",
+            "formula": "((receipt >= (15 + 3)) and receipt)",
+            "detections": -126,
+            "falseOrEarly": 14,
+            "meanDelay": null
+          },
+          {
+            "replaced": "(15 + 3)",
+            "with": "15",
+            "formula": "((staleness(receipt) >= 15) and receipt)",
+            "detections": 0,
+            "falseOrEarly": 12,
+            "meanDelay": -3.412
+          },
+          {
+            "replaced": "(15 + 3)",
+            "with": "3",
+            "formula": "((staleness(receipt) >= 3) and receipt)",
+            "detections": -108,
+            "falseOrEarly": 216,
+            "meanDelay": -14.428
+          }
+        ]
+      },
+      {
+        "seed": 2003,
+        "search": "035edf73325b793e2dd58b2578ad526330a24a21e31c729c853ed2693e8113c4",
+        "lead": "(staleness(progress) >= 9.357)",
+        "leadCell": "progress|slow",
+        "leadAblations": [
+          {
+            "replaced": "(staleness(progress) >= 9.357)",
+            "with": "staleness(progress)",
+            "formula": "staleness(progress)",
+            "detections": -93,
+            "falseOrEarly": 249,
+            "meanDelay": -15.383
+          },
+          {
+            "replaced": "staleness(progress)",
+            "with": "progress",
+            "formula": "(progress >= 9.357)",
+            "detections": -94,
+            "falseOrEarly": -2,
+            "meanDelay": null
+          }
+        ]
+      },
+      {
+        "seed": 3003,
+        "search": "acb4f7d076d8e5095d8809feeb61d7d278f061971cdda4c07df66d1c4b7476f3",
+        "lead": "(staleness(progress) >= 8.997)",
+        "leadCell": "progress|slow",
+        "leadAblations": [
+          {
+            "replaced": "(staleness(progress) >= 8.997)",
+            "with": "staleness(progress)",
+            "formula": "staleness(progress)",
+            "detections": -93,
+            "falseOrEarly": 247,
+            "meanDelay": -13.309
+          },
+          {
+            "replaced": "staleness(progress)",
+            "with": "progress",
+            "formula": "(progress >= 8.997)",
+            "detections": -94,
+            "falseOrEarly": -4,
+            "meanDelay": null
+          }
+        ]
+      }
+    ],
+    "contenders": [
+      {
+        "id": "inv-cf7ed86cb5aa",
+        "formula": "(staleness(progress) >= 6)",
+        "roles": [
+          "round one lead (seed 3)"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 72,
+            "detections": 57,
+            "falseOrEarly": 1,
+            "meanDelay": 13.105,
+            "blind": 32,
+            "lucky": 0
+          },
+          "progress noise ×4": {
+            "faults": 72,
+            "detections": 63,
+            "falseOrEarly": 41,
+            "meanDelay": 11.73,
+            "blind": 32,
+            "lucky": 3
+          },
+          "progress at half scale": {
+            "faults": 72,
+            "detections": 57,
+            "falseOrEarly": 1,
+            "meanDelay": 13.105,
+            "blind": 32,
+            "lucky": 0
+          }
+        }
+      },
+      {
+        "id": "inv-34ca837bdd3c",
+        "formula": "(staleness(progress) >= 8.001)",
+        "roles": [
+          "round two lead (seed 3)"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 72,
+            "detections": 49,
+            "falseOrEarly": 0,
+            "meanDelay": 12.837,
+            "blind": 32,
+            "lucky": 0
+          },
+          "progress noise ×4": {
+            "faults": 72,
+            "detections": 64,
+            "falseOrEarly": 14,
+            "meanDelay": 14.875,
+            "blind": 32,
+            "lucky": 0
+          },
+          "progress at half scale": {
+            "faults": 72,
+            "detections": 49,
+            "falseOrEarly": 0,
+            "meanDelay": 12.837,
+            "blind": 32,
+            "lucky": 0
+          }
+        }
+      },
+      {
+        "id": "inv-c9dd5c31d552",
+        "formula": "(staleness(ema(progress, 0.908)) >= 10)",
+        "roles": [
+          "round two lead (seed 1003)"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 72,
+            "detections": 50,
+            "falseOrEarly": 0,
+            "meanDelay": 14.12,
+            "blind": 32,
+            "lucky": 0
+          },
+          "progress noise ×4": {
+            "faults": 72,
+            "detections": 60,
+            "falseOrEarly": 5,
+            "meanDelay": 16.15,
+            "blind": 32,
+            "lucky": 1
+          },
+          "progress at half scale": {
+            "faults": 72,
+            "detections": 50,
+            "falseOrEarly": 0,
+            "meanDelay": 14.12,
+            "blind": 32,
+            "lucky": 0
+          }
+        }
+      },
+      {
+        "id": "inv-00ae9e3f4166",
+        "formula": "(staleness(progress) > (7.784 + activity))",
+        "roles": [
+          "round two lead (seed 2003)"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 72,
+            "detections": 49,
+            "falseOrEarly": 0,
+            "meanDelay": 12.449,
+            "blind": 32,
+            "lucky": 0
+          },
+          "progress noise ×4": {
+            "faults": 72,
+            "detections": 64,
+            "falseOrEarly": 15,
+            "meanDelay": 14.703,
+            "blind": 32,
+            "lucky": 0
+          },
+          "progress at half scale": {
+            "faults": 72,
+            "detections": 49,
+            "falseOrEarly": 0,
+            "meanDelay": 12.449,
+            "blind": 32,
+            "lucky": 0
+          }
+        }
+      },
+      {
+        "id": "inv-fc26005fe80b",
+        "formula": "(staleness(receipt) >= 19.561)",
+        "roles": [
+          "round two lead (seed 3003)"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 104,
+            "detections": 97,
+            "falseOrEarly": 17,
+            "meanDelay": 18,
+            "blind": 0,
+            "lucky": 0
+          },
+          "progress noise ×4": {
+            "faults": 104,
+            "detections": 97,
+            "falseOrEarly": 17,
+            "meanDelay": 18,
+            "blind": 0,
+            "lucky": 0
+          },
+          "progress at half scale": {
+            "faults": 104,
+            "detections": 97,
+            "falseOrEarly": 17,
+            "meanDelay": 18,
+            "blind": 0,
+            "lucky": 0
+          }
+        }
+      },
+      {
+        "id": "prior-idle-5",
+        "formula": "(run((activity < 0.15)) >= 5)",
+        "roles": [
+          "prior art, brief 001"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 32,
+            "detections": 0,
+            "falseOrEarly": 26,
+            "meanDelay": null,
+            "blind": 72,
+            "lucky": 0
+          },
+          "progress noise ×4": {
+            "faults": 32,
+            "detections": 0,
+            "falseOrEarly": 26,
+            "meanDelay": null,
+            "blind": 72,
+            "lucky": 0
+          },
+          "progress at half scale": {
+            "faults": 32,
+            "detections": 0,
+            "falseOrEarly": 26,
+            "meanDelay": null,
+            "blind": 72,
+            "lucky": 0
+          }
+        }
+      },
+      {
+        "id": "prior-flatline-8-10",
+        "formula": "(run((delta(progress) < 0.01)) >= 8)",
+        "roles": [
+          "prior art, brief 001"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 72,
+            "detections": 27,
+            "falseOrEarly": 105,
+            "meanDelay": 13.593,
+            "blind": 32,
+            "lucky": 4
+          },
+          "progress noise ×4": {
+            "faults": 72,
+            "detections": 25,
+            "falseOrEarly": 41,
+            "meanDelay": 25.84,
+            "blind": 32,
+            "lucky": 7
+          },
+          "progress at half scale": {
+            "faults": 72,
+            "detections": 13,
+            "falseOrEarly": 176,
+            "meanDelay": 4.154,
+            "blind": 32,
+            "lucky": 1
+          }
+        }
+      },
+      {
+        "id": "prior-debt-8-10",
+        "formula": "(bucket(1, min(8, (gain(progress) / 0.01))) >= 8)",
+        "roles": [
+          "prior art, brief 001"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 72,
+            "detections": 10,
+            "falseOrEarly": 193,
+            "meanDelay": 4.2,
+            "blind": 32,
+            "lucky": 3
+          },
+          "progress noise ×4": {
+            "faults": 72,
+            "detections": 10,
+            "falseOrEarly": 195,
+            "meanDelay": 4.4,
+            "blind": 32,
+            "lucky": 2
+          },
+          "progress at half scale": {
+            "faults": 72,
+            "detections": 0,
+            "falseOrEarly": 208,
+            "meanDelay": null,
+            "blind": 32,
+            "lucky": 0
+          }
+        }
+      },
+      {
+        "id": "prior-receipt-fixed-16",
+        "formula": "(staleness(receipt) >= 16)",
+        "roles": [
+          "prior art, brief 002"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 104,
+            "detections": 97,
+            "falseOrEarly": 23,
+            "meanDelay": 13.948,
+            "blind": 0,
+            "lucky": 0
+          },
+          "progress noise ×4": {
+            "faults": 104,
+            "detections": 97,
+            "falseOrEarly": 23,
+            "meanDelay": 13.948,
+            "blind": 0,
+            "lucky": 0
+          },
+          "progress at half scale": {
+            "faults": 104,
+            "detections": 97,
+            "falseOrEarly": 23,
+            "meanDelay": 13.948,
+            "blind": 0,
+            "lucky": 0
+          }
+        }
+      },
+      {
+        "id": "inv-e134a5891b12",
+        "formula": "(staleness(progress) >= 13)",
+        "roles": [
+          "round three lead (seed 3)"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 72,
+            "detections": 46,
+            "falseOrEarly": 0,
+            "meanDelay": 18.717,
+            "blind": 32,
+            "lucky": 0
+          },
+          "progress noise ×4": {
+            "faults": 72,
+            "detections": 53,
+            "falseOrEarly": 1,
+            "meanDelay": 19.038,
+            "blind": 32,
+            "lucky": 0
+          },
+          "progress at half scale": {
+            "faults": 72,
+            "detections": 46,
+            "falseOrEarly": 0,
+            "meanDelay": 18.717,
+            "blind": 32,
+            "lucky": 0
+          }
+        }
+      },
+      {
+        "id": "inv-5e69dd102959",
+        "formula": "((staleness(receipt) >= (15 + 3)) and receipt)",
+        "roles": [
+          "round three lead (seed 1003)"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 104,
+            "detections": 99,
+            "falseOrEarly": 19,
+            "meanDelay": 16.101,
+            "blind": 0,
+            "lucky": 0
+          },
+          "progress noise ×4": {
+            "faults": 104,
+            "detections": 99,
+            "falseOrEarly": 19,
+            "meanDelay": 16.101,
+            "blind": 0,
+            "lucky": 0
+          },
+          "progress at half scale": {
+            "faults": 104,
+            "detections": 99,
+            "falseOrEarly": 19,
+            "meanDelay": 16.101,
+            "blind": 0,
+            "lucky": 0
+          }
+        }
+      },
+      {
+        "id": "inv-337426c3b005",
+        "formula": "(staleness(progress) >= 9.357)",
+        "roles": [
+          "round three lead (seed 2003)"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 72,
+            "detections": 49,
+            "falseOrEarly": 0,
+            "meanDelay": 14.755,
+            "blind": 32,
+            "lucky": 0
+          },
+          "progress noise ×4": {
+            "faults": 72,
+            "detections": 62,
+            "falseOrEarly": 7,
+            "meanDelay": 16.435,
+            "blind": 32,
+            "lucky": 0
+          },
+          "progress at half scale": {
+            "faults": 72,
+            "detections": 49,
+            "falseOrEarly": 0,
+            "meanDelay": 14.755,
+            "blind": 32,
+            "lucky": 0
+          }
+        }
+      },
+      {
+        "id": "inv-0631cad51d1d",
+        "formula": "(staleness(progress) >= 8.997)",
+        "roles": [
+          "round three lead (seed 3003)"
+        ],
+        "results": {
+          "as generated": {
+            "faults": 72,
+            "detections": 49,
+            "falseOrEarly": 0,
+            "meanDelay": 12.837,
+            "blind": 32,
+            "lucky": 0
+          },
+          "progress noise ×4": {
+            "faults": 72,
+            "detections": 64,
+            "falseOrEarly": 14,
+            "meanDelay": 14.875,
+            "blind": 32,
+            "lucky": 0
+          },
+          "progress at half scale": {
+            "faults": 72,
+            "detections": 49,
+            "falseOrEarly": 0,
+            "meanDelay": 12.837,
+            "blind": 32,
+            "lucky": 0
+          }
+        }
+      }
+    ],
+    "newOperator": {
+      "operator": "winmed",
+      "elitesUsingIt": [
+        {
+          "seed": 3,
+          "cell": "activity+progress|slow",
+          "formula": "(staleness((progress - gain(winmed(activity, 2)))) >= 14.802)"
+        },
+        {
+          "seed": 2003,
+          "cell": "activity|patient",
+          "formula": "(winmed((-0.011 + activity), 27) >= 0.693)"
+        },
+        {
+          "seed": 3003,
+          "cell": "activity+receipt|slow",
+          "formula": "(staleness(receipt) > (min(17, max(10, staleness(winmed(activity, 3)))) + 3))"
+        }
+      ],
+      "usefulElites": 39
+    }
   },
   "stress": {
     "note": "after sealing; each stress rewrites the held-out episodes and their healthy twins alike",

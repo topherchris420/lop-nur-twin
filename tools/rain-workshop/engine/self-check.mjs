@@ -25,7 +25,15 @@ import {
   prune,
 } from "./engine.mjs";
 import { STRESSES, STRESS_NAMES, stressedSet } from "./stress.mjs";
-import { LIMITS, cardFor, compile, explain, parseCard, replay } from "./language.mjs";
+import {
+  LANGUAGE_VERSIONS,
+  LIMITS,
+  cardFor,
+  compile,
+  explain,
+  parseCard,
+  replay,
+} from "./language.mjs";
 import {
   PRIOR_ART,
   adaptiveReceiptExpr,
@@ -226,6 +234,50 @@ test("a decoy sensor buys no niche, and Occam's pass removes it without moving a
   const pruned = prune(decoy, episodes);
   assert.equal(explain(pruned.expr), "(staleness(receipt) >= 16)");
   assert.deepEqual(evaluate(pruned, episodes).alarms, result.alarms);
+});
+
+// The one operator added after a result. Each assertion is a way a rolling
+// median could be quietly wrong: let a spike through, invent a value, peek
+// ahead, or treat a missing reading as zero.
+test("winmed passes no lone spike, reports only what it saw, and is late by half its window", () => {
+  const frames = (values) =>
+    values.map((progress) => ({ mode: "work", activity: 0.5, progress, receipt: null }));
+  const med = (w) =>
+    cardFor({ op: "winmed", args: [{ ch: "progress" }, { k: w }] }, "test");
+  const values = (card, xs) => replay(card, frames(xs)).map((r) => r.value);
+  for (const w of [3, 4, 5, 9, 32]) {
+    // A lone spike on a flat line never reaches the output.
+    const spike = Array.from({ length: 48 }, (_, i) => (i === 20 ? 1 : 0.1));
+    assert.ok(
+      values(med(w), spike).every((v) => v === 0.1),
+      `spike leaked at w=${w}`,
+    );
+    // Every output is a reading it was given, from the last w readings.
+    const xs = Array.from({ length: 64 }, (_, i) => ((i * 37) % 23) / 23);
+    values(med(w), xs).forEach((v, i) =>
+      assert.ok(xs.slice(Math.max(0, i - w + 1), i + 1).includes(v), `w=${w} tick ${i}`),
+    );
+    // Causal: the first 40 outputs do not depend on what comes after.
+    assert.deepEqual(values(med(w), xs.slice(0, 40)), values(med(w), xs).slice(0, 40));
+    // The price: a step shows floor(w/2) ticks late, never earlier.
+    const step = Array.from({ length: 64 }, (_, i) => (i < 30 ? 0.1 : 0.9));
+    const late = values(med(w), step).findIndex((v) => v === 0.9) - 30;
+    assert.equal(late, Math.floor(w / 2), `w=${w}`);
+  }
+  // A missing reading is skipped, not read as zero.
+  const gaps = [0.5, 0.5, null, null, 0.5, 0.5, 0.5];
+  const out = values(med(3), gaps);
+  assert.deepEqual(
+    out.filter((v) => v !== null),
+    [0.5, 0.5, 0.5, 0.5, 0.5],
+  );
+  // Version 1 of the language does not have it, so rounds one and two could not use it.
+  assert.ok(!LANGUAGE_VERSIONS[1].includes("winmed"));
+  assert.deepEqual(
+    LANGUAGE_VERSIONS[2].filter((op) => !LANGUAGE_VERSIONS[1].includes(op)),
+    ["winmed"],
+  );
+  assert.throws(() => invent({ language: 3, generations: 1 }), RangeError);
 });
 
 test("a search is reproducible from its seed, and another seed is a different search", () => {

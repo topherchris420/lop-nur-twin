@@ -1638,6 +1638,8 @@ it keeps: **the lab may invent freely; an invention never approves itself.**
   bounded JSON tree of reviewed operators and never evaluates, imports or runs
   what a card says. A new operator is a reviewed change to that file with a
   test designed to break it, never something a search, a model or a card adds.
+  It joins a new `LANGUAGE_VERSIONS` entry, and each search is pinned to the
+  version it was sealed with, so an earlier round's record never changes.
 - **Prior art is transcribed exactly.** `engine/prior-art.mjs` re-expresses
   briefs 001 and 002, and `engine/self-check.mjs` fails unless every
   transcription alarms on the same ticks as the original on that brief's own

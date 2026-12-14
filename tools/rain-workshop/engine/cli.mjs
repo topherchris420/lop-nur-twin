@@ -170,34 +170,49 @@ export function tables(r) {
       ...names.map((n) => stressRow(r.stress.stresses[n].cards[x.id])),
     ]),
   );
-  const r2 = r.roundTwo;
-  const r2names = Object.keys(r2.contenders[0].results);
-  const roundTwoTable = table(
-    ["Card", "Why it is here", ...r2names],
-    r2.contenders.map((c) => [
-      code(c.formula),
-      c.roles.join("; "),
-      ...r2names.map((n) => stressRow(c.results[n])),
-    ]),
-  );
-  const roundTwoAblations = table(
-    [
-      "Round two lead",
-      "With this part removed",
-      "Δ faults caught",
-      "Δ false alarms",
-      "Δ mean delay",
-    ],
-    r2.runs.flatMap((x) =>
-      x.leadAblations.map((a) => [
-        code(x.lead),
-        code(a.formula),
-        a.detections,
-        a.falseOrEarly,
-        a.meanDelay,
+  const laterRound = (round, name) => {
+    const names = Object.keys(round.contenders[0].results);
+    const contenders = table(
+      ["Card", "Why it is here", ...names],
+      round.contenders.map((c) => [
+        code(c.formula),
+        c.roles.join("; "),
+        ...names.map((n) => stressRow(c.results[n])),
       ]),
-    ),
-  );
+    );
+    const taken = table(
+      [
+        `${name} lead`,
+        "With this part removed",
+        "Δ faults caught",
+        "Δ false alarms",
+        "Δ mean delay",
+      ],
+      round.runs.flatMap((x) =>
+        x.leadAblations.map((a) => [
+          code(x.lead),
+          code(a.formula),
+          a.detections,
+          a.falseOrEarly,
+          a.meanDelay,
+        ]),
+      ),
+    );
+    return [contenders, taken];
+  };
+  const [roundTwoTable, roundTwoAblations] = laterRound(r.roundTwo, "Round two");
+  const [roundThreeTable, roundThreeAblations] = laterRound(r.roundThree, "Round three");
+  const uses = r.roundThree.newOperator;
+  const roundThreeUse = uses.elitesUsingIt.length
+    ? table(
+        ["Seed", "Niche", `Useful elite that uses ${code(uses.operator)}`],
+        uses.elitesUsingIt.map((e) => [
+          e.seed,
+          e.cell.replaceAll("|", " · "),
+          code(e.formula),
+        ]),
+      )
+    : `No useful elite in any round-three search uses ${code(uses.operator)}.`;
   const lineage = table(
     ["Generation", "Variation", "Card"],
     [...r.lead.ancestry]
@@ -234,6 +249,16 @@ export function tables(r) {
     roundTwoTable,
     "",
     roundTwoAblations,
+    "",
+    "#### Round three: the same, with one reviewed operator added (caught of visible · false or early alarms)",
+    "",
+    roundThreeTable,
+    "",
+    roundThreeAblations,
+    "",
+    `${uses.elitesUsingIt.length} of ${uses.usefulElites} useful round-three elites use ${code(uses.operator)}.`,
+    "",
+    roundThreeUse,
     "",
     "#### The lead invention, taken apart (development episodes only)",
     "",
