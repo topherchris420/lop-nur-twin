@@ -1,7 +1,6 @@
 import { DEFAULT_EVIDENCE_MODE, type EvidenceMode } from "./evidenceMode";
 import { subjectDrawState } from "./drawState";
 import { getStructure } from "./layout";
-import { hasParam, readBooleanParam } from "./params";
 import { TEMPORAL_SNAPSHOT_DATES } from "./temporal";
 
 /**
@@ -76,67 +75,11 @@ export function availableGuideSteps(
   });
 }
 
-// ------------------------------------------------------------------ persistence
-
-/**
- * Versioned, so a guide that changes what it teaches can be offered again.
- * Stored in this browser only; nothing is sent anywhere.
- */
+/** This guide's versioned key; see `guide.ts`. */
 export const GUIDE_STORAGE_KEY = "lop-nur-twin:first-visit-guide:v1";
 
-export type GuideOutcome = "finished" | "dismissed";
-
-function storage(): Storage | null {
-  try {
-    return typeof window === "undefined" ? null : window.localStorage;
-  } catch {
-    // Some private modes throw on access; the guide then simply re-offers.
-    return null;
-  }
-}
-
-export function readGuideOutcome(): GuideOutcome | null {
-  try {
-    const value = storage()?.getItem(GUIDE_STORAGE_KEY) ?? null;
-    return value === "finished" || value === "dismissed" ? value : null;
-  } catch {
-    return null;
-  }
-}
-
-export function writeGuideOutcome(outcome: GuideOutcome): void {
-  try {
-    storage()?.setItem(GUIDE_STORAGE_KEY, outcome);
-  } catch {
-    // A full or blocked store only means the guide may be offered again.
-  }
-}
-
-// ------------------------------------------------------------------- offering
-
-export interface GuideOfferContext {
-  /** `?tour=1` forces the guide, `?tour=0` suppresses it, null leaves it to us. */
-  tourParam: boolean | null;
-  /** What this browser recorded last time. */
-  outcome: GuideOutcome | null;
-  /**
-   * The visitor arrived with a purpose: a shared structure or camera link, or a
-   * timeline, lens or evidence-mode parameter. The guide would talk over it.
-   */
-  deepLinked: boolean;
-  /** Automated browsers (the repository's own checks and captures). */
-  automated: boolean;
-}
-
-/** Whether to offer the guide on arrival. Explicit wishes win, then history. */
-export function shouldOfferGuide(context: GuideOfferContext): boolean {
-  if (context.tourParam !== null) return context.tourParam;
-  if (context.automated || context.deepLinked) return false;
-  return context.outcome === null;
-}
-
 /** Parameters that mean the visitor arrived to see something specific. */
-const PURPOSEFUL_PARAMS = [
+export const PURPOSEFUL_PARAMS: readonly string[] = Object.freeze([
   "structure",
   "at",
   "look",
@@ -146,14 +89,4 @@ const PURPOSEFUL_PARAMS = [
   "lens",
   "uncertainty",
   "evidence",
-] as const;
-
-/** Reads the arrival context from the page. Browser-only. */
-export function readGuideOfferContext(): GuideOfferContext {
-  return {
-    tourParam: readBooleanParam("tour"),
-    outcome: readGuideOutcome(),
-    deepLinked: PURPOSEFUL_PARAMS.some(hasParam),
-    automated: typeof navigator !== "undefined" && navigator.webdriver === true,
-  };
-}
+]);

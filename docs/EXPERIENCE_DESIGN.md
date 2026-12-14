@@ -60,6 +60,24 @@ Rules it keeps:
   `?tour=1` and `?tour=0` override all of this. Help's **Replay the
   introduction** reopens it.
 
+### The other worlds' guides
+
+Bethesda and Noeterra each offer their own guide on a first visit, built on the
+same card (`src/components/ui/GuideCard.tsx`) and the same offer rules
+(`src/lib/guide.ts`): offered once per browser under the world's own key,
+skipped for automated browsers, forced or suppressed by `?tour=`, and reopened
+from the world's own **Guide** button. Each world keeps its steps in its own
+folder, so removing a world removes its guide.
+
+- **Bethesda** (`src/bethesda/FirstVisitGuide.tsx`): Survey, then Evidence view
+  to tell mapped from modeled, then one event injected through scenario
+  telemetry, which the guide fills in but the visitor sends. The step answers
+  when the run records the event. See `docs/BETHESDA_ANOMALY.md`.
+- **Noeterra** (`src/noeterra/FirstVisitGuide.tsx`): the visitor's realm and its
+  Orders (an observer reads a Mind instead), one season played with the game's
+  own jump, then **Verify replay**. A shared game link is how most people
+  arrive, so it does not count as a deep link. See `docs/NOETERRA.md`.
+
 ## Review criteria
 
 A newcomer should be able to name the chosen world's purpose, perform its central action on desktop or mobile, tell simulation from evidence, and reach a checkable record. No fake discoveries, fabricated measurements, invented provenance, or cosmetic interactivity. Respect determinism, model history, accessibility, and the existing route contracts.

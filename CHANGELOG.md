@@ -13,6 +13,10 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
   opens one building's record and rewinds the timeline to before its evidence,
   using the app's own controls. It is offered once per browser, never over a
   shared link, and can be replayed from Help or with `?tour=1`.
+- First-visit guides for Bethesda and Noeterra. Bethesda's walks through
+  Survey, Evidence view and one injected event; Noeterra's through a realm's
+  orders, one season and a replay check. Each is offered once and reopened
+  from its world's Guide button.
 - Community files: a code of conduct, a support guide and a governance and
   release policy.
 - Issue forms for bug reports, evidence corrections and feature requests, and

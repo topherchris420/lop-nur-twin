@@ -69,7 +69,10 @@ Guidance for coding agents (and humans) working on this repo.
   inventing one. Keep it a dock card, not a modal; keep it closed for shared
   links and automated browsers; read `?tour=` through `params.ts`. Changing
   what it teaches means bumping `GUIDE_STORAGE_KEY` so returning visitors are
-  offered it again. See `docs/EXPERIENCE_DESIGN.md`.
+  offered it again. See `docs/EXPERIENCE_DESIGN.md`. Bethesda's and
+  Noeterra's guides live in their own folders and share only `GuideCard` and
+  `src/lib/guide.ts`; they follow the same rules and never act for the
+  visitor (no injected event, order or season the visitor did not send).
 - **A measurement states only the error its own evidence documents.** Each
   endpoint's positional error comes from the subject that positions it
   (`positionalStatement()` in `measure.ts`); the runway's ±40 m belongs to the

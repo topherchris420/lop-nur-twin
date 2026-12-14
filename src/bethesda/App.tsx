@@ -65,6 +65,8 @@ import { isCoarsePointer } from "../lib/touchInput";
 import { TouchStick } from "./TouchStick";
 import { stepFor, walkIntent } from "./walkInput";
 import { canRender } from "./webgl";
+import { BETHESDA_GUIDE_KEY, BethesdaGuide } from "./FirstVisitGuide";
+import { readGuideOfferContext, shouldOfferGuide } from "../lib/guide";
 import type { LabStore } from "./rain/store";
 import { EMBODIMENT } from "./rain/embodiment";
 
@@ -626,6 +628,13 @@ export default function Bethesda({
       "The telemetry has resolved into somewhere ordinary.",
     ),
     [busy, setBusy] = useState(false);
+  // The first-visit guide: offered once per browser on arrival in the city
+  // (not when the Worlds menu was asked for the lab), reopened from the nav.
+  const [guide, setGuide] = useState<null | "offered" | "requested">(() =>
+    !openLabOnArrival && shouldOfferGuide(readGuideOfferContext(BETHESDA_GUIDE_KEY))
+      ? "offered"
+      : null,
+  );
   const input = useRef<HTMLInputElement>(null);
   const { sim, broker, view, replayOf } = w;
   // A touch screen walks with a thumb-stick where the map was, as the twin's
@@ -866,6 +875,14 @@ export default function Bethesda({
             <button className={panel + " text-xs"} onClick={() => setNotes(!notes)}>
               {notes ? "Close field notes" : "Field notes"}
             </button>
+            {guide === null ? (
+              <button
+                className={panel + " text-xs"}
+                onClick={() => setGuide("requested")}
+              >
+                Guide
+              </button>
+            ) : null}
             <button className={panel + " text-xs"} onClick={onReturn}>
               Return to the desert
             </button>
@@ -873,7 +890,11 @@ export default function Bethesda({
           {view.evidence ? (
             <aside
               aria-label="Evidence legend"
-              className={"absolute top-36 left-4 w-60 text-[11px] max-sm:top-52 " + panel}
+              className={
+                "absolute top-36 left-4 w-60 text-[11px] max-sm:top-52 " +
+                (guide !== null ? "max-sm:hidden " : "") +
+                panel
+              }
             >
               <p className="font-mono text-[9px] tracking-[.24em] text-teal-200">
                 EVIDENCE VIEW · BUILDING MASSING
@@ -954,6 +975,37 @@ export default function Bethesda({
                 events
               </p>
             </header>
+            {guide !== null ? (
+              <BethesdaGuide
+                requested={guide === "requested"}
+                surveying={view.mode === "orbit"}
+                onSurvey={() => {
+                  view.mode = "orbit";
+                  view.relocate = true;
+                  view.keys.clear();
+                  if (view.fly) view.fly.inspect = false;
+                  render();
+                }}
+                evidenceOn={view.evidence}
+                onEvidence={() => {
+                  view.evidence = true;
+                  render();
+                }}
+                onOpenTelemetry={(example) => {
+                  setText(example);
+                  setCommand(true);
+                }}
+                telemetryOpen={command}
+                // Recorded scenario commands only grow; live events expire.
+                eventCount={sim.commands.filter((c) => c.type === "scenario").length}
+                onClose={() => setGuide(null)}
+                button={button}
+                className={
+                  "z-10 w-full shrink-0 text-sm sm:absolute sm:top-44 sm:right-4 sm:w-[min(24rem,calc(100vw-2rem))] lg:top-4 lg:right-auto lg:left-1/2 lg:-translate-x-1/2 " +
+                  panel
+                }
+              />
+            ) : null}
             {nearLab ? (
               // In the phone column it can never sit on the stick it is near.
               <div

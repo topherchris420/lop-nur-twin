@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { GuideCard } from "@/components/ui/GuideCard";
+import { readGuideOfferContext, shouldOfferGuide, writeGuideOutcome } from "@/lib/guide";
 import { EVIDENCE_CLASSIFICATION_META } from "@/lib/evidence";
 import { effectiveClassification } from "@/lib/evidenceMode";
 import { flyToStructure } from "@/lib/flyTo";
 import { getStructure } from "@/lib/layout";
 import {
+  GUIDE_STORAGE_KEY,
   GUIDE_SUBJECT_ID,
+  PURPOSEFUL_PARAMS,
   availableGuideSteps,
   guideRewindDate,
-  readGuideOfferContext,
-  shouldOfferGuide,
-  writeGuideOutcome,
   type GuideStep,
 } from "@/lib/onboarding";
 import { useTwinStore } from "@/lib/store";
@@ -50,16 +50,14 @@ export function FirstVisitGuide() {
   const [claimShown, setClaimShown] = useState(false);
   const decided = useRef(false);
   const autoOpening = useRef(false);
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const cardRef = useRef<HTMLElement>(null);
-  const moveFocus = useRef(false);
+  const [takeFocus, setTakeFocus] = useState(false);
 
   // Offer the guide once, after the first frame, so it never sits on the boot
   // screen and is never decided before the page knows how it was reached.
   useEffect(() => {
     if (!ready || decided.current) return;
     decided.current = true;
-    if (shouldOfferGuide(readGuideOfferContext())) {
+    if (shouldOfferGuide(readGuideOfferContext(GUIDE_STORAGE_KEY, PURPOSEFUL_PARAMS))) {
       autoOpening.current = true;
       setOpen(true);
     }
@@ -72,31 +70,10 @@ export function FirstVisitGuide() {
     if (open && !wasOpen.current) {
       setStep("welcome");
       setClaimShown(false);
-      moveFocus.current = !autoOpening.current;
+      setTakeFocus(!autoOpening.current);
       autoOpening.current = false;
     }
     wasOpen.current = open;
-  }, [open]);
-
-  useEffect(() => {
-    if (!open || !moveFocus.current) return;
-    moveFocus.current = false;
-    headingRef.current?.focus();
-  }, [open, step]);
-
-  // Escape inside the guide closes the guide only. Stopping it here keeps the
-  // scene's own Escape from also closing the dossier the guide just opened.
-  const closeOnEscape = useRef<() => void>(() => undefined);
-  useEffect(() => {
-    const card = cardRef.current;
-    if (!open || card === null) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.stopPropagation();
-      closeOnEscape.current();
-    };
-    card.addEventListener("keydown", onKeyDown);
-    return () => card.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   if (!open) return null;
@@ -111,16 +88,13 @@ export function FirstVisitGuide() {
 
   const go = (next: GuideStep | undefined) => {
     if (next === undefined) return;
-    // Keep focus with the guide when the visitor is driving it by keyboard.
-    moveFocus.current = cardRef.current?.contains(document.activeElement) ?? false;
     setStep(next);
   };
   const nextStep = steps[steps.indexOf(step) + 1];
   const close = (outcome: "finished" | "dismissed") => {
-    writeGuideOutcome(outcome);
+    writeGuideOutcome(GUIDE_STORAGE_KEY, outcome);
     setOpen(false);
   };
-  closeOnEscape.current = () => close(step === "next" ? "finished" : "dismissed");
 
   const position = counted.indexOf(step);
   let title: string;
@@ -255,58 +229,38 @@ export function FirstVisitGuide() {
   }
 
   return (
-    <section
-      ref={cardRef}
-      aria-labelledby="first-visit-guide-title"
+    <GuideCard
+      id="first-visit-guide"
+      stepLabel={
+        position >= 0 ? `Guide · step ${position + 1} of ${counted.length}` : "Welcome"
+      }
+      title={title}
+      stepKey={step}
+      takeFocusOnOpen={takeFocus}
+      onClose={() => close(step === "next" ? "finished" : "dismissed")}
       className={cn(
-        "first-visit-guide hud-panel pointer-events-auto px-3 py-2.5 text-sm sm:px-4 sm:py-3",
+        "first-visit-guide hud-panel px-3 py-2.5 text-sm sm:px-4 sm:py-3",
         "[&_button]:min-h-11 sm:[&_button]:min-h-9",
       )}
+      labelClassName="text-muted-foreground opacity-100"
+      bodyClassName="text-muted-foreground [&_strong]:text-foreground"
+      closeClassName="hover:bg-accent focus-visible:ring-ring"
+      actions={
+        <>
+          {primary}
+          {secondary}
+          {step === "welcome" && (
+            <Link
+              to="/analysis"
+              className="text-muted-foreground hover:text-foreground text-xs underline underline-offset-2 sm:ml-auto"
+            >
+              No 3D? Read the evidence as a table
+            </Link>
+          )}
+        </>
+      }
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-muted-foreground font-mono text-[10px] tracking-[0.18em] uppercase">
-            {position >= 0
-              ? `Guide · step ${position + 1} of ${counted.length}`
-              : "Welcome"}
-          </p>
-          <h2
-            id="first-visit-guide-title"
-            ref={headingRef}
-            tabIndex={-1}
-            className="mt-1 text-base leading-snug font-semibold focus-visible:outline-none"
-          >
-            {title}
-          </h2>
-        </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Close the guide"
-          title="Close the guide (Esc)"
-          onClick={() => close(step === "next" ? "finished" : "dismissed")}
-        >
-          <X />
-        </Button>
-      </div>
-      <div
-        className="text-muted-foreground mt-2 space-y-2 leading-relaxed [&_kbd]:rounded [&_kbd]:border [&_kbd]:border-border [&_kbd]:px-1 [&_kbd]:font-mono [&_kbd]:text-xs [&_strong]:text-foreground"
-        aria-live="polite"
-      >
-        {body}
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        {primary}
-        {secondary}
-        {step === "welcome" && (
-          <Link
-            to="/analysis"
-            className="text-muted-foreground hover:text-foreground text-xs underline underline-offset-2 sm:ml-auto"
-          >
-            No 3D? Read the evidence as a table
-          </Link>
-        )}
-      </div>
-    </section>
+      {body}
+    </GuideCard>
   );
 }
