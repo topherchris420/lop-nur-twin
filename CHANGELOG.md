@@ -7,6 +7,8 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-14
+
 ### Added
 
 - A first-visit guide on the 3D twin. A newcomer turns on the evidence lens,
@@ -28,4 +30,5 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 Releases before this changelog were not tagged. Their history is the Git log.
 
-[Unreleased]: https://github.com/topherchris420/lop-nur-twin/commits/main
+[Unreleased]: https://github.com/topherchris420/lop-nur-twin/compare/v0.1.0...main
+[0.1.0]: https://github.com/topherchris420/lop-nur-twin/releases/tag/v0.1.0
