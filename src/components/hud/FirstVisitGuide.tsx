@@ -204,7 +204,8 @@ export function FirstVisitGuide() {
         <ul className="list-disc space-y-1 pl-4">
           <li>Select any building to open its record.</li>
           <li>
-            <strong>Worlds</strong> in the toolbar opens Bethesda, Noeterra and the lab.
+            <strong>Worlds</strong> in the toolbar opens Bethesda, Noeterra and the
+            R.A.I.N. Lab, the project&apos;s research and development lab.
             <span className="pointer-coarse:hidden">
               {" "}
               Press <kbd>H</kbd> for every control.

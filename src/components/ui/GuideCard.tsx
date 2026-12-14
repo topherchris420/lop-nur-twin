@@ -24,6 +24,12 @@ export interface GuideCardProps {
    */
   collapsed?: boolean;
   onToggleDetails?: () => void;
+  /**
+   * Lets the body scroll when `className` caps the card's height, so the
+   * heading and actions stay in view. The body then takes keyboard focus too,
+   * so it can be scrolled without a pointer.
+   */
+  scrollBody?: boolean;
   className?: string;
   /** Classes for the step label, body and close button, to match the world. */
   labelClassName?: string;
@@ -53,6 +59,7 @@ export function GuideCard({
   takeFocusOnOpen = false,
   collapsed = false,
   onToggleDetails,
+  scrollBody = false,
   className,
   labelClassName,
   bodyClassName,
@@ -92,7 +99,7 @@ export function GuideCard({
       ref={cardRef}
       aria-labelledby={`${id}-title`}
       data-guide={id}
-      className={cn("pointer-events-auto", className)}
+      className={cn("pointer-events-auto", scrollBody && "flex flex-col", className)}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -130,7 +137,12 @@ export function GuideCard({
         id={`${id}-body`}
         aria-live="polite"
         hidden={collapsed}
+        // A scrolling region must be reachable by keyboard to be scrolled (WCAG 2.1.1).
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={scrollBody ? 0 : undefined}
         className={cn(
+          scrollBody &&
+            "min-h-0 overflow-y-auto overscroll-contain focus-visible:ring-2 focus-visible:outline-none",
           "mt-2 space-y-2 leading-relaxed [&_kbd]:rounded [&_kbd]:border [&_kbd]:border-current/30 [&_kbd]:px-1 [&_kbd]:font-mono [&_kbd]:text-xs",
           bodyClassName,
         )}

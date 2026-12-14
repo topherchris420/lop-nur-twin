@@ -209,22 +209,29 @@ export function NoeterraGuide({
       title = "Keep playing";
       body = (
         <ul className="list-disc space-y-1 pl-4">
-          {nation !== null ? (
-            <li>
-              The <strong>Advisor</strong> shows what your court sees, and its research
-              view reads rivals&apos; minds. <strong>Diplomacy</strong> answers proposals
-              and sends letters.
-            </li>
-          ) : (
-            <li>
-              <strong>Diplomacy</strong> shows each nation&apos;s relations and wars.
-            </li>
-          )}
           <li>
-            <strong>Save history</strong> keeps this game as a file anyone can load and
-            verify.
+            {nation !== null ? (
+              <>
+                <strong>Advisor</strong> shows what your court sees;{" "}
+                <strong>Diplomacy</strong> answers proposals and sends letters.
+              </>
+            ) : (
+              <>
+                <strong>Diplomacy</strong> shows each nation&apos;s relations and wars.
+              </>
+            )}
           </li>
-          <li>The Guide button in the tools brings this back.</li>
+          <li>
+            <strong>Save history</strong> keeps this game as a file anyone can verify.
+          </li>
+          <li>
+            The <strong>R.A.I.N. Lab</strong>, the project&apos;s R&amp;D lab, runs
+            preregistered experiments on these worlds. It is under <strong>Worlds</strong>{" "}
+            on the twin.
+          </li>
+          <li>
+            <strong>Guide</strong>, in the tools, brings this back.
+          </li>
         </ul>
       );
       actions = primary("Finish", () => close("finished"));
@@ -252,6 +259,7 @@ export function NoeterraGuide({
       stepKey={`${step}:${done}:${verified}`}
       takeFocusOnOpen={requested}
       collapsed={collapsed}
+      scrollBody
       onToggleDetails={foldable ? () => setDetails(collapsed) : undefined}
       onClose={() => close(step === "next" ? "finished" : "dismissed")}
       className={className}

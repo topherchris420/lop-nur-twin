@@ -1196,7 +1196,12 @@ export function Game({ engine, session, you, onExit, onReplace, notice }: GamePr
               }
             }}
             onClose={() => setGuide(null)}
-            className={cn(glass, "noeterra-guide w-[min(28rem,100%)] p-4")}
+            // On a phone the card stops below the zoom buttons (top-36 plus
+            // three buttons), and its text scrolls instead.
+            className={cn(
+              glass,
+              "noeterra-guide w-[min(28rem,100%)] p-4 max-sm:max-h-[calc(100dvh-23rem)]",
+            )}
           />
         </div>
       )}

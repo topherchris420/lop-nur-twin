@@ -149,7 +149,9 @@ history is reproducible.
 A game's first visit offers a short guide (`src/noeterra/FirstVisitGuide.tsx`):
 the visitor's realm and its Orders tab (an observer opens a Mind instead), one
 season played with the game's own jump and the orders the visitor picked, then
-**Verify replay**. It never chooses orders or advances the world on its own. It
+**Verify replay**. Its last step names the R.A.I.N. Lab, the project's
+research and development lab, whose civilization experiments on these worlds
+are described below. It never chooses orders or advances the world on its own. It
 is offered once per browser (`lop-nur-twin:noeterra-guide:v1`), even on a
 shared `?scenario=…&play=…` link, but not to automated browsers. The **Guide**
 tool at the bottom reopens it and `?tour=` forces or suppresses it. While it is

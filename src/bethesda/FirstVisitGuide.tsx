@@ -164,7 +164,11 @@ export function BethesdaGuide({
             <strong>Field notes</strong> say where each layer of the city comes from.
           </li>
           <li>The same seed and command log replay this exact run.</li>
-          <li>Some doors are worth walking up to.</li>
+          <li>
+            Behind an unmarked door is the <strong>R.A.I.N. Lab</strong>, the
+            project&apos;s research and development lab. Its experiments run on this
+            simulator, never on the city you walk through.
+          </li>
         </ul>
       );
       actions = primary("Finish", () => close("finished"));

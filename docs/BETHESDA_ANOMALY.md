@@ -59,7 +59,8 @@ scenarios, simulation and replay keep working when WebGL fails.
 
 A newcomer's first visit offers a short guide
 (`src/bethesda/FirstVisitGuide.tsx`) that uses the city's own controls: Survey,
-then Evidence view, then one event through scenario telemetry. The guide fills
+then Evidence view, then one event through scenario telemetry. Its last step
+points to the R.A.I.N. Lab as the project's research and development lab. The guide fills
 in an example sentence; the visitor sends it, and the step answers only when the
 run's command log records a scenario. It never writes simulation state itself.
 It is offered once per browser (`lop-nur-twin:bethesda-guide:v1`), not to
