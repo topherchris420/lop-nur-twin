@@ -178,3 +178,7 @@ docs/benchmarks/rain-collaboration/
 # The review narrative remains authored and formatted normally.
 docs/research/verification-navigation-2026-12-13/*
 !docs/research/verification-navigation-2026-12-13/README.md
+
+# The invention engine's record: written by `tools/rain-workshop/engine/cli.mjs write`
+# and checked byte for byte by its `verify`.
+docs/research/invention-engine/results.json
