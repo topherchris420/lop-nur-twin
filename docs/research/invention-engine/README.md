@@ -28,6 +28,8 @@ This is an independent Vers3Dynamics workshop, not an SRI, PARC or Bell Labs aff
 
 **Outside the world contract, the frontier timer is scale-free but noise-fragile.** After sealing, four stresses rewrite the held-out episodes and their healthy twins alike, from brief 001's own unfinished list: noisier progress, progress at half scale, missing progress samples, and waits the controller fails to declare ([`stress.mjs`](../../../tools/rain-workshop/engine/stress.mjs)). Halving every progress movement leaves `staleness(progress) >= 6` exactly where it was, because it asks only whether progress set a new high, never by how much. Under the same stress, brief 001's debt instrument catches 2 of 72 with 206 false or early alarms, and the engine's own magnitude threshold, `run(gain(progress) < 0.005) >= 6`, falls from 56 to 33 catches. Four times the sensor noise is another matter: the frontier timer's false or early alarms go from 3 to 48, because one high spike sets a mark that real progress cannot beat for a while. Undeclared waits raise false alarms for every card, prior art included. That is a limit of the controller contract, not of any one invention.
 
+**Round two: robustness bought with patience, not invented.** Round one's noise result motivated a second round. Noisy copies of the development episodes join the training world, four searches run under new seals, and everything is judged on a held-out stream generated only afterwards. On that fresh stream, round one's frontier timer gives 51 false or early alarms under four times the noise. Three round-two leads are frontier timers again, with thresholds of 8 to 10 ticks instead of 6, and give 6 to 12. The fourth fell back to a receipt timer. One lead smooths progress first (`staleness(ema(progress, 0.908)) >= 10`), which looked like the spike-proof frontier this brief asked for. Its own ablation says otherwise: without the smoothing it catches one fault fewer, with no more false alarms, on its training world. The robustness came from waiting longer. On the fresh episodes as generated, mean delay rises by 2.4 to 3.6 ticks, and five or six fewer faults are caught. The engine re-tuned an old idea rather than inventing a new one, and the record says so. A spike-proof frontier is still open.
+
 **No overall winner.** Brief 002's long fixed receipt timer still catches the most held-out faults, 96 of 104. Every invention trades catches, false alarms and delay differently, and none is a release candidate. The lead is the card that makes the best use of what its own sensors can see, not the one that sees the most. The niche table keeps both kinds in view. This bench was designed by the people who wrote the engine, so it is designed evidence, not independent validation.
 
 ## Run it
@@ -131,11 +133,41 @@ Faults are counted per episode and alarms are first alarms. An alarm before onse
 | `(staleness(receipt) - cadence(receipt))`                                      | 62/104 · 20           | 62/104 · 20       | 62/104 · 20            | 62/104 · 20          | 70/104 · 44      |
 | `min(receipt, (staleness(receipt) >= 19.758))`                                 | 93/104 · 11           | 93/104 · 11       | 93/104 · 11            | 93/104 · 11          | 98/104 · 28      |
 
+#### Round two: noise in the training world, a fresh held-out stream (caught of visible · false or early alarms)
+
+| Card                                                | Why it is here             | as generated | progress noise ×4 | progress at half scale |
+| --------------------------------------------------- | -------------------------- | ------------ | ----------------- | ---------------------- |
+| `(staleness(progress) >= 6)`                        | round one lead (seed 3)    | 53/72 · 3    | 64/72 · 51        | 53/72 · 3              |
+| `(run((activity < 0.15)) >= 5)`                     | prior art, brief 001       | 0/32 · 23    | 0/32 · 23         | 0/32 · 23              |
+| `(run((delta(progress) < 0.01)) >= 8)`              | prior art, brief 001       | 32/72 · 112  | 33/72 · 59        | 16/72 · 171            |
+| `(bucket(1, min(8, (gain(progress) / 0.01))) >= 8)` | prior art, brief 001       | 10/72 · 189  | 10/72 · 190       | 1/72 · 207             |
+| `(staleness(receipt) >= 16)`                        | prior art, brief 002       | 89/104 · 27  | 89/104 · 27       | 89/104 · 27            |
+| `(staleness(progress) >= 8.001)`                    | round two lead (seed 3)    | 48/72 · 0    | 53/72 · 11        | 48/72 · 0              |
+| `(staleness(ema(progress, 0.908)) >= 10)`           | round two lead (seed 1003) | 47/72 · 0    | 53/72 · 6         | 47/72 · 0              |
+| `(staleness(progress) > (7.784 + activity))`        | round two lead (seed 2003) | 48/72 · 0    | 53/72 · 12        | 48/72 · 0              |
+| `(staleness(receipt) >= 19.561)`                    | round two lead (seed 3003) | 91/104 · 19  | 91/104 · 19       | 91/104 · 19            |
+
+| Round two lead                               | With this part removed             | Δ faults caught | Δ false alarms | Δ mean delay |
+| -------------------------------------------- | ---------------------------------- | --------------- | -------------- | ------------ |
+| `(staleness(progress) >= 8.001)`             | `staleness(progress)`              | -93             | 247            | -13.309      |
+| `(staleness(progress) >= 8.001)`             | `(progress >= 8.001)`              | -94             | -4             | —            |
+| `(staleness(ema(progress, 0.908)) >= 10)`    | `staleness(ema(progress, 0.908))`  | -94             | 249            | -15.242      |
+| `(staleness(ema(progress, 0.908)) >= 10)`    | `(ema(progress, 0.908) >= 10)`     | -95             | -2             | —            |
+| `(staleness(ema(progress, 0.908)) >= 10)`    | `(staleness(progress) >= 10)`      | -1              | 0              | 0.141        |
+| `(staleness(progress) > (7.784 + activity))` | `staleness(progress)`              | -93             | 247            | -13.191      |
+| `(staleness(progress) > (7.784 + activity))` | `(7.784 + activity)`               | -94             | 252            | —            |
+| `(staleness(progress) > (7.784 + activity))` | `(progress > (7.784 + activity))`  | -94             | -4             | —            |
+| `(staleness(progress) > (7.784 + activity))` | `(staleness(progress) > 7.784)`    | 0               | 4              | -2.01        |
+| `(staleness(progress) > (7.784 + activity))` | `(staleness(progress) > activity)` | -93             | 247            | -13.191      |
+| `(staleness(receipt) >= 19.561)`             | `staleness(receipt)`               | -122            | 242            | —            |
+| `(staleness(receipt) >= 19.561)`             | `(receipt >= 19.561)`              | -122            | 6              | —            |
+
 #### The lead invention, taken apart (development episodes only)
 
 | Lead with this part removed | Δ faults caught | Δ false alarms | Δ mean delay |
 | --------------------------- | --------------- | -------------- | ------------ |
 | `staleness(progress)`       | -46             | 122            | -7.617       |
+| `(progress >= 6)`           | -47             | -1             | —            |
 
 #### The lead invention's lineage
 
@@ -158,4 +190,4 @@ Faults are counted per episode and alarms are first alarms. An alarm before onse
 - **The red team is bounded by the genome.** It can only stress what the world contract allows, and a healthy worker slowed to one commit every 42 ticks is legitimately hard to tell from a stall.
 - **Nothing here is approved for a live system.** A card that alarms is a prompt for a person to inspect, never an instruction to act.
 
-Next: widen the world contract to the noise that broke the frontier timer, search again under a new seal, and see whether the engine invents a spike-proof frontier (the language already has `winmin` and `ema`); then give the language and a frozen card to an outside builder with outcome-labelled logs, run the progress frontier timer and the guarded receipt timer against their own fixed timeouts at the same measurement budget, and add an operator only after a test designed to break it. Briefs 001 and 002, with their negative results, stay as they are.
+Next: a spike-proof frontier probably needs a primitive the language lacks, such as a rolling median. Propose it as a reviewed operator with a test designed to break it, and let a sealed round three decide whether the engine uses it. Then give the language and a frozen card to an outside builder with outcome-labelled logs, run the progress frontier timer and the guarded receipt timer against their own fixed timeouts at the same measurement budget, and add an operator only after a test designed to break it. Briefs 001 and 002, with their negative results, stay as they are.

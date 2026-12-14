@@ -61,6 +61,11 @@ export const DEFAULTS = Object.freeze({
 // two searches are judged on the same development and held-out episodes.
 const DEV_STREAM = 20261214;
 const HELD_OUT_STREAM = 7700003;
+// Round two's held-out stream, fixed before round two first ran. Round one's
+// held-out results motivated round two, so it is judged on episodes nobody
+// has looked at.
+const ROUND_TWO_STREAM = 9900017;
+export const ROUND_TWO_STRESS = "progress noise ×4";
 const SEARCH_FAMILIES = Object.freeze(["none", ...VISIBLE_FAULTS]);
 
 // Fitness weights, fixed before any held-out episode was generated.
@@ -109,8 +114,8 @@ export function developmentSet() {
 }
 
 // Only `heldOut()` may ask the world for a held-out family.
-export function heldOutSet() {
-  const next = rng(HELD_OUT_STREAM);
+export function heldOutSet(stream = HELD_OUT_STREAM) {
+  const next = rng(stream);
   const ledger = { unobservable: [] };
   const episodes = [];
   const plan = [
@@ -477,7 +482,11 @@ function fooled(card, ep) {
 }
 
 export function invent(options = {}) {
-  const config = { ...DEFAULTS, ...options };
+  const { trainingStress = null, ...numbers } = options;
+  if (trainingStress !== null && !STRESS_NAMES.includes(trainingStress)) {
+    throw new RangeError("trainingStress must name a stress");
+  }
+  const config = { ...DEFAULTS, ...numbers };
   for (const [key, value] of Object.entries(config)) {
     if (!Number.isInteger(value) || value < 0 || value > 1e6) {
       throw new RangeError(`${key} must be a small non-negative integer`);
@@ -490,7 +499,17 @@ export function invent(options = {}) {
     PRIOR_ART.map((p) => [p.card.id, `prior-art:brief-${p.brief}:${p.source}`]),
   );
   let hall = [];
-  let training = dev.episodes;
+  // A widened contract: the development episodes again, rewritten by a stress.
+  const base = trainingStress
+    ? [
+        ...dev.episodes,
+        ...stressedSet(
+          dev.episodes.map((e) => e.genome),
+          trainingStress,
+        ).episodes,
+      ]
+    : dev.episodes;
+  let training = base;
   let archive = new Map();
   let evaluations = 0;
   let generation = 0;
@@ -577,7 +596,7 @@ export function invent(options = {}) {
     hall.sort((a, b) => b.foolRate - a.foolRate || (a.digest < b.digest ? -1 : 1));
     hall = hall.slice(0, config.hallOfFame);
     redTeam.admitted = hall.length;
-    training = [...dev.episodes, ...hall.map((h) => h.episode)];
+    training = [...base, ...hall.map((h) => h.episode)];
     rebuild();
   };
 
@@ -620,6 +639,7 @@ export function invent(options = {}) {
   const lead = [...engineMade].sort((a, b) => (better(a, b) ? -1 : 1))[0] ?? null;
   const sealed = {
     config,
+    trainingStress,
     weights: WEIGHTS,
     elites: elites.map((e) => e.card),
     lead: lead?.card.id ?? null,
@@ -627,6 +647,7 @@ export function invent(options = {}) {
   };
   return {
     config,
+    trainingStress,
     dev,
     training,
     elites,
@@ -760,8 +781,10 @@ function ablations(card, episodes) {
     const node = slot.get();
     if (!("op" in node)) continue;
     node.args.forEach((arg, i) => {
-      // Keep a part, drop the operator around it; a bare leaf is not a mechanism.
-      if (OPERATORS[node.op].params[i] || !("op" in arg)) return;
+      // Keep a part, drop the operator around it. Inside the card a channel may
+      // replace a filter (`ema(progress, a)` → `progress`); as the whole card,
+      // a bare leaf is not a mechanism.
+      if (OPERATORS[node.op].params[i] || (!("op" in arg) && slot.depth === 1)) return;
       const root = clone(card.expr);
       const target = slots(root).find(
         (x) => shapeOf(x.get()) === shapeOf(node) && !x.param,
@@ -836,6 +859,71 @@ function stressReport(rows, genomes) {
         ];
       }),
     ),
+  };
+}
+
+// Round two: the stress that broke round one's frontier timer joins the
+// training world, searches run again under new seals, and everything is judged
+// on a fresh held-out stream as generated, under that stress and at half scale.
+function roundTwo(options, roundOneLead) {
+  const runs = Array.from({ length: options.replicates + 1 }, (_, i) =>
+    invent({
+      ...options,
+      replicates: 0,
+      seed: options.seed + 1000 * i,
+      trainingStress: ROUND_TWO_STRESS,
+    }),
+  );
+  const held = heldOutSet(ROUND_TWO_STREAM);
+  const genomes = held.episodes.map((e) => e.genome);
+  const conditions = {
+    "as generated": held.episodes,
+    [ROUND_TWO_STRESS]: stressedSet(genomes, ROUND_TWO_STRESS).episodes,
+    "progress at half scale": stressedSet(genomes, "progress at half scale").episodes,
+  };
+  const contenders = new Map();
+  const add = (card, role) => {
+    const id = card.id;
+    if (!contenders.has(id))
+      contenders.set(id, { id, formula: explain(card.expr), card, roles: [] });
+    contenders.get(id).roles.push(role);
+  };
+  if (roundOneLead) add(roundOneLead.card, `round one lead (seed ${options.seed})`);
+  for (const p of PRIOR_ART)
+    if (p.brief === "001" || p.source === "receipt-fixed-long")
+      add(p.card, `prior art, brief ${p.brief}`);
+  for (const r of runs)
+    if (r.lead) add(r.lead.card, `round two lead (seed ${r.config.seed})`);
+  const brief = (x) => {
+    const y = summary(x);
+    delete y.byFamily;
+    delete y.episodes;
+    return y;
+  };
+  const base = (r) => r.training.slice(0, r.training.length - r.hall.length);
+  return {
+    note: "round one's stress result motivated this round; it is judged on a held-out stream generated only after its searches were sealed",
+    trainingStress: ROUND_TWO_STRESS,
+    digests: { heldOut: sha256(genomes) },
+    runs: runs.map((r) => ({
+      seed: r.config.seed,
+      search: r.searchDigest,
+      lead: r.lead ? explain(r.lead.card.expr) : null,
+      leadCell: r.lead?.cell ?? null,
+      // Taken apart on the round's own training world, without the red team's finds.
+      leadAblations: r.lead ? ablations(r.lead.card, base(r)) : [],
+    })),
+    contenders: [...contenders.values()].map((c) => ({
+      id: c.id,
+      formula: c.formula,
+      roles: c.roles,
+      results: Object.fromEntries(
+        Object.entries(conditions).map(([name, eps]) => [
+          name,
+          brief(evaluate(c.card, eps)),
+        ]),
+      ),
+    })),
   };
 }
 
@@ -968,6 +1056,7 @@ export function report(options = {}) {
         }
       : null,
     leadAblations: leadRow ? ablations(leadRow.card, run.dev.episodes) : [],
+    roundTwo: roundTwo(run.config, run.lead),
     stress: stressReport(
       [
         ...prior,

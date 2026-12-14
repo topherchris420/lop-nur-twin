@@ -170,6 +170,34 @@ export function tables(r) {
       ...names.map((n) => stressRow(r.stress.stresses[n].cards[x.id])),
     ]),
   );
+  const r2 = r.roundTwo;
+  const r2names = Object.keys(r2.contenders[0].results);
+  const roundTwoTable = table(
+    ["Card", "Why it is here", ...r2names],
+    r2.contenders.map((c) => [
+      code(c.formula),
+      c.roles.join("; "),
+      ...r2names.map((n) => stressRow(c.results[n])),
+    ]),
+  );
+  const roundTwoAblations = table(
+    [
+      "Round two lead",
+      "With this part removed",
+      "Δ faults caught",
+      "Δ false alarms",
+      "Δ mean delay",
+    ],
+    r2.runs.flatMap((x) =>
+      x.leadAblations.map((a) => [
+        code(x.lead),
+        code(a.formula),
+        a.detections,
+        a.falseOrEarly,
+        a.meanDelay,
+      ]),
+    ),
+  );
   const lineage = table(
     ["Generation", "Variation", "Card"],
     [...r.lead.ancestry]
@@ -200,6 +228,12 @@ export function tables(r) {
     "#### Outside the world contract (faults caught of those visible · false or early alarms)",
     "",
     stress,
+    "",
+    "#### Round two: noise in the training world, a fresh held-out stream (caught of visible · false or early alarms)",
+    "",
+    roundTwoTable,
+    "",
+    roundTwoAblations,
     "",
     "#### The lead invention, taken apart (development episodes only)",
     "",
