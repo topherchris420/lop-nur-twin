@@ -56,6 +56,8 @@ Choose **Worlds** in the twin’s toolbar or start with the [field guide](https:
 
 **R.A.I.N. Lab.** Enter the [lab in Bethesda](docs/RAIN_LAB_BETHESDA.md) or open the [research observatory](https://lop-nur-twin.vercel.app/research-intelligence/). Pick a question, read the criterion the investigators set in advance, then compare the result with the critic’s response. [Lab showcase](https://rainlabteam.vercel.app/)
 
+[Meet the R.A.I.N. Lab](https://lop-nur-twin.vercel.app/film/RAIN-Lab-Short.mp4) · 22-second silent short. Five manga-style portraits stare down the camera in a playful lab introduction, not a research demonstration.
+
 <a id="noeterra"></a>
 
 **Noeterra.** [Govern Loulan in 77 BC](https://lop-nur-twin.vercel.app/noeterra?scenario=tarim-77bc&play=loulan&seed=1). Offer a treaty, advance a season and see how the other rulers respond. **Verify replay** checks each season of a saved history against the [engine’s rules](docs/NOETERRA.md#reproducibility). You can also [observe the Mediterranean](https://lop-nur-twin.vercel.app/noeterra?scenario=mediterranean-264bc&play=observe&seed=1) without governing.
