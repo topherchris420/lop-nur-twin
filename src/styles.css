@@ -193,6 +193,11 @@ body {
     display: none;
   }
 
+  /* Keep the dossier scrollable above the guide and timeline in portrait. */
+  main:has(.first-visit-guide) .dossier-panel {
+    max-height: min(100dvh - 9.5rem, 100dvh - 4.5rem - var(--guide-dock-height, 0px));
+  }
+
   .evidence-legend[data-open] {
     position: absolute;
     right: 0.5rem;

@@ -45,8 +45,7 @@ export function FirstVisitGuide() {
   const steps = useMemo(() => availableGuideSteps(GUIDE_SUBJECT_ID), []);
   const counted: GuideStep[] = steps.filter((step) => step !== "welcome");
   const [step, setStep] = useState<GuideStep>("welcome");
-  // Once shown, the claim step stays answered even after its record is closed,
-  // which on a phone is the only way back to the guide.
+  // Once shown, the claim step stays answered even if the visitor closes its record.
   const [claimShown, setClaimShown] = useState(false);
   const decided = useRef(false);
   const autoOpening = useRef(false);

@@ -1,5 +1,5 @@
 import { AnomalyGate } from "@/components/AnomalyGate";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Scene } from "@/components/scene/Scene";
 import { Hud } from "@/components/hud/Hud";
@@ -85,9 +85,32 @@ function TwinView() {
   // that work without one; the HUD would only be controls hidden behind it.
   const compact = useTwinStore((state) => state.compactHud);
   const sceneUnavailable = useTwinStore((state) => state.sceneUnavailable);
+  const guideOpen = useTwinStore((state) => state.guideOpen);
+  const mainRef = useRef<HTMLElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
+
+  // Both the guide and the timeline can grow after a visitor opens a record.
+  // Reserve their real height so the phone's dossier never covers the guide.
+  useLayoutEffect(() => {
+    const main = mainRef.current;
+    const dock = dockRef.current;
+    if (!guideOpen || sceneUnavailable || main === null || dock === null) return;
+    const measure = () =>
+      main.style.setProperty("--guide-dock-height", `${dock.offsetHeight}px`);
+    measure();
+    const observer =
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(dock);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+      main.style.removeProperty("--guide-dock-height");
+    };
+  }, [guideOpen, sceneUnavailable]);
 
   return (
-    <main className="relative h-full w-full select-none">
+    <main ref={mainRef} className="relative h-full w-full select-none">
       {/* The twin's only level-one heading. The scene has no text of its own, and
           a screen reader's list of headings would otherwise open at the timeline. */}
       <h1 className="sr-only">Lop Nur Twin: the evidence-linked 3D reconstruction</h1>
@@ -101,7 +124,7 @@ function TwinView() {
           <Hud />
           <TopBar />
           {/* One grid for everything along the bottom edge (see `.hud-dock`). */}
-          <div className="hud-dock">
+          <div ref={dockRef} className="hud-dock">
             <div className="hud-dock-map">{!compact && <Minimap />}</div>
             <div className="hud-dock-center">
               <FirstVisitGuide />
