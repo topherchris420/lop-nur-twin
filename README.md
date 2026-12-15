@@ -10,7 +10,7 @@ The meal count concealed the failure. A record of time spent inside a building r
 
 **[Open the twin](https://lop-nur-twin.vercel.app/)** · [Explore the worlds](#02-explore-the-worlds) · [Try the wall test](https://lop-nur-twin.vercel.app/collision-lab) · [Follow ECHO’s escape](#echos-collision-repair) · [Run locally](#07-reproduce-the-work)
 
-**First release: [v0.1.0](https://github.com/topherchris420/lop-nur-twin/releases/tag/v0.1.0).** Each world now offers a short guide on a first visit, and you can [host your own copy](docs/DEPLOYMENT.md#self-hosting) from a verified archive or container image. [Release notes](CHANGELOG.md)
+**Install a copy:** Check [GitHub Releases](https://github.com/topherchris420/lop-nur-twin/releases) for packaged downloads. If none are listed, [build from source](docs/DEPLOYMENT.md#self-hosting), or try the [live site](https://lop-nur-twin.vercel.app/) with a short guide on your first visit. [Changelog](CHANGELOG.md)
 
 **[Watch _The World Kept the Record_](https://lop-nur-twin.vercel.app/film/tour/)** · 2 min 13 sec · [Download the MP4](https://github.com/topherchris420/lop-nur-twin/raw/refs/heads/main/docs/media/Lop-Nur-Twin-Film.mp4)
 

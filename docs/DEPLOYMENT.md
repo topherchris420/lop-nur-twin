@@ -256,6 +256,13 @@ would matter.
 Before the first tagged release, no image is published yet. Until then, use
 `docker compose up -d --build`.
 
+A version in the README or changelog is not proof that its download exists.
+Check the [public Releases page](https://github.com/topherchris420/lop-nur-twin/releases)
+before installing a tagged archive. The Release workflow can first rehearse the
+site build and unpack its checksummed CI artifact without writing a release,
+publishing an image or issuing an attestation. Those files are build candidates,
+not public releases. Use the source build while no public download is listed.
+
 **Without Docker,** download `lop-nur-twin-X.Y.Z-site.tar.gz` from a
 [GitHub release](https://github.com/topherchris420/lop-nur-twin/releases). Check
 it against `SHA256SUMS` and serve the extracted folder from any static web
