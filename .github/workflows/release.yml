@@ -5,14 +5,16 @@ name: Release
 # a container image on the GitHub Container Registry. GOVERNANCE.md describes
 # how a maintainer cuts the tag.
 #
-# Nothing here runs on a pull request, and no user-defined secret is used: the
-# per-run GITHUB_TOKEN publishes the release and the image, scoped by each
-# job's permissions block. A fork that pushes a tag publishes to its own
-# namespace, never to this one.
+# The rehearsal builds the same site archive but only uploads a CI artifact.
+# A tag is the only event allowed to publish the GitHub release and OCI image.
 
 on:
   push:
     tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/release.yml"
 
 permissions:
   contents: read
@@ -32,16 +34,18 @@ jobs:
       version: ${{ steps.check.outputs.version }}
       epoch: ${{ steps.check.outputs.epoch }}
     steps:
-      - name: Check out the tagged commit
+      - name: Check out the candidate commit
         uses: actions/checkout@v4
 
       - name: Compare versions
         id: check
         env:
           TAG: ${{ github.ref_name }}
+          EVENT: ${{ github.event_name }}
         run: |
-          version="${TAG#v}"
           package="$(node -p 'require("./package.json").version')"
+          version="$package"
+          if [ "$EVENT" = push ]; then version="${TAG#v}"; fi
           citation="$(sed -n 's/^version: *"\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' CITATION.cff)"
           echo "tag=$version package.json=$package CITATION.cff=$citation" >> "$GITHUB_STEP_SUMMARY"
           if [ "$version" != "$package" ] || [ "$version" != "$citation" ]; then
@@ -53,24 +57,20 @@ jobs:
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          # The commit time pins every generated timestamp, so the archive
-          # and the image can be rebuilt byte for byte from the tag.
+          # Normalize file timestamps when packing. This does not attest that
+          # an independent compiler run generated identical files.
           echo "epoch=$(git log -1 --format=%ct)" >> "$GITHUB_OUTPUT"
 
   site:
-    name: Build the site archive and publish the release
+    name: Build and rehearse the site archive
     needs: version
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    permissions:
-      contents: write
-      id-token: write
-      attestations: write
+    timeout-minutes: 60
     env:
       VERSION: ${{ needs.version.outputs.version }}
       SOURCE_DATE_EPOCH: ${{ needs.version.outputs.epoch }}
     steps:
-      - name: Check out the tagged commit
+      - name: Check out the candidate commit
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -110,9 +110,53 @@ jobs:
           mkdir -p release
           tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \
             --transform "s,^dist,$name," -cf - dist | gzip -n -9 > "release/$name-site.tar.gz"
-          cp public/model-manifest.json "release/$name-model-manifest.json"
-          (cd release && sha256sum -- * > SHA256SUMS)
+          cp dist/model-manifest.json "release/$name-model-manifest.json"
+          (cd release && sha256sum -- "$name-site.tar.gz" "$name-model-manifest.json" > SHA256SUMS)
           cat release/SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the archive as a downloader
+        run: |
+          name="lop-nur-twin-$VERSION"
+          (cd release && sha256sum --check SHA256SUMS)
+          mkdir "$RUNNER_TEMP/lop-nur-site"
+          tar -xzf "release/$name-site.tar.gz" -C "$RUNNER_TEMP/lop-nur-site"
+          site="$RUNNER_TEMP/lop-nur-site/$name"
+          test -s "$site/index.html"
+          test -s "$site/noeterra/noeterra.wasm"
+          cmp "$site/model-manifest.json" "release/$name-model-manifest.json"
+
+      - name: Save the candidate without publishing
+        uses: actions/upload-artifact@v4
+        with:
+          name: lop-nur-site-candidate
+          path: release/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-site:
+    name: Attest and publish the site archive
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [version, site]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - name: Check out the tagged changelog
+        uses: actions/checkout@v4
+
+      - name: Retrieve the tested candidate
+        uses: actions/download-artifact@v4
+        with:
+          name: lop-nur-site-candidate
+          path: release/
+
+      - name: Recheck downloaded checksums
+        run: cd release && sha256sum --check SHA256SUMS
 
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v2
@@ -139,7 +183,8 @@ jobs:
 
   image:
     name: Publish the container image
-    needs: [version, site]
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [version, publish-site]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions:
