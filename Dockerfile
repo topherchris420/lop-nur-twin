@@ -51,6 +51,10 @@ FROM nginxinc/nginx-unprivileged:1.31-alpine AS runtime
 # Its own config lives here; replace the default site with ours.
 COPY --chown=101:101 deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --chown=101:101 deploy/security-headers.conf /etc/nginx/snippets/lop-nur-security-headers.conf
+# Adds the IPv6 listener at start only where the kernel supports IPv6
+# (LOP_NUR_IPV6=auto|on|off overrides it). Owned by root and not writable by
+# uid 101, like the base image's own entrypoint scripts.
+COPY --chmod=0755 deploy/listen-ipv6.sh /docker-entrypoint.d/11-lop-nur-listen-ipv6.sh
 COPY --from=build --chown=101:101 /app/dist /usr/share/nginx/html
 
 USER 101
