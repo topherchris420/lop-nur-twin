@@ -7,6 +7,36 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ## [Unreleased]
 
+### Added
+
+- A two-minute quickstart at the top of the README: the pinned Bun, the
+  toolchain check, the app and the fast tests.
+- Two test tiers. `bun run test:fast` runs every unit-test file except the
+  17 slowest (2,790 tests, about three minutes on four cores);
+  `bun run test:slow` runs those 17. `bun run test:run` still runs both, and
+  `vitest.config.ts` lists each slow file with its measured time.
+- A nightly workflow that runs the slow tier.
+- Claims bindings for register entries 2 and 4, read from the committed cutover
+  transcripts, witness and journals, and for README sections 01, 02, 07 and 10.
+  The register recomputes 317 of its 349 quantities, up from 309. The README
+  quantities that remain unbound carry a stated reason or are listed as not yet
+  classified.
+- The Release workflow can rehearse a release: it builds and unpacks the
+  checksummed archive without publishing anything.
+
+### Changed
+
+- CI runs the fast test tier on every push and pull request; the slow tier
+  runs nightly.
+- `bun run toolchain:check` names the command that installs the pinned Bun when
+  the installed one differs, and the README says the pin is exact.
+- The README's install line points to GitHub Releases and to the source build
+  while no packaged download is listed.
+
+### Fixed
+
+- On a phone, the claim inspector no longer covers the first-visit guide.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added
