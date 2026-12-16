@@ -256,6 +256,38 @@ would matter.
 Before the first tagged release, no image is published yet. Until then, use
 `docker compose up -d --build`.
 
+**IPv4 and IPv6.** The container always listens on IPv4 port 8080. It also
+listens on IPv6 port 8080 when the host kernel supports IPv6. On a host booted
+with IPv6 disabled (`ipv6.disable=1`), it starts on IPv4 only and does not fail.
+The check runs each time the container starts, from `deploy/listen-ipv6.sh`.
+Set `LOP_NUR_IPV6` to override it, with either `docker run -e` or compose:
+
+| `LOP_NUR_IPV6`   | Behavior                                                                |
+| ---------------- | ----------------------------------------------------------------------- |
+| `auto` (default) | IPv4, plus IPv6 when the kernel supports it                             |
+| `off`            | IPv4 only, even when the kernel supports IPv6                           |
+| `on`             | IPv4 and IPv6. The container refuses to start if the kernel has no IPv6 |
+| anything else    | The container refuses to start and says which values it accepts         |
+
+Use `on` where an IPv6-only network depends on the listener, so a missing
+listener stops the container instead of failing silently. Publishing a port on
+an IPv6 address still needs IPv6 enabled in the Docker daemon or the
+orchestrator. The image's own listener does not decide that. The Docker
+`HEALTHCHECK` probes `127.0.0.1`, so it works with or without IPv6.
+
+To check an image on your own host, run the smoke test:
+
+```sh
+docker build -t lop-nur-twin .
+deploy/smoke-test.sh lop-nur-twin
+```
+
+It starts the image with `compose.yaml`'s hardening and checks the listeners
+for the host's kernel, `/healthz` and the `HEALTHCHECK`, the security headers,
+the SPA fallback, the static-only `/api/` answers and each `LOP_NUR_IPV6`
+value. CI runs it on a dual-stack runner. Run it yourself on an IPv4-only host,
+because a hosted runner cannot provide one.
+
 A version in the README or changelog is not proof that its download exists.
 Check the [public Releases page](https://github.com/topherchris420/lop-nur-twin/releases)
 before installing a tagged archive. The Release workflow can first rehearse the
@@ -307,6 +339,12 @@ Properties:
   BusyBox.
 - **Non-root.** Runs as uid 101 and listens on 8080. No capability beyond
   reading static files is required.
+- **IPv4 always, IPv6 where the kernel has it.** `nginx.conf` listens on
+  `0.0.0.0:8080`. At start, `deploy/listen-ipv6.sh` adds `[::]:8080` under
+  `/tmp`, the one writable path on the read-only root, only when
+  `/proc/net/if_inet6` exists. The listener is never hard-coded, because nginx
+  exits on a kernel without IPv6 when one is. `LOP_NUR_IPV6=auto|on|off`
+  overrides the check (see [Self-hosting](#self-hosting)).
 - **Static only.** The image serves `dist/` and none of the `api/*` functions,
   so `/play?brain=jev`, `/play?brain=glide`, `/play?brain=llm` and the
   R.A.I.N. Lab's research runtime are unavailable in it: the lab inside
