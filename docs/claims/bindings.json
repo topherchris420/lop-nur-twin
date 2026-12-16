@@ -2721,7 +2721,7 @@
         "349"
       ],
       "model": "scripts/claims/check.ts",
-      "evidence_sha256": "59ac0e4460bfe638ddfc5a14cfaffd833af8fd44b79cba7e89647d2014aee4a9",
+      "evidence_sha256": "a3bfe757515372f664b7dfb3225b7ef6ad85163b0fe5cd9a5ab52aa6013c8459",
       "records": [
         "LICENSE",
         "README.md",
@@ -2840,7 +2840,7 @@
   ],
   "records": {
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-    "README.md": "03d79ab2e25da016e656ef59de3a4f6694f2401d108a095a928cea4e52aa7acb",
+    "README.md": "14f4874598a4317eacc92693e34f09a3f62b7528d7fb70297b3e7ddc6c19b0ff",
     "docs/ECHO_COLLISION.md": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
     "docs/RESEARCH_CLAIMS.md": "59fa4169235a2ada0d105f44103e8a43421047e9e982bae9f1ba731a6219433e",
     "docs/benchmarks/echo-acquired/2026-11-02/city.jsonl": "868c057983745b0c231290ee982d86686358e6c18fd6d4cf52ad4c5f2f8cd71b",
