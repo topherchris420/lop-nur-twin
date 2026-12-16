@@ -6,6 +6,11 @@
 # Then open http://localhost:8080. Change the published port with
 # LOP_NUR_PORT=9000 docker compose up -d.
 #
+# The container listens on IPv4, and on IPv6 too when the host kernel supports
+# it, so it also starts on a host booted with IPv6 disabled. LOP_NUR_IPV6=off
+# keeps it on IPv4 only. LOP_NUR_IPV6=on requires IPv6 and refuses to start
+# without it.
+#
 # The image serves the static site only: no API keys, no database and no outbound
 # network access are needed. The optional model-backed features (Jev, Glide, the
 # LLM seat and the R.A.I.N. Lab's live runtime) are Vercel functions and are not
@@ -18,6 +23,8 @@ services:
     ports:
       - "${LOP_NUR_PORT:-8080}:8080"
     restart: unless-stopped
+    environment:
+      LOP_NUR_IPV6: ${LOP_NUR_IPV6:-auto}
     read_only: true
     tmpfs:
       - /tmp

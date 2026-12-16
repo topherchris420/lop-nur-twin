@@ -7,6 +7,19 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ## [Unreleased]
 
+### Fixed
+
+- The container image now starts on a host with IPv6 disabled in the kernel.
+  Before, nginx exited because `deploy/nginx.conf` always listened on
+  `[::]:8080`. The image now listens on IPv4, and also on IPv6 where the kernel
+  supports it. Set `LOP_NUR_IPV6=auto|on|off` to override.
+
+### Added
+
+- `deploy/smoke-test.sh` starts the image with `compose.yaml`'s hardening and
+  checks its listeners, health check, headers and static-only API answers. CI
+  runs it.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

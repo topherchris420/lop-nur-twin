@@ -482,6 +482,12 @@ jobs:
         run: |
           docker run --rm --entrypoint sh lop-nur-verification -c 'test -s /usr/share/nginx/html/index.html'
           docker run --rm --entrypoint nginx lop-nur-verification -t
+      # The runner's kernel has IPv6, so this is the dual-stack case: the image
+      # must listen on both families and answer over ::1. The IPv4-only case
+      # (a host booted with ipv6.disable=1) cannot be made on a hosted runner;
+      # the same script checks it wherever it runs on such a host.
+      - name: Start the image under compose.yaml's hardening and check it serves
+        run: deploy/smoke-test.sh lop-nur-verification
 
   sbom:
     name: Software bill of materials
