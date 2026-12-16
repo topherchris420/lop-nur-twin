@@ -263,10 +263,9 @@ describe("the claims register and the README", () => {
     );
   });
 
-  it("leave no README section with nothing recomputed unexplained, and no stale reason", () => {
+  it("leave no README quantity both unbound and unexplained, and no stale reason", () => {
     const readme = report.documents.find((d) => d.path === README)!;
-    const silent = readme.sections.filter((s) => s.quantities > 0 && s.recomputed === 0);
-    const unexplained = silent.flatMap((s) =>
+    const unexplained = readme.sections.flatMap((s) =>
       s.copied
         .filter((v) => !README_NOT_RECOMPUTED[s.key]?.[v])
         .map((v) => `${s.key} ${v}`),

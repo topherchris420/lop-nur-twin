@@ -19,7 +19,7 @@
  * show that a transcript is a faithful copy of the store.
  */
 import type { Binding } from "../check.js";
-import { REGISTER } from "../documents.js";
+import { README, REGISTER } from "../documents.js";
 import { list, num, only, readGzipText, readText, str } from "../records.js";
 import { grouped, says } from "../statement.js";
 
@@ -223,5 +223,16 @@ export const continuations: readonly Binding[] = [
     doc: REGISTER,
     section: "summary",
     statement: () => says`Left; first meal ${firstMeal(exit().tick).hours} h later`,
+  },
+  {
+    id: "readme.03.exit",
+    doc: README,
+    section: "03",
+    statement: () => {
+      const e = exit();
+      const r = repair();
+      const minutes = Math.round(((e.tick - r.tick) * r.secondsPerTick) / 60);
+      return says`It flew out ${minutes} simulated minutes later.`;
+    },
   },
 ];

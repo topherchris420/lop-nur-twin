@@ -11,6 +11,7 @@ import type { Binding } from "./check.js";
 import type { Unbound } from "./report.js";
 import { collision } from "./bound/collision.js";
 import { continuations } from "./bound/continuations.js";
+import { crosslab } from "./bound/crosslab.js";
 import { coverage } from "./bound/coverage.js";
 import { coverageGaps } from "./bound/coverage-gaps.js";
 import { echo } from "./bound/echo.js";
@@ -18,6 +19,7 @@ import { foraging } from "./bound/foraging.js";
 import { genesis } from "./bound/genesis.js";
 import { metrology } from "./bound/metrology.js";
 import { neural } from "./bound/neural.js";
+import { observation } from "./bound/observation.js";
 import { readme } from "./bound/readme.js";
 import { research } from "./bound/research.js";
 import { worlds } from "./bound/worlds.js";
@@ -34,6 +36,8 @@ const RECORDS: readonly Binding[] = [
   ...worlds,
   ...foraging,
   ...readme,
+  ...observation,
+  ...crosslab,
 ];
 
 export const BINDINGS: readonly Binding[] = [...RECORDS, ...coverage(RECORDS)];
@@ -53,13 +57,27 @@ export const NOT_RECOMPUTED: Readonly<Record<string, string>> = {
 
 /**
  * README quantities no binding reaches, by section and then by the value as
- * written. `claims.test.ts` fails when a section with nothing recomputed has a
- * quantity missing here, and on an entry left behind once a binding reaches
- * its value. Quantities not listed are reported as not yet classified.
+ * written. `claims.test.ts` fails on a README quantity that is neither bound
+ * nor listed here, and on an entry left behind once a binding reaches its
+ * value.
  */
 export const README_NOT_RECOMPUTED: Readonly<
   Record<string, Readonly<Record<string, Unbound>>>
 > = {
+  "03": {
+    "361": {
+      kind: "unverified",
+      reason:
+        "The replay of checkpoints #2,566 to #2,927 is recorded in replays.jsonl on the live-fly-ledger branch, which is not in this tree. The register's own copies of this figure (summary.q1–q2, 1.q8–q9) are citation-locked and unresolved for the same reason.",
+    },
+  },
+  "04": {
+    "361": {
+      kind: "unverified",
+      reason:
+        "The replay of checkpoints #2,566 to #2,927 is recorded in replays.jsonl on the live-fly-ledger branch, which is not in this tree. The register's own copies of this figure (summary.q1–q2, 1.q8–q9) are citation-locked and unresolved for the same reason.",
+    },
+  },
   "07": {
     "5173": {
       kind: "prose-only",

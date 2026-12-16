@@ -5,7 +5,7 @@
 
 The [claims register](../../docs/RESEARCH_CLAIMS.md) and the [README](../../README.md) state numbers
 that were copied from records. Each now has an explicit classification in the register's
-[verification audit](verification.md). The 127 sentences on this page are rebuilt from committed
+[verification audit](verification.md). The 132 sentences on this page are rebuilt from committed
 records by a function in [`scripts/claims/`](../../scripts/claims/), and the test suite
 fails when a document and its records disagree.
 
@@ -21,9 +21,9 @@ the bound sentences are listed under the README's table, with the reason where o
 | Document | Quantities stated | Recomputed from records | Share |
 | :-- | --: | --: | --: |
 | [Claims register](../../docs/RESEARCH_CLAIMS.md) | 349 | 317 | 91% |
-| [README](../../README.md) | 47 | 27 | 57% |
+| [README](../../README.md) | 47 | 41 | 87% |
 
-127 sentences, 112 record files. A quantity is a number written in
+132 sentences, 115 record files. A quantity is a number written in
 digits in a document's prose ([what counts](#what-counts-as-a-quantity)). It is
 recomputed only when it lies inside text that a function of the records produced, in a
 sentence the document was found to contain. A number that a binding merely quotes is
@@ -67,34 +67,20 @@ not counted.
 | :-- | --: | --: | --: |
 | [01. Lop Nur and the evidence behind it](../../README.md#01-lop-nur-and-the-evidence-behind-it) | 2 | 2 | 100% |
 | [02. Explore the worlds](../../README.md#02-explore-the-worlds) | 1 | 1 | 100% |
-| [03. What can be replayed](../../README.md#03-what-can-be-replayed) | 14 | 5 | 36% |
-| [04. Research results and their records](../../README.md#04-research-results-and-their-records) | 24 | 15 | 63% |
+| [03. What can be replayed](../../README.md#03-what-can-be-replayed) | 14 | 12 | 86% |
+| [04. Research results and their records](../../README.md#04-research-results-and-their-records) | 24 | 22 | 92% |
 | [05. What the evidence covers](../../README.md#05-what-the-evidence-covers) | 2 | 2 | 100% |
 | [07. Reproduce the work](../../README.md#07-reproduce-the-work) | 2 | 1 | 50% |
 | [09. Recordings and film](../../README.md#09-recordings-and-film) | 1 | 0 | 0% |
 | [10. License and research use](../../README.md#10-license-and-research-use) | 1 | 1 | 100% |
-| **All** | **47** | **27** | **57%** |
+| **All** | **47** | **41** | **87%** |
 
 Quantities no binding recomputes, and why:
 
-- **03** `36`: not yet classified.
-- **03** `87`: not yet classified.
-- **03** `90`: not yet classified.
-- **03** `2,744`: not yet classified.
-- **03** `308`: not yet classified.
-- **03** `78`: not yet classified.
-- **03** `81`: not yet classified.
-- **03** `361`: not yet classified.
-- **03** `361`: not yet classified.
-- **04** `25`: not yet classified.
-- **04** `361`: not yet classified.
-- **04** `361`: not yet classified.
-- **04** `0.853553`: not yet classified.
-- **04** `0.5`: not yet classified.
-- **04** `13`: not yet classified.
-- **04** `18`: not yet classified.
-- **04** `4.8126`: not yet classified.
-- **04** `3.7766`: not yet classified.
+- **03** `361`: unverified. The replay of checkpoints #2,566 to #2,927 is recorded in replays.jsonl on the live-fly-ledger branch, which is not in this tree. The register's own copies of this figure (summary.q1–q2, 1.q8–q9) are citation-locked and unresolved for the same reason.
+- **03** `361`: unverified. The replay of checkpoints #2,566 to #2,927 is recorded in replays.jsonl on the live-fly-ledger branch, which is not in this tree. The register's own copies of this figure (summary.q1–q2, 1.q8–q9) are citation-locked and unresolved for the same reason.
+- **04** `361`: unverified. The replay of checkpoints #2,566 to #2,927 is recorded in replays.jsonl on the live-fly-ledger branch, which is not in this tree. The register's own copies of this figure (summary.q1–q2, 1.q8–q9) are citation-locked and unresolved for the same reason.
+- **04** `361`: unverified. The replay of checkpoints #2,566 to #2,927 is recorded in replays.jsonl on the live-fly-ledger branch, which is not in this tree. The register's own copies of this figure (summary.q1–q2, 1.q8–q9) are citation-locked and unresolved for the same reason.
 - **07** `5173`: prose-only. The dev server's port, an address rather than a measurement. It is Vite's default; vite.config.ts does not set it, so no file in this repository states it.
 - **09** `15`: unverified. The GIF's speed-up is measured while it is captured: tools/readme-media.mjs prints the recording's wall-clock length over the GIF's playing time and nothing writes it down. The GIF holds its frame delays but not how long the recording took.
 
@@ -305,6 +291,9 @@ changes that digest, so evidence cannot move under a claim unseen.
 #### 03. What can be replayed
 
 - In a <b>12</b>-seed comparison, **<b>9</b> of <b>12</b>** subjects were trapped under the old physics and **<b>0</b> of <b>12</b>** under<br><sub>`readme.03.collision` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `ce58ec54714b`</sub>
+- It flew out <b>36</b> simulated minutes later.<br><sub>`readme.03.exit` · [`docs/research/echo-collision/cutover.txt`](../../docs/research/echo-collision/cutover.txt) · evidence `9227fea8b6e6`</sub>
+- **With all seeds** selects hours <b>87</b>–<b>90</b>. The fly under the old physics spent **<b>2,744</b> seconds** inside a solid. Its counterpart stayed outside.<br><sub>`readme.03.all-seeds` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/), with `src/guide/collision/trials.ts` · evidence `ce58ec54714b`</sub>
+- **Without <b>308</b>** selects hours <b>78</b>–<b>81</b>. Both flies were still outside.<br><sub>`readme.03.held-out` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/), with `src/guide/collision/trials.ts` · evidence `ce58ec54714b`</sub>
 
 #### 04. Research results and their records
 
@@ -316,7 +305,9 @@ changes that digest, so evidence cannot move under a claim unseen.
 - then asked it again on <b>40</b> new research subjects in nine conditions: <b>inconclusive</b><br><sub>`readme.04.metrology-prose` · [`docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json`](../../docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json) · evidence `155d6f3b8132`</sub>
 - | Memory with continuously moving food | Negative: <b>1.2</b> fewer meals per life |<br><sub>`readme.04.memory` · [`docs/benchmarks/fly-individuality/report.json`](../../docs/benchmarks/fly-individuality/report.json) · evidence `8843200a9fa1`</sub>
 - | FlyWire FAFB v783 reproduction | <b>10</b> / <b>12</b> registered criteria met |<br><sub>`readme.04.connectome` · 2 records in [`docs/benchmarks/fly-neural/`](../../docs/benchmarks/fly-neural/) · evidence `65a3e8af5169`</sub>
-- **<b>317</b> of the <b>349</b> quantities**<br><sub>`readme.04.recomputed` · 112 records in 36 folders under `/`, with `scripts/claims/check.ts` · evidence `a3bfe7575153`</sub>
+- accepted fewer than <b>25</b>% of the scheduled windows in every condition with a pulse<br><sub>`readme.04.ablation` · 2 records in 2 folders under `experiments/crosslab/component-ablation/` · evidence `b38f84b83ad3`</sub>
+- the ideal positive-outcome probabilities are <b>0.853553</b> for reporting noise and <b>0.5</b> for phase noise. Classify the mechanism as reporting noise if at least <b>13</b> of <b>18</b> independent measurements are positive. The exact false-positive rate is <b>4.8126</b>% and the false-negative rate is <b>3.7766</b>%.<br><sub>`readme.04.finite-clock` · [`docs/finite_clock_discrimination.ipynb`](../../docs/finite_clock_discrimination.ipynb), with `scripts/claims/bound/crosslab.ts` · evidence `7c6f5fe8593a`</sub>
+- **<b>317</b> of the <b>349</b> quantities**<br><sub>`readme.04.recomputed` · 115 records in 38 folders under `/`, with `scripts/claims/check.ts` · evidence `8947be904095`</sub>
 
 #### 05. What the evidence covers
 
