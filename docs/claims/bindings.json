@@ -6,13 +6,13 @@
     {
       "path": "docs/RESEARCH_CLAIMS.md",
       "quantities": 349,
-      "recomputed": 309,
+      "recomputed": 317,
       "sections": [
         {
           "section": "summary",
           "title": "Summary",
           "quantities": 17,
-          "recomputed": 11
+          "recomputed": 12
         },
         {
           "section": "1",
@@ -24,7 +24,7 @@
           "section": "2",
           "title": "Engine changes reached ECHO without replacing it",
           "quantities": 3,
-          "recomputed": 0
+          "recomputed": 3
         },
         {
           "section": "3",
@@ -36,7 +36,7 @@
           "section": "4",
           "title": "The repaired physics let the deployed ECHO out",
           "quantities": 5,
-          "recomputed": 0
+          "recomputed": 4
         },
         {
           "section": "5",
@@ -169,31 +169,31 @@
     {
       "path": "README.md",
       "quantities": 47,
-      "recomputed": 22,
+      "recomputed": 41,
       "sections": [
         {
           "section": "01",
           "title": "Lop Nur and the evidence behind it",
           "quantities": 2,
-          "recomputed": 0
+          "recomputed": 2
         },
         {
           "section": "02",
           "title": "Explore the worlds",
           "quantities": 1,
-          "recomputed": 0
+          "recomputed": 1
         },
         {
           "section": "03",
           "title": "What can be replayed",
           "quantities": 14,
-          "recomputed": 5
+          "recomputed": 12
         },
         {
           "section": "04",
           "title": "Research results and their records",
           "quantities": 24,
-          "recomputed": 15
+          "recomputed": 22
         },
         {
           "section": "05",
@@ -211,7 +211,7 @@
           "section": "07",
           "title": "Reproduce the work",
           "quantities": 2,
-          "recomputed": 0
+          "recomputed": 1
         },
         {
           "section": "08",
@@ -229,7 +229,7 @@
           "section": "10",
           "title": "License and research use",
           "quantities": 1,
-          "recomputed": 0
+          "recomputed": 1
         }
       ]
     }
@@ -1052,6 +1052,76 @@
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-310.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-311.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-312.jsonl"
+      ]
+    },
+    {
+      "id": "2.continuations",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "2",
+      "statement": "v3 (checkpoint 270), the organism (checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,555, 2026-11-04)",
+      "computed": [
+        "270",
+        "421",
+        "2026-10-28",
+        "2,555",
+        "2026-11-04"
+      ],
+      "evidence_sha256": "3c173b26cf3401d75a13b7fe29084a4a1a2b0aa31e7b22e53915284e81c2a403",
+      "records": [
+        "docs/research/echo-collision/cutover.txt",
+        "docs/research/echo-organism-continuation/cutover.txt",
+        "docs/research/echo-organism-continuation/live-copy.txt"
+      ]
+    },
+    {
+      "id": "4.exit",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "4",
+      "statement": "at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19:27 UTC, about 8 hours later",
+      "computed": [
+        "7,664,060",
+        "2,563",
+        "2,143",
+        "19:27",
+        "8"
+      ],
+      "evidence_sha256": "58efa55343cc6b7c3ed7310bc95010a3a412e439798ba2fba41ad5f9487c6d4f",
+      "records": [
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal-2.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal-3.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/witness.jsonl.gz",
+        "docs/research/echo-collision/cutover.txt"
+      ]
+    },
+    {
+      "id": "4.summary",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "summary",
+      "statement": "Left; first meal 8 h later",
+      "computed": [
+        "8"
+      ],
+      "evidence_sha256": "58efa55343cc6b7c3ed7310bc95010a3a412e439798ba2fba41ad5f9487c6d4f",
+      "records": [
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal-2.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal-3.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/witness.jsonl.gz",
+        "docs/research/echo-collision/cutover.txt"
+      ]
+    },
+    {
+      "id": "readme.03.exit",
+      "document": "README.md",
+      "section": "03",
+      "statement": "It flew out 36 simulated minutes later.",
+      "computed": [
+        "36"
+      ],
+      "evidence_sha256": "9227fea8b6e6b7029f44d0f35aab3ee70f2f4ad2563dd211d32139d9fbfddaa3",
+      "records": [
+        "docs/research/echo-collision/cutover.txt"
       ]
     },
     {
@@ -2603,17 +2673,229 @@
       ]
     },
     {
+      "id": "readme.01.extent",
+      "document": "README.md",
+      "section": "01",
+      "statement": "The reconstruction covers 6.8 km × 6.8 km of procedural terrain",
+      "computed": [
+        "6.8",
+        "6.8"
+      ],
+      "model": "src/lib/siteData.ts",
+      "evidence_sha256": null,
+      "records": []
+    },
+    {
+      "id": "readme.02.short",
+      "document": "README.md",
+      "section": "02",
+      "statement": "· 22-second short",
+      "computed": [
+        "22"
+      ],
+      "evidence_sha256": "d193457940aa2aff6ee4367909bbd2c96498bbd665a8e6e937ae180868323afb",
+      "records": [
+        "public/film/RAIN-Lab-Short.mp4"
+      ]
+    },
+    {
+      "id": "readme.07.node",
+      "document": "README.md",
+      "section": "07",
+      "statement": "Use **Node.js 22.18+**",
+      "computed": [
+        "22.18"
+      ],
+      "evidence_sha256": "e2956f450ae3f6fdea16ff67769a2051f126a86721dd4f9b71e0728cb5fceae4",
+      "records": [
+        "package.json"
+      ]
+    },
+    {
+      "id": "readme.10.license",
+      "document": "README.md",
+      "section": "10",
+      "statement": "use the [Apache License 2.0",
+      "computed": [
+        "2.0"
+      ],
+      "evidence_sha256": "5efc36c4e18ad7dd2e8d53bd6cf5b6a1869fd005a27f971e88ea88dc9e700353",
+      "records": [
+        "LICENSE"
+      ]
+    },
+    {
+      "id": "readme.03.all-seeds",
+      "document": "README.md",
+      "section": "03",
+      "statement": "**With all seeds** selects hours 87–90. The fly under the old physics spent **2,744 seconds** inside a solid. Its counterpart stayed outside.",
+      "computed": [
+        "87",
+        "90",
+        "2,744"
+      ],
+      "model": "src/guide/collision/trials.ts",
+      "evidence_sha256": "ce58ec54714bf703b484518463f93ec1ab62f8d112e448b75f13e350d7b2e393",
+      "records": [
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-301.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-302.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-303.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-304.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-305.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-306.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-307.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-308.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-309.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-310.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-311.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-312.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-181.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-182.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-183.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-184.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-185.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-186.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-187.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-188.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-189.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-190.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-191.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-192.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-201.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-202.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-203.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-204.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-205.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-206.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-207.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-208.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-209.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-210.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-211.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-212.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-301.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-302.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-303.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-304.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-305.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-306.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-307.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-308.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-309.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-310.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-311.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-312.jsonl"
+      ]
+    },
+    {
+      "id": "readme.03.held-out",
+      "document": "README.md",
+      "section": "03",
+      "statement": "**Without 308** selects hours 78–81. Both flies were still outside.",
+      "computed": [
+        "308",
+        "78",
+        "81"
+      ],
+      "model": "src/guide/collision/trials.ts",
+      "evidence_sha256": "ce58ec54714bf703b484518463f93ec1ab62f8d112e448b75f13e350d7b2e393",
+      "records": [
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-301.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-302.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-303.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-304.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-305.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-306.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-307.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-308.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-309.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-310.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-311.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/control-312.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-181.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-182.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-183.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-184.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-185.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-186.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-187.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-188.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-189.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-190.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-191.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-192.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-201.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-202.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-203.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-204.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-205.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-206.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-207.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-208.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-209.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-210.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-211.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-212.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-301.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-302.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-303.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-304.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-305.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-306.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-307.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-308.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-309.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-310.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-311.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-312.jsonl"
+      ]
+    },
+    {
+      "id": "readme.04.ablation",
+      "document": "README.md",
+      "section": "04",
+      "statement": "accepted fewer than 25% of the scheduled windows in every condition with a pulse",
+      "computed": [
+        "25"
+      ],
+      "evidence_sha256": "b38f84b83ad3ea85e7e7c75d04047ae69e7b837d80806f384018886dfb28944f",
+      "records": [
+        "experiments/crosslab/component-ablation/protocol.json",
+        "experiments/crosslab/component-ablation/record/result.json"
+      ]
+    },
+    {
+      "id": "readme.04.finite-clock",
+      "document": "README.md",
+      "section": "04",
+      "statement": "the ideal positive-outcome probabilities are 0.853553 for reporting noise and 0.5 for phase noise. Classify the mechanism as reporting noise if at least 13 of 18 independent measurements are positive. The exact false-positive rate is 4.8126% and the false-negative rate is 3.7766%.",
+      "computed": [
+        "0.853553",
+        "0.5",
+        "13",
+        "18",
+        "4.8126",
+        "3.7766"
+      ],
+      "model": "scripts/claims/bound/crosslab.ts",
+      "evidence_sha256": "7c6f5fe8593a696a8d232cfa24acb8c23a86c5f37e83ad9d016f92774f3c5da6",
+      "records": [
+        "docs/finite_clock_discrimination.ipynb"
+      ]
+    },
+    {
       "id": "readme.04.recomputed",
       "document": "README.md",
       "section": "04",
-      "statement": "**309 of the 349 quantities**",
+      "statement": "**317 of the 349 quantities**",
       "computed": [
-        "309",
+        "317",
         "349"
       ],
       "model": "scripts/claims/check.ts",
-      "evidence_sha256": "2dd6dca2b9cbacec31e5b35171cbe7a6faee8859739f562a3a8a31111efd1856",
+      "evidence_sha256": "8947be904095c626f883b3b7eac6660ecb6f5356a2e3c46dcaea34a620d81478",
       "records": [
+        "LICENSE",
         "README.md",
         "docs/ECHO_COLLISION.md",
         "docs/RESEARCH_CLAIMS.md",
@@ -2670,8 +2952,10 @@
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-310.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-311.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-312.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal-2.txt.gz",
         "docs/benchmarks/echo-collision/2026-11-04/live/journal-3.txt.gz",
         "docs/benchmarks/echo-collision/2026-11-04/live/journal.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/witness.jsonl.gz",
         "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/dev/summary.json",
         "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/protocol.json",
         "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json",
@@ -2715,14 +2999,23 @@
         "docs/benchmarks/homeostasis/homeostasis-v1-heldout.json",
         "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/plan.json",
         "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/registry-run.json",
+        "docs/finite_clock_discrimination.ipynb",
+        "docs/research/echo-collision/cutover.txt",
+        "docs/research/echo-organism-continuation/cutover.txt",
+        "docs/research/echo-organism-continuation/live-copy.txt",
+        "experiments/crosslab/component-ablation/protocol.json",
+        "experiments/crosslab/component-ablation/record/result.json",
         "fly-neural/experiments/shiu2024-v783.json",
+        "package.json",
+        "public/film/RAIN-Lab-Short.mp4",
         "src/bethesda/ecology/protocols/homeostasis-v1.json",
         "src/bethesda/firstContact/protocols/recognition-v1.json"
       ]
     }
   ],
   "records": {
-    "README.md": "8703248df33e2a4086531266d9b436a93b2b599734bfb4de08a451353afb55a2",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "14f4874598a4317eacc92693e34f09a3f62b7528d7fb70297b3e7ddc6c19b0ff",
     "docs/ECHO_COLLISION.md": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
     "docs/RESEARCH_CLAIMS.md": "59fa4169235a2ada0d105f44103e8a43421047e9e982bae9f1ba731a6219433e",
     "docs/benchmarks/echo-acquired/2026-11-02/city.jsonl": "868c057983745b0c231290ee982d86686358e6c18fd6d4cf52ad4c5f2f8cd71b",
@@ -2778,8 +3071,10 @@
     "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-310.jsonl": "a756367eb9da2882baa1364f6a8f7a6d9f6a0350d17bed86d5cff1e256a6ebe3",
     "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-311.jsonl": "cd7675868a0d7c8cddc7fd9f66468a88f6c1382f52771bb434ab74779bf15551",
     "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-312.jsonl": "4cf0a5188de6cc68930e120355483be55d1a9c1b8e415ac6f46556a55421d3ac",
+    "docs/benchmarks/echo-collision/2026-11-04/live/journal-2.txt.gz": "81321637bdc4c8b58de47aa80dee3a9d4eb55ccc7354230bb33702f0dc1b3d4c",
     "docs/benchmarks/echo-collision/2026-11-04/live/journal-3.txt.gz": "78ca62f67cb3388972e49b3e60b8beff0da8f4ce4fc6e4d4b55cf25a5d2b83e3",
     "docs/benchmarks/echo-collision/2026-11-04/live/journal.txt.gz": "10d7951ec59a23124e069b22d9f7db1026296ed2f7294c1399ce3dfbe59eff60",
+    "docs/benchmarks/echo-collision/2026-11-04/live/witness.jsonl.gz": "867731e5c50bfd6cf281887d3769c89447df23c107f8b3a2c46cea47740f7f05",
     "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/dev/summary.json": "dfaeac9b346b45874c713629e1a1d0384682aeae579ebb7b951b86ca567f4d2e",
     "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/protocol.json": "1483c1bdf4095dcfe7b5578d9f4f9d5f430e1c83cf70a65f55047213d9742013",
     "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json": "0d5293e08685cbaf5a4a5cd90134148f16b1686f041e6ce83c4b6a21837b234a",
@@ -2823,7 +3118,15 @@
     "docs/benchmarks/homeostasis/homeostasis-v1-heldout.json": "755534c5561bd87fc908d5c335e1cf05fb9054ddb649e05cbefe7cb7db0f3758",
     "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/plan.json": "f93f292d7a6e818408e6a9f9cba3cb1a1e4b70ebec7deeca27745716c91528df",
     "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/registry-run.json": "942bafb6e45cb7974edd8f262f44be32651f2e0e314746ca87ba433671072dbd",
+    "docs/finite_clock_discrimination.ipynb": "aa0cd288b98d8f3f1ecb16744e999fc2542ca2057d9116052a585d68ac8f1798",
+    "docs/research/echo-collision/cutover.txt": "8b38e0744fc8346bf48b05d8b16e1980cb574e421634970594904f991476c583",
+    "docs/research/echo-organism-continuation/cutover.txt": "cd0da79a74741f8c80b1ba456ee21b3b4382d6090451f64cd4d9d827675007c5",
+    "docs/research/echo-organism-continuation/live-copy.txt": "ad141aa83aab0e3874f2b4559a581d99775a53d3533650c89afdab71b033583d",
+    "experiments/crosslab/component-ablation/protocol.json": "14b63a7596b68196eb3f795e1805de0a6b6751ea317f7797f1dc3f64acd3d238",
+    "experiments/crosslab/component-ablation/record/result.json": "51bc1626296be85833a93b8cab8ddc2f60d7a3c6ba854d1f713e9c10e0da5750",
     "fly-neural/experiments/shiu2024-v783.json": "add727acaf3406309ec4b31d9160f83857225c4db1ae04a266ac3d88faf3e9f8",
+    "package.json": "e6cf481e0a2eb0b10a46262bd27c888f4f5a5db32306c49854495c203c257e2a",
+    "public/film/RAIN-Lab-Short.mp4": "bb0ca9607319fba981c56f68755372b969e94f2a68beb3644770c094890033b8",
     "src/bethesda/ecology/protocols/homeostasis-v1.json": "c1350c0561586fa795358502b5c44c70eafe3182a8d9ce79f62a9a1afeeae2fd",
     "src/bethesda/firstContact/protocols/recognition-v1.json": "b3044fa9ab424f805903245faa6f753e49a6f73424eb36b973c52e5a04285b9f"
   }

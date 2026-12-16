@@ -1,0 +1,49 @@
+name: Nightly slow tests
+
+# The unit suite is split in two tiers by `vitest.config.ts` (see its
+# SLOW_TESTS list and the rule that chose it). CI runs `test:fast` on every push
+# and pull request; this workflow runs the other tier, `test:slow`, once a
+# night against the default branch, and on demand against any branch. Together
+# the two tiers are `test:run`: no test is skipped, only scheduled.
+#
+# Like CI, it references no user-defined secret and needs no write access.
+on:
+  schedule:
+    # 03:17 UTC, off the hour, when no other daily workflow here is scheduled.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-slow-tests-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  slow-tests:
+    name: Slow unit-test tier
+    runs-on: ubuntu-24.04
+    # The tier took about 16 minutes of a 16-minute full run on a 4-CPU
+    # container; a 2-CPU runner can take twice that, and the install can take
+    # most of a quarter of an hour on its own.
+    timeout-minutes: 90
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies from the lockfile
+        run: bun install --frozen-lockfile
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "1"
+
+      - name: Toolchain and single-lockfile boundary
+        run: bun run toolchain:check
+
+      - name: Slow unit tests
+        run: bun run test:slow

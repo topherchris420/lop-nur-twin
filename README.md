@@ -2,6 +2,22 @@
 
 Lop Nur Twin is an open-source laboratory for experiments in simulated worlds, built at [Vers3Dynamics](https://vers3dynamics.com).
 
+## Quickstart (two minutes)
+
+You need Node.js 22.18 or later and exactly **Bun 1.3.11**, the version pinned in [package.json](package.json). `bun run toolchain:check` fails on any other Bun, newer ones included, and tells you how to install the right one.
+
+```sh
+curl -fsSL https://bun.sh/install | bash -s "bun-v1.3.11"   # or: npm install -g bun@1.3.11
+git clone https://github.com/topherchris420/lop-nur-twin.git
+cd lop-nur-twin
+bun run toolchain:check         # Bun 1.3.11 and Node 22.18+
+bun install --frozen-lockfile   # install from the lockfile
+bun run dev                     # run the app at http://localhost:5173
+bun run test:fast               # fast unit tests, about 3 minutes on 4 cores
+```
+
+`bun run test:fast` leaves out the slowest test files; `bun run test:run` runs the whole suite, and CI runs the slow files nightly. [Full setup](docs/GETTING_STARTED.md) · [Reproduce the work](#07-reproduce-the-work)
+
 We ran a [four-day experiment](https://lop-nur-twin.vercel.app/collision-lab#study) with a digital fly in a model of Bethesda, Maryland. Then we changed the collision code and repeated the run with the same random seed. The fly ate **83 meals** in each run. In one, it spent nearly seven hours trapped inside a building.
 
 **What must a simulated world remember?**
@@ -135,7 +151,7 @@ ECHO’s persistent run began on 26 October 2026. Each checkpoint names its pare
 
 ## 04. Research results and their records
 
-The [claims register](docs/RESEARCH_CLAIMS.md) pairs each finding with the evidence for it and the limits of the test. The test suite recomputes **309 of the 349 quantities** in the register from committed records. A match tells us the document agrees with its source. The experimental design determines what we can conclude.
+The [claims register](docs/RESEARCH_CLAIMS.md) pairs each finding with the evidence for it and the limits of the test. The test suite recomputes **317 of the 349 quantities** in the register from committed records. A match tells us the document agrees with its source. The experimental design determines what we can conclude.
 
 | Experiment                                                                                       | Intervention and result                                                                                                                                                                                                                                                                                                                       |
 | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -209,11 +225,13 @@ The [neural shadow experiment](docs/ORIGINALS_LIVE_NEURAL_SHADOW.md) estimates a
 
 ## 07. Reproduce the work
 
-Use **Node.js 22.18+** and **Bun 1.3.11**, the release pinned in [package.json](package.json). The base app runs locally without an account, API keys or a model server. Starting it leaves the hosted flies untouched.
+Use **Node.js 22.18+** and **Bun 1.3.11**, the release pinned in [package.json](package.json). The pin is exact: CI, the container image and the reproducible manifests all use that one release, and `bun run toolchain:check` fails on any other Bun, newer ones included. The base app runs locally without an account, API keys or a model server. Starting it leaves the hosted flies untouched.
 
 ```sh
+curl -fsSL https://bun.sh/install | bash -s "bun-v1.3.11"   # the exact pinned Bun
 git clone https://github.com/topherchris420/lop-nur-twin.git
 cd lop-nur-twin
+bun run toolchain:check                                     # confirms Bun 1.3.11 and Node 22.18+
 bun install --frozen-lockfile
 bun run dev
 ```

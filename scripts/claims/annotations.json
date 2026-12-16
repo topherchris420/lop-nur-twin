@@ -63,18 +63,6 @@
       "source_refs": ["locked-source-02"]
     },
     {
-      "id": "summary.q10",
-      "value": "8",
-      "context": "loyed-echo-out) | Observation of the original | Left; first meal 8 h later | | - | [The self-model compensates for a hidden impairment (ECHO-01)](#5-th",
-      "verification_kind": "external-source-locked",
-      "category": "empirical",
-      "reason": "Approximate elapsed time is quoted from the archived first-meal narrative.",
-      "resolution_status": "unresolved",
-      "unresolved_reason": "Journal samples can bracket feeding, but the exact exit event used by the narrative is in an unavailable original checkpoint.",
-      "next_step": "Pin the exit checkpoint event and bracket the first meal from existing journal samples, with the approximation rule stated.",
-      "source_refs": ["locked-source-03"]
-    },
-    {
       "id": "1.q1",
       "value": "162",
       "context": "chain failed at their first seal, and the cause was found (issue 162) and fixed. The adaptation suite's benchmark O2 (0 of 2 sealed replays) was measured",
@@ -204,42 +192,6 @@
       "source_refs": ["locked-source-05"]
     },
     {
-      "id": "2.q1",
-      "value": "270",
-      "context": "r's approval. - **Result.** ECHO v2 (2026-10-27), v3 (checkpoint 270), the organism (checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,5",
-      "verification_kind": "external-source-locked",
-      "category": "empirical",
-      "reason": "The era table documents four engine continuations and the named checkpoints.",
-      "resolution_status": "unresolved",
-      "unresolved_reason": "The era narrative is committed, but the original continuation checkpoint chains are not.",
-      "next_step": "Verify the unchanged birth, parent lineage and kept graph hashes against read-only archived checkpoints and both producing releases.",
-      "source_refs": ["locked-source-02"]
-    },
-    {
-      "id": "2.q2",
-      "value": "421",
-      "context": "O v2 (2026-10-27), v3 (checkpoint 270), the organism (checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,555, 2026-11-04). The whole chai",
-      "verification_kind": "external-source-locked",
-      "category": "empirical",
-      "reason": "The era table documents four engine continuations and the named checkpoints.",
-      "resolution_status": "unresolved",
-      "unresolved_reason": "The era narrative is committed, but the original continuation checkpoint chains are not.",
-      "next_step": "Verify the unchanged birth, parent lineage and kept graph hashes against read-only archived checkpoints and both producing releases.",
-      "source_refs": ["locked-source-02"]
-    },
-    {
-      "id": "2.q3",
-      "value": "2,555",
-      "context": "checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,555, 2026-11-04). The whole chain verifies under each era's exact versions. - **Limitati",
-      "verification_kind": "external-source-locked",
-      "category": "empirical",
-      "reason": "The era table documents four engine continuations and the named checkpoints.",
-      "resolution_status": "unresolved",
-      "unresolved_reason": "The era narrative is committed, but the original continuation checkpoint chains are not.",
-      "next_step": "Verify the unchanged birth, parent lineage and kept graph hashes against read-only archived checkpoints and both producing releases.",
-      "source_refs": ["locked-source-02"]
-    },
-    {
       "id": "4.q1",
       "value": "0",
       "context": "y, carried it to its first meal; remembered food places stood at 0, so that meal was not memory-guided. - **Result.** `body-left-solid` at tick 7,664,0",
@@ -250,54 +202,6 @@
       "unresolved_reason": "The original memory graph at the first meal is absent; the citation is not a recomputation of its contents.",
       "next_step": "Read the preserved checkpoint graph and define the counted food-memory nodes before adding a binding.",
       "source_refs": ["locked-source-06"]
-    },
-    {
-      "id": "4.q2",
-      "value": "7,664,060",
-      "context": "l was not memory-guided. - **Result.** `body-left-solid` at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19",
-      "verification_kind": "external-source-locked",
-      "category": "empirical",
-      "reason": "The cutover report names the exit event and its original checkpoint.",
-      "resolution_status": "unresolved",
-      "unresolved_reason": "The sampled witness positions are present, but the exit event and checkpoint body are not.",
-      "next_step": "Provide a pinned read-only copy of the original exit checkpoint; do not infer its exact event tick from interpolated witness positions.",
-      "source_refs": ["locked-source-07"]
-    },
-    {
-      "id": "4.q3",
-      "value": "2,563",
-      "context": "d. - **Result.** `body-left-solid` at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19:27 UTC, about 8 h",
-      "verification_kind": "external-source-locked",
-      "category": "empirical",
-      "reason": "The cutover report names the exit event and its original checkpoint.",
-      "resolution_status": "unresolved",
-      "unresolved_reason": "The sampled witness positions are present, but the exit event and checkpoint body are not.",
-      "next_step": "Provide a pinned read-only copy of the original exit checkpoint; do not infer its exact event tick from interpolated witness positions.",
-      "source_refs": ["locked-source-07"]
-    },
-    {
-      "id": "4.q4",
-      "value": "2,143",
-      "context": "esult.** `body-left-solid` at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19:27 UTC, about 8 hours lat",
-      "verification_kind": "external-source-locked",
-      "category": "empirical",
-      "reason": "The report distinguishes the deployed individual's exit delay from the rehearsal copy's shorter delay.",
-      "resolution_status": "unresolved",
-      "unresolved_reason": "The elapsed time depends on the unavailable original exit event, not only the sampled trajectory.",
-      "next_step": "Derive elapsed seconds from the preserved repair and exit ticks using that release's recorded time step.",
-      "source_refs": ["locked-source-08"]
-    },
-    {
-      "id": "4.q5",
-      "value": "8",
-      "context": "d seconds after the repair; first meal at about 19:27 UTC, about 8 hours later, its first since 2026-11-01. - **Limitations.** One individual, no contr",
-      "verification_kind": "external-source-locked",
-      "category": "empirical",
-      "reason": "Approximate elapsed time is quoted from the archived first-meal narrative.",
-      "resolution_status": "unresolved",
-      "unresolved_reason": "Journal samples can bracket feeding, but the exact exit event used by the narrative is in an unavailable original checkpoint.",
-      "next_step": "Pin the exit checkpoint event and bracket the first meal from existing journal samples, with the approximation rule stated.",
-      "source_refs": ["locked-source-03"]
     },
     {
       "id": "8.q10",
@@ -471,12 +375,6 @@
       "quote": "Each engine change reached the individual only through a recorded continuation: a checkpoint at the unchanged tick, with the same birth, whose parent is the exact head, and which is committed only if removing the declared additions gives back the source graph's SHA-256 exactly. | Era | Began | Transition and its event | Checkpoint (tick) | Continued from release | Record | | ------------------- | ---------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------- | | 1. Reduced-order | 2026-10-26 | Birth | 0 | — | [Operations](BETHESDA_CONTINUOUS_LIFE.md#status-durable-on-one-machine-living-on-one-vm) | | 2. ECHO v2 | 2026-10-27 | `digital-fly/7` → `/8`, ECHO wraps the controller: `engine-upgrade` | number not stated here; tick 405,966 ([verify report](research/echo-organism-continuation/report-verify.json)) | `c8b5fb1` | [Runbook](BETHESDA_CONTINUOUS_LIFE.md#preserve-the-deployed-individual-while-enabling-echo-v2) | | 3. ECHO v3 | 2026-10-27 | Self-model v2 → v3: `self-model-upgrade` | 270, at head 269's tick, 794,842 ([rehearsal](ECHO_ORGANISM_CONTINUATION.md#rehearsal-on-the-deployed-individuals-backup)) | `3db627b` | [Runbook](BETHESDA_CONTINUOUS_LIFE.md#continue-the-echo-v2-individual-on-echo-v3) | | 4. Organism | 2026-10-28 | Mushroom body, odour filters, physiology, archive: `organism-continuation` | 421 (1,244,222) | `d25e1f3` | [As it ran](ECHO_ORGANISM_CONTINUATION.md#the-cutover-as-it-ran) | | (no engine change) | 2026-11-02 | Release `62bd125` → `bdb7c02`, an observer that leaves no trace: a `gap` | #2,026 the last sealed by `62bd125`; #2,027 the first by `bdb7c02` | — | [Replaying it](BETHESDA_CONTINUOUS_LIFE.md#replaying-it) | | 5. Repaired physics | 2026-11-04 | `digital-fly/8` → `/9`, one label changes: `physics-repair` | 2,555 (7,642,634) | `bdb7c02` | [As it ran](ECHO_COLLISION.md#the-cutover-as-it-ran) |"
     },
     {
-      "id": "locked-source-03",
-      "path": "docs/ECHO_COLLISION.md",
-      "sha256": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
-      "quote": "The deployed fly first ate at about 19:27Z, about 8 hours after it left the building, and its first food since 2026-11-01:"
-    },
-    {
       "id": "locked-source-04",
       "path": "docs/ECHO_STEWARDSHIP.md",
       "sha256": "c0f4b8988b13f7e19c4eb1c2102f5eb73bf0c17bdfd34431ff69bcf5f7ab1ed7",
@@ -493,18 +391,6 @@
       "path": "docs/ECHO_COLLISION.md",
       "sha256": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
       "quote": "**What each part is:** leaving is what the repaired physics allowed. No long-flight goal was held: the copy below shows none at any minute from checkpoint 2557 to the exit, and no reason in the live samples names one. Recovery bout 80 is programmed upkeep. None of it is navigation, and none of it was learned. **The forecast.** While the fly was in that loop, nothing yet said whether it would end. So a copy of step 9's backup was run forward off the VM ([`forecast.ts`](research/echo-collision/forecast.ts), on Windows on ARM64, Node 24.22.1). The copy left at tick 7664060, at the same position to the last digit, about 11 minutes before the deployed fly did. That agreement covers those 15,426 ticks and nothing later: a copy is never the individual, and a replay is judged only on Linux arm64. The two have since parted. At tick 7684634 the copy was flying at (473.96, 13.20, 656.26) with reserve 0.256, and the deployed fly was resting at (473.39, 12.38, 658.67) with 0.261. By 14:36Z they were about 149 m apart. The cause was not isolated: Windows on arm64 is [already known to differ](BETHESDA_CONTINUOUS_LIFE.md#replaying-it), and the deployed chain reproduced on Linux arm64 over that same stretch (below). ### The first replay with seals required It passed, on the backup `bethesda-life-20261104T121554Z-e458f7cb3490.tar.gz`, in [run 41848867504](https://github.com/topherchris420/lop-nur-twin/actions/runs/41848867504): | Reading | Result | | ----------------------------- | -------------------------------- | | Checkpoints | 2566 to 2569, 9,000 ticks | | Seals reproduced | 3 of 3 | | Public ledger anchors checked | 16, none contradicted | | Machine | GitHub Linux arm64, Node 24.22.1 | The 13:23Z schedule had not started by 14:30Z, so this run was started by hand. It covers 15 simulated minutes after the fly left, and neither the continuation nor the exit. The next scheduled replay continued from where it ended ([run 41906800876](https://github.com/topherchris420/lop-nur-twin/actions/runs/41906800876)): checkpoints 2569 to 2639, 210,002 ticks, 70 of 70 seals, ending before the first meal. Earlier checkpoints stay outside this check: `bdb7c02`'s seals cannot be reproduced (issue 162). **Since then** (added 2026-11-05, from `replays.jsonl` on the ledger branch): two more scheduled replays continued the chain to #2,927, 435,001 and 429,000 ticks with 145 of 145 and 143 of 143 seals ([run 41990768807](https://github.com/topherchris420/lop-nur-twin/actions/runs/41990768807), [run 42105731954](https://github.com/topherchris420/lop-nur-twin/actions/runs/42105731954)). From #2,566 to #2,927 that is 1,083,003 ticks and 361 of 361 seals, none of 19 ledger anchors contradicted. A passing replay shows that the recorded history follows from its start; the verdict does not say what that history holds, such as whether the fly went back into a solid. ### The first meals The deployed fly first ate at about 19:27Z, about 8 hours after it left the building, and its first food since 2026-11-01: | Reading | **Before:** 19:27Z, first line with a meal | **After:** 19:34Z, end of that bout | | -------- | ------------------------------------------ | ----------------------------------- | | Position | (267.2, 4.3, 579.3), feeding | (267.2, 4.3, 579.3), feeding | | Meals | 162, from 161 | 174 | | Reserve | 0.085 | 0.747 | It stood at 175 by 20:33Z. The forecast's copy had its first meal at a different place, (193.72, 5.00, 398.12), about 3 hours sooner, as its parting from the fly implied. **What each part is:** programmed upkeep carried it to that meal, four more times between the exit and 19:27Z. Reaching food is not learned: remembered places stand at 0, and nothing here shows it was navigation either. The olfactory search's turns stayed at 17 from 14:30Z to 20:36Z, so that search did not bring it there, and the journal does not say whether a long flight or chance did."
-    },
-    {
-      "id": "locked-source-07",
-      "path": "docs/ECHO_COLLISION.md",
-      "sha256": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
-      "quote": "| 10. Out of the solid | ~11:38:30 | `body-left-solid` at tick 7664060, (476.336, 12.561, 642.026), in flight, in checkpoint 2563. The witness puts it outside from the next sample, and on the ground at (476.29, 12.35, 642.11) |"
-    },
-    {
-      "id": "locked-source-08",
-      "path": "docs/ECHO_COLLISION.md",
-      "sha256": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
-      "quote": "The rehearsal's copy left 214 simulated seconds after its repair. The deployed fly took 2,143. The copy was on the ground when it crossed, and took off on a long flight. The deployed fly was in the air, and the repaired physics refuses a stand whose point is solid, so it could not land. The rehearsal had covered one starting state, and this was not it."
     },
     {
       "id": "locked-source-09",

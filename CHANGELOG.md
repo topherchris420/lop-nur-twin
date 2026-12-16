@@ -7,18 +7,44 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ## [Unreleased]
 
+### Added
+
+- A two-minute quickstart at the top of the README: the pinned Bun, the
+  toolchain check, the app and the fast tests.
+- Two test tiers. `bun run test:fast` runs every unit-test file except the
+  17 slowest (2,790 tests, about three minutes on four cores);
+  `bun run test:slow` runs those 17. `bun run test:run` still runs both, and
+  `vitest.config.ts` lists each slow file with its measured time.
+- A nightly workflow that runs the slow tier.
+- Claims bindings for register entries 2 and 4, read from the committed cutover
+  transcripts, witness and journals, and for the README's own numbers: the
+  terrain, the short film, the observation audit, the component ablation, the
+  finite-clock decision rule, the Node minimum and the licence. The register
+  recomputes 317 of its 349 quantities, up from 309, and the README 41 of 47,
+  up from 22. Each README number left unbound carries a stated reason, and a
+  test fails on one that has neither.
+- The Release workflow can rehearse a release: it builds and unpacks the
+  checksummed archive without publishing anything.
+- `deploy/smoke-test.sh` starts the image with `compose.yaml`'s hardening and
+  checks its listeners, health check, headers and static-only API answers. CI
+  runs it.
+
+### Changed
+
+- CI runs the fast test tier on every push and pull request; the slow tier
+  runs nightly.
+- `bun run toolchain:check` names the command that installs the pinned Bun when
+  the installed one differs, and the README says the pin is exact.
+- The README's install line points to GitHub Releases and to the source build
+  while no packaged download is listed.
+
 ### Fixed
 
+- On a phone, the claim inspector no longer covers the first-visit guide.
 - The container image now starts on a host with IPv6 disabled in the kernel.
   Before, nginx exited because `deploy/nginx.conf` always listened on
   `[::]:8080`. The image now listens on IPv4, and also on IPv6 where the kernel
   supports it. Set `LOP_NUR_IPV6=auto|on|off` to override.
-
-### Added
-
-- `deploy/smoke-test.sh` starts the image with `compose.yaml`'s hardening and
-  checks its listeners, health check, headers and static-only API answers. CI
-  runs it.
 
 ## [0.1.0] - 2026-12-14
 

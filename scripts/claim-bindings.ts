@@ -10,7 +10,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { BINDINGS, NOT_RECOMPUTED } from "./claims/bindings.js";
+import { BINDINGS, NOT_RECOMPUTED, README_NOT_RECOMPUTED } from "./claims/bindings.js";
 import { check, reportJson } from "./claims/check.js";
 import { PROFILES } from "./claims/documents.js";
 import { renderReport, REPORT_JSON, REPORT_MD } from "./claims/report.js";
@@ -57,7 +57,7 @@ for (const problem of verification.problems)
 if (failed.length > 0 || verification.problems.length > 0) process.exit(1);
 
 const files: [string, string][] = [
-  [REPORT_MD, renderReport(report, NOT_RECOMPUTED)],
+  [REPORT_MD, renderReport(report, NOT_RECOMPUTED, README_NOT_RECOMPUTED)],
   [REPORT_JSON, reportJson(report)],
   [VERIFICATION_JSON, verificationJson(verification)],
   [VERIFICATION_MD, renderVerification(verification)],

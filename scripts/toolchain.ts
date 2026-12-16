@@ -88,7 +88,9 @@ export function checkRuntime(
   }
   if (bunVersion.trim() !== expectedBun) {
     problems.push(
-      `Bun ${bunVersion.trim() || "unavailable"} differs from the packageManager pin ${expectedBun}`,
+      `Bun ${bunVersion.trim() || "unavailable"} differs from the packageManager pin ${expectedBun}; ` +
+        `install it with: curl -fsSL https://bun.sh/install | bash -s "bun-v${expectedBun}" ` +
+        `(see README, "Quickstart")`,
     );
   }
   return problems;

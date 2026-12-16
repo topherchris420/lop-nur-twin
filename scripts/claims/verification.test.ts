@@ -66,8 +66,8 @@ describe("atomic claim verification", () => {
     }
     expect(verified.entries_total).toBe(25);
     expect(verified.entry_counts).toEqual({
-      "script-derived": 16,
-      "external-source-locked": 9,
+      "script-derived": 17,
+      "external-source-locked": 8,
       "prose-only": 0,
     });
     expect(verified.entries.find((e) => e.id === "1")).toMatchObject({
@@ -104,16 +104,16 @@ describe("atomic claim verification", () => {
       "external-source-locked",
     );
     expect(verified.counts).toEqual({
-      "script-derived": 309,
-      "external-source-locked": 36,
+      "script-derived": 317,
+      "external-source-locked": 28,
       "prose-only": 4,
     });
-    expect(verified.unresolved_quantities).toBe(29);
+    expect(verified.unresolved_quantities).toBe(21);
   });
 
   it("accounts for all 103 original gaps and keeps identifiers in the denominator", () => {
     expect(verified.initial_audit.occurrences).toHaveLength(103);
-    expect(verified.initial_audit.now_script_derived).toBe(63);
+    expect(verified.initial_audit.now_script_derived).toBe(71);
     expect(
       verified.quantities
         .filter((q) => q.verification_kind === "prose-only")

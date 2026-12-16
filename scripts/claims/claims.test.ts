@@ -6,9 +6,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BINDINGS, NOT_RECOMPUTED } from "./bindings";
+import { BINDINGS, NOT_RECOMPUTED, README_NOT_RECOMPUTED } from "./bindings";
 import { check, reportJson, type Binding, type DocumentProfile } from "./check";
-import { PROFILES, REGISTER } from "./documents";
+import { PROFILES, README, REGISTER } from "./documents";
 import { numerals } from "./numerals";
 import { at, num, only, readJson, traced } from "./records";
 import { renderReport, REPORT_JSON, REPORT_MD } from "./report";
@@ -263,9 +263,26 @@ describe("the claims register and the README", () => {
     );
   });
 
+  it("leave no README quantity both unbound and unexplained, and no stale reason", () => {
+    const readme = report.documents.find((d) => d.path === README)!;
+    const unexplained = readme.sections.flatMap((s) =>
+      s.copied
+        .filter((v) => !README_NOT_RECOMPUTED[s.key]?.[v])
+        .map((v) => `${s.key} ${v}`),
+    );
+    expect(unexplained).toEqual([]);
+    // A reason outlives its use the moment a binding reaches its value.
+    const stale = Object.entries(README_NOT_RECOMPUTED).flatMap(([key, values]) =>
+      Object.keys(values)
+        .filter((v) => !readme.sections.find((s) => s.key === key)?.copied.includes(v))
+        .map((v) => `${key} ${v}`),
+    );
+    expect(stale).toEqual([]);
+  });
+
   it("are described by docs/claims/ exactly as the bindings give it", () => {
     for (const [path, text] of [
-      [REPORT_MD, renderReport(report, NOT_RECOMPUTED)],
+      [REPORT_MD, renderReport(report, NOT_RECOMPUTED, README_NOT_RECOMPUTED)],
       [REPORT_JSON, reportJson(report)],
     ] as const) {
       expect(existsSync(join(ROOT, path)), `${path} is missing`).toBe(true);
