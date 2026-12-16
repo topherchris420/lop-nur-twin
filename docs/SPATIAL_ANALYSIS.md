@@ -84,6 +84,19 @@ URL criteria are canonical and shareable. For example:
     /analysis?uncertainty=0&includeUnknown=1
     /analysis?spatialDate=2025-09-13&presence=established
 
+## Inspect a result
+
+Select a subject name in the results to read its claim, sources, uncertainty
+and model history beneath the row. You can open several at once. With a
+snapshot selected, each inspector answers what was knowable on the **spatial
+query date**. Changing that date updates the open claims that still match.
+The separate evidence timeline elsewhere on the page does not set this date.
+
+Select the name again to collapse a claim, or use **Close claim** at the end
+to return focus to its subject. Opening a claim leaves the query URL and
+exports unchanged. To bypass the result rows, use the link above the table
+to jump to the structure search.
+
 ## Exports
 
 Exports are generated from a successful query response, never by scraping the

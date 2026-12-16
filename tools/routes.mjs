@@ -534,12 +534,13 @@ console.log("\n=== keyboard navigation on /analysis ===");
   // the skip link's target would never reach the controls above the table.
   const { page } = await open(`${previewOrigin}/analysis`, { settle: 2000 });
   const stops = [];
-  // The budget has to cover every focus stop above the table, and `/analysis`
-  // now carries the evidence-mode radio group, two snapshot date pickers and
-  // the bookmark controls before the search field. Walking further is the point
-  // of the check — that the order is header, then controls, then rows — not a
-  // relaxation of it.
-  for (let index = 0; index < 130; index += 1) {
+  // Each spatial result adds a disclosure before the structure search.
+  // Walk the full order as well as testing the shortcut around those rows.
+  const disclosures = await page.$$eval(
+    "#spatial-query-results tbody th button",
+    (buttons) => buttons.length,
+  );
+  for (let index = 0; index < 130 + disclosures; index += 1) {
     await page.keyboard.press("Tab");
     stops.push(
       await page.evaluate(() => {
@@ -572,6 +573,12 @@ console.log("\n=== keyboard navigation on /analysis ===");
       searchStop !== -1 &&
       spatialSupportStop < searchStop,
     `skip link first, spatial support at ${spatialSupportStop + 1}, structure search at ${searchStop + 1} of ${stops.length}`,
+  );
+  await page.focus('a[href="#structure-search"]');
+  await page.keyboard.press("Enter");
+  check(
+    "skipping the spatial results focuses the structure search",
+    await page.evaluate(() => document.activeElement?.id === "structure-search"),
   );
   await page.close();
 }
@@ -695,6 +702,67 @@ console.log("\n=== deterministic spatial query ===");
     "spatial query ordering survives refresh",
     firstAfterReload === state.first,
     firstAfterReload.trim().slice(0, 40),
+  );
+
+  const trigger = "#spatial-query-results tbody th button";
+  const panel = "#spatial-query-results td > section";
+  const queryUrl = page.url();
+  const subjectOrder = () =>
+    page.$$eval(trigger, (buttons) =>
+      buttons.map((button) => button.textContent).join("\n"),
+    );
+  const initialOrder = await subjectOrder();
+  await page.focus(trigger);
+  await page.keyboard.press("Enter");
+  await page.waitForSelector(panel);
+  const opened = await page.evaluate(
+    (trigger, panel) => {
+      const button = document.querySelector(trigger);
+      const section = document.querySelector(panel);
+      return (
+        button.getAttribute("aria-expanded") === "true" &&
+        button.getAttribute("aria-controls") === section.id &&
+        section.id === "spatial-claim-tri-north" &&
+        section.textContent.includes("The evidence establishes") &&
+        section.textContent.includes("Entered this model")
+      );
+    },
+    trigger,
+    panel,
+  );
+  check(
+    "a pavement claim opens in place without changing the query",
+    opened && queryUrl === page.url(),
+  );
+
+  const date = TEMPORAL_SNAPSHOT_DATES[0];
+  await page.select("#spatial-date", date);
+  await page.waitForFunction(
+    (panel, date) => document.querySelector(panel)?.textContent.includes(`On ${date}:`),
+    {},
+    panel,
+    date,
+  );
+  check(
+    "the open claim follows the spatial snapshot and keeps the result order",
+    (await subjectOrder()) === initialOrder,
+  );
+  await page.focus(`${panel} button`);
+  await page.keyboard.press("Space");
+  await page.waitForSelector(panel, { hidden: true });
+  check(
+    "closing a spatial claim returns focus to its subject",
+    await page.evaluate(
+      (trigger) =>
+        document.activeElement === document.querySelector(trigger) &&
+        document.activeElement.getAttribute("aria-expanded") === "false",
+      trigger,
+    ),
+  );
+  check(
+    "inspecting a spatial result produced no page errors",
+    errors.length === 0,
+    errors[0] ?? "clean",
   );
   await page.close();
 }

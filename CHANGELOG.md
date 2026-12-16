@@ -9,6 +9,9 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Added
 
+- On `/analysis`, select a spatial result to inspect its sources, uncertainty
+  and model history in place. Open claims follow the spatial query date.
+  A link above the results jumps to the structure search.
 - A two-minute quickstart at the top of the README: the pinned Bun, the
   toolchain check, the app and the fast tests.
 - Two test tiers. `bun run test:fast` runs every unit-test file except the

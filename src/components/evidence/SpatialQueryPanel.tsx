@@ -1,4 +1,8 @@
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ChevronRight } from "lucide-react";
+import { ClaimInspector } from "@/components/evidence/ClaimInspector";
+import { inspectClaim } from "@/lib/claims";
 import {
   EVIDENCE_CLASSIFICATIONS,
   EVIDENCE_CLASSIFICATION_META,
@@ -19,9 +23,14 @@ import {
   SUBJECT_PRESENCE_VALUES,
   runSpatialQuery,
   type SpatialQuery,
+  type SpatialQueryResult,
   type SourceSupport,
 } from "@/lib/spatialQuery";
-import { TEMPORAL_SNAPSHOT_DATES, type SubjectPresence } from "@/lib/temporal";
+import {
+  TEMPORAL_SNAPSHOT_DATES,
+  temporalEventsForSubject,
+  type SubjectPresence,
+} from "@/lib/temporal";
 
 export interface SpatialQuerySearchState {
   kinds?: string;
@@ -409,6 +418,17 @@ export function SpatialQueryPanel({
           <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
             {successful.derivation}
           </p>
+          <p className="mt-2 text-sm">
+            {successful.results.length > 0
+              ? "Select a subject to inspect its evidence here. "
+              : "Try changing the filters or resetting the query. "}
+            <a
+              href="#structure-search"
+              className="text-primary focus-visible:ring-ring rounded underline underline-offset-2 focus-visible:ring-2 focus-visible:outline-none"
+            >
+              Skip to structure search
+            </a>
+          </p>
           <ScrollRegion label="Spatial query results" className="mt-3 overflow-x-auto">
             <table
               id="spatial-query-results"
@@ -449,58 +469,11 @@ export function SpatialQueryPanel({
               </thead>
               <tbody>
                 {successful.results.map((result) => (
-                  <tr
+                  <SpatialResultRow
                     key={result.subject.id}
-                    className="border-border border-b align-top"
-                  >
-                    <th scope="row" className="px-2 py-2 text-left font-medium">
-                      {result.subject.label}
-                      <span className="text-muted-foreground block font-mono text-[10px] font-normal">
-                        {result.subject.id}
-                      </span>
-                    </th>
-                    <td className="px-2 py-2">{KIND_LABELS[result.subject.kind]}</td>
-                    <td className="px-2 py-2">
-                      {EVIDENCE_CLASSIFICATION_META[result.subject.evidenceClass].glyph}{" "}
-                      {EVIDENCE_CLASSIFICATION_META[result.subject.evidenceClass].label}
-                    </td>
-                    <td className="px-2 py-2 font-mono">
-                      {result.distanceM === undefined
-                        ? "not stated"
-                        : formatDistanceM(result.distanceM)}
-                    </td>
-                    <td className="px-2 py-2 font-mono">
-                      {result.subject.uncertainty?.horizontalMeters === undefined
-                        ? "not stated"
-                        : `±${result.subject.uncertainty.horizontalMeters} m`}
-                    </td>
-                    <td className="px-2 py-2 font-mono">
-                      {result.presence ?? "not stated"}
-                    </td>
-                    <td className="px-2 py-2 font-mono">
-                      {result.subject.sourceIds.length === 0
-                        ? "none"
-                        : result.subject.sourceIds.join(", ")}
-                    </td>
-                    <td className="px-2 py-2">
-                      {result.subject.kind === "structure" ||
-                      result.subject.kind === "aircraft" ? (
-                        <Link
-                          to="/"
-                          search={{ structure: result.subject.id }}
-                          className="border-border hover:bg-accent focus-visible:ring-ring inline-block rounded border px-2 py-1 whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none"
-                        >
-                          Open
-                          <span className="sr-only">
-                            {" "}
-                            {result.subject.label} dossier in 3D
-                          </span>
-                        </Link>
-                      ) : (
-                        "not applicable"
-                      )}
-                    </td>
-                  </tr>
+                    result={result}
+                    snapshotDate={successful.query.snapshotDate}
+                  />
                 ))}
               </tbody>
             </table>
@@ -508,5 +481,116 @@ export function SpatialQueryPanel({
         </>
       )}
     </section>
+  );
+}
+
+// Keyed by subject, so expansion follows the result through reordering and
+// disappears when the result leaves the query. Only open rows read the ledger.
+function SpatialResultRow({
+  result,
+  snapshotDate,
+}: {
+  result: SpatialQueryResult;
+  snapshotDate: string | undefined;
+}) {
+  const { subject } = result;
+  const [expanded, setExpanded] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panelId = `spatial-claim-${subject.id}`;
+  const claim = expanded ? inspectClaim(subject.id, snapshotDate) : undefined;
+
+  return (
+    <>
+      <tr className="border-border border-b align-top">
+        <th scope="row" className="px-2 py-2 text-left font-medium">
+          <button
+            ref={trigger}
+            type="button"
+            aria-expanded={claim !== undefined}
+            aria-controls={claim === undefined ? undefined : panelId}
+            onClick={() => setExpanded(!expanded)}
+            className="text-primary focus-visible:ring-ring flex min-h-7 items-center gap-1 rounded text-left underline underline-offset-2 focus-visible:ring-2 focus-visible:outline-none"
+          >
+            <ChevronRight
+              className={expanded ? "size-4 shrink-0 rotate-90" : "size-4 shrink-0"}
+              aria-hidden="true"
+            />
+            <span>
+              <span className="sr-only">Inspect claim for </span>
+              {subject.label}
+            </span>
+          </button>
+          <span className="text-muted-foreground block font-mono text-[10px] font-normal">
+            {subject.id}
+          </span>
+        </th>
+        <td className="px-2 py-2">{KIND_LABELS[subject.kind]}</td>
+        <td className="px-2 py-2">
+          {EVIDENCE_CLASSIFICATION_META[subject.evidenceClass].glyph}{" "}
+          {EVIDENCE_CLASSIFICATION_META[subject.evidenceClass].label}
+        </td>
+        <td className="px-2 py-2 font-mono">
+          {result.distanceM === undefined
+            ? "not stated"
+            : formatDistanceM(result.distanceM)}
+        </td>
+        <td className="px-2 py-2 font-mono">
+          {subject.uncertainty?.horizontalMeters === undefined
+            ? "not stated"
+            : `±${subject.uncertainty.horizontalMeters} m`}
+        </td>
+        <td className="px-2 py-2 font-mono">{result.presence ?? "not stated"}</td>
+        <td className="px-2 py-2 font-mono">
+          {subject.sourceIds.length === 0 ? "none" : subject.sourceIds.join(", ")}
+        </td>
+        <td className="px-2 py-2">
+          {subject.kind === "structure" || subject.kind === "aircraft" ? (
+            <Link
+              to="/"
+              search={{ structure: subject.id }}
+              className="border-border hover:bg-accent focus-visible:ring-ring inline-block rounded border px-2 py-1 whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none"
+            >
+              Open
+              <span className="sr-only"> {subject.label} dossier in 3D</span>
+            </Link>
+          ) : (
+            "not applicable"
+          )}
+        </td>
+      </tr>
+
+      {claim === undefined ? null : (
+        <tr className="border-border bg-accent/20 border-b">
+          <td colSpan={8} className="px-4 py-4">
+            <section
+              id={panelId}
+              aria-labelledby={`${panelId}-heading`}
+              className="sticky left-4 max-w-[min(56rem,calc(100vw-4rem))] space-y-3"
+            >
+              <h3 id={`${panelId}-heading`} className="text-base font-semibold">
+                Claim inspector: {subject.label}
+              </h3>
+              <ClaimInspector
+                claim={claim}
+                events={temporalEventsForSubject(subject.id)}
+                density="comfortable"
+                headingLevel={4}
+                idPrefix={panelId}
+              />
+              <button
+                type="button"
+                className="border-border hover:bg-accent focus-visible:ring-ring rounded border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
+                onClick={() => {
+                  setExpanded(false);
+                  trigger.current?.focus();
+                }}
+              >
+                Close claim<span className="sr-only"> for {subject.label}</span>
+              </button>
+            </section>
+          </td>
+        </tr>
+      )}
+    </>
   );
 }

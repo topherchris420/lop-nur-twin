@@ -21,13 +21,14 @@ canvas, no animation and no timers.
 
 | Requirement                    | How                                                                                                                                                          |
 | :----------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Skip navigation                | First focusable element is a "Skip to spatial query results" link, visually hidden until focused; a second link reaches the structure table                  |
+| Skip navigation                | The first Tab reveals “Skip to spatial query results”. A link before the results moves focus to the structure search.                                        |
 | Descriptive page title         | Set on mount: "Structure analysis table — Lop Nur Twin (public-source model)"                                                                                |
 | Semantic headings              | One `<h1>`, `<h2>` per section, no level skipped                                                                                                             |
 | Landmarks                      | `<header>`, `<nav aria-label>`, `<section aria-labelledby>`, `<footer>`                                                                                      |
 | Proper table markup            | `<caption>`, `<thead>`, `<th scope="col">`, row headers as `<th scope="row">`                                                                                |
 | Full keyboard navigation       | Native controls plus one composite, the site plan; no keyboard traps, no positive `tabindex`                                                                 |
 | Site plan                      | Named SVG group; each footprint a link naming its status; one tab stop, arrows move spatially; the caption states the painted tally in words                 |
+| Spatial results                | Subject buttons announce expanded state. **Close claim** returns focus to the subject.                                                                       |
 | Logical tab order              | DOM order matches visual order                                                                                                                               |
 | Visible focus indicators       | `focus-visible:ring-2` on every link, button, input and checkbox, including the spatial query controls                                                       |
 | Screen-reader labels           | `<label for>` on the search field and every filter checkbox; `aria-describedby` hint; external links append a visually-hidden "(opens in a new tab)"         |

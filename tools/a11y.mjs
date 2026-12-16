@@ -142,9 +142,14 @@ const ROUTES = [
   // compared, so axe reads the inspector, the history list and the diff tables.
   {
     path: "/analysis?structure=hangar-main&claim=measurement-runway-length",
-    label: "Accessible analysis table (two claim inspectors open)",
+    label: "Analysis with structure, measurement and spatial claims open",
     gate: true,
     settle: 2000,
+    prepare: async (page) => {
+      await page.focus("#spatial-query-results tbody th button");
+      await page.keyboard.press("Enter");
+      await page.waitForSelector("#spatial-query-results td > section");
+    },
   },
   {
     path: "/compare?before=r2&after=r3",

@@ -918,14 +918,6 @@ function AnalysisView() {
           onChange={updateSpatialSearch}
           identity={spatialIdentity}
         />
-        <p className="mt-3 text-xs">
-          <a
-            href="#structure-table"
-            className="text-primary focus-visible:ring-ring underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:outline-none"
-          >
-            Skip to the complete structure table
-          </a>
-        </p>
 
         <section aria-labelledby="table-heading" className="mt-10">
           <h2 id="table-heading" className="text-lg font-semibold">
