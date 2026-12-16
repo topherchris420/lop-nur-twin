@@ -209,11 +209,13 @@ The [neural shadow experiment](docs/ORIGINALS_LIVE_NEURAL_SHADOW.md) estimates a
 
 ## 07. Reproduce the work
 
-Use **Node.js 22.18+** and **Bun 1.3.11**, the release pinned in [package.json](package.json). The base app runs locally without an account, API keys or a model server. Starting it leaves the hosted flies untouched.
+Use **Node.js 22.18+** and **Bun 1.3.11**, the release pinned in [package.json](package.json). The pin is exact: CI, the container image and the reproducible manifests all use that one release, and `bun run toolchain:check` fails on any other Bun, newer ones included. The base app runs locally without an account, API keys or a model server. Starting it leaves the hosted flies untouched.
 
 ```sh
+curl -fsSL https://bun.sh/install | bash -s "bun-v1.3.11"   # the exact pinned Bun
 git clone https://github.com/topherchris420/lop-nur-twin.git
 cd lop-nur-twin
+bun run toolchain:check                                     # confirms Bun 1.3.11 and Node 22.18+
 bun install --frozen-lockfile
 bun run dev
 ```
