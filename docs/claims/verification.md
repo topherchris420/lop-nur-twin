@@ -4,13 +4,13 @@
 > The hand-maintained annotations and source locks are in [annotations.json](../../scripts/claims/annotations.json).
 
 Every one of the **349 counted numeric occurrences** in the [research claims register](../RESEARCH_CLAIMS.md) has an explicit verification kind in [verification.json](verification.json).
-The original audit found **103 unrecomputed occurrences**. This change converts **63** of those to computations over committed artifacts, with the original counting rule intact.
-**29 occurrences remain unresolved.** Their citations are pinned, but source integrity does not establish that a source supports the claim. They remain in the denominator and outside the recomputed numerator.
+The original audit found **103 unrecomputed occurrences**. This change converts **71** of those to computations over committed artifacts, with the original counting rule intact.
+**21 occurrences remain unresolved.** Their citations are pinned, but source integrity does not establish that a source supports the claim. They remain in the denominator and outside the recomputed numerator.
 
 | Verification kind | Numeric occurrences | What the check establishes |
 | :-- | --: | :-- |
-| script-derived | 309 | Named successful bindings rebuild the displayed value from committed records or repository source. |
-| external-source-locked | 36 | A supporting citation's file checksum and quoted context are unchanged. Read its resolution status separately. |
+| script-derived | 317 | Named successful bindings rebuild the displayed value from committed records or repository source. |
+| external-source-locked | 28 | A supporting citation's file checksum and quoted context are unchanged. Read its resolution status separately. |
 | prose-only | 4 | An explicitly justified contextual identifier counted by the unchanged numeral rule; never an unsupported empirical result. |
 
 Scientific outcomes are separate from these kinds. A script-derived negative result stays negative. A source-locked claim can remain unresolved. A resolved verification means that the documented consistency check is satisfied, not that a hypothesis is true.
@@ -18,14 +18,14 @@ The unit is an occurrence, not a unique number: a quantity repeated in a summary
 
 ## Every register entry
 
-The **25 entry classifications** are 16 script-derived, 9 external-source-locked, 0 prose-only. These count whole entries, separately from the 349 numeric occurrences above.
+The **25 entry classifications** are 17 script-derived, 8 external-source-locked, 0 prose-only. These count whole entries, separately from the 349 numeric occurrences above.
 
 | Entry | verification_kind | Script-derived | Source-locked | Contextual identifiers | Unresolved | Reported outcome, unchanged |
 | :-- | :-- | --: | --: | --: | --: | :-- |
 | 1. ECHO's recent history can be recomputed independently | `external-source-locked` | 2 | 10 | 1 | 10 | 361 of 361 seals, #2,566–#2,927 |
-| 2. Engine changes reached ECHO without replacing it | `external-source-locked` | 0 | 3 | 0 | 3 | 4 recorded continuations |
+| 2. Engine changes reached ECHO without replacing it | `script-derived` | 3 | 0 | 0 | 0 | 4 recorded continuations |
 | 3. The old physics trapped flies in buildings; `digital-fly/9` fixes it | `script-derived` | 31 | 0 | 0 | 0 | 9 of 12 trapped → 0 of 12 |
-| 4. The repaired physics let the deployed ECHO out | `external-source-locked` | 0 | 5 | 0 | 5 | Left; first meal 8 h later |
+| 4. The repaired physics let the deployed ECHO out | `external-source-locked` | 4 | 1 | 0 | 1 | Left; first meal 8 h later |
 | 5. The self-model compensates for a hidden impairment (ECHO-01) | `script-derived` | 14 | 0 | 0 | 0 | Supported |
 | 6. The self-model attributes hidden changes better than simpler rules (ECHO-02) | `script-derived` | 14 | 0 | 0 | 0 | Supported, still overconfident |
 | 7. Memory, workspace and second look tests were inconclusive (ECHO-03–05) | `script-derived` | 15 | 0 | 0 | 0 | Inconclusive (all three) |
@@ -48,7 +48,7 @@ The **25 entry classifications** are 16 script-derived, 9 external-source-locked
 | 24. Shadow mode preserved research-copy behavior; an active benefit was not shown | `external-source-locked` | 20 | 4 | 0 | 0 | Shadow identical; no benefit |
 | 25. Held-out metrology did not demonstrate a plasticity benefit | `script-derived` | 32 | 0 | 1 | 0 | Inconclusive; small regression when severe |
 
-The summary table contributes 17 further occurrences: 11 script-derived, 6 external-source-locked, 0 prose-only. It is included in the overall totals above.
+The summary table contributes 17 further occurrences: 12 script-derived, 5 external-source-locked, 0 prose-only. It is included in the overall totals above.
 
 ## What remains unresolved
 
@@ -60,21 +60,13 @@ Next step: Provide a read-only, checksum-pinned snapshot of the relevant ledger 
 
 Quantities: `summary.q1` = `361`, `summary.q2` = `361`, `summary.q3` = `2,566`, `summary.q4` = `2,927`, `1.q4` = `2,566`, `1.q5` = `2,927`, `1.q6` = `1,083,003`, `1.q7` = `30`, `1.q8` = `361`, `1.q9` = `361`, `1.q10` = `19`. Sources: [locked-source-01](#locked-source-01).
 
-### summary.q5, 2.q1, 2.q2, 2.q3
+### summary.q5
 
 **Locked citation; unresolved evidence.** The era narrative is committed, but the original continuation checkpoint chains are not.
 
 Next step: Verify the unchanged birth, parent lineage and kept graph hashes against read-only archived checkpoints and both producing releases.
 
-Quantities: `summary.q5` = `4`, `2.q1` = `270`, `2.q2` = `421`, `2.q3` = `2,555`. Sources: [locked-source-02](#locked-source-02).
-
-### summary.q10, 4.q5
-
-**Locked citation; unresolved evidence.** Journal samples can bracket feeding, but the exact exit event used by the narrative is in an unavailable original checkpoint.
-
-Next step: Pin the exit checkpoint event and bracket the first meal from existing journal samples, with the approximation rule stated.
-
-Quantities: `summary.q10` = `8`, `4.q5` = `8`. Sources: [locked-source-03](#locked-source-03).
+Quantities: `summary.q5` = `4`. Sources: [locked-source-02](#locked-source-02).
 
 ### 1.q11
 
@@ -99,22 +91,6 @@ Quantities: `1.q12` = `1,993`, `1.q13` = `2,566`. Sources: [locked-source-05](#l
 Next step: Read the preserved checkpoint graph and define the counted food-memory nodes before adding a binding.
 
 Quantities: `4.q1` = `0`. Sources: [locked-source-06](#locked-source-06).
-
-### 4.q2, 4.q3
-
-**Locked citation; unresolved evidence.** The sampled witness positions are present, but the exit event and checkpoint body are not.
-
-Next step: Provide a pinned read-only copy of the original exit checkpoint; do not infer its exact event tick from interpolated witness positions.
-
-Quantities: `4.q2` = `7,664,060`, `4.q3` = `2,563`. Sources: [locked-source-07](#locked-source-07).
-
-### 4.q4
-
-**Locked citation; unresolved evidence.** The elapsed time depends on the unavailable original exit event, not only the sampled trajectory.
-
-Next step: Derive elapsed seconds from the preserved repair and exit ticks using that release's recorded time step.
-
-Quantities: `4.q4` = `2,143`. Sources: [locked-source-08](#locked-source-08).
 
 ### 16.q5
 
@@ -167,7 +143,7 @@ The [immutable baseline receipt](coverage-baseline.json) identifies commit `5a28
 | `summary.q3` | `2,566` | `ndependently) \| Observation of the original \| 361 of 361 seals, #2,566–#2,927 \| \| - \| [Engine changes reached ECHO without replacing it] (#2-engine-changes-` | external-source-locked | unresolved |
 | `summary.q4` | `2,927` | `ently) \| Observation of the original \| 361 of 361 seals, #2,566–#2,927 \| \| - \| [Engine changes reached ECHO without replacing it] (#2-engine-changes-reached` | external-source-locked | unresolved |
 | `summary.q5` | `4` | `cho-without-replacing-it) \| Observation of the original; tests \| 4 recorded continuations \| \| - \| [The old physics trapped flies in buildings; 'digital` | external-source-locked | unresolved |
-| `summary.q10` | `8` | `loyed-echo-out) \| Observation of the original \| Left; first meal 8 h later \| \| - \| [The self-model compensates for a hidden impairment (ECHO-01)] (#5-th` | external-source-locked | unresolved |
+| `summary.q10` | `8` | `loyed-echo-out) \| Observation of the original \| Left; first meal 8 h later \| \| - \| [The self-model compensates for a hidden impairment (ECHO-01)] (#5-th` | script-derived | resolved; `4.summary` |
 | `1.q1` | `162` | `chain failed at their first seal, and the cause was found (issue 162) and fixed. The adaptation suite's benchmark O2 (0 of 2 sealed replays) was measured` | prose-only | not-applicable |
 | `1.q2` | `0` | `ound (issue 162) and fixed. The adaptation suite's benchmark O2 (0 of 2 sealed replays) was measured on that chain, before the fix was deployed; it sta` | script-derived | resolved; `1.historical-negative` |
 | `1.q3` | `2` | `(issue 162) and fixed. The adaptation suite's benchmark O2 (0 of 2 sealed replays) was measured on that chain, before the fix was deployed; it stands a` | script-derived | resolved; `1.historical-negative` |
@@ -181,16 +157,16 @@ The [immutable baseline receipt](coverage-baseline.json) identifies commit `5a28
 | `1.q11` | `2,554` | ` comparable on Linux arm64 with the release's Node. Seals up to #2,554 can never be reproduced, and no replay passed between #1,993 and #2,566. - **Records` | external-source-locked | unresolved |
 | `1.q12` | `1,993` | `to #2,554 can never be reproduced, and no replay passed between #1,993 and #2,566. - **Records.** 'replays.jsonl' on the 'live-fly-ledger' branch; [Replayi` | external-source-locked | unresolved |
 | `1.q13` | `2,566` | `an never be reproduced, and no replay passed between #1,993 and #2,566. - **Records.** 'replays.jsonl' on the 'live-fly-ledger' branch; [Replaying it] (BETH` | external-source-locked | unresolved |
-| `2.q1` | `270` | `r's approval. - **Result.** ECHO v2 (2026-10-27), v3 (checkpoint 270), the organism (checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,5` | external-source-locked | unresolved |
-| `2.q2` | `421` | `O v2 (2026-10-27), v3 (checkpoint 270), the organism (checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,555, 2026-11-04). The whole chai` | external-source-locked | unresolved |
-| `2.q3` | `2,555` | `checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,555, 2026-11-04). The whole chain verifies under each era's exact versions. - **Limitati` | external-source-locked | unresolved |
+| `2.q1` | `270` | `r's approval. - **Result.** ECHO v2 (2026-10-27), v3 (checkpoint 270), the organism (checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,5` | script-derived | resolved; `2.continuations` |
+| `2.q2` | `421` | `O v2 (2026-10-27), v3 (checkpoint 270), the organism (checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,555, 2026-11-04). The whole chai` | script-derived | resolved; `2.continuations` |
+| `2.q3` | `2,555` | `checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,555, 2026-11-04). The whole chain verifies under each era's exact versions. - **Limitati` | script-derived | resolved; `2.continuations` |
 | `3.q9` | `96` | `ew (and 0 of 12 on each of two further seed sets). Mean meals in 96 h: 83.5 → 120.0; fewest 17 → 83. - **Uncertainty** (computed for this register from ` | script-derived | resolved; `3.meals` |
 | `3.q29` | `12` | `e on the repaired physics. - **Limitations.** Not preregistered; 12 seeds; one map. A repaired fly can still go hungry: 3 of 144 fly-days held no meal. ` | script-derived | resolved; `3.limitations` |
 | `4.q1` | `0` | `y, carried it to its first meal; remembered food places stood at 0, so that meal was not memory-guided. - **Result.** 'body-left-solid' at tick 7,664,0` | external-source-locked | unresolved |
-| `4.q2` | `7,664,060` | `l was not memory-guided. - **Result.** 'body-left-solid' at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19` | external-source-locked | unresolved |
-| `4.q3` | `2,563` | `d. - **Result.** 'body-left-solid' at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19:27 UTC, about 8 h` | external-source-locked | unresolved |
-| `4.q4` | `2,143` | `esult.** 'body-left-solid' at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19:27 UTC, about 8 hours lat` | external-source-locked | unresolved |
-| `4.q5` | `8` | `d seconds after the repair; first meal at about 19:27 UTC, about 8 hours later, its first since 2026-11-01. - **Limitations.** One individual, no contr` | external-source-locked | unresolved |
+| `4.q2` | `7,664,060` | `l was not memory-guided. - **Result.** 'body-left-solid' at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19` | script-derived | resolved; `4.exit` |
+| `4.q3` | `2,563` | `d. - **Result.** 'body-left-solid' at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19:27 UTC, about 8 h` | script-derived | resolved; `4.exit` |
+| `4.q4` | `2,143` | `esult.** 'body-left-solid' at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19:27 UTC, about 8 hours lat` | script-derived | resolved; `4.exit` |
+| `4.q5` | `8` | `d seconds after the repair; first meal at about 19:27 UTC, about 8 hours later, its first since 2026-11-01. - **Limitations.** One individual, no contr` | script-derived | resolved; `4.exit` |
 | `8.q7` | `0` | `d site 0.28 [0.14, 0.45], against −0.01 [−0.05, 0.01] erased and 0 for the copy. Stored, restored and replayed minds were byte-identical in 24 of 24. -` | script-derived | resolved; `8.preference` |
 | `8.q10` | `16` | ` byte-identical in 24 of 24. - **Limitations.** One genesis, one 16 m yard; in 69% of probes the fly reached no site in 300 s. Not preregistered. - **Re` | external-source-locked | resolved |
 | `9.q4` | `0.04` | `In the adaptation suite, benchmark B2 failed in all three runs (+0.04 development, −0.13 and −0.58 held out). Latency did not improve with experience: no ` | script-derived | resolved; `9.adaptation-negative` |
@@ -290,16 +266,6 @@ Locked context (literal source text):
 Each engine change reached the individual only through a recorded continuation: a checkpoint at the unchanged tick, with the same birth, whose parent is the exact head, and which is committed only if removing the declared additions gives back the source graph's SHA-256 exactly. | Era | Began | Transition and its event | Checkpoint (tick) | Continued from release | Record | | ------------------- | ---------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------- | | 1. Reduced-order | 2026-10-26 | Birth | 0 | — | [Operations](BETHESDA_CONTINUOUS_LIFE.md#status-durable-on-one-machine-living-on-one-vm) | | 2. ECHO v2 | 2026-10-27 | `digital-fly/7` → `/8`, ECHO wraps the controller: `engine-upgrade` | number not stated here; tick 405,966 ([verify report](research/echo-organism-continuation/report-verify.json)) | `c8b5fb1` | [Runbook](BETHESDA_CONTINUOUS_LIFE.md#preserve-the-deployed-individual-while-enabling-echo-v2) | | 3. ECHO v3 | 2026-10-27 | Self-model v2 → v3: `self-model-upgrade` | 270, at head 269's tick, 794,842 ([rehearsal](ECHO_ORGANISM_CONTINUATION.md#rehearsal-on-the-deployed-individuals-backup)) | `3db627b` | [Runbook](BETHESDA_CONTINUOUS_LIFE.md#continue-the-echo-v2-individual-on-echo-v3) | | 4. Organism | 2026-10-28 | Mushroom body, odour filters, physiology, archive: `organism-continuation` | 421 (1,244,222) | `d25e1f3` | [As it ran](ECHO_ORGANISM_CONTINUATION.md#the-cutover-as-it-ran) | | (no engine change) | 2026-11-02 | Release `62bd125` → `bdb7c02`, an observer that leaves no trace: a `gap` | #2,026 the last sealed by `62bd125`; #2,027 the first by `bdb7c02` | — | [Replaying it](BETHESDA_CONTINUOUS_LIFE.md#replaying-it) | | 5. Repaired physics | 2026-11-04 | `digital-fly/8` → `/9`, one label changes: `physics-repair` | 2,555 (7,642,634) | `bdb7c02` | [As it ran](ECHO_COLLISION.md#the-cutover-as-it-ran) |
 ```
 
-### locked-source-03
-
-[`docs/ECHO_COLLISION.md`](../../docs/ECHO_COLLISION.md) · SHA-256 `8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264`
-
-Locked context (literal source text):
-
-```text
-The deployed fly first ate at about 19:27Z, about 8 hours after it left the building, and its first food since 2026-11-01:
-```
-
 ### locked-source-04
 
 [`docs/ECHO_STEWARDSHIP.md`](../../docs/ECHO_STEWARDSHIP.md) · SHA-256 `c0f4b8988b13f7e19c4eb1c2102f5eb73bf0c17bdfd34431ff69bcf5f7ab1ed7`
@@ -328,26 +294,6 @@ Locked context (literal source text):
 
 ```text
 **What each part is:** leaving is what the repaired physics allowed. No long-flight goal was held: the copy below shows none at any minute from checkpoint 2557 to the exit, and no reason in the live samples names one. Recovery bout 80 is programmed upkeep. None of it is navigation, and none of it was learned. **The forecast.** While the fly was in that loop, nothing yet said whether it would end. So a copy of step 9's backup was run forward off the VM ([`forecast.ts`](research/echo-collision/forecast.ts), on Windows on ARM64, Node 24.22.1). The copy left at tick 7664060, at the same position to the last digit, about 11 minutes before the deployed fly did. That agreement covers those 15,426 ticks and nothing later: a copy is never the individual, and a replay is judged only on Linux arm64. The two have since parted. At tick 7684634 the copy was flying at (473.96, 13.20, 656.26) with reserve 0.256, and the deployed fly was resting at (473.39, 12.38, 658.67) with 0.261. By 14:36Z they were about 149 m apart. The cause was not isolated: Windows on arm64 is [already known to differ](BETHESDA_CONTINUOUS_LIFE.md#replaying-it), and the deployed chain reproduced on Linux arm64 over that same stretch (below). ### The first replay with seals required It passed, on the backup `bethesda-life-20261104T121554Z-e458f7cb3490.tar.gz`, in [run 41848867504](https://github.com/topherchris420/lop-nur-twin/actions/runs/41848867504): | Reading | Result | | ----------------------------- | -------------------------------- | | Checkpoints | 2566 to 2569, 9,000 ticks | | Seals reproduced | 3 of 3 | | Public ledger anchors checked | 16, none contradicted | | Machine | GitHub Linux arm64, Node 24.22.1 | The 13:23Z schedule had not started by 14:30Z, so this run was started by hand. It covers 15 simulated minutes after the fly left, and neither the continuation nor the exit. The next scheduled replay continued from where it ended ([run 41906800876](https://github.com/topherchris420/lop-nur-twin/actions/runs/41906800876)): checkpoints 2569 to 2639, 210,002 ticks, 70 of 70 seals, ending before the first meal. Earlier checkpoints stay outside this check: `bdb7c02`'s seals cannot be reproduced (issue 162). **Since then** (added 2026-11-05, from `replays.jsonl` on the ledger branch): two more scheduled replays continued the chain to #2,927, 435,001 and 429,000 ticks with 145 of 145 and 143 of 143 seals ([run 41990768807](https://github.com/topherchris420/lop-nur-twin/actions/runs/41990768807), [run 42105731954](https://github.com/topherchris420/lop-nur-twin/actions/runs/42105731954)). From #2,566 to #2,927 that is 1,083,003 ticks and 361 of 361 seals, none of 19 ledger anchors contradicted. A passing replay shows that the recorded history follows from its start; the verdict does not say what that history holds, such as whether the fly went back into a solid. ### The first meals The deployed fly first ate at about 19:27Z, about 8 hours after it left the building, and its first food since 2026-11-01: | Reading | **Before:** 19:27Z, first line with a meal | **After:** 19:34Z, end of that bout | | -------- | ------------------------------------------ | ----------------------------------- | | Position | (267.2, 4.3, 579.3), feeding | (267.2, 4.3, 579.3), feeding | | Meals | 162, from 161 | 174 | | Reserve | 0.085 | 0.747 | It stood at 175 by 20:33Z. The forecast's copy had its first meal at a different place, (193.72, 5.00, 398.12), about 3 hours sooner, as its parting from the fly implied. **What each part is:** programmed upkeep carried it to that meal, four more times between the exit and 19:27Z. Reaching food is not learned: remembered places stand at 0, and nothing here shows it was navigation either. The olfactory search's turns stayed at 17 from 14:30Z to 20:36Z, so that search did not bring it there, and the journal does not say whether a long flight or chance did.
-```
-
-### locked-source-07
-
-[`docs/ECHO_COLLISION.md`](../../docs/ECHO_COLLISION.md) · SHA-256 `8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264`
-
-Locked context (literal source text):
-
-```text
-| 10. Out of the solid | ~11:38:30 | `body-left-solid` at tick 7664060, (476.336, 12.561, 642.026), in flight, in checkpoint 2563. The witness puts it outside from the next sample, and on the ground at (476.29, 12.35, 642.11) |
-```
-
-### locked-source-08
-
-[`docs/ECHO_COLLISION.md`](../../docs/ECHO_COLLISION.md) · SHA-256 `8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264`
-
-Locked context (literal source text):
-
-```text
-The rehearsal's copy left 214 simulated seconds after its repair. The deployed fly took 2,143. The copy was on the ground when it crossed, and took off on a long flight. The deployed fly was in the air, and the repaired physics refuses a stand whose point is solid, so it could not land. The rehearsal had covered one starting state, and this was not it.
 ```
 
 ### locked-source-09

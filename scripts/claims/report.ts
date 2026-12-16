@@ -5,7 +5,7 @@
  */
 import { dirname } from "node:path";
 import type { BindingResult, DocumentCoverage, Report } from "./check.js";
-import { REGISTER } from "./documents.js";
+import { README, REGISTER } from "./documents.js";
 
 export const REPORT_MD = "docs/claims/README.md";
 export const REPORT_JSON = "docs/claims/bindings.json";
@@ -78,9 +78,20 @@ function coverageTable(
   ].join("\n");
 }
 
+/** Why a README quantity outside every bound sentence is not recomputed. */
+export interface Unbound {
+  /**
+   * `prose-only`: a name or an address written in digits, not a measurement.
+   * `unverified`: a measurement whose record is not in this repository.
+   */
+  kind: "prose-only" | "unverified";
+  reason: string;
+}
+
 export function renderReport(
   report: Report,
   notRecomputed: Readonly<Record<string, string>>,
+  readmeNotRecomputed: Readonly<Record<string, Readonly<Record<string, Unbound>>>> = {},
 ): string {
   const held = report.results.filter((r) => r.ok);
   const records = new Set(held.flatMap((r) => r.records));
@@ -105,7 +116,7 @@ export function renderReport(
     "numbers. The register's remaining quantities have a locked citation or an explicit",
     "contextual-identifier reason. Citation integrity and unresolved evidential support are",
     "reported separately; they never increase the recomputed count. README quantities outside",
-    "the bound sentences are outside the register classification contract.",
+    "the bound sentences are listed under the README's table, with the reason where one is given.",
   );
 
   say("## How much is recomputed");
@@ -146,6 +157,17 @@ export function renderReport(
             (s) =>
               `- **${s.key}. ${s.title}.** ${notRecomputed[s.key] ?? "No reason given."}`,
           ),
+        );
+      }
+    } else if (d.path === README) {
+      const copied = d.sections.flatMap((s) => s.copied.map((value) => ({ s, value })));
+      if (copied.length > 0) {
+        say("Quantities no binding recomputes, and why:");
+        say(
+          ...copied.map(({ s, value }) => {
+            const why = readmeNotRecomputed[s.key]?.[value];
+            return `- **${s.key}** \`${value}\`: ${why ? `${why.kind}. ${why.reason}` : "not yet classified."}`;
+          }),
         );
       }
     }

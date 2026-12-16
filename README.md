@@ -135,7 +135,7 @@ ECHO’s persistent run began on 26 October 2026. Each checkpoint names its pare
 
 ## 04. Research results and their records
 
-The [claims register](docs/RESEARCH_CLAIMS.md) pairs each finding with the evidence for it and the limits of the test. The test suite recomputes **309 of the 349 quantities** in the register from committed records. A match tells us the document agrees with its source. The experimental design determines what we can conclude.
+The [claims register](docs/RESEARCH_CLAIMS.md) pairs each finding with the evidence for it and the limits of the test. The test suite recomputes **317 of the 349 quantities** in the register from committed records. A match tells us the document agrees with its source. The experimental design determines what we can conclude.
 
 | Experiment                                                                                       | Intervention and result                                                                                                                                                                                                                                                                                                                       |
 | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

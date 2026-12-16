@@ -6,13 +6,13 @@
     {
       "path": "docs/RESEARCH_CLAIMS.md",
       "quantities": 349,
-      "recomputed": 309,
+      "recomputed": 317,
       "sections": [
         {
           "section": "summary",
           "title": "Summary",
           "quantities": 17,
-          "recomputed": 11
+          "recomputed": 12
         },
         {
           "section": "1",
@@ -24,7 +24,7 @@
           "section": "2",
           "title": "Engine changes reached ECHO without replacing it",
           "quantities": 3,
-          "recomputed": 0
+          "recomputed": 3
         },
         {
           "section": "3",
@@ -36,7 +36,7 @@
           "section": "4",
           "title": "The repaired physics let the deployed ECHO out",
           "quantities": 5,
-          "recomputed": 0
+          "recomputed": 4
         },
         {
           "section": "5",
@@ -169,19 +169,19 @@
     {
       "path": "README.md",
       "quantities": 47,
-      "recomputed": 22,
+      "recomputed": 27,
       "sections": [
         {
           "section": "01",
           "title": "Lop Nur and the evidence behind it",
           "quantities": 2,
-          "recomputed": 0
+          "recomputed": 2
         },
         {
           "section": "02",
           "title": "Explore the worlds",
           "quantities": 1,
-          "recomputed": 0
+          "recomputed": 1
         },
         {
           "section": "03",
@@ -211,7 +211,7 @@
           "section": "07",
           "title": "Reproduce the work",
           "quantities": 2,
-          "recomputed": 0
+          "recomputed": 1
         },
         {
           "section": "08",
@@ -229,7 +229,7 @@
           "section": "10",
           "title": "License and research use",
           "quantities": 1,
-          "recomputed": 0
+          "recomputed": 1
         }
       ]
     }
@@ -1052,6 +1052,63 @@
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-310.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-311.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-312.jsonl"
+      ]
+    },
+    {
+      "id": "2.continuations",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "2",
+      "statement": "v3 (checkpoint 270), the organism (checkpoint 421, 2026-10-28) and the repaired physics (checkpoint 2,555, 2026-11-04)",
+      "computed": [
+        "270",
+        "421",
+        "2026-10-28",
+        "2,555",
+        "2026-11-04"
+      ],
+      "evidence_sha256": "3c173b26cf3401d75a13b7fe29084a4a1a2b0aa31e7b22e53915284e81c2a403",
+      "records": [
+        "docs/research/echo-collision/cutover.txt",
+        "docs/research/echo-organism-continuation/cutover.txt",
+        "docs/research/echo-organism-continuation/live-copy.txt"
+      ]
+    },
+    {
+      "id": "4.exit",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "4",
+      "statement": "at tick 7,664,060 (checkpoint 2,563), 2,143 simulated seconds after the repair; first meal at about 19:27 UTC, about 8 hours later",
+      "computed": [
+        "7,664,060",
+        "2,563",
+        "2,143",
+        "19:27",
+        "8"
+      ],
+      "evidence_sha256": "58efa55343cc6b7c3ed7310bc95010a3a412e439798ba2fba41ad5f9487c6d4f",
+      "records": [
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal-2.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal-3.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/witness.jsonl.gz",
+        "docs/research/echo-collision/cutover.txt"
+      ]
+    },
+    {
+      "id": "4.summary",
+      "document": "docs/RESEARCH_CLAIMS.md",
+      "section": "summary",
+      "statement": "Left; first meal 8 h later",
+      "computed": [
+        "8"
+      ],
+      "evidence_sha256": "58efa55343cc6b7c3ed7310bc95010a3a412e439798ba2fba41ad5f9487c6d4f",
+      "records": [
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal-2.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal-3.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/witness.jsonl.gz",
+        "docs/research/echo-collision/cutover.txt"
       ]
     },
     {
@@ -2603,17 +2660,70 @@
       ]
     },
     {
+      "id": "readme.01.extent",
+      "document": "README.md",
+      "section": "01",
+      "statement": "The reconstruction covers 6.8 km × 6.8 km of procedural terrain",
+      "computed": [
+        "6.8",
+        "6.8"
+      ],
+      "model": "src/lib/siteData.ts",
+      "evidence_sha256": null,
+      "records": []
+    },
+    {
+      "id": "readme.02.short",
+      "document": "README.md",
+      "section": "02",
+      "statement": "· 22-second short",
+      "computed": [
+        "22"
+      ],
+      "evidence_sha256": "d193457940aa2aff6ee4367909bbd2c96498bbd665a8e6e937ae180868323afb",
+      "records": [
+        "public/film/RAIN-Lab-Short.mp4"
+      ]
+    },
+    {
+      "id": "readme.07.node",
+      "document": "README.md",
+      "section": "07",
+      "statement": "Use **Node.js 22.18+**",
+      "computed": [
+        "22.18"
+      ],
+      "evidence_sha256": "e2956f450ae3f6fdea16ff67769a2051f126a86721dd4f9b71e0728cb5fceae4",
+      "records": [
+        "package.json"
+      ]
+    },
+    {
+      "id": "readme.10.license",
+      "document": "README.md",
+      "section": "10",
+      "statement": "use the [Apache License 2.0",
+      "computed": [
+        "2.0"
+      ],
+      "evidence_sha256": "5efc36c4e18ad7dd2e8d53bd6cf5b6a1869fd005a27f971e88ea88dc9e700353",
+      "records": [
+        "LICENSE"
+      ]
+    },
+    {
       "id": "readme.04.recomputed",
       "document": "README.md",
       "section": "04",
-      "statement": "**309 of the 349 quantities**",
+      "statement": "**317 of the 349 quantities**",
       "computed": [
-        "309",
+        "317",
         "349"
       ],
       "model": "scripts/claims/check.ts",
-      "evidence_sha256": "b90314ea58ae755561601c4f5cf7aae95e3110d53f1ce61a8fd5674b666702dd",
+      "evidence_sha256": "59ac0e4460bfe638ddfc5a14cfaffd833af8fd44b79cba7e89647d2014aee4a9",
       "records": [
+        "LICENSE",
         "README.md",
         "docs/ECHO_COLLISION.md",
         "docs/RESEARCH_CLAIMS.md",
@@ -2670,8 +2780,10 @@
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-310.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-311.jsonl",
         "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-312.jsonl",
+        "docs/benchmarks/echo-collision/2026-11-04/live/journal-2.txt.gz",
         "docs/benchmarks/echo-collision/2026-11-04/live/journal-3.txt.gz",
         "docs/benchmarks/echo-collision/2026-11-04/live/journal.txt.gz",
+        "docs/benchmarks/echo-collision/2026-11-04/live/witness.jsonl.gz",
         "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/dev/summary.json",
         "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/protocol.json",
         "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json",
@@ -2715,14 +2827,20 @@
         "docs/benchmarks/homeostasis/homeostasis-v1-heldout.json",
         "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/plan.json",
         "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/registry-run.json",
+        "docs/research/echo-collision/cutover.txt",
+        "docs/research/echo-organism-continuation/cutover.txt",
+        "docs/research/echo-organism-continuation/live-copy.txt",
         "fly-neural/experiments/shiu2024-v783.json",
+        "package.json",
+        "public/film/RAIN-Lab-Short.mp4",
         "src/bethesda/ecology/protocols/homeostasis-v1.json",
         "src/bethesda/firstContact/protocols/recognition-v1.json"
       ]
     }
   ],
   "records": {
-    "README.md": "53b49bcd3165a4680990429cd9dfd5d00ade6f81f55b218a3f1a79a8f7892402",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "03d79ab2e25da016e656ef59de3a4f6694f2401d108a095a928cea4e52aa7acb",
     "docs/ECHO_COLLISION.md": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
     "docs/RESEARCH_CLAIMS.md": "59fa4169235a2ada0d105f44103e8a43421047e9e982bae9f1ba731a6219433e",
     "docs/benchmarks/echo-acquired/2026-11-02/city.jsonl": "868c057983745b0c231290ee982d86686358e6c18fd6d4cf52ad4c5f2f8cd71b",
@@ -2778,8 +2896,10 @@
     "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-310.jsonl": "a756367eb9da2882baa1364f6a8f7a6d9f6a0350d17bed86d5cff1e256a6ebe3",
     "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-311.jsonl": "cd7675868a0d7c8cddc7fd9f66468a88f6c1382f52771bb434ab74779bf15551",
     "docs/benchmarks/echo-collision/2026-11-03/flies/repaired-312.jsonl": "4cf0a5188de6cc68930e120355483be55d1a9c1b8e415ac6f46556a55421d3ac",
+    "docs/benchmarks/echo-collision/2026-11-04/live/journal-2.txt.gz": "81321637bdc4c8b58de47aa80dee3a9d4eb55ccc7354230bb33702f0dc1b3d4c",
     "docs/benchmarks/echo-collision/2026-11-04/live/journal-3.txt.gz": "78ca62f67cb3388972e49b3e60b8beff0da8f4ce4fc6e4d4b55cf25a5d2b83e3",
     "docs/benchmarks/echo-collision/2026-11-04/live/journal.txt.gz": "10d7951ec59a23124e069b22d9f7db1026296ed2f7294c1399ce3dfbe59eff60",
+    "docs/benchmarks/echo-collision/2026-11-04/live/witness.jsonl.gz": "867731e5c50bfd6cf281887d3769c89447df23c107f8b3a2c46cea47740f7f05",
     "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/dev/summary.json": "dfaeac9b346b45874c713629e1a1d0384682aeae579ebb7b951b86ca567f4d2e",
     "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/protocol.json": "1483c1bdf4095dcfe7b5578d9f4f9d5f430e1c83cf70a65f55047213d9742013",
     "docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json": "0d5293e08685cbaf5a4a5cd90134148f16b1686f041e6ce83c4b6a21837b234a",
@@ -2823,7 +2943,12 @@
     "docs/benchmarks/homeostasis/homeostasis-v1-heldout.json": "755534c5561bd87fc908d5c335e1cf05fb9054ddb649e05cbefe7cb7db0f3758",
     "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/plan.json": "f93f292d7a6e818408e6a9f9cba3cb1a1e4b70ebec7deeca27745716c91528df",
     "docs/benchmarks/noeterra-civilization/CV-11b7adb76f31fa3d4307bd0b/registry-run.json": "942bafb6e45cb7974edd8f262f44be32651f2e0e314746ca87ba433671072dbd",
+    "docs/research/echo-collision/cutover.txt": "8b38e0744fc8346bf48b05d8b16e1980cb574e421634970594904f991476c583",
+    "docs/research/echo-organism-continuation/cutover.txt": "cd0da79a74741f8c80b1ba456ee21b3b4382d6090451f64cd4d9d827675007c5",
+    "docs/research/echo-organism-continuation/live-copy.txt": "ad141aa83aab0e3874f2b4559a581d99775a53d3533650c89afdab71b033583d",
     "fly-neural/experiments/shiu2024-v783.json": "add727acaf3406309ec4b31d9160f83857225c4db1ae04a266ac3d88faf3e9f8",
+    "package.json": "e6cf481e0a2eb0b10a46262bd27c888f4f5a5db32306c49854495c203c257e2a",
+    "public/film/RAIN-Lab-Short.mp4": "bb0ca9607319fba981c56f68755372b969e94f2a68beb3644770c094890033b8",
     "src/bethesda/ecology/protocols/homeostasis-v1.json": "c1350c0561586fa795358502b5c44c70eafe3182a8d9ce79f62a9a1afeeae2fd",
     "src/bethesda/firstContact/protocols/recognition-v1.json": "b3044fa9ab424f805903245faa6f753e49a6f73424eb36b973c52e5a04285b9f"
   }

@@ -52,6 +52,11 @@ export function readText(path: string): string {
   return bytes(path).toString("utf8");
 }
 
+/** A committed binary record (a video's container, say), traced like any other. */
+export function readBytes(path: string): Buffer {
+  return bytes(path);
+}
+
 /** Read a committed compressed record while retaining the archive's byte digest. */
 export function readGzipText(path: string): string {
   return gunzipSync(bytes(path)).toString("utf8");

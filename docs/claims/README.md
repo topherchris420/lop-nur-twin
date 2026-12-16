@@ -5,7 +5,7 @@
 
 The [claims register](../../docs/RESEARCH_CLAIMS.md) and the [README](../../README.md) state numbers
 that were copied from records. Each now has an explicit classification in the register's
-[verification audit](verification.md). The 120 sentences on this page are rebuilt from committed
+[verification audit](verification.md). The 127 sentences on this page are rebuilt from committed
 records by a function in [`scripts/claims/`](../../scripts/claims/), and the test suite
 fails when a document and its records disagree.
 
@@ -14,16 +14,16 @@ the record is right, that the experiment was sound, or that a claim follows from
 numbers. The register's remaining quantities have a locked citation or an explicit
 contextual-identifier reason. Citation integrity and unresolved evidential support are
 reported separately; they never increase the recomputed count. README quantities outside
-the bound sentences are outside the register classification contract.
+the bound sentences are listed under the README's table, with the reason where one is given.
 
 ## How much is recomputed
 
 | Document | Quantities stated | Recomputed from records | Share |
 | :-- | --: | --: | --: |
-| [Claims register](../../docs/RESEARCH_CLAIMS.md) | 349 | 309 | 89% |
-| [README](../../README.md) | 47 | 22 | 47% |
+| [Claims register](../../docs/RESEARCH_CLAIMS.md) | 349 | 317 | 91% |
+| [README](../../README.md) | 47 | 27 | 57% |
 
-120 sentences, 104 record files. A quantity is a number written in
+127 sentences, 112 record files. A quantity is a number written in
 digits in a document's prose ([what counts](#what-counts-as-a-quantity)). It is
 recomputed only when it lies inside text that a function of the records produced, in a
 sentence the document was found to contain. A number that a binding merely quotes is
@@ -33,11 +33,11 @@ not counted.
 
 | Section | Quantities | Recomputed | Share |
 | :-- | --: | --: | --: |
-| [Summary table](../../docs/RESEARCH_CLAIMS.md#summary) | 17 | 11 | 65% |
+| [Summary table](../../docs/RESEARCH_CLAIMS.md#summary) | 17 | 12 | 71% |
 | [1. ECHO's recent history can be recomputed independently](../../docs/RESEARCH_CLAIMS.md#1-echos-recent-history-can-be-recomputed-independently) | 13 | 2 | 15% |
-| [2. Engine changes reached ECHO without replacing it](../../docs/RESEARCH_CLAIMS.md#2-engine-changes-reached-echo-without-replacing-it) | 3 | 0 | 0% |
+| [2. Engine changes reached ECHO without replacing it](../../docs/RESEARCH_CLAIMS.md#2-engine-changes-reached-echo-without-replacing-it) | 3 | 3 | 100% |
 | [3. The old physics trapped flies in buildings; `digital-fly/9` fixes it](../../docs/RESEARCH_CLAIMS.md#3-the-old-physics-trapped-flies-in-buildings-digital-fly9-fixes-it) | 31 | 31 | 100% |
-| [4. The repaired physics let the deployed ECHO out](../../docs/RESEARCH_CLAIMS.md#4-the-repaired-physics-let-the-deployed-echo-out) | 5 | 0 | 0% |
+| [4. The repaired physics let the deployed ECHO out](../../docs/RESEARCH_CLAIMS.md#4-the-repaired-physics-let-the-deployed-echo-out) | 5 | 4 | 80% |
 | [5. The self-model compensates for a hidden impairment (ECHO-01)](../../docs/RESEARCH_CLAIMS.md#5-the-self-model-compensates-for-a-hidden-impairment-echo-01) | 14 | 14 | 100% |
 | [6. The self-model attributes hidden changes better than simpler rules (ECHO-02)](../../docs/RESEARCH_CLAIMS.md#6-the-self-model-attributes-hidden-changes-better-than-simpler-rules-echo-02) | 14 | 14 | 100% |
 | [7. Memory, workspace and second look tests were inconclusive (ECHO-03–05)](../../docs/RESEARCH_CLAIMS.md#7-memory-workspace-and-second-look-tests-were-inconclusive-echo-0305) | 15 | 15 | 100% |
@@ -59,26 +59,44 @@ not counted.
 | [23. A reduced FlyWire circuit preserved the modeled sugar response within tolerance](../../docs/RESEARCH_CLAIMS.md#23-a-reduced-flywire-circuit-preserved-the-modeled-sugar-response-within-tolerance) | 12 | 10 | 83% |
 | [24. Shadow mode preserved research-copy behavior; an active benefit was not shown](../../docs/RESEARCH_CLAIMS.md#24-shadow-mode-preserved-research-copy-behavior-an-active-benefit-was-not-shown) | 24 | 20 | 83% |
 | [25. Held-out metrology did not demonstrate a plasticity benefit](../../docs/RESEARCH_CLAIMS.md#25-held-out-metrology-did-not-demonstrate-a-plasticity-benefit) | 33 | 32 | 97% |
-| **All** | **349** | **309** | **89%** |
-
-Entries with nothing recomputed, and why:
-
-- **2. Engine changes reached ECHO without replacing it.** Its evidence is the deployed individual's own checkpoint chain, which is not in this repository, and the era table that describes it.
-- **4. The repaired physics let the deployed ECHO out.** The exit's tick and checkpoint are quoted from the deployed individual's checkpoint 2,563, which no file here holds. The figure drawn from the recorded positions is held to them by `scripts/echo-exit-figure.test.ts`.
+| **All** | **349** | **317** | **91%** |
 
 ### README, section by section
 
 | Section | Quantities | Recomputed | Share |
 | :-- | --: | --: | --: |
-| [01. Lop Nur and the evidence behind it](../../README.md#01-lop-nur-and-the-evidence-behind-it) | 2 | 0 | 0% |
-| [02. Explore the worlds](../../README.md#02-explore-the-worlds) | 1 | 0 | 0% |
+| [01. Lop Nur and the evidence behind it](../../README.md#01-lop-nur-and-the-evidence-behind-it) | 2 | 2 | 100% |
+| [02. Explore the worlds](../../README.md#02-explore-the-worlds) | 1 | 1 | 100% |
 | [03. What can be replayed](../../README.md#03-what-can-be-replayed) | 14 | 5 | 36% |
 | [04. Research results and their records](../../README.md#04-research-results-and-their-records) | 24 | 15 | 63% |
 | [05. What the evidence covers](../../README.md#05-what-the-evidence-covers) | 2 | 2 | 100% |
-| [07. Reproduce the work](../../README.md#07-reproduce-the-work) | 2 | 0 | 0% |
+| [07. Reproduce the work](../../README.md#07-reproduce-the-work) | 2 | 1 | 50% |
 | [09. Recordings and film](../../README.md#09-recordings-and-film) | 1 | 0 | 0% |
-| [10. License and research use](../../README.md#10-license-and-research-use) | 1 | 0 | 0% |
-| **All** | **47** | **22** | **47%** |
+| [10. License and research use](../../README.md#10-license-and-research-use) | 1 | 1 | 100% |
+| **All** | **47** | **27** | **57%** |
+
+Quantities no binding recomputes, and why:
+
+- **03** `36`: not yet classified.
+- **03** `87`: not yet classified.
+- **03** `90`: not yet classified.
+- **03** `2,744`: not yet classified.
+- **03** `308`: not yet classified.
+- **03** `78`: not yet classified.
+- **03** `81`: not yet classified.
+- **03** `361`: not yet classified.
+- **03** `361`: not yet classified.
+- **04** `25`: not yet classified.
+- **04** `361`: not yet classified.
+- **04** `361`: not yet classified.
+- **04** `0.853553`: not yet classified.
+- **04** `0.5`: not yet classified.
+- **04** `13`: not yet classified.
+- **04** `18`: not yet classified.
+- **04** `4.8126`: not yet classified.
+- **04** `3.7766`: not yet classified.
+- **07** `5173`: prose-only. The dev server's port, an address rather than a measurement. It is Vite's default; vite.config.ts does not set it, so no file in this repository states it.
+- **09** `15`: unverified. The GIF's speed-up is measured while it is captured: tools/readme-media.mjs prints the recording's wall-clock length over the GIF's playing time and nothing writes it down. The GIF holds its frame delays but not how long the recording took.
 
 ## The recomputed sentences
 
@@ -93,6 +111,7 @@ changes that digest, so evidence cannot move under a claim unseen.
 #### Summary table
 
 - <b>9</b> of <b>12</b> trapped → <b>0</b> of <b>12</b><br><sub>`3.summary` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `ce58ec54714b`</sub>
+- Left; first meal <b>8</b> h later<br><sub>`4.summary` · 5 records in 2 folders under `docs/` · evidence `58efa55343cc`</sub>
 - Primary failed; <b>3</b> of <b>6</b><br><sub>`22.summary` · [`docs/benchmarks/homeostasis/homeostasis-v1-heldout.json`](../../docs/benchmarks/homeostasis/homeostasis-v1-heldout.json) · evidence `fd9c62276e2d`</sub>
 - Passed (<b>3</b> of <b>3</b>)<br><sub>`23.summary` · [`docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-heldout.json`](../../docs/benchmarks/fly-neural/adaptive/feeding-reduced-v783-heldout.json) · evidence `08dd99ff6079`</sub>
 - | <b>37</b> rules, each tested |<br><sub>`19.summary` · computed from `scripts/test-evidence-validation.ts`</sub>
@@ -101,6 +120,10 @@ changes that digest, so evidence cannot move under a claim unseen.
 #### 1. ECHO's recent history can be recomputed independently
 
 - benchmark O2 (<b>0</b> of <b>2</b> sealed replays)<br><sub>`1.historical-negative` · [`docs/benchmarks/echo-adaptation/summary.json`](../../docs/benchmarks/echo-adaptation/summary.json) · evidence `9905ae31b5df`</sub>
+
+#### 2. Engine changes reached ECHO without replacing it
+
+- v3 (checkpoint <b>270</b>), the organism (checkpoint <b>421</b>, <b>2026-10-28</b>) and the repaired physics (checkpoint <b>2,555</b>, <b>2026-11-04</b>)<br><sub>`2.continuations` · 3 records in 2 folders under `docs/research/` · evidence `3c173b26cf34`</sub>
 
 #### 3. The old physics trapped flies in buildings; `digital-fly/9` fixes it
 
@@ -111,6 +134,10 @@ changes that digest, so evidence cannot move under a claim unseen.
 - The paired difference is <b>+36.5</b> meals; more in <b>7</b> seeds, equal in <b>5</b>, fewer in none (exact two-sided sign test on the <b>7</b> untied seeds, p = <b>0.016</b>)<br><sub>`3.paired` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `ce58ec54714b`</sub>
 - The <b>5</b> ties are the <b>3</b> flies the defect never reached (<b>301</b>, <b>306</b>, <b>312</b>) and the <b>2</b> it reached only after their last meal (<b>307</b> at <b>69</b> h, <b>308</b> at <b>89</b> h)<br><sub>`3.ties` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `ce58ec54714b`</sub>
 - <b>3</b> of <b>144</b> fly-days held no meal<br><sub>`3.hungry-days` · 36 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `5b467c6c96fe`</sub>
+
+#### 4. The repaired physics let the deployed ECHO out
+
+- at tick <b>7,664,060</b> (checkpoint <b>2,563</b>), <b>2,143</b> simulated seconds after the repair; first meal at about <b>19:27</b> UTC, about <b>8</b> hours later<br><sub>`4.exit` · 5 records in 2 folders under `docs/` · evidence `58efa55343cc`</sub>
 
 #### 5. The self-model compensates for a hidden impairment (ECHO-01)
 
@@ -267,6 +294,14 @@ changes that digest, so evidence cannot move under a claim unseen.
 
 ### README
 
+#### 01. Lop Nur and the evidence behind it
+
+- The reconstruction covers <b>6.8</b> km × <b>6.8</b> km of procedural terrain<br><sub>`readme.01.extent` · computed from `src/lib/siteData.ts`</sub>
+
+#### 02. Explore the worlds
+
+- · <b>22</b>-second short<br><sub>`readme.02.short` · [`public/film/RAIN-Lab-Short.mp4`](../../public/film/RAIN-Lab-Short.mp4) · evidence `d193457940aa`</sub>
+
 #### 03. What can be replayed
 
 - In a <b>12</b>-seed comparison, **<b>9</b> of <b>12</b>** subjects were trapped under the old physics and **<b>0</b> of <b>12</b>** under<br><sub>`readme.03.collision` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `ce58ec54714b`</sub>
@@ -281,11 +316,19 @@ changes that digest, so evidence cannot move under a claim unseen.
 - then asked it again on <b>40</b> new research subjects in nine conditions: <b>inconclusive</b><br><sub>`readme.04.metrology-prose` · [`docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json`](../../docs/benchmarks/echo-metrology/plasticity-locomotor-v1/heldout/summary.json) · evidence `155d6f3b8132`</sub>
 - | Memory with continuously moving food | Negative: <b>1.2</b> fewer meals per life |<br><sub>`readme.04.memory` · [`docs/benchmarks/fly-individuality/report.json`](../../docs/benchmarks/fly-individuality/report.json) · evidence `8843200a9fa1`</sub>
 - | FlyWire FAFB v783 reproduction | <b>10</b> / <b>12</b> registered criteria met |<br><sub>`readme.04.connectome` · 2 records in [`docs/benchmarks/fly-neural/`](../../docs/benchmarks/fly-neural/) · evidence `65a3e8af5169`</sub>
-- **<b>309</b> of the <b>349</b> quantities**<br><sub>`readme.04.recomputed` · 104 records in 33 folders under `/`, with `scripts/claims/check.ts` · evidence `b90314ea58ae`</sub>
+- **<b>317</b> of the <b>349</b> quantities**<br><sub>`readme.04.recomputed` · 112 records in 36 folders under `/`, with `scripts/claims/check.ts` · evidence `59ac0e4460bf`</sub>
 
 #### 05. What the evidence covers
 
 - contains **<b>139,255</b> neurons** and **<b>54,492,922</b> synapses**<br><sub>`readme.05.connectome` · [`docs/benchmarks/fly-neural/import-fafb-v783-shiu.json`](../../docs/benchmarks/fly-neural/import-fafb-v783-shiu.json) · evidence `e2df3fda5dd2`</sub>
+
+#### 07. Reproduce the work
+
+- Use **Node.js <b>22.18</b>+**<br><sub>`readme.07.node` · [`package.json`](../../package.json) · evidence `e2956f450ae3`</sub>
+
+#### 10. License and research use
+
+- use the [Apache License <b>2.0</b><br><sub>`readme.10.license` · [`LICENSE`](../../LICENSE) · evidence `5efc36c4e18a`</sub>
 
 ### `docs/ECHO_COLLISION.md`
 
