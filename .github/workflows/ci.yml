@@ -130,8 +130,10 @@ jobs:
           bun run noeterra:wasm
           test -s noeterra/target/wasm32-unknown-unknown/release/noeterra.wasm
 
-      - name: Unit tests
-        run: bun run test:run
+      # The fast tier only; the slow tier (vitest.config.ts, SLOW_TESTS) runs
+      # nightly in nightly-slow-tests.yml. Together they are `test:run`.
+      - name: Unit tests (fast tier)
+        run: bun run test:fast
 
       - name: Civilization experiments end to end (scripted, no model)
         run: bun run rain:civilization:demo -- --archive "$RUNNER_TEMP/noeterra-archive" --state "$RUNNER_TEMP/noeterra-state"
