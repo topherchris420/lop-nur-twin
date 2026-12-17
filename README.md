@@ -96,7 +96,7 @@ Choose **Worlds** in the [twin’s toolbar](https://lop-nur-twin.vercel.app/). [
 [Bethesda’s geography](docs/BETHESDA_ANOMALY.md#real-geography-and-licensing) comes from OpenStreetMap and Montgomery Planning. The simulation supplies the people and events.
 
 1. In the twin, press the **backtick** key and enter `resolve bethesda`. You can also enter `38.9847,-77.0947` in the **Site Index** and select the result.
-2. Inside Bethesda, open **~ telemetry** and enter `resolve r.a.i.n.` to visit the lab.
+2. Inside Bethesda, open `~ telemetry` and enter `resolve r.a.i.n.` to visit the lab.
 3. Use the browser’s **Back** button to return to Bethesda, then to Lop Nur.
 
 [Meet the R.A.I.N. Lab](https://lop-nur-twin.vercel.app/film/RAIN-Lab-Short.mp4) · 22-second short. This illustrated introduction features “Megalomaniac” by KMFDM, used with permission. [Lab guide](docs/RAIN_LAB_BETHESDA.md) · [Lab showcase](https://rainlabteam.vercel.app/) · [Worlds navigation](docs/CONTROLS.md#worlds-navigation)
