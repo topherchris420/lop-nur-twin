@@ -65,12 +65,12 @@ not counted.
 
 | Section | Quantities | Recomputed | Share |
 | :-- | --: | --: | --: |
-| [01. Lop Nur and the evidence behind it](../../README.md#01-lop-nur-and-the-evidence-behind-it) | 2 | 2 | 100% |
+| [01. Rewind the airfield](../../README.md#01-rewind-the-airfield) | 2 | 2 | 100% |
 | [02. Explore the worlds](../../README.md#02-explore-the-worlds) | 1 | 1 | 100% |
-| [03. What can be replayed](../../README.md#03-what-can-be-replayed) | 14 | 12 | 86% |
-| [04. Research results and their records](../../README.md#04-research-results-and-their-records) | 24 | 22 | 92% |
+| [03. What the meal count missed](../../README.md#03-what-the-meal-count-missed) | 14 | 12 | 86% |
+| [04. Inside the experiments](../../README.md#04-inside-the-experiments) | 24 | 22 | 92% |
 | [05. What the evidence covers](../../README.md#05-what-the-evidence-covers) | 2 | 2 | 100% |
-| [07. Reproduce the work](../../README.md#07-reproduce-the-work) | 2 | 1 | 50% |
+| [07. Run locally](../../README.md#07-run-locally) | 2 | 1 | 50% |
 | [09. Recordings and film](../../README.md#09-recordings-and-film) | 1 | 0 | 0% |
 | [10. License and research use](../../README.md#10-license-and-research-use) | 1 | 1 | 100% |
 | **All** | **47** | **41** | **87%** |
@@ -280,7 +280,7 @@ changes that digest, so evidence cannot move under a claim unseen.
 
 ### README
 
-#### 01. Lop Nur and the evidence behind it
+#### 01. Rewind the airfield
 
 - The reconstruction covers <b>6.8</b> km × <b>6.8</b> km of procedural terrain<br><sub>`readme.01.extent` · computed from `src/lib/siteData.ts`</sub>
 
@@ -288,14 +288,14 @@ changes that digest, so evidence cannot move under a claim unseen.
 
 - · <b>22</b>-second short<br><sub>`readme.02.short` · [`public/film/RAIN-Lab-Short.mp4`](../../public/film/RAIN-Lab-Short.mp4) · evidence `d193457940aa`</sub>
 
-#### 03. What can be replayed
+#### 03. What the meal count missed
 
 - In a <b>12</b>-seed comparison, **<b>9</b> of <b>12</b>** subjects were trapped under the old physics and **<b>0</b> of <b>12</b>** under<br><sub>`readme.03.collision` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `ce58ec54714b`</sub>
 - It flew out <b>36</b> simulated minutes later.<br><sub>`readme.03.exit` · [`docs/research/echo-collision/cutover.txt`](../../docs/research/echo-collision/cutover.txt) · evidence `9227fea8b6e6`</sub>
 - **With all seeds** selects hours <b>87</b>–<b>90</b>. The fly under the old physics spent **<b>2,744</b> seconds** inside a solid. Its counterpart stayed outside.<br><sub>`readme.03.all-seeds` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/), with `src/guide/collision/trials.ts` · evidence `ce58ec54714b`</sub>
 - **Without <b>308</b>** selects hours <b>78</b>–<b>81</b>. Both flies were still outside.<br><sub>`readme.03.held-out` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/), with `src/guide/collision/trials.ts` · evidence `ce58ec54714b`</sub>
 
-#### 04. Research results and their records
+#### 04. Inside the experiments
 
 - | Collision correction | <b>9</b> / <b>12</b> subjects trapped before; <b>0</b> / <b>12</b> after |<br><sub>`readme.04.collision` · 48 records in [`docs/benchmarks/echo-collision/2026-11-03/flies/`](../../docs/benchmarks/echo-collision/2026-11-03/flies/) · evidence `ce58ec54714b`</sub>
 - | Self-model under concealed impairment, ECHO-01 | Path error <b>0.073</b> vs <b>0.370</b> in registered conditions |<br><sub>`readme.04.echo-01` · [`docs/benchmarks/fly-behavior/FLY-3dedfd1e08238befa3a2cd09/registry-run.json`](../../docs/benchmarks/fly-behavior/FLY-3dedfd1e08238befa3a2cd09/registry-run.json) · evidence `b0c8ccaa6a8c`</sub>
@@ -307,13 +307,13 @@ changes that digest, so evidence cannot move under a claim unseen.
 - | FlyWire FAFB v783 reproduction | <b>10</b> / <b>12</b> registered criteria met |<br><sub>`readme.04.connectome` · 2 records in [`docs/benchmarks/fly-neural/`](../../docs/benchmarks/fly-neural/) · evidence `65a3e8af5169`</sub>
 - accepted fewer than <b>25</b>% of the scheduled windows in every condition with a pulse<br><sub>`readme.04.ablation` · 2 records in 2 folders under `experiments/crosslab/component-ablation/` · evidence `b38f84b83ad3`</sub>
 - the ideal positive-outcome probabilities are <b>0.853553</b> for reporting noise and <b>0.5</b> for phase noise. Classify the mechanism as reporting noise if at least <b>13</b> of <b>18</b> independent measurements are positive. The exact false-positive rate is <b>4.8126</b>% and the false-negative rate is <b>3.7766</b>%.<br><sub>`readme.04.finite-clock` · [`docs/finite_clock_discrimination.ipynb`](../../docs/finite_clock_discrimination.ipynb), with `scripts/claims/bound/crosslab.ts` · evidence `7c6f5fe8593a`</sub>
-- **<b>317</b> of the <b>349</b> quantities**<br><sub>`readme.04.recomputed` · 115 records in 38 folders under `/`, with `scripts/claims/check.ts` · evidence `8947be904095`</sub>
+- **<b>317</b> of the <b>349</b> quantities**<br><sub>`readme.04.recomputed` · 115 records in 38 folders under `/`, with `scripts/claims/check.ts` · evidence `13079b107d14`</sub>
 
 #### 05. What the evidence covers
 
 - contains **<b>139,255</b> neurons** and **<b>54,492,922</b> synapses**<br><sub>`readme.05.connectome` · [`docs/benchmarks/fly-neural/import-fafb-v783-shiu.json`](../../docs/benchmarks/fly-neural/import-fafb-v783-shiu.json) · evidence `e2df3fda5dd2`</sub>
 
-#### 07. Reproduce the work
+#### 07. Run locally
 
 - Use **Node.js <b>22.18</b>+**<br><sub>`readme.07.node` · [`package.json`](../../package.json) · evidence `e2956f450ae3`</sub>
 

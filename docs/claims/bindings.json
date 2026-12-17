@@ -173,7 +173,7 @@
       "sections": [
         {
           "section": "01",
-          "title": "Lop Nur and the evidence behind it",
+          "title": "Rewind the airfield",
           "quantities": 2,
           "recomputed": 2
         },
@@ -185,13 +185,13 @@
         },
         {
           "section": "03",
-          "title": "What can be replayed",
+          "title": "What the meal count missed",
           "quantities": 14,
           "recomputed": 12
         },
         {
           "section": "04",
-          "title": "Research results and their records",
+          "title": "Inside the experiments",
           "quantities": 24,
           "recomputed": 22
         },
@@ -209,7 +209,7 @@
         },
         {
           "section": "07",
-          "title": "Reproduce the work",
+          "title": "Run locally",
           "quantities": 2,
           "recomputed": 1
         },
@@ -2893,7 +2893,7 @@
         "349"
       ],
       "model": "scripts/claims/check.ts",
-      "evidence_sha256": "8947be904095c626f883b3b7eac6660ecb6f5356a2e3c46dcaea34a620d81478",
+      "evidence_sha256": "13079b107d141720743c91ad1566e7c15cfed085012cc77062768ca94a42c2cf",
       "records": [
         "LICENSE",
         "README.md",
@@ -3015,7 +3015,7 @@
   ],
   "records": {
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-    "README.md": "14f4874598a4317eacc92693e34f09a3f62b7528d7fb70297b3e7ddc6c19b0ff",
+    "README.md": "b03468689958a2096245c5776f941cd5c83db48741b6b92ef196356c99a44da3",
     "docs/ECHO_COLLISION.md": "8b7f74f11e56442915e750e175e2ca0938572a1f4e9445b4318ea5dd0ac6a264",
     "docs/RESEARCH_CLAIMS.md": "59fa4169235a2ada0d105f44103e8a43421047e9e982bae9f1ba731a6219433e",
     "docs/benchmarks/echo-acquired/2026-11-02/city.jsonl": "868c057983745b0c231290ee982d86686358e6c18fd6d4cf52ad4c5f2f8cd71b",
