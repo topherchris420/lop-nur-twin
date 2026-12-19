@@ -131,6 +131,14 @@ With the full record, one reading caught all nine pairs that differed. When the 
 
 [Observation audit](docs/rea-research/sri-future-concepts/README.md#choosing-a-measurement-schedule) · [Original run](docs/benchmarks/echo-collision/2026-11-03/flies/control-308.jsonl) · [Repaired run](docs/benchmarks/echo-collision/2026-11-03/flies/repaired-308.jsonl)
 
+### Do digital flies obey virtual walls?
+
+[![Lop Nur Twin listening edition, with the illustrated wall test and in-game views](public/film/lop-nur-twin-listening-edition.webp)](https://lop-nur-twin.vercel.app/film/lop-nur-twin-listening-edition.mp4)
+
+[Watch the listening edition](https://lop-nur-twin.vercel.app/film/lop-nur-twin-listening-edition.mp4) · 5:36 · [Open the MP4 from GitHub](public/film/lop-nur-twin-listening-edition.mp4?raw=true)
+
+The conversation follows the wall test alongside in-game views and research notes. The doorway illustration is not replay footage. The 83/83 tally compares a research run with its matched replay, not Eva with ECHO.
+
 ### ECHO’s collision repair
 
 A different fly inspired the wall test. On 1 November 2026, two calculations disagreed about which side of a wall ECHO was on. One step took it inside a building in simulated Bethesda. It spent nearly three days there.
