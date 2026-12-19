@@ -137,7 +137,7 @@ With the full record, one reading caught all nine pairs that differed. When the 
 
 [Watch the listening edition](https://lop-nur-twin.vercel.app/film/lop-nur-twin-listening-edition.mp4) · 5:36 · [Open the MP4 from GitHub](public/film/lop-nur-twin-listening-edition.mp4?raw=true)
 
-The conversation follows the wall test alongside in-game views and research notes. The doorway illustration is not replay footage. The 83/83 tally compares a research run with its matched replay, not Eva with ECHO.
+The conversation follows the wall test alongside in-game views and research notes. The doorway illustration is not replay footage. The matching meal counts came from a research run and its replay, not from comparing Eva and ECHO.
 
 ### ECHO’s collision repair
 
