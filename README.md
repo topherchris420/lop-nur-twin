@@ -135,7 +135,7 @@ With the full record, one reading caught all nine pairs that differed. When the 
 
 [![Lop Nur Twin listening edition, with the illustrated wall test and in-game views](public/film/lop-nur-twin-listening-edition.webp)](https://lop-nur-twin.vercel.app/film/lop-nur-twin-listening-edition.mp4)
 
-[Watch the listening edition](https://lop-nur-twin.vercel.app/film/lop-nur-twin-listening-edition.mp4) · 5:36 · [Open the MP4 from GitHub](public/film/lop-nur-twin-listening-edition.mp4?raw=true)
+[Watch the listening edition](https://lop-nur-twin.vercel.app/film/lop-nur-twin-listening-edition.mp4) · 5:36 · [Open the MP4 from GitHub](https://raw.githubusercontent.com/topherchris420/lop-nur-twin/994990a2aae67ccd6ebb53995dd886a1a0ecfd54/public/film/lop-nur-twin-listening-edition.mp4)
 
 The conversation follows the wall test alongside in-game views and research notes. The doorway illustration is not replay footage. The matching meal counts came from a research run and its replay, not from comparing Eva and ECHO.
 
