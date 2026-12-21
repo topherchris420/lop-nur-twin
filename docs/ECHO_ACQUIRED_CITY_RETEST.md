@@ -223,13 +223,9 @@ spends anything.
 
 ## Checks
 
-Run on the final code in this session's container:
-
-- `vitest run src/bethesda/life/acquired` (all its test files, the two new ones included).
-- The full `vitest` suite, `tsc --noEmit`, `bun run lint` (ESLint), `prettier --check .`,
-  `bun run test:evidence` and `bun run claims:check`: see the pull request for results.
-- The Rust crate, which this does not touch: `cargo clippy` and `cargo test` as in
-  CLAUDE.md, also reported in the pull request.
-
-Not run: `bun run build`'s browser bundle was not needed by anything here beyond its
-`tsc` step, and no confirmatory life has run.
+Run on the final code in this session's container (x86_64, Node 22.23.5), all passing:
+the full `vitest` suite (276 files, 2,975 passed, 11 skipped), `tsc --noEmit`,
+`bun run lint`, `prettier --check .`, `bun run test:evidence`, `claims:check`, and for
+the Rust crate, which this does not touch, `cargo clippy --all-targets -D warnings` and
+`cargo test --release`. `bun run build`'s browser bundle was not run; nothing here is in
+it. No confirmatory life has run.
