@@ -15,6 +15,8 @@ export function splitPropDetail(
     const mesh = new THREE.InstancedMesh(geometry, source.material, source.count);
     mesh.name = source.name + suffix;
     mesh.userData.noCollide = true;
+    // The light tracer reads the whole placement table once, from `source`.
+    mesh.userData.noGi = true;
     mesh.receiveShadow = source.receiveShadow;
     mesh.castShadow = source.castShadow;
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -31,6 +33,7 @@ export function splitPropDetail(
   const near = batch(source.geometry, "-near"),
     far = batch(proxy, "-far");
   source.visible = false;
+  source.userData.giGeometry = proxy;
   const state = new Uint8Array(source.count);
   const matrix = new THREE.Matrix4();
   const tint = new THREE.Color();

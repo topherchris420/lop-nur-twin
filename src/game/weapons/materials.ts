@@ -456,13 +456,19 @@ float wearNoise(vec3 p) {
     f.z);
 }
 
-vec3 finishPerturb(vec3 surfPos, vec3 surfNorm, float h, float faceDir) {
+float finishRelief(vec3 p) {
+  return wearNoise(p) * 0.6 + wearNoise(p * 2.63 + 5.1) * 0.4 - 0.5;
+}
+
+// dh: the height one pixel right and one up, less the height here. Taking
+// dFdx() of the height itself gives one slope to each block of four pixels.
+vec3 finishPerturb(vec3 surfPos, vec3 surfNorm, vec2 dh, float faceDir) {
   vec3 sx = dFdx(surfPos);
   vec3 sy = dFdy(surfPos);
   vec3 r1 = cross(sy, surfNorm);
   vec3 r2 = cross(surfNorm, sx);
   float det = dot(sx, r1) * faceDir;
-  vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+  vec3 grad = sign(det) * (dh.x * r1 + dh.y * r2);
   // Degenerate derivatives (silhouette pixels, sub-pixel triangles) can make
   // this exactly zero, and normalize(0) is NaN; fall back to the surface.
   vec3 perturbed = abs(det) * surfNorm - grad;
@@ -511,6 +517,9 @@ const WEAR_FRAGMENT = /* glsl */ `
   float smudge = wearNoise(vFinishObj * 38.0 + 11.0) * 0.65 + wearNoise(vFinishObj * 160.0) * 0.35;
   roughnessFactor = clamp(roughnessFactor + (smudge - 0.5) * 2.0 * uFinishSmudge
     - 0.08 * wearHandled * uFinishSmudge, 0.04, 1.0);
+  // A coating is never one tone: thinner here, oiled there.
+  float toneVar = (wearNoise(vFinishObj * 23.0 + 6.1) - 0.5) * 0.7 + (smudge - 0.5) * 0.6;
+  diffuseColor.rgb *= 1.0 + toneVar * uFinishSmudge * 3.2;
 
   // Dust settles on what faces up and collects in concave breaks.
   float dustUp = smoothstep(0.25, 0.95, normalize(vFinishObjN).y);
@@ -534,9 +543,9 @@ const GRAIN_FRAGMENT = /* glsl */ `
   float finishFade = 1.0 - smoothstep(0.35, 1.1, finishFoot);
   if (uFinishGrain > 0.0 && finishFade > 0.0) {
     vec3 gp = vFinishObj * uFinishGrainScale;
-    float h = (wearNoise(gp) * 0.6 + wearNoise(gp * 2.63 + 5.1) * 0.4 - 0.5)
-      * uFinishGrain * finishFade;
-    normal = finishPerturb(-vViewPosition, normal, h, faceDirection);
+    vec2 dh = vec2(finishRelief(gp + dFdx(gp)), finishRelief(gp + dFdy(gp)))
+      - finishRelief(gp);
+    normal = finishPerturb(-vViewPosition, normal, dh * uFinishGrain * finishFade, faceDirection);
   }
 }
 `;
@@ -584,7 +593,7 @@ export function applyEdgeWear<M extends THREE.MeshStandardMaterial>(
       ],
     );
   };
-  material.customProgramCacheKey = () => "weapon-finish-v2";
+  material.customProgramCacheKey = () => "weapon-finish-v4";
   material.needsUpdate = true;
   return material;
 }
@@ -702,7 +711,7 @@ export function getWeaponMaterials(): WeaponMaterials {
 
   const polymerTan = polymer.clone();
   polymerTan.name = "weapon-polymer-tan";
-  polymerTan.color.setHex(0x8b7656);
+  polymerTan.color.setHex(0x82745c);
   polymerTan.envMapIntensity = 0.3;
 
   const grip = new THREE.MeshStandardMaterial({
@@ -828,13 +837,13 @@ export function getWeaponMaterials(): WeaponMaterials {
   // Under parkerising and nitride is steel; under anodising, aluminium. Both
   // show bright and fairly smooth where the coating has gone. Polymer does not
   // wear to anything but itself, lighter and polished by hands.
-  const steelUnder = { color: 0x9ea0a5, metalness: 0.92, roughness: 0.34 } as const;
-  const aluminiumUnder = { color: 0xb3b4b7, metalness: 0.95, roughness: 0.3 } as const;
+  const steelUnder = { color: 0x8a8b8e, metalness: 0.92, roughness: 0.38 } as const;
+  const aluminiumUnder = { color: 0x9a9a9b, metalness: 0.92, roughness: 0.38 } as const;
   applyEdgeWear(steel, {
     ...steelUnder,
     width: 0.0022,
-    strength: 0.85,
-    curvature: 0.7,
+    strength: 0.7,
+    curvature: 0.5,
     grain: 2.4e-5,
     grainScale: 900,
     smudge: 0.08,
@@ -852,19 +861,19 @@ export function getWeaponMaterials(): WeaponMaterials {
   });
   applyEdgeWear(receiver, {
     ...aluminiumUnder,
-    width: 0.0026,
-    strength: 0.85,
-    curvature: 0.8,
-    grain: 1.4e-5,
+    width: 0.0024,
+    strength: 0.62,
+    curvature: 0.5,
+    grain: 2e-5,
     grainScale: 1000,
-    smudge: 0.07,
+    smudge: 0.11,
     dust: 0.28,
   });
   applyEdgeWear(optic, {
     ...aluminiumUnder,
     width: 0.0018,
-    strength: 0.7,
-    curvature: 0.85,
+    strength: 0.55,
+    curvature: 0.5,
     grain: 1e-5,
     grainScale: 1100,
     smudge: 0.05,

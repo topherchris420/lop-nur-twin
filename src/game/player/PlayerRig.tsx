@@ -25,6 +25,8 @@ import {
   queueEnvironmentalDamage,
 } from "../core/combat";
 import { startNewLife } from "./lifecycle";
+import { groundLight } from "../render/skyModel";
+import { SunReach } from "./sunReach";
 import { ViewmodelStage } from "./viewmodelStage";
 import { isCoarsePointer } from "@/lib/touchInput";
 import { sunState } from "@/lib/sunState";
@@ -247,6 +249,7 @@ export function PlayerRig({
   }, []);
   const animator = useMemo(() => new ViewmodelAnimator(), []);
   const stage = useMemo(() => new ViewmodelStage(), []);
+  const sunReach = useRef(new SunReach());
   useEffect(() => {
     bindViewmodelStage(stage);
     return () => bindViewmodelStage(null);
@@ -699,9 +702,22 @@ export function PlayerRig({
       .multiplyScalar(dayFactor)
       .addScaledVector(sunState.moonDirection, 1 - dayFactor)
       .normalize();
-    _sunDir.applyQuaternion(_invQuat.copy(_state.camera.quaternion).invert());
-    _sunColor.lerpColors(MOON_COLOR, SUN_COLOR, dayFactor);
-    stage.setSun(_sunDir, _sunColor, Math.max(0.08, sunState.direction.y), dayFactor);
+    stage.setView(_state.camera);
+    _invQuat.copy(_state.camera.quaternion).invert();
+    if (stage.worldLit) {
+      const reach = sunReach.current.update(world, camera.position, dt);
+      stage.setWorldLight(
+        _sunDir.copy(groundLight.keyDirection).applyQuaternion(_invQuat),
+        groundLight.keyColor,
+        groundLight.keyIntensity,
+        reach,
+        scene.environmentIntensity,
+      );
+    } else {
+      _sunDir.applyQuaternion(_invQuat);
+      _sunColor.lerpColors(MOON_COLOR, SUN_COLOR, dayFactor);
+      stage.setSun(_sunDir, _sunColor, Math.max(0.08, sunState.direction.y), dayFactor);
+    }
 
     /* --------------------------------------------------------- state */
     game.cameraPosition.copy(camera.position);

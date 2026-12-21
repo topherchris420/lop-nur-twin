@@ -6,6 +6,12 @@ export interface QualityProfile {
   shadowMapSize: 1024 | 2048;
   dprMax: 1 | 1.5 | 2;
   postprocessing: boolean;
+  /**
+   * The first-person mode's ray-traced light probes (`src/game/gi/`). They ask
+   * for a dozen 3D texture reads a pixel and a few hundred thousand rays a
+   * frame while the light settles, so only the tiers for a real GPU have them.
+   */
+  globalIllumination: boolean;
   animateCircuit: boolean;
   patrolVehicleCount: number;
   patrolHeadlightLights: boolean;
@@ -38,6 +44,7 @@ export const QUALITY_PROFILES: Record<QualityTier, QualityProfile> = {
     shadowMapSize: 1024,
     dprMax: 1,
     postprocessing: false,
+    globalIllumination: false,
     animateCircuit: false,
     patrolVehicleCount: 1,
     patrolHeadlightLights: false,
@@ -51,6 +58,7 @@ export const QUALITY_PROFILES: Record<QualityTier, QualityProfile> = {
     shadowMapSize: 1024,
     dprMax: 1,
     postprocessing: false,
+    globalIllumination: false,
     animateCircuit: true,
     patrolVehicleCount: 1,
     patrolHeadlightLights: false,
@@ -64,6 +72,7 @@ export const QUALITY_PROFILES: Record<QualityTier, QualityProfile> = {
     shadowMapSize: 2048,
     dprMax: 1.5,
     postprocessing: false,
+    globalIllumination: true,
     animateCircuit: true,
     patrolVehicleCount: 2,
     patrolHeadlightLights: false,
@@ -77,6 +86,7 @@ export const QUALITY_PROFILES: Record<QualityTier, QualityProfile> = {
     shadowMapSize: 2048,
     dprMax: 2,
     postprocessing: true,
+    globalIllumination: true,
     animateCircuit: true,
     patrolVehicleCount: 3,
     patrolHeadlightLights: true,

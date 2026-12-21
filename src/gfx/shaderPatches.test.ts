@@ -30,6 +30,7 @@ import { figureMaterial } from "../bethesda/rain/figures";
 import { pull } from "../bethesda/live/diorama/cast";
 import { FACADE_PATCH } from "../bethesda/live/diorama/city";
 import { applySoldierShade } from "../game/characters/soldierShade";
+import { installGlobalIllumination } from "../game/gi/giShaders";
 import { groundedComposite } from "../game/render/groundedAO";
 import { installCascadeShadows } from "../game/render/shadowCascade";
 import { armMaterial } from "../game/weapons/arms";
@@ -177,7 +178,7 @@ const SITES: Record<string, () => THREE.Material[]> = {
 };
 
 /** Patches `THREE.ShaderChunk` itself rather than a material; checked on its own below. */
-const CHUNK_PATCHES = ["game/render/shadowCascade.ts"];
+const CHUNK_PATCHES = ["game/render/shadowCascade.ts", "game/gi/giShaders.ts"];
 /** Patches a library pass's own shader (N8AO's compositor); checked on its own below. */
 const LIBRARY_PATCHES = ["game/render/groundedAO.ts"];
 
@@ -299,6 +300,22 @@ describe("shader patches against the installed three", () => {
       "utf8",
     );
     expect(groundedComposite(bundle)).toContain("groundedDirect");
+  });
+
+  it("game/gi/giShaders.ts: the probes replace three's own grid lookup", () => {
+    expect(installGlobalIllumination()).toBe(true);
+    const { lights_fragment_begin, lights_fragment_maps, lightprobes_pars_fragment } =
+      THREE.ShaderChunk;
+    // The varyings three declares for its grids are the ones the splice reads.
+    expect(lights_fragment_begin).toContain("vec3 probeWorldPos");
+    expect(lights_fragment_begin).toContain("vec3 probeWorldNormal");
+    expect(lights_fragment_begin).not.toContain("getLightProbeGridIrradiance");
+    expect(lights_fragment_maps).toContain("giFetch( probesSH[ 1 ]");
+    expect(lights_fragment_maps).toContain("radiance += iblRadiance * giOpen;");
+    expect(lightprobes_pars_fragment).toContain("giRadiance");
+    for (const chunk of [lights_fragment_begin, lights_fragment_maps]) {
+      expect(unresolvedIncludes(chunk)).toEqual([]);
+    }
   });
 
   it("runs every splice site that is written", () => {

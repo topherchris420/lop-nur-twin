@@ -725,15 +725,40 @@ function hash1(n: number): number {
   return s - Math.floor(s);
 }
 
+/** Smooth value noise on the sleeve's surface, periodic round the arm. */
+function clothNoise(s: number, a: number, cells: number, seed: number): number {
+  const u = (a / (Math.PI * 2)) * cells;
+  const i = Math.floor(s);
+  const j = Math.floor(u);
+  const fs = smoothstep(0, 1, s - i);
+  const fu = smoothstep(0, 1, u - j);
+  const at = (di: number, dj: number): number =>
+    hash1(seed * 7.13 + (i + di) * 57 + (((j + dj) % cells) + cells) * 13);
+  const lo = at(0, 0) + (at(0, 1) - at(0, 0)) * fu;
+  const hi = at(1, 0) + (at(1, 1) - at(1, 0)) * fu;
+  return lo + (hi - lo) * fs;
+}
+
+/** 1 along a fold's crest, falling fast and then slowly, as cloth buckles. */
+function crest(x: number): number {
+  const s = Math.sin(x);
+  // The small term rounds the crest: a cusp would saw-tooth on the mesh.
+  const v = 1.085 - Math.sqrt(s * s + 0.0072);
+  return v * v;
+}
+
 /**
  * A combat-shirt sleeve: an elliptical tube along the forearm with a gathered
- * elastic cuff over the glove and compression folds behind it. Folds are
- * creases, not ripples — `1 - |sin|` gives a sharp valley and a soft ridge,
- * which is how fabric actually buckles.
+ * elastic cuff over the glove and compression folds behind it.
+ *
+ * A fold that runs clean round the arm reads as a stack of rings, and one of
+ * even depth as a balloon. So each set of folds is bent by a slow noise, and a
+ * second noise decides where along itself a fold is deep and where it dies
+ * out: cloth buckles in arcs that start and end.
  */
 function bakeSleeve(hand: SolvedHand, seed: number): BakedMesh {
-  const rings = 56;
-  const radial = 30;
+  const rings = 104;
+  const radial = 60;
   const length = 0.42;
   const fa = hand.forearm;
   const side = v3.normalize(v3.sub(hand.frame.x, v3.scale(fa, v3.dot(hand.frame.x, fa))));
@@ -761,8 +786,14 @@ function bakeSleeve(hand: SolvedHand, seed: number): BakedMesh {
       // Compression folds: a few diagonal creases, strongest a few cm behind
       // the cuff where the fabric bunches on the glove.
       const bunch = Math.exp(-Math.pow((s - 0.045) / 0.04, 2));
-      const crease1 = 1 - Math.abs(Math.sin(s * 95 + a * 1.0 + phase[0]! * 6));
-      const crease2 = 1 - Math.abs(Math.sin(s * 61 - a * 2.0 + phase[1]! * 6));
+      const bend = clothNoise(s * 16, a, 5, seed) * 2 - 1;
+      const twist = clothNoise(s * 9 + 40, a, 3, seed + 5) * 2 - 1;
+      const deep1 = smoothstep(0.32, 0.72, clothNoise(s * 24, a, 4, seed + 9));
+      const deep2 = smoothstep(0.38, 0.78, clothNoise(s * 14 + 9, a, 5, seed + 17));
+      const crease1 = crest(s * 64 + a + bend * 1.7 + phase[0]! * 6) * deep1;
+      const crease2 = crest(s * 38 - a * 2 + twist * 2.2 + bend + phase[1]! * 6) * deep2;
+      const crinkle =
+        crest(s * 115 + a * 2 + twist * 3 + phase[3]! * 6) * (1 - deep1) * deep2;
       const long = Math.sin(a * 3 + s * 9 + phase[2]! * 6) * 0.5 + 0.5;
       const elastic = cuff > 0 ? Math.sin(a * 22) * 0.0007 * cuff : 0;
       // A felled lengthwise seam pulls one side of the sleeve taut. The
@@ -772,7 +803,9 @@ function bakeSleeve(hand: SolvedHand, seed: number): BakedMesh {
         Math.sin(seamAngle * 2 + s * 15) * (0.001 + 0.0029 * Math.min(1, s / 0.14));
       const fold =
         drape +
-        (crease1 * 0.0046 + crease2 * 0.003) * (0.35 + bunch) +
+        crease1 * 0.0098 * (0.45 + bunch * 0.6) +
+        crease2 * 0.0095 * (0.65 + bunch * 0.35) +
+        crinkle * 0.0018 +
         long * 0.0016 * (1 - cuff);
       const r = base + fold + elastic;
       const ca = Math.cos(a);
@@ -787,11 +820,14 @@ function bakeSleeve(hand: SolvedHand, seed: number): BakedMesh {
       );
       uvs.push(j / radial, s / 0.1);
       // Valleys darker; the cuff hem a touch darker still.
-      const valley = 1 - (crease1 * 0.5 + crease2 * 0.3) * (0.3 + bunch) * 0.5;
+      const ridge = Math.min(1, crease1 * 0.6 + crease2 * 0.6);
+      const valley = 0.74 + 0.26 * smoothstep(0, 0.4, ridge + (1 - deep1) * 0.3);
       const hem = s < 0.012 ? 0.82 : 1;
-      const shade = valley * hem;
+      // Sun and washing take the dye off the crests first.
+      const worn = 1 + 0.1 * smoothstep(0.35, 0.8, ridge);
+      const shade = (0.45 + 0.55 * valley) * hem * worn;
       colors.push(shade, shade, shade);
-      surface.push(0.9, Math.min(1, 0.55 + s * 3) * valley);
+      surface.push(0.92, Math.min(1, 0.55 + s * 3) * valley);
     }
   }
   const indices: number[] = [];
@@ -866,13 +902,16 @@ const NOISE_GLSL = /* glsl */ `
     }
     return s;
   }
-  vec3 vmPerturb(vec3 surfPos, vec3 surfNorm, float h, float faceDir) {
+  // dh is the height one pixel right and one pixel up, less the height here.
+  // Asked of the height function itself: dFdx() of a height is one value for
+  // each block of four pixels, and a fine weave came out as a mosaic.
+  vec3 vmPerturb(vec3 surfPos, vec3 surfNorm, vec2 dh, float faceDir) {
     vec3 sx = dFdx(surfPos);
     vec3 sy = dFdy(surfPos);
     vec3 r1 = cross(sy, surfNorm);
     vec3 r2 = cross(surfNorm, sx);
     float det = dot(sx, r1) * faceDir;
-    vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+    vec3 grad = sign(det) * (dh.x * r1 + dh.y * r2);
     return normalize(abs(det) * surfNorm - grad);
   }
 `;
@@ -928,10 +967,10 @@ export function armMaterial(finish: Finish): THREE.MeshStandardMaterial {
           float w1 = max(fwidth(n1), 0.003);
           float w2 = max(fwidth(n2), 0.003);
           float w3 = max(fwidth(n3), 0.003);
-          vec3 base = vec3(0.62, 0.53, 0.40);
-          vec3 khaki = vec3(0.74, 0.66, 0.52);
-          vec3 brown = vec3(0.42, 0.33, 0.24);
-          vec3 olive = vec3(0.46, 0.44, 0.31);
+          vec3 base = vec3(0.57, 0.50, 0.39);
+          vec3 khaki = vec3(0.67, 0.61, 0.50);
+          vec3 brown = vec3(0.37, 0.30, 0.23);
+          vec3 olive = vec3(0.41, 0.41, 0.30);
           vec3 camo = base;
           camo = mix(camo, khaki, smoothstep(0.54 - w1, 0.54 + w1, n1));
           camo = mix(camo, olive, smoothstep(0.595 - w2, 0.595 + w2, n2));
@@ -951,22 +990,31 @@ export function armMaterial(finish: Finish): THREE.MeshStandardMaterial {
           camo = mix(camo, vec3(0.57, 0.51, 0.40), 0.15);
           camo *= 1.0 - 0.16 * welt;
           camo = mix(camo, vec3(0.70, 0.64, 0.50), rows * stitch * 0.58);
-          diffuseColor.rgb *= pow(camo, vec3(2.2));
+          // Yarns take dye unevenly, and dust sits in the weave.
+          float yarn = vmNoise(vec3(vObj.xy * 1700.0, vObj.z * 500.0));
+          float yarnFade = 1.0 - smoothstep(0.3, 0.9, length(fwidth(vObj)) * 1700.0);
+          camo *= 1.0 + (yarn - 0.5) * 0.16 * yarnFade + (vmFbm(vObj * 60.0) - 0.47) * 0.22;
+          diffuseColor.rgb *= pow(max(camo, 0.0), vec3(2.2));
         }`
         : "";
     const relief =
       finish === "glove"
-        ? `float vmH = (vmNoise(vObj * 1400.0) - 0.5) * 0.00012 + (vmNoise(vObj * 420.0) - 0.5) * 0.00008;`
-        : `// Ripstop at a 5 mm pitch and a twill grain under it, both faded
-           // out by their pixel footprint so neither can alias into a lattice.
-           vec2 vmG = vUv * vec2(48.0, 20.0);
-           vec2 vmW = abs(fract(vmG) - 0.5);
-           float vmFade = 1.0 - smoothstep(0.25, 0.6, max(fwidth(vmG).x, fwidth(vmG).y));
-           float vmGrid = smoothstep(0.43, 0.5, max(vmW.x, vmW.y)) * vmFade;
-           float vmTwill = vmNoise(vec3(vObj.x * 2600.0 + vObj.y * 2600.0, vObj.z * 900.0, 0.0));
-           float vmTwillFade = 1.0 - smoothstep(0.3, 0.9, length(fwidth(vObj)) * 2600.0);
-           float vmH = vmGrid * 0.000018 + (vmTwill - 0.5) * 0.00003 * vmTwillFade
-             + (vmNoise(vObj * 900.0) - 0.5) * 0.00005;`;
+        ? `float vmHeight(vec3 p, vec2 uv, vec4 fade) {
+             return (vmNoise(p * 1400.0) - 0.5) * 0.00012 * fade.y
+               + (vmNoise(p * 420.0) - 0.5) * 0.0001 * fade.z;
+           }`
+        : `// Ripstop at a 4 mm pitch, a twill grain under it and the slack of
+           // the cloth itself, each faded out by its own pixel footprint so
+           // that none of them can alias into a lattice.
+           float vmHeight(vec3 p, vec2 uv, vec4 fade) {
+             vec2 w = abs(fract(uv * vec2(66.0, 28.0)) - 0.5);
+             float grid = smoothstep(0.4, 0.5, max(w.x, w.y));
+             float twill = vmNoise(vec3((p.x + p.y) * 2600.0, p.z * 900.0, 0.0));
+             return grid * 0.000035 * fade.x + (twill - 0.5) * 0.00006 * fade.w
+               + (vmNoise(p * 420.0) - 0.5) * 0.00008 * fade.z
+               + (vmNoise(p * vec3(95.0, 95.0, 60.0)) - 0.5) * 0.0006;
+           }`;
+    const uv = finish === "sleeve" ? "vUv" : "vec2(0.0)";
     shader.fragmentShader = patchShader(
       "first-person arms (fragment)",
       shader.fragmentShader,
@@ -976,7 +1024,8 @@ export function armMaterial(finish: Finish): THREE.MeshStandardMaterial {
           `#include <common>
          varying vec2 vSurface;
          varying vec3 vObj;
-         ${NOISE_GLSL}`,
+         ${NOISE_GLSL}
+         ${relief}`,
         ],
         [
           "#include <color_fragment>",
@@ -990,8 +1039,20 @@ export function armMaterial(finish: Finish): THREE.MeshStandardMaterial {
         [
           "#include <normal_fragment_maps>",
           `#include <normal_fragment_maps>
-         ${relief}
-         normal = vmPerturb(-vViewPosition, normal, vmH, faceDirection);`,
+         {
+           vec2 vmUv = ${uv};
+           vec3 vmPx = dFdx(vObj);
+           vec3 vmPy = dFdy(vObj);
+           float vmFoot = max(length(vmPx), length(vmPy));
+           vec2 vmG = fwidth(vmUv * vec2(66.0, 28.0));
+           vec4 vmFade = 1.0 - smoothstep(vec4(0.25), vec4(0.7),
+             vec4(max(vmG.x, vmG.y), vmFoot * vec3(1400.0, 420.0, 2600.0)));
+           float vmH = vmHeight(vObj, vmUv, vmFade);
+           vec2 vmDh = vec2(
+             vmHeight(vObj + vmPx, vmUv + dFdx(vmUv), vmFade),
+             vmHeight(vObj + vmPy, vmUv + dFdy(vmUv), vmFade)) - vmH;
+           normal = vmPerturb(-vViewPosition, normal, vmDh, faceDirection);
+         }`,
         ],
         [
           "#include <aomap_fragment>",
@@ -1009,7 +1070,7 @@ export function armMaterial(finish: Finish): THREE.MeshStandardMaterial {
   if (finish === "sleeve") {
     material.defines = { ...(material.defines ?? {}), USE_UV: "" };
   }
-  material.customProgramCacheKey = () => `vm-arm-${finish}-v3`;
+  material.customProgramCacheKey = () => `vm-arm-${finish}-v7`;
   return material;
 }
 

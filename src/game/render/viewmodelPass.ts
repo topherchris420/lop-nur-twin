@@ -59,6 +59,8 @@ export class ViewmodelCompositePass extends Pass {
     renderer.render(this.scene, this.camera);
 
     const stage = bound;
+    // Also while hidden, so that the warmup links what the first match draws.
+    stage?.prepare();
     if (stage && stage.root.visible) {
       renderer.clearDepth();
       renderer.toneMapping = THREE.NoToneMapping;

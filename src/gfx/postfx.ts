@@ -418,6 +418,9 @@ export class CameraMotionBlurEffect extends Effect {
  * filmic highlight rolloff, and injects subtle military split-toning.
  */
 const AGX_FRAGMENT = /* glsl */ `
+#ifdef AGX_ADAPTATION
+uniform sampler2D adaptation;
+#endif
 uniform float exposure;
 uniform float slope;
 uniform float offset;
@@ -480,6 +483,10 @@ vec3 agxLook(vec3 c) {
 
 void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
   vec3 color = max(inputColor.rgb, 0.0) * exposure;
+#ifdef AGX_ADAPTATION
+  // One texel, in stops: see src/game/render/eyeAdaptation.ts.
+  color *= exp2(texture2D(adaptation, vec2(0.5)).r);
+#endif
 
   color = LINEAR_SRGB_TO_LINEAR_REC2020 * color;
   color = AGX_INSET * color;
@@ -524,6 +531,8 @@ export interface AgXToneMappingOptions {
   shadowTint?: THREE.ColorRepresentation;
   /** Multiplier on the highlights of the split tone. */
   highlightTint?: THREE.ColorRepresentation;
+  /** A one-texel texture whose red channel is stops to add to the exposure. */
+  adaptation?: THREE.Uniform<THREE.Texture | null>;
 }
 
 export class AgXToneMappingEffect extends Effect {
@@ -536,9 +545,11 @@ export class AgXToneMappingEffect extends Effect {
     logContrast = 1,
     shadowTint = new THREE.Color(0.96, 0.98, 1.03),
     highlightTint = new THREE.Color(1.03, 1.01, 0.97),
+    adaptation,
   }: AgXToneMappingOptions = {}) {
     super("AgXToneMappingEffect", AGX_FRAGMENT, {
       blendFunction: BlendFunction.SRC,
+      ...(adaptation ? { defines: new Map([["AGX_ADAPTATION", "1"]]) } : {}),
       uniforms: new Map<string, THREE.Uniform>([
         ["exposure", new THREE.Uniform(exposure)],
         ["slope", new THREE.Uniform(slope)],
@@ -548,6 +559,7 @@ export class AgXToneMappingEffect extends Effect {
         ["logContrast", new THREE.Uniform(logContrast)],
         ["shadowTint", new THREE.Uniform(new THREE.Color(shadowTint))],
         ["highlightTint", new THREE.Uniform(new THREE.Color(highlightTint))],
+        ...(adaptation ? [["adaptation", adaptation] as const] : []),
       ]),
     });
   }
