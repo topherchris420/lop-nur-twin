@@ -282,7 +282,11 @@ function DifferenceTable({
   const meta = CHANGE_CATEGORY_META[category];
   return (
     <section aria-labelledby={`category-${category}`} className="mt-8">
-      <h3 id={`category-${category}`} className="text-base font-semibold">
+      <h3
+        id={`category-${category}`}
+        tabIndex={-1}
+        className="text-base font-semibold focus-visible:outline focus-visible:outline-2"
+      >
         <span aria-hidden="true" className="mr-2 font-mono">
           {meta.glyph}
         </span>
@@ -706,7 +710,7 @@ function CompareView() {
               <>
                 <p role="status" className="mt-2 text-sm">
                   {diff.empty
-                    ? "No differences. Every field these two manifests share is identical."
+                    ? "No differences in shared manifest fields. This is not evidence of identical builds."
                     : `${diff.differences.length} difference${
                         diff.differences.length === 1 ? "" : "s"
                       } across ${diff.categoriesTouched.length} categor${
@@ -715,12 +719,44 @@ function CompareView() {
                         .map((category) => CHANGE_CATEGORY_META[category].label)
                         .join(", ")}.`}
                 </p>
+                {diff.empty ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      document.getElementById("not-covered-heading")?.focus()
+                    }
+                    className="border-border hover:bg-accent focus-visible:ring-ring mt-2 rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
+                  >
+                    Review comparison limits
+                  </button>
+                ) : null}
                 {diff.addedSubjectIds.length > 0 || diff.removedSubjectIds.length > 0 ? (
                   <p className="text-muted-foreground mt-1 text-sm">
                     {diff.addedSubjectIds.length} subject
                     {diff.addedSubjectIds.length === 1 ? "" : "s"} added,{" "}
                     {diff.removedSubjectIds.length} removed.
                   </p>
+                ) : null}
+
+                {diff.categoriesTouched.length > 1 ? (
+                  <nav aria-label="Jump to change category" className="mt-3">
+                    <p className="text-muted-foreground text-xs">Jump to a category</p>
+                    <ul className="mt-1 flex flex-wrap gap-2">
+                      {diff.categoriesTouched.map((category) => (
+                        <li key={category}>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              document.getElementById(`category-${category}`)?.focus()
+                            }
+                            className="border-border hover:bg-accent focus-visible:ring-ring rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
+                          >
+                            {CHANGE_CATEGORY_META[category].label}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
                 ) : null}
 
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -766,7 +802,11 @@ function CompareView() {
                 ))}
 
                 <section aria-labelledby="not-covered-heading" className="mt-10">
-                  <h3 id="not-covered-heading" className="text-base font-semibold">
+                  <h3
+                    id="not-covered-heading"
+                    tabIndex={-1}
+                    className="text-base font-semibold focus-visible:outline focus-visible:outline-2"
+                  >
                     What this comparison cannot see
                   </h3>
                   <p className="text-muted-foreground mt-1 max-w-3xl text-sm leading-relaxed">
