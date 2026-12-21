@@ -216,10 +216,38 @@ node scripts/run-ts.mjs $E city --seeds 2101,2102,2103 --arms organism --hours 9
 node scripts/run-ts.mjs $E judge-city a.jsonl b.jsonl ...
 ```
 
-`scripts/echo-acquired-hf-job.py` runs streams in a Hugging Face Job, as described in
-[`ECHO_ACQUIRED_BEHAVIOR.md`](ECHO_ACQUIRED_BEHAVIOR.md#reproducing-it), with
-`--hours 96` added to each `city` command. Nothing in the repository launches it or
-spends anything.
+### As Hugging Face Jobs
+
+`jobs-city` prints the 24 commands for the confirmatory lives and runs none of them:
+four streams a job, each stream one seed living as the organism and then with the
+layer, seeds taken from `CITY_RETEST` so they cannot drift from the protocol. Nothing in
+the repository launches them or spends anything. A person:
+
+1. Picks the commit: the merged one on `main` that holds `CITY_RETEST` as above, so it
+   stays fetchable. Every job runs that same commit, with no bundle.
+2. Copies `scripts/echo-acquired-hf-job.py` to `<prefix>/acquired_job.py` in a private
+   dataset, which is what each job fetches and runs (as in
+   [`ECHO_ACQUIRED_BEHAVIOR.md`](ECHO_ACQUIRED_BEHAVIOR.md#reproducing-it)).
+3. Prints and runs the commands:
+
+```bash
+node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts jobs-city \
+  --commit <full sha> --repo <private dataset> --prefix <run name> > jobs.sh
+bash jobs.sh
+```
+
+4. Collects and judges, once every part has its `done.json`:
+
+```bash
+hf download <private dataset> --repo-type dataset --include "<run name>/results/*" --local-dir runs
+node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts judge-city runs/<run name>/results/part*/s*.jsonl
+```
+
+A part that fails is run again whole, under the same `JOB_PART`, after its folder is
+deleted from the dataset: a seed with two records in an arm is reported as a problem,
+not averaged. Each job runs two 96 h lives a stream, about 75–100 minutes on
+`cpu-upgrade` at the earlier jobs' pace, inside a 4 h timeout. At the listed $0.03 an
+hour, the 24 jobs come to about $1.20 of run time, an estimate, not a bill.
 
 ## Checks
 

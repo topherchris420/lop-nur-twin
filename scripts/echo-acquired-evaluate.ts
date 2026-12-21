@@ -19,6 +19,10 @@
  *   plan-city: the repaired-physics retest's sample, by its frozen sizing rule, from
  *     the collision study's repaired lives and any pilot files given.
  *     node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts plan-city pilot.jsonl
+ *   jobs-city: print (never run) the Hugging Face Jobs commands for the retest's
+ *     confirmatory lives: one seed a stream, both arms, four streams a job.
+ *     node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts jobs-city \
+ *       --commit <full sha> --repo <private dataset> --prefix <run name>
  *   judge-city: the retest's report, against its frozen protocol (--pilot: the pilot's).
  *     node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts judge-city a.jsonl b.jsonl
  */
@@ -159,6 +163,45 @@ if (mode === "run") {
       : [];
   });
   console.log(JSON.stringify(planCityRetest({ repairedOrganism, pilotDiffs }), null, 2));
+} else if (mode === "jobs-city") {
+  const commit = option("commit");
+  const repo = option("repo");
+  const prefix = option("prefix");
+  if (!commit || !/^[0-9a-f]{40}$/.test(commit) || !repo || !prefix)
+    throw new Error("jobs-city needs --commit <full sha>, --repo and --prefix");
+  const quote = (v: string) => `'${v.replace(/'/g, "'\\''")}'`;
+  const fetch =
+    "pip install -q huggingface_hub && python -c \"import os, runpy; from huggingface_hub import hf_hub_download as d; runpy.run_path(d(os.environ['RESULTS_REPO'], os.environ['RUN_PREFIX'] + '/acquired_job.py', repo_type='dataset'), run_name='__main__')\"";
+  const seeds = CITY_RETEST.seeds;
+  const { hours, everyH } = CITY_RETEST;
+  for (let part = 1, i = 0; i < seeds.length; part++, i += 4) {
+    const streams = seeds
+      .slice(i, i + 4)
+      .map((seed) => [
+        "node",
+        "scripts/run-ts.mjs",
+        "scripts/echo-acquired-evaluate.ts",
+        "city",
+        "--seeds",
+        String(seed),
+        "--arms",
+        "organism,layer",
+        "--hours",
+        String(hours),
+        "--every",
+        String(everyH),
+        "--out",
+        "@OUT@",
+      ]);
+    console.log(
+      [
+        "hf jobs run --detach --flavor cpu-upgrade --timeout 4h --secrets HF_TOKEN",
+        `-e RESULTS_REPO=${quote(repo)} -e RUN_PREFIX=${quote(prefix)} -e JOB_PART=${part}`,
+        `-e COMMIT=${commit} -e STREAMS_JSON=${quote(JSON.stringify(streams))}`,
+        `python:3.11 bash -c ${quote(fetch)}`,
+      ].join(" \\\n  "),
+    );
+  }
 } else if (mode === "judge-city") {
   // --pilot judges the development pilot by the same rules; it decides nothing.
   const pilot = rest.includes("--pilot");
