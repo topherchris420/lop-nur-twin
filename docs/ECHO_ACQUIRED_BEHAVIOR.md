@@ -261,7 +261,9 @@ This set is now spent.
   not evidence of one: on the repaired physics a free fly's longest stretch without
   a meal reached 30 h. So the city's "not shown" cannot tell no benefit from a
   benefit hidden by trapped lives in either arm. A run on `digital-fly/9` with new
-  seeds would separate them; none has been made. The yards hold only box canopies
+  seeds would separate them; none has been made. Its protocol, with every life
+  watched for a body inside a solid, is frozen in
+  [`ECHO_ACQUIRED_CITY_RETEST.md`](ECHO_ACQUIRED_CITY_RETEST.md) (added 2026-12-21). The yards hold only box canopies
   and no building walls, the one kind of solid the repair's survey found could
   hold a body from inside, so their results are not touched by this.
 - **Not independent runs.** One fly meets every test in turn, with the order

@@ -76,7 +76,8 @@ Every result, with its class and record, is in the
   [registered demonstrations](benchmarks/fly-behavior/README.md).
 - **Memory and individuality:** [individual continuity](INDIVIDUAL_CONTINUITY.md)
   (Studies A–C), [adaptation across updates](ECHO_ADAPTATION_CONTINUITY.md),
-  [acquired search](ECHO_ACQUIRED_BEHAVIOR.md), [ranging](ECHO_RANGING.md),
+  [acquired search](ECHO_ACQUIRED_BEHAVIOR.md) and its
+  [city retest protocol](ECHO_ACQUIRED_CITY_RETEST.md), [ranging](ECHO_RANGING.md),
   [odour navigation](ECHO_OLFACTORY_NAVIGATION.md),
   [maintenance physiology](ECHO_IMMORTAL_ORGANISM.md).
 - **Comparison with real flies:** [calibration](DIGITAL_FLY.md#calibration-against-real-flies)

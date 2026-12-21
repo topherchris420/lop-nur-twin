@@ -16,14 +16,31 @@
  *       --seeds 61,62 --out city.jsonl [--arms organism,layer] [--hours 48] [--every 3]
  *   analyse-city: layer against organism by seed, after --from hours.
  *     node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts analyse-city a.jsonl --from 24
+ *   plan-city: the repaired-physics retest's sample, by its frozen sizing rule, from
+ *     the collision study's repaired lives and any pilot files given.
+ *     node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts plan-city pilot.jsonl
+ *   jobs-city: print (never run) the Hugging Face Jobs commands for the retest's
+ *     confirmatory lives: one seed a stream, both arms, four streams a job.
+ *     node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts jobs-city \
+ *       --commit <full sha> --repo <private dataset> --prefix <run name>
+ *   judge-city: the retest's report, against its frozen protocol (--pilot: the pilot's).
+ *     node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts judge-city a.jsonl b.jsonl
  */
-import { appendFileSync, readFileSync } from "node:fs";
+import { appendFileSync, readFileSync, readdirSync } from "node:fs";
 import {
   analyseCity,
   runCity,
   type CityArm,
   type CityResult,
 } from "../src/bethesda/life/acquired/cityStudy.js";
+import {
+  CITY_RETEST,
+  CITY_RETEST_SIZING,
+  CITY_RETEST_WINDOW,
+  judgeCityRetest,
+  mealsPerDay,
+  planCityRetest,
+} from "../src/bethesda/life/acquired/cityRetest.js";
 import {
   DEV_DESIGN,
   analyse,
@@ -112,6 +129,98 @@ if (mode === "run") {
       .map((line) => JSON.parse(line) as CityResult),
   );
   console.log(JSON.stringify(analyseCity(rows, Number(option("from") ?? 24)), null, 2));
+} else if (mode === "plan-city") {
+  // The collision study's repaired organism lives: digital-fly/9, 96 h, period rows.
+  const flies = "docs/benchmarks/echo-collision/2026-11-03/flies";
+  const { fromH, toH } = CITY_RETEST_WINDOW;
+  const repairedOrganism = readdirSync(flies)
+    .filter((f) => /^repaired-\d+\.jsonl$/.test(f))
+    .sort()
+    .map((f) => {
+      const periods = readFileSync(`${flies}/${f}`, "utf8")
+        .trim()
+        .split("\n")
+        .map((line) => JSON.parse(line) as { kind: string; h: number; meals: number })
+        .filter((l) => l.kind === "period");
+      if (periods.length !== 32) throw new Error(`${f}: expected 32 periods`);
+      const sum = periods
+        .filter((p) => p.h > fromH && p.h <= toH)
+        .reduce((s, p) => s + p.meals, 0);
+      return (sum * 24) / (toH - fromH);
+    });
+  const pilot = rest.flatMap((file) =>
+    readFileSync(file, "utf8")
+      .trim()
+      .split("\n")
+      .map((line) => JSON.parse(line) as CityResult),
+  );
+  const seeds = [...new Set(pilot.map((r) => r.seed))].sort((a, b) => a - b);
+  const pilotDiffs = seeds.flatMap((seed) => {
+    const layer = pilot.find((r) => r.seed === seed && r.arm === "layer");
+    const organism = pilot.find((r) => r.seed === seed && r.arm === "organism");
+    return layer && organism
+      ? [mealsPerDay(layer, fromH, toH) - mealsPerDay(organism, fromH, toH)]
+      : [];
+  });
+  console.log(JSON.stringify(planCityRetest({ repairedOrganism, pilotDiffs }), null, 2));
+} else if (mode === "jobs-city") {
+  const commit = option("commit");
+  const repo = option("repo");
+  const prefix = option("prefix");
+  if (!commit || !/^[0-9a-f]{40}$/.test(commit) || !repo || !prefix)
+    throw new Error("jobs-city needs --commit <full sha>, --repo and --prefix");
+  const quote = (v: string) => `'${v.replace(/'/g, "'\\''")}'`;
+  const fetch =
+    "pip install -q huggingface_hub && python -c \"import os, runpy; from huggingface_hub import hf_hub_download as d; runpy.run_path(d(os.environ['RESULTS_REPO'], os.environ['RUN_PREFIX'] + '/acquired_job.py', repo_type='dataset'), run_name='__main__')\"";
+  const seeds = CITY_RETEST.seeds;
+  const { hours, everyH } = CITY_RETEST;
+  for (let part = 1, i = 0; i < seeds.length; part++, i += 4) {
+    const streams = seeds
+      .slice(i, i + 4)
+      .map((seed) => [
+        "node",
+        "scripts/run-ts.mjs",
+        "scripts/echo-acquired-evaluate.ts",
+        "city",
+        "--seeds",
+        String(seed),
+        "--arms",
+        "organism,layer",
+        "--hours",
+        String(hours),
+        "--every",
+        String(everyH),
+        "--out",
+        "@OUT@",
+      ]);
+    console.log(
+      [
+        "hf jobs run --detach --flavor cpu-upgrade --timeout 4h --secrets HF_TOKEN",
+        `-e RESULTS_REPO=${quote(repo)} -e RUN_PREFIX=${quote(prefix)} -e JOB_PART=${part}`,
+        `-e COMMIT=${commit} -e STREAMS_JSON=${quote(JSON.stringify(streams))}`,
+        `python:3.11 bash -c ${quote(fetch)}`,
+      ].join(" \\\n  "),
+    );
+  }
+} else if (mode === "judge-city") {
+  // --pilot judges the development pilot by the same rules; it decides nothing.
+  const pilot = rest.includes("--pilot");
+  const rows = rest
+    .filter((a) => !a.startsWith("--"))
+    .flatMap((file) =>
+      readFileSync(file, "utf8")
+        .trim()
+        .split("\n")
+        .map((line) => JSON.parse(line) as CityResult),
+    );
+  const protocol = pilot
+    ? {
+        ...CITY_RETEST,
+        id: `${CITY_RETEST.id}/pilot`,
+        seeds: CITY_RETEST_SIZING.pilotSeeds,
+      }
+    : CITY_RETEST;
+  console.log(JSON.stringify(judgeCityRetest(rows, protocol), null, 2));
 } else if (mode === "analyse") {
   const rows = rest.flatMap((file) =>
     readFileSync(file, "utf8")
@@ -121,5 +230,7 @@ if (mode === "run") {
   );
   console.log(JSON.stringify(analyse(rows, DEV_DESIGN.testS), null, 2));
 } else {
-  throw new Error("say run, analyse, persist, analyse-persist, city or analyse-city");
+  throw new Error(
+    "say run, analyse, persist, analyse-persist, city, analyse-city, plan-city or judge-city",
+  );
 }

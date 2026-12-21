@@ -599,7 +599,9 @@ Found while compiling this register; each is a proposal, not a result.
   impairment is shown in dev to cost the baseline at least δ, run on new seeds,
   would give compensation room to show.
 - **The acquired preference's city test (11)** should be rerun on `digital-fly/9`
-  with new seeds, now that the trap that may have masked a benefit is gone.
+  with new seeds, now that the trap that may have masked a benefit is gone. Its
+  protocol is [frozen](ECHO_ACQUIRED_CITY_RETEST.md), with every life watched for a
+  body inside a solid; it has not been run.
 - **Memory in a changing world (9)** is tested only where food relocates faster
   than a stale place can be given up. A world where food sites recur on a schedule
   would test whether memory can pay at all, against the amnesic baseline.
