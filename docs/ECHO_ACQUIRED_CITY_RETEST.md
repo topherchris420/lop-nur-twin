@@ -1,0 +1,163 @@
+# ECHO acquired search in the city, again: the protocol for a retest on repaired physics
+
+**Status: DRAFT, sample awaiting its pilot; NOT RUN.** Research flies only, NOT DEPLOYED. Nothing here
+has run on the original individual, a copy of its archive, or the VM. No confirmatory
+seed below has been run, by anyone, on any commit. This document fixes, before any
+result exists, what will be run, how it will be judged, and what each outcome would
+mean. The only flies that have run under it are a six-seed development pilot, kept
+apart and reported [below](#the-pilot).
+
+## Why
+
+[Claim 11](RESEARCH_CLAIMS.md#11-a-learned-search-preference-transfers-and-pays) says a
+search preference that a fly acquires from its own meals transfers to unseen places,
+and that a feeding benefit was not shown. Its city test, on 2026-11-02
+([`ECHO_ACQUIRED_BEHAVIOR.md`](ECHO_ACQUIRED_BEHAVIOR.md#the-real-city)), ran 12 paired
+seeds (61–72) for 48 simulated hours and found, on day 2, −1.0 meals [−9.5, +6.4] for
+the layer against the organism.
+
+Two things keep that from saying much:
+
+- **The physics could trap a fly.** Those flies ran on `digital-fly/8`. The
+  [collision study](ECHO_COLLISION.md#research-flies) later found 9 of 12 research flies
+  on that physics trapped inside a building within 96 h, and 0 of 12 on `digital-fly/9`
+  with the same seeds (and 0 of 12 on each of two further seed sets). The city records
+  hold no measure of it, so whether any of the 24 lives was inside a solid cannot be
+  read back. A trapped life eats nothing in either arm and can hide a difference.
+- **The sample was small for the outcome.** Day-2 meals ranged from 0 to 55. The
+  interval runs from about 47% fewer meals to 32% more, which rules out nothing a
+  reader would care about.
+
+The register's list of weaknesses asks for this rerun on `digital-fly/9` with new
+seeds. This is that rerun's protocol.
+
+## What changed in the harness
+
+`src/bethesda/life/acquired/cityStudy.ts`, the same harness as 2026-11-02, with:
+
+- **Every life is watched for a body inside a solid.** Once a simulated second, the
+  body's point is put to the world's `solid` test, as the collision study's probe
+  (`scripts/echo-foodless-probe.ts`) did. A _stay_ is 60 seconds or more inside without
+  a break, with the time, place and the surface straight above it; a life with a stay
+  is _trapped_. These are the collision study's definitions, so "0 of 12" there and
+  here mean the same thing. Each period also records its seconds inside and its stays.
+- **Each record names its physics** (`FLY_VERSION`), its seconds sampled, its longest
+  stretch without a meal (birth and end included) and how long it had gone unfed at
+  the end. In the layer's arm each period records how many times the layer has acted.
+- **Watching changes nothing.** `cityStudy.test.ts` lives a watched and an unwatched
+  life side by side, organism and layer, and finds their periods, state hashes and
+  archives identical. The probe's reads move only lookup caches that change no answer;
+  a research life is never sealed, so the `untraced` wrapper a checkpointed life needs
+  is not used, as it was not in the collision study's probe.
+- **`runCity(..., watch = false)`** still produces the 2026-11-02 records' shape.
+
+`src/bethesda/life/acquired/cityRetest.ts` holds the sizing rule, the frozen protocol
+and the judge; `scripts/echo-acquired-evaluate.ts` gains `plan-city` and `judge-city`.
+
+## The design
+
+| Item                 | Fixed as                                                                                      |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| Physics              | `digital-fly/9`; a record naming anything else is invalid                                     |
+| City                 | `CITY_CONFIG`: 140 pedestrians, 32 vehicles, 6 buses, 900 statistical                         |
+| Arms                 | Each seed lives twice: as the organism, and with the acquired-search layer                    |
+| Life                 | 96 simulated hours, a row every 3 h, the body read every simulated second                     |
+| Primary outcome      | Meals per day over hours 24–96, layer less organism, by seed                                  |
+| Interval             | 95%, by resampling seeds (`interval` in `study.ts`, 4,000 resamples, its fixed seed)          |
+| Smallest effect, δ   | 3 meals a day, about a tenth of the repaired organism's 28.9                                  |
+| Seeds                | See [the sample](#the-sample)                                                                 |
+| Development seeds    | 2001–2006, the pilot only; never pooled with the confirmatory seeds                           |
+| Seeds never to reuse | 21–32, 41–52, 61–72, 81–92, 1001–1024, 9001 (acquired); 181–192, 201–212, 301–312 (collision) |
+
+Why hours 24–96 and not day 2: over three days a fly's meals vary far less than over
+one. Between the collision study's 36 repaired organism lives, meals per day over hours
+24–96 have a spread of 6.2 against 16.3 for day 2 alone, so the same precision needs
+roughly a seventh of the seeds. The first day is left out because the arms are the same
+fly until the layer has counted three meals and first acts. Day 2 is still reported,
+below, so the result can be set beside the 2026-11-02 one.
+
+## The sample
+
+The rule was committed at `aef6a78`, before any pilot life had finished
+(`CITY_RETEST_SIZING` in `cityRetest.ts`):
+
+- The paired difference's spread is planned as the larger of (a) √2 times the
+  between-fly spread of the collision study's 36 repaired organism lives, the spread if
+  the two arms were uncorrelated, and (b) the pilot's own. The 2026-11-02 arms were
+  correlated (r = 0.59 on day 2), but lives that ate nothing in both arms, as trapped
+  lives do, inflate that, so no correlation is assumed. A pilot can only raise n.
+- n is the larger of the normal-approximation pairs for 80% power to show a benefit of
+  δ (the interval's low end above 0) and to show equivalence when there is no effect
+  (the whole interval inside ±δ), rounded up to a multiple of 4 (four lives to a job).
+- Then checked by simulation with the study's own bootstrap interval, 400 studies at
+  each n, and raised by 4 until both powers reach 80%.
+
+_Pending: the development pilot is running._
+
+## Bars
+
+Judged by `judge-city` against `CITY_RETEST` in `cityRetest.ts`, from records made by
+one clean commit.
+
+| Bar | Question                           | Reads                                                                                                         |
+| --- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| V1  | Is the record complete and valid?  | `complete`: every seed has one record per arm, on `digital-fly/9`, 96 h sampled each second, periods as fixed |
+| V2  | Was any life trapped?              | `trapped.organism`, `trapped.layer`: expected empty                                                           |
+| P   | Does the layer change meals a day? | `primary.verdict`, from `primary.gain`                                                                        |
+
+The primary verdict is exactly one of:
+
+| Verdict        | When                                    | What it would mean                                                                 |
+| -------------- | --------------------------------------- | ---------------------------------------------------------------------------------- |
+| `benefit`      | the interval's low end is above 0       | The layer helps a fly eat in the city, on these seeds and this physics             |
+| `harm`         | the interval's high end is below 0      | It costs a fly meals                                                               |
+| `equivalent`   | the interval lies inside ±3 meals a day | Any effect is smaller than δ: claim 11's "not shown" becomes "absent, to within δ" |
+| `inconclusive` | none of these                           | Still not shown either way                                                         |
+
+Fixed in advance as well:
+
+- **Incomplete is reported, not filled.** A missing, duplicated or invalid life is
+  listed under `problems`; its seed is dropped from the pair set and never replaced.
+  Below 90% of the pairs, the run is reported as failed and its verdict is not used.
+- **A trapped life is a finding about the physics, not about the layer.** All pairs
+  stay in the primary analysis. `sensitivity.withoutTrapped` repeats it without any
+  pair holding a trapped life, and the report says if the verdict differs. A trapped
+  life on `digital-fly/9` would also be reported against
+  [`ECHO_COLLISION.md`](ECHO_COLLISION.md) as a defect the repair did not cover.
+- **Secondary, with no bar:** day-2 meals (to set beside −1.0 [−9.5, +6.4]), net energy
+  and recovery bouts per day, each arm's median and longest stretch without a meal,
+  how many layer lives the layer acted in and from which hour. None of these can rescue
+  or overturn the primary verdict.
+- **Once looked at, the seeds are spent.** Any change after that needs new seeds and
+  says so. The run's result is reported whichever way it goes, in
+  `ECHO_ACQUIRED_BEHAVIOR.md` and the register's claim 11.
+- **Nothing here touches the deployed fly.** A `benefit` would not justify adding the
+  layer to it; that needs its own explicit authorization.
+
+## The pilot
+
+_Pending: the development pilot is running._
+
+## Running it
+
+Lives take about 30 s of wall time per simulated hour on one core here (x86_64,
+Node 22), so about 50 minutes for each 96 h life.
+
+```bash
+E=scripts/echo-acquired-evaluate.ts
+# The sample, from the collision study's records and the pilot.
+node scripts/run-ts.mjs $E plan-city docs/benchmarks/echo-acquired/2026-12-21-pilot/city-*.jsonl
+# One stream: lives in order, one JSON line each, appended.
+node scripts/run-ts.mjs $E city --seeds 2101,2102,2103 --arms organism --hours 96 --out a.jsonl
+# The report.
+node scripts/run-ts.mjs $E judge-city a.jsonl b.jsonl ...
+```
+
+`scripts/echo-acquired-hf-job.py` runs streams in a Hugging Face Job, as described in
+[`ECHO_ACQUIRED_BEHAVIOR.md`](ECHO_ACQUIRED_BEHAVIOR.md#reproducing-it), with
+`--hours 96` added to each `city` command. Nothing in the repository launches it or
+spends anything.
+
+## Checks
+
+_Pending: the development pilot is running._
