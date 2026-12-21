@@ -16,14 +16,24 @@
  *       --seeds 61,62 --out city.jsonl [--arms organism,layer] [--hours 48] [--every 3]
  *   analyse-city: layer against organism by seed, after --from hours.
  *     node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts analyse-city a.jsonl --from 24
+ *   plan-city: the repaired-physics retest's sample, by its frozen sizing rule, from
+ *     the collision study's repaired lives and any pilot files given.
+ *     node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts plan-city pilot.jsonl
+ *   judge-city: the retest's report, against its frozen protocol.
+ *     node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts judge-city a.jsonl b.jsonl
  */
-import { appendFileSync, readFileSync } from "node:fs";
+import { appendFileSync, readFileSync, readdirSync } from "node:fs";
 import {
   analyseCity,
   runCity,
   type CityArm,
   type CityResult,
 } from "../src/bethesda/life/acquired/cityStudy.js";
+import {
+  CITY_RETEST_WINDOW,
+  mealsPerDay,
+  planCityRetest,
+} from "../src/bethesda/life/acquired/cityRetest.js";
 import {
   DEV_DESIGN,
   analyse,
@@ -112,6 +122,40 @@ if (mode === "run") {
       .map((line) => JSON.parse(line) as CityResult),
   );
   console.log(JSON.stringify(analyseCity(rows, Number(option("from") ?? 24)), null, 2));
+} else if (mode === "plan-city") {
+  // The collision study's repaired organism lives: digital-fly/9, 96 h, period rows.
+  const flies = "docs/benchmarks/echo-collision/2026-11-03/flies";
+  const { fromH, toH } = CITY_RETEST_WINDOW;
+  const repairedOrganism = readdirSync(flies)
+    .filter((f) => /^repaired-\d+\.jsonl$/.test(f))
+    .sort()
+    .map((f) => {
+      const periods = readFileSync(`${flies}/${f}`, "utf8")
+        .trim()
+        .split("\n")
+        .map((line) => JSON.parse(line) as { kind: string; h: number; meals: number })
+        .filter((l) => l.kind === "period");
+      if (periods.length !== 32) throw new Error(`${f}: expected 32 periods`);
+      const sum = periods
+        .filter((p) => p.h > fromH && p.h <= toH)
+        .reduce((s, p) => s + p.meals, 0);
+      return (sum * 24) / (toH - fromH);
+    });
+  const pilot = rest.flatMap((file) =>
+    readFileSync(file, "utf8")
+      .trim()
+      .split("\n")
+      .map((line) => JSON.parse(line) as CityResult),
+  );
+  const seeds = [...new Set(pilot.map((r) => r.seed))].sort((a, b) => a - b);
+  const pilotDiffs = seeds.flatMap((seed) => {
+    const layer = pilot.find((r) => r.seed === seed && r.arm === "layer");
+    const organism = pilot.find((r) => r.seed === seed && r.arm === "organism");
+    return layer && organism
+      ? [mealsPerDay(layer, fromH, toH) - mealsPerDay(organism, fromH, toH)]
+      : [];
+  });
+  console.log(JSON.stringify(planCityRetest({ repairedOrganism, pilotDiffs }), null, 2));
 } else if (mode === "analyse") {
   const rows = rest.flatMap((file) =>
     readFileSync(file, "utf8")
@@ -121,5 +165,7 @@ if (mode === "run") {
   );
   console.log(JSON.stringify(analyse(rows, DEV_DESIGN.testS), null, 2));
 } else {
-  throw new Error("say run, analyse, persist, analyse-persist, city or analyse-city");
+  throw new Error(
+    "say run, analyse, persist, analyse-persist, city, analyse-city, plan-city or judge-city",
+  );
 }
