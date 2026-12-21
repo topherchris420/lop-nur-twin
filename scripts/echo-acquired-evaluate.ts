@@ -19,7 +19,7 @@
  *   plan-city: the repaired-physics retest's sample, by its frozen sizing rule, from
  *     the collision study's repaired lives and any pilot files given.
  *     node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts plan-city pilot.jsonl
- *   judge-city: the retest's report, against its frozen protocol.
+ *   judge-city: the retest's report, against its frozen protocol (--pilot: the pilot's).
  *     node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts judge-city a.jsonl b.jsonl
  */
 import { appendFileSync, readFileSync, readdirSync } from "node:fs";
@@ -30,7 +30,10 @@ import {
   type CityResult,
 } from "../src/bethesda/life/acquired/cityStudy.js";
 import {
+  CITY_RETEST,
+  CITY_RETEST_SIZING,
   CITY_RETEST_WINDOW,
+  judgeCityRetest,
   mealsPerDay,
   planCityRetest,
 } from "../src/bethesda/life/acquired/cityRetest.js";
@@ -156,6 +159,25 @@ if (mode === "run") {
       : [];
   });
   console.log(JSON.stringify(planCityRetest({ repairedOrganism, pilotDiffs }), null, 2));
+} else if (mode === "judge-city") {
+  // --pilot judges the development pilot by the same rules; it decides nothing.
+  const pilot = rest.includes("--pilot");
+  const rows = rest
+    .filter((a) => !a.startsWith("--"))
+    .flatMap((file) =>
+      readFileSync(file, "utf8")
+        .trim()
+        .split("\n")
+        .map((line) => JSON.parse(line) as CityResult),
+    );
+  const protocol = pilot
+    ? {
+        ...CITY_RETEST,
+        id: `${CITY_RETEST.id}/pilot`,
+        seeds: CITY_RETEST_SIZING.pilotSeeds,
+      }
+    : CITY_RETEST;
+  console.log(JSON.stringify(judgeCityRetest(rows, protocol), null, 2));
 } else if (mode === "analyse") {
   const rows = rest.flatMap((file) =>
     readFileSync(file, "utf8")

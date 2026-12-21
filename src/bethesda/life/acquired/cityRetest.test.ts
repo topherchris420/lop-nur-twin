@@ -1,6 +1,8 @@
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { CityArm, CityPeriod, CityResult } from "./cityStudy.js";
 import {
+  CITY_RETEST,
   CITY_RETEST_SIZING,
   analyticPairs,
   judgeCityRetest,
@@ -141,4 +143,46 @@ describe("judging the city retest", () => {
     expect(r.trapped).toEqual({ organism: [1], layer: [] });
     expect(r.sensitivity.withoutTrapped.pairs).toBe(1);
   });
+});
+
+describe("the frozen protocol", () => {
+  it("has the sample its rule gives from the committed records and the pilot", () => {
+    const flies = "docs/benchmarks/echo-collision/2026-11-03/flies";
+    const repairedOrganism = readdirSync(flies)
+      .filter((f) => /^repaired-\d+\.jsonl$/.test(f))
+      .sort()
+      .map((f) => {
+        const meals = readFileSync(`${flies}/${f}`, "utf8")
+          .trim()
+          .split("\n")
+          .map((l) => JSON.parse(l) as { kind: string; h: number; meals: number })
+          .filter((l) => l.kind === "period" && l.h > 24 && l.h <= 96)
+          .reduce((s, l) => s + l.meals, 0);
+        return (meals * 24) / 72;
+      });
+    const pilotDir = "docs/benchmarks/echo-acquired/2026-12-21-pilot";
+    const pilot = readdirSync(pilotDir)
+      .filter((f) => f.endsWith(".jsonl"))
+      .flatMap((f) =>
+        readFileSync(`${pilotDir}/${f}`, "utf8")
+          .trim()
+          .split("\n")
+          .map((l) => JSON.parse(l) as CityResult),
+      );
+    const pilotDiffs = CITY_RETEST_SIZING.pilotSeeds.map((seed) => {
+      const of = (arm: CityArm) => pilot.find((r) => r.seed === seed && r.arm === arm)!;
+      return mealsPerDay(of("layer"), 24, 96) - mealsPerDay(of("organism"), 24, 96);
+    });
+    expect(repairedOrganism).toHaveLength(36);
+    expect(pilot).toHaveLength(12);
+    const plan = planCityRetest({ repairedOrganism, pilotDiffs });
+    expect(CITY_RETEST.seeds).toEqual(
+      Array.from({ length: plan.pairs }, (_, i) => plan.seeds.first + i),
+    );
+    expect(CITY_RETEST.seeds.some((s) => CITY_RETEST_SIZING.pilotSeeds.includes(s))).toBe(
+      false,
+    );
+    // The pilot is development: the judge refuses it as the confirmatory record.
+    expect(judgeCityRetest(pilot, CITY_RETEST).complete).toBe(false);
+  }, 60_000);
 });

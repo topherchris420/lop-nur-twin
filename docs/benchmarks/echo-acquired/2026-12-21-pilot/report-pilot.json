@@ -1,0 +1,83 @@
+{
+  "protocol": "echo-acquired-city-retest/v1/pilot",
+  "complete": true,
+  "problems": [],
+  "pairs": 6,
+  "trapped": {
+    "organism": [],
+    "layer": []
+  },
+  "insideS": {
+    "organism": 0,
+    "layer": 0
+  },
+  "primary": {
+    "measure": "meals per day, hours 24–96, layer less organism",
+    "organism": 18.555555555555554,
+    "gain": {
+      "mean": 6.000000000000001,
+      "low": 4.555555555555557,
+      "high": 7.277777777777779,
+      "n": 6
+    },
+    "deltaMealsPerDay": 3,
+    "verdict": "benefit"
+  },
+  "sensitivity": {
+    "withoutTrapped": {
+      "pairs": 6,
+      "gain": {
+        "mean": 6.000000000000001,
+        "low": 4.555555555555557,
+        "high": 7.277777777777779,
+        "n": 6
+      }
+    }
+  },
+  "secondary": {
+    "day2Meals": {
+      "organism": 19,
+      "gain": {
+        "mean": 14.333333333333334,
+        "low": 7.166666666666667,
+        "high": 21.333333333333332,
+        "n": 6
+      }
+    },
+    "netJPerDay": {
+      "organism": -3.2469033633677906,
+      "gain": {
+        "mean": 0.2523531423922665,
+        "low": 0.04592274768738062,
+        "high": 0.45655779492811305,
+        "n": 6
+      }
+    },
+    "recoveryBoutsPerDay": {
+      "organism": 8.055555555555555,
+      "gain": {
+        "mean": -0.6666666666666669,
+        "low": -1.3333333333333333,
+        "high": -2.9605947323337506e-16,
+        "n": 6
+      }
+    },
+    "longestFastH": {
+      "organismMedian": 25.461388888888887,
+      "layerMedian": 17.111666666666668,
+      "organismMax": 40.861111111111114,
+      "layerMax": 32.42333333333333
+    },
+    "layerActed": {
+      "lives": 6,
+      "firstByH": [
+        9,
+        6,
+        21,
+        6,
+        9,
+        3
+      ]
+    }
+  }
+}

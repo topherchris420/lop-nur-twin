@@ -1,0 +1,46 @@
+{
+  "set": "pilot (development, sizing only)",
+  "commit": "f4e2fde3091a6995d58b2be79d54b29425c08c79",
+  "node": "v22.23.5",
+  "machine": "x86_64",
+  "startedUtc": "2026-12-21T02:28:29Z",
+  "command": "node scripts/run-ts.mjs scripts/echo-acquired-evaluate.ts city --seeds <three> --arms <arm> --hours 96 --out <file>",
+  "files": {
+    "city-a.jsonl": {
+      "sha256": "1a97e0be328bdf991d799b136ec9cfa9c27e54e17a4511557c7bdc1ce4c7a57b",
+      "lives": [
+        "2001 organism",
+        "2002 organism",
+        "2003 organism"
+      ],
+      "finishedUtc": "2026-12-21T04:55:50Z"
+    },
+    "city-b.jsonl": {
+      "sha256": "1155bffb449780d8d8dfbcb70625af7ef64a7e78a338ed3ebfd55013523356ad",
+      "lives": [
+        "2001 layer",
+        "2002 layer",
+        "2003 layer"
+      ],
+      "finishedUtc": "2026-12-21T04:54:02Z"
+    },
+    "city-c.jsonl": {
+      "sha256": "976b18b529a67a092f56c298dc1c276cab5a3cb05a315592447706e3ee6d7aeb",
+      "lives": [
+        "2004 organism",
+        "2005 organism",
+        "2006 organism"
+      ],
+      "finishedUtc": "2026-12-21T04:48:23Z"
+    },
+    "city-d.jsonl": {
+      "sha256": "d4e4f83c4e951d9fb08ce7cb959ab4d578975405844aa2f33983e4bda18ea456",
+      "lives": [
+        "2004 layer",
+        "2005 layer",
+        "2006 layer"
+      ],
+      "finishedUtc": "2026-12-21T04:55:21Z"
+    }
+  }
+}

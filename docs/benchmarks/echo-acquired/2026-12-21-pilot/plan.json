@@ -1,0 +1,29 @@
+{
+  "repairedOrganism": {
+    "n": 36,
+    "mean": 28.86111111111111,
+    "sd": 6.235777468361153
+  },
+  "pilot": {
+    "n": 6,
+    "mean": 6.000000000000001,
+    "sd": 1.8499249234015476
+  },
+  "uncorrelatedSd": 8.818721067696908,
+  "plannedSd": 8.818721067696908,
+  "deltaMealsPerDay": 3,
+  "analytic": {
+    "superiority": 67.82290345404475,
+    "equivalence": 90.79562484925631
+  },
+  "pairs": 96,
+  "lives": 192,
+  "simulated": {
+    "benefit": 0.925,
+    "equivalence": 0.83
+  },
+  "seeds": {
+    "first": 2101,
+    "last": 2196
+  }
+}

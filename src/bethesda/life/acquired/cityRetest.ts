@@ -339,3 +339,22 @@ export function judgeCityRetest(
     },
   };
 }
+
+/**
+ * The frozen protocol. Its 96 pairs are what `planCityRetest` gives from the
+ * collision study's repaired lives and the pilot in
+ * docs/benchmarks/echo-acquired/2026-12-21-pilot/; cityRetest.test.ts recomputes
+ * that. Never change it after a confirmatory life has run: new seeds, new id.
+ */
+export const CITY_RETEST: Readonly<CityRetestProtocol> = Object.freeze({
+  id: "echo-acquired-city-retest/v1",
+  physics: CITY_RETEST_WINDOW.physics,
+  hours: CITY_RETEST_WINDOW.hours,
+  everyH: CITY_RETEST_WINDOW.everyH,
+  fromH: CITY_RETEST_WINDOW.fromH,
+  toH: CITY_RETEST_WINDOW.toH,
+  deltaMealsPerDay: CITY_RETEST_SIZING.deltaMealsPerDay,
+  seeds: Object.freeze(
+    Array.from({ length: 96 }, (_, i) => CITY_RETEST_SIZING.firstSeed + i),
+  ),
+});

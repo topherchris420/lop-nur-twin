@@ -1,6 +1,6 @@
 # ECHO acquired search in the city, again: the protocol for a retest on repaired physics
 
-**Status: DRAFT, sample awaiting its pilot; NOT RUN.** Research flies only, NOT DEPLOYED. Nothing here
+**Status: protocol frozen, NOT RUN.** Research flies only, NOT DEPLOYED. Nothing here
 has run on the original individual, a copy of its archive, or the VM. No confirmatory
 seed below has been run, by anyone, on any commit. This document fixes, before any
 result exists, what will be run, how it will be judged, and what each outcome would
@@ -92,7 +92,27 @@ The rule was committed at `aef6a78`, before any pilot life had finished
 - Then checked by simulation with the study's own bootstrap interval, 400 studies at
   each n, and raised by 4 until both powers reach 80%.
 
-_Pending: the development pilot is running._
+Applied to the collision study's records and the pilot (`plan-city`, kept as
+[`plan.json`](benchmarks/echo-acquired/2026-12-21-pilot/plan.json)):
+
+| Input                                                   | Value                        |
+| ------------------------------------------------------- | ---------------------------- |
+| Repaired organism lives, meals per day over hours 24–96 | 36 lives, mean 28.9, SD 6.24 |
+| Uncorrelated paired spread, √2 × 6.24                   | 8.82                         |
+| Pilot paired spread                                     | 1.85, from 6 seeds           |
+| Planned spread, the larger                              | 8.82                         |
+| Pairs for a benefit of δ, normal approximation          | 67.8                         |
+| Pairs for equivalence within ±δ, normal approximation   | 90.8                         |
+| Pairs, rounded up to a multiple of 4                    | **96**                       |
+| Simulated power at 96, benefit / equivalence            | 0.93 / 0.83                  |
+
+**96 seed pairs, 192 lives: seeds 2101–2196**, each as the organism and with the
+layer. This is `CITY_RETEST` in `cityRetest.ts`, and `cityRetest.test.ts` recomputes it
+from the committed records, so the seeds cannot move without the test failing. The
+pilot's spread was far below the planned one, so by the rule it left n where the
+collision records alone put it; it was not used to lower n. If the arms prove as
+correlated as in the pilot, the study will be precise well beyond δ; it is sized not to
+depend on that.
 
 ## Bars
 
@@ -136,7 +156,50 @@ Fixed in advance as well:
 
 ## The pilot
 
-_Pending: the development pilot is running._
+Seeds 2001–2006, both arms, 96 h, from commit `f4e2fde` with no bundle, on this
+session's container (x86_64, Node 22.23.5), four streams at a time, 2026-12-21 02:28 to
+04:56Z. Records, hashes and the report (`judge-city --pilot`) are in
+[`benchmarks/echo-acquired/2026-12-21-pilot/`](benchmarks/echo-acquired/2026-12-21-pilot/).
+It was run to size the sample and to exercise the harness end to end, and it does
+neither of those things by being a result. **It is development: six seeds, looked at
+while the protocol was still being fixed, and it decides nothing.**
+
+What it showed about the harness:
+
+- Every life ran to 96 h with 345,600 seconds sampled, on `digital-fly/9`.
+- **No life was trapped**, and no second was spent inside a solid, in 12 of 12.
+- The layer acted in all 6 of its lives, first in the period ending at 3 to 21 h.
+
+What it showed about the outcome, for sizing only:
+
+| Measure, layer less organism, 6 pairs | Organism | Change               |
+| ------------------------------------- | -------- | -------------------- |
+| Meals per day, hours 24–96            | 18.6     | +6.0 [4.6, 7.3]      |
+| Day-2 meals                           | 19.0     | +14.3 [7.2, 21.3]    |
+| Net energy per day                    | −3.25 J  | +0.25 J [0.05, 0.46] |
+| Recovery bouts per day                | 8.1      | −0.7 [−1.3, −0.0]    |
+
+The layer was ahead in all six pairs. That runs against the 2026-11-02 city null and
+is exactly the kind of development reading that did not survive the sealed yard test
+([first-meal gain, +362 s in development, −56 s sealed](ECHO_ACQUIRED_BEHAVIOR.md#held-out-result)).
+It is reported because it was seen, not as evidence; six seeds and a bootstrap
+interval at n = 6, which is too narrow, cannot carry it. The confirmatory run answers
+the question.
+
+Two things the pilot turned up that the protocol does not depend on, but that a reader
+should know:
+
+- **The organism ate less than the collision study's flies:** 18.6 meals a day over
+  hours 24–96, against 28.9 for the 36 repaired lives that sized the sample. Those ran
+  on GitHub's Linux arm64 at `d24c23d`, with `echo-foodless-probe.ts`; these on x86_64
+  at `f4e2fde`, with this harness. Why was not found out. It does not change n, which
+  rests on spread, and the pilot's between-fly spread (about 5) is close to the
+  collision study's 6.2. But δ, fixed at 3 meals a day as "about a tenth", is about a
+  sixth of this baseline. δ stays 3, as committed.
+- **A free fly went longer unfed than any in the collision study:** the longest stretch
+  without a meal reached 40.9 h (seed 2003, organism), against 30 h there, with no
+  second inside a solid. The 2026-11-02 report's reading of its 30–36 h stretches as
+  what a trapped fly leaves is weaker for it: a free fly can do that too.
 
 ## Running it
 
@@ -160,4 +223,13 @@ spends anything.
 
 ## Checks
 
-_Pending: the development pilot is running._
+Run on the final code in this session's container:
+
+- `vitest run src/bethesda/life/acquired` (all its test files, the two new ones included).
+- The full `vitest` suite, `tsc --noEmit`, `bun run lint` (ESLint), `prettier --check .`,
+  `bun run test:evidence` and `bun run claims:check`: see the pull request for results.
+- The Rust crate, which this does not touch: `cargo clippy` and `cargo test` as in
+  CLAUDE.md, also reported in the pull request.
+
+Not run: `bun run build`'s browser bundle was not needed by anything here beyond its
+`tsc` step, and no confirmatory life has run.
