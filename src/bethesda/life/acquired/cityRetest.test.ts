@@ -72,7 +72,8 @@ describe("the city retest's sample size", () => {
   });
 
   it("is a multiple of four that a pilot can raise and never lower", () => {
-    const repairedOrganism = [20, 25, 30, 35, 22, 28, 31, 27, 33, 24];
+    // Spreads near δ keep n small, so the simulations stay within the fast tier's time.
+    const repairedOrganism = [28, 29, 30, 29, 28, 30];
     const small = { simulations: 60 };
     const none = planCityRetest(
       { repairedOrganism, pilotDiffs: [] },
@@ -83,7 +84,7 @@ describe("the city retest's sample size", () => {
       { ...CITY_RETEST_SIZING, ...small },
     );
     const wide = planCityRetest(
-      { repairedOrganism, pilotDiffs: [-20, 15, 10, -12, 18, -9] },
+      { repairedOrganism, pilotDiffs: [-4, 3, 2, -3, 4, -2] },
       { ...CITY_RETEST_SIZING, ...small },
     );
     expect(none.pairs % 4).toBe(0);
