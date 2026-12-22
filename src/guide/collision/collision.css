@@ -7,8 +7,6 @@
   color: var(--ink);
   background: var(--paper);
   color-scheme: light;
-  height: 100%;
-  overflow-y: auto;
   font:
     1rem/1.5 system-ui,
     sans-serif;
@@ -524,5 +522,11 @@
   .cl-tally {
     gap: 0.5rem;
     font-size: 0.61rem;
+  }
+}
+
+@media print {
+  .cl-page {
+    background: #fff;
   }
 }

@@ -245,3 +245,17 @@ export function parseRevisionValue(value: unknown, count: number): number | null
   const revision = Number(raw.slice(1));
   return revision <= count ? revision : null;
 }
+
+/**
+ * An archived run by its directory, `2026-10-05/glide-jev-even`: a calendar
+ * date, then a slug. The shape alone rules out a path that climbs. Whether this
+ * build carries a run of that name is the page's to say.
+ */
+export function parseArchivedRunValue(value: unknown): string | null {
+  const [date, name, ...rest] = boundedString(value)?.split("/") ?? [];
+  return parseIsoDateValue(date) !== null &&
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name ?? "") &&
+    rest.length === 0
+    ? `${date}/${name}`
+    : null;
+}

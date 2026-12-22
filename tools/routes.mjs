@@ -25,7 +25,10 @@
  *    The observer is answered here, so the check never touches the living fly;
  *  - evidence filtering, the one interactive control on `/analysis`;
  *  - reduced motion, which must reach the store rather than only the stylesheet;
- *  - a narrow viewport, where a wide table can silently push the page sideways.
+ *  - a narrow viewport, where a wide table can silently push the page sideways;
+ *  - the pages that are read rather than flown, which must scroll from the
+ *    keyboard on arrival, print past their first screen, and land a deep link
+ *    on what it names.
  *
  *   node tools/routes.mjs                              # preview :4173 + dev :5173
  *   node tools/routes.mjs http://localhost:4173 http://localhost:5173
@@ -36,6 +39,7 @@
  * Exits non-zero if any check fails.
  */
 
+import { inflateSync } from "node:zlib";
 import puppeteer from "puppeteer";
 
 // Expected timeline values come from the app's own code, so a change to the
@@ -365,6 +369,8 @@ const HOSTILE = [
   // expected is how that once crashed /compare.
   "/compare?before=1e309",
   "/analysis?claim=1e309&structure=7",
+  "/evaluation?run=2020-01-01/no-such-run",
+  `/evaluation?run=${encodeURIComponent("2026-10-05/../../../etc/passwd")}`,
   "/?structure=1e309",
   `/evaluation?file=${encodeURIComponent("../../etc/passwd")}&x=${"c".repeat(300)}`,
   // Noeterra keeps only a known scenario, a plausible nation key and a bounded seed.
@@ -584,6 +590,152 @@ console.log("\n=== keyboard navigation on /analysis ===");
 }
 
 /* ------------------------------------------------------------------ */
+/* 3b. Pages that are read                                             */
+/* ------------------------------------------------------------------ */
+
+/**
+ * How many pages a PDF has, and how many have text on them. Counting pages is
+ * not enough: `/analysis` once printed 51 of them with fifty blank.
+ */
+function printedPages(bytes) {
+  const pdf = Buffer.from(bytes);
+  const source = pdf.toString("latin1");
+  let written = 0;
+  for (const page of source.matchAll(/\/Type\s*\/Page\b[^]*?\/Contents (\d+) 0 R/g)) {
+    const object = source.search(new RegExp(`(?:^|[\\r\\n])${page[1]} 0 obj\\b`));
+    const start = source.indexOf("stream", object) + "stream".length;
+    const body = pdf.subarray(source[start] === "\r" ? start + 2 : start + 1);
+    // The stream ends before the buffer does, which inflateSync allows. One too
+    // short to be worth compressing is stored as it is.
+    const drawn = source.slice(object, start).includes("/FlateDecode")
+      ? inflateSync(body).toString("latin1")
+      : source.slice(start, source.indexOf("endstream", start));
+    if (/\bT[jJ]\b/.test(drawn)) written += 1;
+  }
+  return { pages: (source.match(/\/Type\s*\/Page\b/g) ?? []).length, written };
+}
+
+console.log("\n=== document routes ===");
+// The shell in index.html hides overflow for the canvas routes. A document that
+// scrolled in a box of its own inside it ignored Page Down until something was
+// clicked and printed one screen, and nothing on screen said so.
+await Promise.all(
+  [
+    "/analysis",
+    "/compare?before=r2&after=r3",
+    "/evaluation?run=2026-10-05/glide-jev-even",
+    "/metrology",
+    "/guide",
+    "/collision-lab",
+    "/read-respond",
+  ].map(async (path) => {
+    const { page } = await open(`${previewOrigin}${path}`, { settle: 3000 });
+    const { pages, written } = printedPages(await page.pdf());
+    check(
+      `${path.split("?")[0]} prints past its first screen, with writing on every page`,
+      pages > 1 && written === pages,
+      `${written} of ${pages} pages`,
+    );
+    await page.close();
+  }),
+);
+// One at a time: only the page in front receives the key.
+for (const path of [
+  "/analysis",
+  "/compare",
+  "/metrology",
+  "/guide",
+  "/collision-lab",
+  "/read-respond",
+]) {
+  const { page } = await open(`${previewOrigin}${path}`, { settle: 1500 });
+  await page.bringToFront();
+  await page.keyboard.press("PageDown");
+  await sleep(600);
+  const moved = await page.evaluate(() => window.scrollY);
+  check(`${path} scrolls from the keyboard on arrival`, moved > 200, `${moved} px`);
+  await page.close();
+}
+
+{
+  const inView = (page, selector) =>
+    page.evaluate((selector) => {
+      const strip = document.querySelector(".page-sections");
+      const box = document.querySelector(selector)?.getBoundingClientRect();
+      return (
+        box !== undefined &&
+        box.top >= (strip?.offsetHeight ?? 0) &&
+        box.top < window.innerHeight
+      );
+    }, selector);
+  for (const [path, selector] of [
+    ["/analysis?structure=crew-block-a", "#row-crew-block-a"],
+    ["/analysis?claim=measurement-runway-length", "#claim-row-measurement-runway-length"],
+    ["/analysis#temporal-heading", "#temporal-heading"],
+    ["/evaluation?run=2026-09-29/cover-selection#warnings", "#warnings"],
+  ]) {
+    const { page, errors } = await open(`${previewOrigin}${path}`, { settle: 2500 });
+    check(
+      `${path} lands on what it names`,
+      (await inView(page, selector)) && errors.length === 0,
+      errors[0] ?? selector,
+    );
+    await page.close();
+  }
+}
+
+{
+  const { page } = await open(`${previewOrigin}/analysis`, { settle: 2000 });
+  // One unbreakable cell once squeezed the others until the page was 48,000 px
+  // long and its last two columns were off the screen.
+  const table = await page.evaluate(() => {
+    const region = document.querySelector("#structure-table");
+    return {
+      tallest: Math.max(
+        ...[...region.querySelectorAll("tbody tr")].map((row) => row.offsetHeight),
+      ),
+      fits: region.scrollWidth <= region.clientWidth + 1,
+    };
+  });
+  check(
+    "every structure's row fits a desktop, whole and short",
+    table.fits && table.tallest <= 200,
+    `tallest ${table.tallest} px${table.fits ? "" : ", wider than the page"}`,
+  );
+  const strip = await page.evaluate(() =>
+    [...document.querySelectorAll(".page-sections a")].map((link) => ({
+      href: link.getAttribute("href"),
+      found: document.querySelector(link.getAttribute("href")) !== null,
+      top: document.querySelector(link.getAttribute("href"))?.getBoundingClientRect().top,
+    })),
+  );
+  check(
+    "the section strip names real sections in page order",
+    strip.length > 5 &&
+      strip.every(
+        (link, index) => link.found && (index === 0 || link.top >= strip[index - 1].top),
+      ),
+    strip.find((link) => !link.found)?.href ?? `${strip.length} sections`,
+  );
+
+  // Leaving and coming back is how the table and the 3D view are used together.
+  await page.evaluate(() => window.scrollTo(0, 6000));
+  await sleep(300);
+  await page.evaluate(() => document.querySelector('a[href="/compare"]').click());
+  await sleep(1500);
+  const arrived = await page.evaluate(() => window.scrollY);
+  await page.goBack();
+  await sleep(1500);
+  const returned = await page.evaluate(() => window.scrollY);
+  check(
+    "a new page starts at its top and Back returns to the reader's place",
+    arrived === 0 && Math.abs(returned - 6000) < 5,
+    `${arrived} px, then ${returned} px`,
+  );
+  await page.close();
+}
+
+/* ------------------------------------------------------------------ */
 /* 4. Evidence filtering and search                                    */
 /* ------------------------------------------------------------------ */
 
@@ -798,7 +950,7 @@ console.log("\n=== deep links between the two views ===");
   });
   const marked = await page.evaluate(() =>
     (document.querySelector("#row-hangar-main")?.textContent ?? "").includes(
-      "opened from the 3D dossier",
+      "Claim open below",
     ),
   );
   check("/analysis?structure=… highlights the row", marked, "row-hangar-main");

@@ -40,6 +40,9 @@
   --border: oklch(0.95 0.02 85 / 12%);
   --input: oklch(0.95 0.02 85 / 16%);
   --ring: oklch(0.78 0.12 75 / 60%);
+  /* The row whose claim is open. Opaque, because its first cell has others
+     scroll beneath it. */
+  --row-open: color-mix(in oklab, var(--accent) 40%, var(--background));
 }
 
 body {
@@ -49,6 +52,108 @@ body {
     system-ui,
     -apple-system,
     sans-serif;
+}
+
+/*
+ * Pages that are read, not flown. index.html pins <html>, <body> and #root to
+ * the screen and hides their overflow, which a full-window canvas needs. A
+ * document that scrolled in a box of its own inside that shell ignored Space,
+ * Page Down and End until something in it was clicked, printed only what was on
+ * screen, and kept a phone's address bar open. `<main data-document>` hands
+ * scrolling back to the window; `data-document="light"` is a page on paper.
+ */
+html:has(main[data-document]),
+html:has(main[data-document]) :is(body, #root) {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+html:has(main[data-document]) #root {
+  display: grid;
+}
+main[data-document] {
+  min-width: 0;
+}
+/* The strip of sections stays on screen, so a target or a focused control must
+   stop below it rather than under it (WCAG 2.4.11). */
+html:has(.page-sections) {
+  scroll-padding-block: 4.5rem 1rem;
+}
+/* A caption is as wide as its table, so on a phone it ran off the side with it. */
+main[data-document] [role="region"] > table > caption {
+  position: sticky;
+  left: 0;
+  max-width: calc(100vw - 2rem);
+}
+/* Where the page's widest table (76rem) fits, its box has nothing to scroll and
+   its column names can stay under the strip while the rows go by. */
+@media (min-width: 84rem) {
+  .held-header {
+    overflow: visible;
+  }
+  .held-header > table > thead th {
+    position: sticky;
+    top: 2.85rem;
+    z-index: 20;
+    background: var(--background);
+    box-shadow: 0 1px var(--border);
+  }
+}
+/* What shows past the end of the page when it is pulled, and the scroll bar. */
+html:has(main[data-document="light"]),
+html:has(main[data-document="light"]) :is(body, #root) {
+  color-scheme: light;
+  background: #f7f4ea;
+}
+
+/* Ink on paper: browsers drop backgrounds when they print, which left this
+   site's pale text on white. */
+@media print {
+  :root,
+  .dark {
+    --background: #fff;
+    --foreground: #16140f;
+    --card: #fff;
+    --card-foreground: #16140f;
+    --primary: #6b4300;
+    --secondary: #fff;
+    --secondary-foreground: #16140f;
+    --muted: #fff;
+    --muted-foreground: #4a463c;
+    --accent: #f1eee4;
+    --accent-foreground: #16140f;
+    --destructive: #9b1c1c;
+    --border: #bdb8a9;
+    --input: #8d8878;
+    color-scheme: light;
+  }
+  html:has(main[data-document]),
+  html:has(main[data-document]) :is(body, #root) {
+    display: block;
+    background: #fff;
+  }
+  /* Some charts draw their marks as backgrounds, which printing drops. */
+  main[data-document] {
+    print-color-adjust: exact;
+  }
+  main[data-document] [role="region"] {
+    overflow: visible;
+  }
+  main[data-document] table {
+    min-width: 0;
+  }
+  main[data-document] :is(tr, li, figure) {
+    break-inside: avoid;
+  }
+  main[data-document] :is(h2, h3, caption) {
+    break-after: avoid;
+  }
+  main[data-document] .evidence-badge {
+    color: inherit;
+  }
+  main[data-document] :is(.sticky, .sticky-cell, thead th) {
+    position: static;
+  }
 }
 
 /* Subtle scanline/vignette flavor on HUD panels */

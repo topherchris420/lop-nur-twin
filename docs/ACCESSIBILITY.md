@@ -13,7 +13,7 @@ with a screen reader, is difficult without a pointing device, and requires a
 GPU. No amount of ARIA fixes a 3D scene for a screen-reader user.
 
 So the model has a second, equal front door: **`/analysis`** presents the same
-evidence ledger as a document — semantic headings, one real table, text-first
+evidence ledger as a document — semantic headings, real tables, text-first
 evidence status, and a link into the 3D dossier for every row. It renders no
 canvas, no animation and no timers.
 
@@ -34,6 +34,10 @@ canvas, no animation and no timers.
 | Screen-reader labels           | `<label for>` on the search field and every filter checkbox; `aria-describedby` hint; external links append a visually-hidden "(opens in a new tab)"         |
 | Status messages                | Result count and manifest state use `role="status"`                                                                                                          |
 | No information by colour alone | Evidence status pairs a glyph and a word with its tint; confidence is a number and a rank in text                                                            |
+| Page scrolling                 | The window scrolls, so Space, Page Down and End work on arrival, before anything has focus                                                                   |
+| Moving between sections        | `<nav aria-label="On this page">` stays at the top of the screen; `aria-current` marks the section being read, and focus never lands under it                |
+| Repeated notes                 | A note that several structures share is written once under the table and linked by number                                                                    |
+| Print                          | Dark ink on white, tables whole, every section included                                                                                                      |
 | Reduced motion                 | The deep-link scroll uses `behavior: "auto"` when `prefers-reduced-motion: reduce` is set; the page has no other motion                                      |
 | Responsive / zoom              | Single-column stacking; a wide table scrolls inside its own labelled region, which a keyboard can reach and scroll; the page body never scrolls horizontally |
 

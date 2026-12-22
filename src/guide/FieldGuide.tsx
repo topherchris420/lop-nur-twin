@@ -383,7 +383,7 @@ export function FieldGuide({ tick }: { tick?: number }) {
     document.title = "Field guide · Lop Nur Twin";
   }, []);
   return (
-    <main className="fg-page">
+    <main data-document="light" className="fg-page">
       <div className="fg-wrap">
         <nav aria-label="Guide navigation" className="fg-nav">
           <a href="/">

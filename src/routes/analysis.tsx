@@ -9,6 +9,7 @@ import {
   type StructureDef,
 } from "@/lib/layout";
 import { gridEastingNorthing } from "@/lib/measure";
+import { numberAnalystNotes } from "@/lib/analystNotes";
 import { PUBLIC_SOURCES, SITE_PROFILE } from "@/lib/siteData";
 import {
   CONFIDENCE_SCALE_NOTE,
@@ -48,6 +49,7 @@ import {
 } from "@/lib/temporal";
 import { formatUncertainty } from "@/lib/uncertainty";
 import { useTwinStore } from "@/lib/store";
+import { useArriveAt } from "@/lib/useArriveAt";
 import { eventModelEntry, modelEntryCells } from "@/lib/modelHistory";
 import { SpatialQueryPanel } from "@/components/evidence/SpatialQueryPanel";
 import { ClaimInspector } from "@/components/evidence/ClaimInspector";
@@ -55,6 +57,8 @@ import { inspectClaim, isClaimSubject } from "@/lib/claims";
 import { ClaimList } from "@/components/evidence/ClaimList";
 import { MeasureBetween } from "@/components/evidence/MeasureBetween";
 import { SitePlanPanel } from "@/components/evidence/SitePlanPanel";
+import { cn } from "@/lib/utils";
+import { PageSections, type PageSection } from "@/components/ui/PageSections";
 import { ScrollRegion } from "@/components/ui/ScrollRegion";
 import {
   parseBooleanValue,
@@ -186,6 +190,28 @@ export const Route = createFileRoute("/analysis")({
 
 const ALL_CLASSIFICATIONS: readonly EvidenceClassification[] = EVIDENCE_CLASSIFICATIONS;
 
+/** The page's sections in the order they appear, for the strip that goes to them. */
+const SECTIONS: readonly PageSection[] = [
+  { id: "mode-heading", label: "Evidence mode" },
+  { id: "plan-heading", label: "Site plan" },
+  { id: "legend-heading", label: "Legend" },
+  { id: "spatial-query-heading", label: "Spatial query" },
+  { id: "table-heading", label: "Structures", count: STRUCTURES.length },
+  { id: "claims-heading", label: "Other claims" },
+  { id: "measure-heading", label: "Measure" },
+  { id: "temporal-heading", label: "Timeline", count: TEMPORAL_LEDGER.length },
+  { id: "limitations-heading", label: "Limitations", count: KNOWN_LIMITATIONS.length },
+  { id: "sources-heading", label: "Sources", count: PUBLIC_SOURCES.length },
+  { id: "bookmarks-heading", label: "Bookmarks" },
+];
+
+/** Numbered in the table's own order, so the first row that needs a note gets note 1. */
+const ANALYST_NOTES = numberAnalystNotes(
+  [...STRUCTURES]
+    .sort((left, right) => left.name.localeCompare(right.name))
+    .map((structure) => structure.id),
+);
+
 function structureClassification(structure: StructureDef): EvidenceClassification {
   return (
     strongestClassification(getEvidenceForSubject(structure.id)) ??
@@ -237,15 +263,7 @@ function AnalysisView() {
     document.title = "Structure analysis table — Lop Nur Twin (public-source model)";
   }, []);
 
-  // A deep link from a dossier should land on its row, not at the top of a
-  // 45-row table. Reduced-motion users get an instant jump.
-  useEffect(() => {
-    if (highlighted === undefined) return;
-    const row = document.getElementById(`row-${highlighted}`);
-    if (row === null) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    row.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-  }, [highlighted]);
+  useArriveAt(highlighted === undefined ? undefined : `row-${highlighted}`);
 
   const rows = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
@@ -322,6 +340,7 @@ function AnalysisView() {
     (next: Omit<AnalysisSearch, "structure" | "claim">) => {
       void navigate({
         replace: true,
+        resetScroll: false,
         search: {
           ...(highlighted === undefined ? {} : { structure: highlighted }),
           ...(openClaim === undefined ? {} : { claim: openClaim }),
@@ -341,10 +360,10 @@ function AnalysisView() {
   };
 
   return (
-    <main className="bg-background text-foreground h-full overflow-y-auto">
+    <main data-document className="bg-background text-foreground">
       <a
         href="#spatial-query-results"
-        className="bg-primary text-primary-foreground focus:ring-ring sr-only rounded px-4 py-2 text-sm font-semibold focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:ring-2"
+        className="bg-primary text-primary-foreground focus:ring-ring sr-only rounded px-4 py-2 text-sm font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:ring-2"
       >
         Skip to spatial query results
       </a>
@@ -358,7 +377,7 @@ function AnalysisView() {
             Lop Nur Twin — structure analysis
           </h1>
           <p className="text-muted-foreground mt-3 max-w-4xl text-sm leading-relaxed">
-            This table describes a{" "}
+            This page describes a{" "}
             <strong className="text-foreground">
               public-source analytical reconstruction
             </strong>
@@ -369,7 +388,7 @@ function AnalysisView() {
             supports it, and values the project does not know are marked unknown rather
             than estimated.
           </p>
-          <nav aria-label="Views of this model" className="mt-5 flex flex-wrap gap-3">
+          <nav aria-label="Views of this model" className="mt-5 flex flex-wrap gap-2">
             <Link
               to="/"
               className="border-border bg-secondary text-secondary-foreground hover:bg-accent focus-visible:ring-ring inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
@@ -389,7 +408,7 @@ function AnalysisView() {
               className="border-border hover:bg-accent focus-visible:ring-ring inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
             >
               <GitCompare className="size-4" aria-hidden="true" />
-              Compare two model manifests
+              Compare model revisions
             </Link>
             <a
               href={MODEL_MANIFEST_PATH}
@@ -397,7 +416,7 @@ function AnalysisView() {
               className="border-border hover:bg-accent focus-visible:ring-ring inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
             >
               <Download className="size-4" aria-hidden="true" />
-              Download the model manifest (JSON)
+              Model manifest (JSON)
             </a>
             <Link
               to="/guide"
@@ -407,6 +426,8 @@ function AnalysisView() {
             </Link>
           </nav>
         </header>
+
+        <PageSections sections={SECTIONS} />
 
         <section aria-labelledby="mode-heading" className="mt-8">
           <h2 id="mode-heading" className="text-lg font-semibold">
@@ -561,6 +582,396 @@ function AnalysisView() {
             )}
           </section>
         </div>
+
+        <SpatialQueryPanel
+          search={routeSearch}
+          onChange={updateSpatialSearch}
+          identity={spatialIdentity}
+        />
+
+        <section aria-labelledby="table-heading" className="mt-10">
+          <h2 id="table-heading" className="text-lg font-semibold">
+            Modeled structures
+          </h2>
+
+          <div className="mt-4 flex flex-col gap-4 md:flex-row md:gap-8">
+            <div className="md:w-80">
+              <label htmlFor="structure-search" className="text-sm font-medium">
+                Search structures
+              </label>
+              <input
+                id="structure-search"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Name, id, source or note"
+                autoComplete="off"
+                aria-describedby="structure-search-hint"
+                className="border-input bg-secondary/60 text-foreground placeholder:text-muted-foreground focus-visible:ring-ring mt-1 h-10 w-full rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none"
+              />
+              <p
+                id="structure-search-hint"
+                className="text-muted-foreground mt-1 text-xs"
+              >
+                Matches structure names, ids, descriptions, analyst notes and source
+                titles.
+              </p>
+            </div>
+
+            <fieldset className="min-w-0">
+              <legend className="text-sm font-medium">Filter by evidence status</legend>
+              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+                {ALL_CLASSIFICATIONS.map((classification) => (
+                  <label
+                    key={classification}
+                    className="flex cursor-pointer items-center gap-2 text-sm"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={enabled.includes(classification)}
+                      onChange={() => toggleClassification(classification)}
+                      className="accent-primary focus-visible:ring-ring size-4 focus-visible:ring-2 focus-visible:outline-none"
+                    />
+                    <span aria-hidden="true">
+                      {EVIDENCE_CLASSIFICATION_META[classification].glyph}
+                    </span>
+                    {EVIDENCE_CLASSIFICATION_META[classification].label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <p role="status" className="text-muted-foreground mt-4 text-sm">
+            Showing {rows.length} of {STRUCTURES.length} modeled structures.
+          </p>
+
+          <ScrollRegion
+            id="structure-table"
+            label="Table of modeled structures"
+            className="held-header mt-3 overflow-x-auto"
+          >
+            <table className="w-full min-w-[76rem] table-fixed border-collapse text-left text-xs">
+              <caption className="text-muted-foreground pb-3 text-left text-xs">
+                Modeled structures in the public-source reconstruction. Positions are
+                approximate modeled coordinates in {PRIMARY_CRS}, not surveyed control
+                points; dimensions are modeled geometry.
+              </caption>
+              {/* Set widths, because one long unbroken cell once pushed the last
+                  two columns off the screen and made every row 660 px tall. */}
+              <colgroup>
+                <col className="w-[9rem] sm:w-[13rem]" />
+                <col className="w-[9.5rem]" />
+                <col className="w-[9rem]" />
+                <col className="w-[9rem]" />
+                <col />
+                <col className="w-[12rem]" />
+                <col className="w-[5rem]" />
+                <col className="w-[7rem]" />
+              </colgroup>
+              <thead>
+                <tr className="border-border border-b align-bottom">
+                  <th
+                    scope="col"
+                    className="sticky-cell bg-background sticky left-0 z-10 px-2 py-2 font-semibold"
+                  >
+                    Structure
+                  </th>
+                  <th scope="col" className="px-2 py-2 font-semibold">
+                    Evidence status and confidence
+                  </th>
+                  <th scope="col" className="px-2 py-2 font-semibold">
+                    Modeled position and size (W × D × H)
+                  </th>
+                  <th scope="col" className="px-2 py-2 font-semibold">
+                    Stated uncertainty
+                  </th>
+                  <th scope="col" className="px-2 py-2 font-semibold">
+                    Sources
+                  </th>
+                  <th scope="col" className="px-2 py-2 font-semibold">
+                    In this model
+                  </th>
+                  <th scope="col" className="px-2 py-2 font-semibold">
+                    Note
+                  </th>
+                  <th scope="col" className="px-2 py-2 font-semibold">
+                    Inspect
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((structure) => {
+                  const records = getEvidenceForSubject(structure.id);
+                  const classification = structureClassification(structure);
+                  const grid = gridEastingNorthing(
+                    structure.position[0],
+                    structure.position[1],
+                  );
+                  const envelope = getUncertaintyForSubject(structure.id);
+                  const events = temporalEventsForSubject(structure.id);
+                  const [width, height, depth] = structure.size;
+                  const isSelected = highlighted === structure.id;
+                  const history = modelEntryCells(structure.id);
+
+                  const claim = isSelected
+                    ? inspectClaim(structure.id, snapshotDate)
+                    : undefined;
+
+                  return (
+                    <Fragment key={structure.id}>
+                      <tr
+                        id={`row-${structure.id}`}
+                        className={
+                          isSelected
+                            ? "border-border border-b bg-[var(--row-open)] align-top"
+                            : "border-border border-b align-top"
+                        }
+                      >
+                        <th
+                          scope="row"
+                          className={cn(
+                            "sticky-cell sticky left-0 z-10 px-2 py-3 text-left font-medium",
+                            isSelected ? "bg-[var(--row-open)]" : "bg-background",
+                          )}
+                        >
+                          {structure.name}
+                          <span className="text-muted-foreground mt-0.5 block text-[10px] font-normal break-words">
+                            <span className="font-mono">{structure.id}</span> ·{" "}
+                            {STRUCTURE_TYPE_LABELS[structure.type]}
+                          </span>
+                          {isSelected ? (
+                            <span className="text-primary block text-[10px] font-normal">
+                              Claim open below
+                            </span>
+                          ) : null}
+                          {isAircraft(structure.type) ? (
+                            <span className="text-muted-foreground block text-[10px] font-normal">
+                              Aircraft — identification follows cited reporting and is not
+                              official
+                            </span>
+                          ) : null}
+                        </th>
+                        <td className="px-2 py-3">
+                          <EvidenceBadge classification={classification} />
+                          <ConfidenceValue
+                            confidence={structureConfidence(structure)}
+                            className="mt-1.5 block"
+                          />
+                        </td>
+                        <td className="px-2 py-3 font-mono">
+                          {grid.easting.toFixed(0)} E<br />
+                          {grid.northing.toFixed(0)} N
+                          <span className="text-muted-foreground mt-1.5 block">
+                            {width} × {depth} × {height} m
+                          </span>
+                        </td>
+                        <td className="px-2 py-3">
+                          {envelope === undefined
+                            ? "no envelope recorded"
+                            : formatUncertainty(envelope)}
+                          {envelope === undefined ? null : (
+                            <details className="mt-1">
+                              <summary className="focus-visible:ring-ring cursor-pointer text-[10px] focus-visible:ring-2 focus-visible:outline-none">
+                                Full uncertainty and temporal record
+                              </summary>
+                              <UncertaintyPanel
+                                envelope={envelope}
+                                events={events}
+                                className="mt-1.5"
+                              />
+                            </details>
+                          )}
+                        </td>
+                        <td className="px-2 py-3">
+                          <ul className="space-y-1">
+                            {records.map((record) => {
+                              const href = safeExternalHref(record.sourceUrl);
+                              return (
+                                <li key={record.id}>
+                                  {href === undefined ? (
+                                    <span>{record.sourceTitle}</span>
+                                  ) : (
+                                    <a
+                                      href={href}
+                                      {...EXTERNAL_LINK_PROPS}
+                                      className="text-primary focus-visible:ring-ring inline-flex items-start gap-1 underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                                    >
+                                      {record.sourceTitle}
+                                      <ExternalLink
+                                        className="mt-0.5 size-3 shrink-0"
+                                        aria-hidden="true"
+                                      />
+                                      <span className="sr-only">
+                                        (opens in a new tab)
+                                      </span>
+                                    </a>
+                                  )}
+                                  <span className="text-muted-foreground block text-[10px]">
+                                    {record.sourcePublisher ?? "publisher unknown"} ·
+                                    published {record.sourceDate ?? "unknown"} · accessed{" "}
+                                    {record.accessedAt ?? "unknown"}
+                                  </span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </td>
+                        <td className="px-2 py-3 font-mono text-[10px]">
+                          {history === null ? (
+                            "not recorded"
+                          ) : (
+                            <>
+                              <span className="block">entered {history.entered}</span>
+                              <span className="text-muted-foreground mt-1 block">
+                                last change {history.lastChange}
+                              </span>
+                            </>
+                          )}
+                        </td>
+                        <td className="px-2 py-3">
+                          {ANALYST_NOTES.filter((note) =>
+                            note.subjectIds.includes(structure.id),
+                          ).map((note) => (
+                            <a
+                              key={note.number}
+                              href={`#analyst-note-${note.number}`}
+                              className="text-primary focus-visible:ring-ring mr-1.5 inline-block rounded underline underline-offset-2 focus-visible:ring-2 focus-visible:outline-none"
+                            >
+                              <span className="sr-only">Analyst note </span>
+                              {note.number}
+                            </a>
+                          ))}
+                        </td>
+                        <td className="space-y-1.5 px-2 py-3">
+                          <Link
+                            to="/"
+                            search={{ structure: structure.id }}
+                            className="border-border hover:bg-accent focus-visible:ring-ring block rounded border px-2 py-1 whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none"
+                          >
+                            Open in 3D
+                            <span className="sr-only"> — {structure.name} dossier</span>
+                          </Link>
+                          <Link
+                            to="/analysis"
+                            search={(previous) => ({
+                              ...previous,
+                              structure: isSelected ? undefined : structure.id,
+                            })}
+                            replace
+                            resetScroll={false}
+                            className="border-border hover:bg-accent focus-visible:ring-ring block rounded border px-2 py-1 whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none"
+                          >
+                            {isSelected ? "Close claim" : "Inspect claim"}
+                            <span className="sr-only"> — {structure.name}</span>
+                          </Link>
+                        </td>
+                      </tr>
+                      {claim === undefined ? null : (
+                        <tr
+                          id={`claim-${structure.id}`}
+                          className="border-border bg-accent/20 border-b"
+                        >
+                          <td colSpan={8} className="px-4 py-4">
+                            <section
+                              aria-labelledby="analysis-claim-heading"
+                              className="sticky left-4 max-w-[min(56rem,calc(100vw-4rem))]"
+                            >
+                              <h3
+                                id="analysis-claim-heading"
+                                className="text-base font-semibold"
+                              >
+                                Claim inspector: {structure.name}
+                              </h3>
+                              <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
+                                The same answers the 3D dossier gives, from the same
+                                derivation
+                                {snapshotDate === null
+                                  ? ""
+                                  : `, read at the evidence-timeline date ${snapshotDate}`}
+                                .
+                              </p>
+                              <div className="mt-3">
+                                <ClaimInspector
+                                  claim={claim}
+                                  events={events}
+                                  density="comfortable"
+                                  headingLevel={4}
+                                  idPrefix="analysis-claim"
+                                />
+                              </div>
+                            </section>
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+            {rows.length === 0 ? (
+              <p className="text-muted-foreground py-8 text-center text-sm">
+                No structures match this search and filter combination.
+              </p>
+            ) : null}
+          </ScrollRegion>
+
+          <h3 className="mt-6 text-base font-semibold">Analyst notes</h3>
+          <p className="text-muted-foreground mt-1 max-w-4xl text-sm leading-relaxed">
+            The Note column refers to these. Each says how a group of structures was
+            placed and what that leaves unknown.
+          </p>
+          <ol className="mt-3 grid gap-x-8 gap-y-4 text-xs leading-relaxed lg:grid-cols-2">
+            {ANALYST_NOTES.map((note) => (
+              <li
+                key={note.number}
+                id={`analyst-note-${note.number}`}
+                className="border-border target:border-primary target:bg-accent/30 flex gap-3 border-l-2 py-1 pl-3"
+              >
+                <span className="font-mono text-sm tabular-nums">{note.number}</span>
+                <div className="text-muted-foreground max-w-prose space-y-1">
+                  {note.parts.map((part, index) => (
+                    <p key={part} className={index === 0 ? "text-foreground" : undefined}>
+                      {part}
+                    </p>
+                  ))}
+                  <p className="font-mono text-[10px]">
+                    {note.subjectIds.length} structure
+                    {note.subjectIds.length === 1 ? "" : "s"}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section aria-labelledby="claims-heading" className="mt-10">
+          <h2 id="claims-heading" className="text-lg font-semibold">
+            Claims beyond the structures
+          </h2>
+          <p className="text-muted-foreground mt-1 max-w-4xl text-sm leading-relaxed">
+            The runway measurements and the site&rsquo;s reference coordinate are the only
+            claims in this model observed in a cited scene. They, the pavements, the
+            terrain proxy, the climatology, off-site context and the illustrative scenario
+            elements each answer the same questions as a structure.
+          </p>
+          <ClaimList
+            open={openClaim}
+            evidenceMode={evidenceMode}
+            snapshotDate={snapshotDate}
+          />
+        </section>
+
+        <section aria-labelledby="measure-heading" className="mt-10">
+          <h2 id="measure-heading" className="text-lg font-semibold">
+            Measure between modeled points
+          </h2>
+          <p className="text-muted-foreground mt-1 max-w-4xl text-sm leading-relaxed">
+            The 3D site map&rsquo;s ruler, as a form. Distances and bearings are in{" "}
+            {PRIMARY_CRS} grid metres between modeled positions.
+          </p>
+          <MeasureBetween evidenceMode={evidenceMode} snapshotDate={snapshotDate} />
+        </section>
 
         <section aria-labelledby="temporal-heading" className="mt-10">
           <h2 id="temporal-heading" className="text-lg font-semibold">
@@ -780,8 +1191,11 @@ function AnalysisView() {
             {TEMPORAL_LEDGER.length} events. Each is scoped so a site claim, a publication
             and a model-only note can never be read as the same kind of statement.
           </p>
-          <ScrollRegion label="Temporal events" className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[62rem] border-collapse text-left text-xs">
+          <ScrollRegion
+            label="Temporal events"
+            className="held-header mt-3 overflow-x-auto"
+          >
+            <table className="w-full min-w-[76rem] border-collapse text-left text-xs">
               <caption className="text-muted-foreground pb-2 text-left text-xs">
                 Every temporal event this model holds, ordered by date with undated events
                 last. Estimated site date, evidence publication date and model-entry date
@@ -841,7 +1255,7 @@ function AnalysisView() {
                         {event.publicationDate ?? "not stated"}
                       </td>
                       <td className="px-2 py-2 font-mono">{eventModelEntry(event)}</td>
-                      <td className="text-muted-foreground max-w-[22rem] px-2 py-2 leading-relaxed">
+                      <td className="text-muted-foreground w-[45%] px-2 py-2 leading-relaxed">
                         {event.analystNote ?? "—"}
                       </td>
                     </tr>
@@ -857,40 +1271,6 @@ function AnalysisView() {
               ? "Every event category the schema defines has at least one record."
               : `The schema defines these categories and this repository holds no evidence for any of them: ${coverageGaps.join(", ")}. They are shown as gaps rather than filled with plausible history.`}
           </p>
-        </section>
-
-        <section aria-labelledby="bookmarks-heading" className="mt-10">
-          <h2 id="bookmarks-heading" className="text-lg font-semibold">
-            Bookmarks
-          </h2>
-          <p className="text-muted-foreground mt-1 max-w-4xl text-sm leading-relaxed">
-            A saved analytical position: date, evidence mode, selection, measurement path
-            and, for a view saved in the 3D twin, the point its camera was looking at
-            &mdash; and the two hashes identifying the model it was taken against, so
-            reopening it against a changed build says so instead of quietly showing you
-            something else. Stored in this browser only. A shareable link carries the view
-            settings; the note, the tags and the measurement path never leave this
-            machine.
-          </p>
-          <BookmarkPanel
-            captureView={captureView}
-            provenance={
-              manifest.status === "ready"
-                ? {
-                    geometryHash: manifest.manifest.geometryHash,
-                    evidenceLedgerHash: manifest.manifest.evidenceLedgerHash,
-                    modelVersion: manifest.manifest.modelVersion,
-                    ...(manifest.manifest.manifestSchemaVersion === undefined
-                      ? {}
-                      : {
-                          manifestSchemaVersion: manifest.manifest.manifestSchemaVersion,
-                        }),
-                  }
-                : {}
-            }
-            currentModel={currentModel}
-            className="mt-4"
-          />
         </section>
 
         <section aria-labelledby="limitations-heading" className="mt-10">
@@ -911,387 +1291,6 @@ function AnalysisView() {
               </li>
             ))}
           </ul>
-        </section>
-
-        <SpatialQueryPanel
-          search={routeSearch}
-          onChange={updateSpatialSearch}
-          identity={spatialIdentity}
-        />
-
-        <section aria-labelledby="table-heading" className="mt-10">
-          <h2 id="table-heading" className="text-lg font-semibold">
-            Modeled structures
-          </h2>
-
-          <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-end">
-            <div className="md:w-80">
-              <label htmlFor="structure-search" className="text-sm font-medium">
-                Search structures
-              </label>
-              <input
-                id="structure-search"
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Name, id, source or note"
-                autoComplete="off"
-                aria-describedby="structure-search-hint"
-                className="border-input bg-secondary/60 text-foreground placeholder:text-muted-foreground focus-visible:ring-ring mt-1 h-10 w-full rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none"
-              />
-              <p
-                id="structure-search-hint"
-                className="text-muted-foreground mt-1 text-xs"
-              >
-                Matches structure names, ids, descriptions, analyst notes and source
-                titles.
-              </p>
-            </div>
-
-            <fieldset className="min-w-0">
-              <legend className="text-sm font-medium">Filter by evidence status</legend>
-              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-                {ALL_CLASSIFICATIONS.map((classification) => (
-                  <label
-                    key={classification}
-                    className="flex cursor-pointer items-center gap-2 text-sm"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={enabled.includes(classification)}
-                      onChange={() => toggleClassification(classification)}
-                      className="accent-primary focus-visible:ring-ring size-4 focus-visible:ring-2 focus-visible:outline-none"
-                    />
-                    <span aria-hidden="true">
-                      {EVIDENCE_CLASSIFICATION_META[classification].glyph}
-                    </span>
-                    {EVIDENCE_CLASSIFICATION_META[classification].label}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          </div>
-
-          <p role="status" className="text-muted-foreground mt-4 text-sm">
-            Showing {rows.length} of {STRUCTURES.length} modeled structures.
-          </p>
-
-          <ScrollRegion
-            id="structure-table"
-            label="Table of modeled structures"
-            className="mt-3 overflow-x-auto"
-          >
-            <table className="w-full min-w-[72rem] border-collapse text-left text-xs">
-              <caption className="text-muted-foreground pb-3 text-left text-xs">
-                Modeled structures in the public-source reconstruction. Positions are
-                modeled coordinates in {PRIMARY_CRS}, not surveyed control points;
-                dimensions are modeled geometry.
-              </caption>
-              <thead>
-                <tr className="border-border border-b">
-                  <th scope="col" className="px-2 py-2 font-semibold">
-                    Structure
-                  </th>
-                  <th scope="col" className="px-2 py-2 font-semibold">
-                    Identifier
-                  </th>
-                  <th scope="col" className="px-2 py-2 font-semibold">
-                    Category
-                  </th>
-                  <th scope="col" className="px-2 py-2 font-semibold">
-                    Evidence status
-                  </th>
-                  <th scope="col" className="px-2 py-2 font-semibold">
-                    Confidence
-                  </th>
-                  <th scope="col" className="px-2 py-2 font-semibold">
-                    Modeled position ({PRIMARY_CRS})
-                  </th>
-                  <th scope="col" className="px-2 py-2 font-semibold">
-                    Dimensions (W × D × H)
-                  </th>
-                  <th scope="col" className="px-2 py-2 font-semibold">
-                    Stated uncertainty
-                  </th>
-                  <th scope="col" className="px-2 py-2 font-semibold">
-                    Sources
-                  </th>
-                  <th scope="col" className="px-2 py-2 font-semibold">
-                    In this model
-                  </th>
-                  <th scope="col" className="px-2 py-2 font-semibold">
-                    Analyst notes
-                  </th>
-                  <th scope="col" className="px-2 py-2 font-semibold">
-                    Inspect
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((structure) => {
-                  const records = getEvidenceForSubject(structure.id);
-                  const classification = structureClassification(structure);
-                  const grid = gridEastingNorthing(
-                    structure.position[0],
-                    structure.position[1],
-                  );
-                  const envelope = getUncertaintyForSubject(structure.id);
-                  const events = temporalEventsForSubject(structure.id);
-                  const notes = records
-                    .map((record) => record.analystNotes)
-                    .filter((note): note is string => note !== undefined);
-                  const [width, height, depth] = structure.size;
-                  const isSelected = highlighted === structure.id;
-                  const history = modelEntryCells(structure.id);
-
-                  const claim = isSelected
-                    ? inspectClaim(structure.id, snapshotDate)
-                    : undefined;
-
-                  return (
-                    <Fragment key={structure.id}>
-                      <tr
-                        id={`row-${structure.id}`}
-                        className={
-                          isSelected
-                            ? "border-border bg-accent/40 border-b align-top"
-                            : "border-border border-b align-top"
-                        }
-                      >
-                        <th scope="row" className="px-2 py-3 text-left font-medium">
-                          {structure.name}
-                          {isSelected ? (
-                            <span className="text-primary block text-[10px] font-normal">
-                              ← opened from the 3D dossier
-                            </span>
-                          ) : null}
-                          {isAircraft(structure.type) ? (
-                            <span className="text-muted-foreground block text-[10px] font-normal">
-                              Aircraft — identification follows cited reporting and is not
-                              official
-                            </span>
-                          ) : null}
-                        </th>
-                        <td className="px-2 py-3 font-mono">{structure.id}</td>
-                        <td className="px-2 py-3">
-                          {STRUCTURE_TYPE_LABELS[structure.type]}
-                        </td>
-                        <td className="px-2 py-3">
-                          <EvidenceBadge classification={classification} />
-                          <span className="text-muted-foreground mt-1 block text-[10px]">
-                            {EVIDENCE_CLASSIFICATION_META[classification].statement}
-                          </span>
-                        </td>
-                        <td className="px-2 py-3">
-                          <ConfidenceValue confidence={structureConfidence(structure)} />
-                        </td>
-                        <td className="px-2 py-3 font-mono whitespace-nowrap">
-                          {grid.easting.toFixed(0)} E<br />
-                          {grid.northing.toFixed(0)} N
-                          <span className="text-muted-foreground block text-[10px]">
-                            approximate coordinate
-                          </span>
-                        </td>
-                        <td className="px-2 py-3 font-mono whitespace-nowrap">
-                          {width} × {depth} × {height} m
-                          <span className="text-muted-foreground block text-[10px]">
-                            modeled geometry
-                          </span>
-                        </td>
-                        <td className="px-2 py-3">
-                          {envelope === undefined
-                            ? "no envelope recorded"
-                            : formatUncertainty(envelope)}
-                          {envelope === undefined ? null : (
-                            <details className="mt-1">
-                              <summary className="focus-visible:ring-ring cursor-pointer text-[10px] focus-visible:ring-2 focus-visible:outline-none">
-                                Full uncertainty and temporal record
-                              </summary>
-                              <UncertaintyPanel
-                                envelope={envelope}
-                                events={events}
-                                className="mt-1.5"
-                              />
-                            </details>
-                          )}
-                        </td>
-                        <td className="px-2 py-3">
-                          <ul className="space-y-1">
-                            {records.map((record) => {
-                              const href = safeExternalHref(record.sourceUrl);
-                              return (
-                                <li key={record.id}>
-                                  {href === undefined ? (
-                                    <span>{record.sourceTitle}</span>
-                                  ) : (
-                                    <a
-                                      href={href}
-                                      {...EXTERNAL_LINK_PROPS}
-                                      className="text-primary focus-visible:ring-ring inline-flex items-start gap-1 underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:outline-none"
-                                    >
-                                      {record.sourceTitle}
-                                      <ExternalLink
-                                        className="mt-0.5 size-3 shrink-0"
-                                        aria-hidden="true"
-                                      />
-                                      <span className="sr-only">
-                                        (opens in a new tab)
-                                      </span>
-                                    </a>
-                                  )}
-                                  <span className="text-muted-foreground block text-[10px]">
-                                    {record.sourcePublisher ?? "publisher unknown"} ·
-                                    published {record.sourceDate ?? "unknown"} · accessed{" "}
-                                    {record.accessedAt ?? "unknown"}
-                                  </span>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </td>
-                        <td className="px-2 py-3 font-mono text-[10px] whitespace-nowrap">
-                          {history === null ? (
-                            "not recorded"
-                          ) : (
-                            <>
-                              <span className="block">entered {history.entered}</span>
-                              <span className="text-muted-foreground block">
-                                last change {history.lastChange}
-                              </span>
-                            </>
-                          )}
-                        </td>
-                        <td className="text-muted-foreground max-w-[26rem] px-2 py-3 leading-relaxed">
-                          {notes.length > 0
-                            ? notes.join(" ")
-                            : "No additional analyst note."}
-                        </td>
-                        <td className="space-y-1.5 px-2 py-3">
-                          <Link
-                            to="/"
-                            search={{ structure: structure.id }}
-                            className="border-border hover:bg-accent focus-visible:ring-ring block rounded border px-2 py-1 whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none"
-                          >
-                            Open in 3D
-                            <span className="sr-only"> — {structure.name} dossier</span>
-                          </Link>
-                          {isSelected ? null : (
-                            <Link
-                              to="/analysis"
-                              search={(previous) => ({
-                                ...previous,
-                                structure: structure.id,
-                              })}
-                              replace
-                              className="border-border hover:bg-accent focus-visible:ring-ring block rounded border px-2 py-1 whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none"
-                            >
-                              Inspect claim
-                              <span className="sr-only"> — {structure.name}</span>
-                            </Link>
-                          )}
-                        </td>
-                      </tr>
-                      {claim === undefined ? null : (
-                        <tr
-                          id={`claim-${structure.id}`}
-                          className="border-border bg-accent/20 border-b"
-                        >
-                          <td colSpan={12} className="px-4 py-4">
-                            <section
-                              aria-labelledby="analysis-claim-heading"
-                              className="sticky left-4 max-w-[min(56rem,calc(100vw-4rem))]"
-                            >
-                              <h3
-                                id="analysis-claim-heading"
-                                className="text-base font-semibold"
-                              >
-                                Claim inspector: {structure.name}
-                              </h3>
-                              <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
-                                The same answers the 3D dossier gives, from the same
-                                derivation
-                                {snapshotDate === null
-                                  ? ""
-                                  : `, read at the evidence-timeline date ${snapshotDate}`}
-                                .
-                              </p>
-                              <div className="mt-3">
-                                <ClaimInspector
-                                  claim={claim}
-                                  events={events}
-                                  density="comfortable"
-                                  headingLevel={4}
-                                  idPrefix="analysis-claim"
-                                />
-                              </div>
-                            </section>
-                          </td>
-                        </tr>
-                      )}
-                    </Fragment>
-                  );
-                })}
-              </tbody>
-            </table>
-            {rows.length === 0 ? (
-              <p className="text-muted-foreground py-8 text-center text-sm">
-                No structures match this search and filter combination.
-              </p>
-            ) : null}
-          </ScrollRegion>
-        </section>
-
-        <section aria-labelledby="claims-heading" className="mt-10">
-          <h2 id="claims-heading" className="text-lg font-semibold">
-            Claims beyond the structures
-          </h2>
-          <p className="text-muted-foreground mt-1 max-w-4xl text-sm leading-relaxed">
-            The runway measurements and the site&rsquo;s reference coordinate are the only
-            claims in this model observed in a cited scene. They, the pavements, the
-            terrain proxy, the climatology, off-site context and the illustrative scenario
-            elements each answer the same questions as a structure.
-          </p>
-          <ClaimList
-            open={openClaim}
-            evidenceMode={evidenceMode}
-            snapshotDate={snapshotDate}
-          />
-        </section>
-
-        <section aria-labelledby="measure-heading" className="mt-10">
-          <h2 id="measure-heading" className="text-lg font-semibold">
-            Measure between modeled points
-          </h2>
-          <p className="text-muted-foreground mt-1 max-w-4xl text-sm leading-relaxed">
-            The 3D site map&rsquo;s ruler, as a form. Distances and bearings are in{" "}
-            {PRIMARY_CRS} grid metres between modeled positions.
-          </p>
-          <MeasureBetween evidenceMode={evidenceMode} snapshotDate={snapshotDate} />
-        </section>
-
-        <section aria-labelledby="research-intelligence-heading" className="mt-10">
-          <h2 id="research-intelligence-heading" className="text-lg font-semibold">
-            R.A.I.N. research observatory
-          </h2>
-          <p className="text-muted-foreground mt-1 max-w-4xl text-sm leading-relaxed">
-            Inspect a recorded local CPU research campaign: its hypotheses, falsification
-            protocols, computational budget, screening and held-out confirmation,
-            independent checks, failures and provenance. The report provides keyboard
-            filters and expandable measurement panels. Its results characterize the
-            registered computational experiments; the report states their limits.
-          </p>
-          <a
-            href="/research-intelligence/index.html"
-            className="text-primary focus-visible:ring-ring mt-3 inline-block rounded underline underline-offset-2 focus-visible:ring-2 focus-visible:outline-none"
-          >
-            Open the recorded research campaign
-          </a>
-          <a
-            href="/research-memory/index.html"
-            className="text-primary focus-visible:ring-ring mt-3 ml-4 inline-block rounded underline underline-offset-2 focus-visible:ring-2 focus-visible:outline-none"
-          >
-            Trace an institutional memory correction
-          </a>
         </section>
 
         <section aria-labelledby="sources-heading" className="mt-10">
@@ -1332,6 +1331,65 @@ function AnalysisView() {
               );
             })}
           </ol>
+        </section>
+
+        <section aria-labelledby="bookmarks-heading" className="mt-10">
+          <h2 id="bookmarks-heading" className="text-lg font-semibold">
+            Bookmarks
+          </h2>
+          <p className="text-muted-foreground mt-1 max-w-4xl text-sm leading-relaxed">
+            A saved analytical position: date, evidence mode, selection, measurement path
+            and, for a view saved in the 3D twin, the point its camera was looking at
+            &mdash; and the two hashes identifying the model it was taken against, so
+            reopening it against a changed build says so instead of quietly showing you
+            something else. Stored in this browser only. A shareable link carries the view
+            settings; the note, the tags and the measurement path never leave this
+            machine.
+          </p>
+          <BookmarkPanel
+            captureView={captureView}
+            provenance={
+              manifest.status === "ready"
+                ? {
+                    geometryHash: manifest.manifest.geometryHash,
+                    evidenceLedgerHash: manifest.manifest.evidenceLedgerHash,
+                    modelVersion: manifest.manifest.modelVersion,
+                    ...(manifest.manifest.manifestSchemaVersion === undefined
+                      ? {}
+                      : {
+                          manifestSchemaVersion: manifest.manifest.manifestSchemaVersion,
+                        }),
+                  }
+                : {}
+            }
+            currentModel={currentModel}
+            className="mt-4"
+          />
+        </section>
+
+        <section aria-labelledby="research-intelligence-heading" className="mt-10">
+          <h2 id="research-intelligence-heading" className="text-lg font-semibold">
+            R.A.I.N. research observatory
+          </h2>
+          <p className="text-muted-foreground mt-1 max-w-4xl text-sm leading-relaxed">
+            Inspect a recorded local CPU research campaign: its hypotheses, falsification
+            protocols, computational budget, screening and held-out confirmation,
+            independent checks, failures and provenance. The report provides keyboard
+            filters and expandable measurement panels. Its results characterize the
+            registered computational experiments; the report states their limits.
+          </p>
+          <a
+            href="/research-intelligence/index.html"
+            className="text-primary focus-visible:ring-ring mt-3 inline-block rounded underline underline-offset-2 focus-visible:ring-2 focus-visible:outline-none"
+          >
+            Open the recorded research campaign
+          </a>
+          <a
+            href="/research-memory/index.html"
+            className="text-primary focus-visible:ring-ring mt-3 ml-4 inline-block rounded underline underline-offset-2 focus-visible:ring-2 focus-visible:outline-none"
+          >
+            Trace an institutional memory correction
+          </a>
         </section>
 
         <footer className="border-border text-muted-foreground mt-12 border-t pt-6 text-xs leading-relaxed">
