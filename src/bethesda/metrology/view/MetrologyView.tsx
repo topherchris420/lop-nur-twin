@@ -412,7 +412,7 @@ export default function MetrologyView() {
   }, [ref]);
 
   return (
-    <main className="bg-background text-foreground h-full overflow-y-auto">
+    <main data-document className="bg-background text-foreground">
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <p className="text-muted-foreground font-mono text-[11px] tracking-widest uppercase">
           ECHO Intelligence Metrology Bench · research subjects only

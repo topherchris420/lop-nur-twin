@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  parseArchivedRunValue,
   parseBooleanValue,
   parseBoundedFloatValue,
   parseBoundedIntValue,
@@ -307,5 +308,30 @@ describe("values the router has already parsed", () => {
   it("still refuses objects and arrays", () => {
     expect(parseIdValue({ toString: () => "hangar-main" })).toBeNull();
     expect(parseBoundedFloatValue([500], 0, 6800)).toBeNull();
+  });
+});
+
+describe("parseArchivedRunValue", () => {
+  it("reads a dated run", () => {
+    expect(parseArchivedRunValue("2026-10-05/glide-jev-even")).toBe(
+      "2026-10-05/glide-jev-even",
+    );
+  });
+
+  it.each([
+    undefined,
+    7,
+    "",
+    "glide-jev-even",
+    "2026-10-05",
+    "2026-10-05/",
+    "2026-02-30/glide-jev-even",
+    "2026-10-05/../../etc/passwd",
+    "2026-10-05/..",
+    "2026-10-05/glide-jev-even/evaluation.json",
+    "2026-10-05/<script>",
+    `2026-10-05/${"a".repeat(500)}`,
+  ])("rejects %j", (value) => {
+    expect(parseArchivedRunValue(value)).toBeNull();
   });
 });

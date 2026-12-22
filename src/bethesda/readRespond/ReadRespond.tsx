@@ -93,7 +93,7 @@ export default function ReadRespond() {
   }
 
   return (
-    <main className="rr-shell">
+    <main data-document className="rr-shell">
       <div className="rr-wrap">
         <nav aria-label="Exhibit navigation" className="rr-nav">
           <Link to="/">← Lop Nur Twin</Link>

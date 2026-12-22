@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo } from "react";
+import { Fragment, useMemo } from "react";
 import { ScrollRegion } from "@/components/ui/ScrollRegion";
 import { Link } from "@tanstack/react-router";
 import {
@@ -12,6 +12,7 @@ import { isSubjectVisible, type EvidenceMode } from "@/lib/evidenceMode";
 import { STRUCTURES } from "@/lib/layout";
 import { modelEntryCells } from "@/lib/modelHistory";
 import { temporalEventsForSubject } from "@/lib/temporal";
+import { useArriveAt } from "@/lib/useArriveAt";
 import { ClaimInspector } from "@/components/evidence/ClaimInspector";
 import { ConfidenceValue, EvidenceBadge } from "@/components/evidence/EvidenceUi";
 
@@ -79,18 +80,12 @@ export function ClaimList({
     [evidenceMode],
   );
 
-  useEffect(() => {
-    if (open === undefined) return;
-    const row = document.getElementById(`claim-row-${open}`);
-    if (row === null) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    row.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-  }, [open]);
+  useArriveAt(open === undefined ? undefined : `claim-row-${open}`);
 
   return (
     <ScrollRegion
       label="Claims that are not about a structure"
-      className="mt-3 overflow-x-auto"
+      className="held-header mt-3 overflow-x-auto"
     >
       <table className="w-full min-w-[52rem] border-collapse text-left text-xs">
         <caption className="text-muted-foreground pb-3 text-left text-xs">
@@ -137,7 +132,7 @@ export function ClaimList({
                   id={`claim-row-${row.subjectId}`}
                   className={
                     isOpen
-                      ? "border-border bg-accent/40 border-b align-top"
+                      ? "border-border border-b bg-[var(--row-open)] align-top"
                       : "border-border border-b align-top"
                   }
                 >
@@ -157,7 +152,7 @@ export function ClaimList({
                   <td className="px-2 py-3">
                     <ConfidenceValue confidence={confidence} />
                   </td>
-                  <td className="px-2 py-3 font-mono text-[10px] whitespace-nowrap">
+                  <td className="px-2 py-3 font-mono text-[10px]">
                     {history === null ? (
                       "not recorded"
                     ) : (
@@ -170,19 +165,19 @@ export function ClaimList({
                     )}
                   </td>
                   <td className="px-2 py-3">
-                    {isOpen ? (
-                      <span className="text-muted-foreground">Open below</span>
-                    ) : (
-                      <Link
-                        to="/analysis"
-                        search={(previous) => ({ ...previous, claim: row.subjectId })}
-                        replace
-                        className="border-border hover:bg-accent focus-visible:ring-ring block rounded border px-2 py-1 whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none"
-                      >
-                        Inspect claim
-                        <span className="sr-only"> — {row.label}</span>
-                      </Link>
-                    )}
+                    <Link
+                      to="/analysis"
+                      search={(previous) => ({
+                        ...previous,
+                        claim: isOpen ? undefined : row.subjectId,
+                      })}
+                      replace
+                      resetScroll={false}
+                      className="border-border hover:bg-accent focus-visible:ring-ring block rounded border px-2 py-1 whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                      {isOpen ? "Close claim" : "Inspect claim"}
+                      <span className="sr-only"> — {row.label}</span>
+                    </Link>
                   </td>
                 </tr>
                 {claim === undefined ? null : (

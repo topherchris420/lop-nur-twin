@@ -9,6 +9,11 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Added
 
+- `/analysis` and an opened `/evaluation` run have a strip of their sections that
+  stays at the top of the screen and marks the one being read.
+- `/evaluation` lists each archived run by the question it was set before it
+  ran, and an opened run has an address: `?run=2026-10-05/glide-jev-even`.
+- An open claim on `/analysis` can be closed from its row.
 - Global illumination in Blacksite's two top quality tiers. Probe grids that
   follow the player are traced through a voxelized copy of the airfield while
   you play, so shade is lit by the sand and walls around it. The top tier
@@ -40,6 +45,11 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Changed
 
+- `/analysis` is less than half as long. The structures table was 29,731 px tall
+  on a desktop, most of it empty, with its last two columns off the screen; it is
+  4,861 px and fits. Its column names stay in view, structure names stay put when
+  it scrolls sideways, and the six analyst notes its 45 rows share are written
+  once below it. The timeline, limitations and sources now follow the tables.
 - On those tiers the first-person weapon is lit by the world's sun and probes
   where the player stands. It had lights of its own and reflected a sky that
   did not turn with the player. Its finishes were reworked to suit.
@@ -55,6 +65,17 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Fixed
 
+- `/analysis`, `/compare`, `/evaluation`, `/metrology`, `/guide`,
+  `/collision-lab` and `/read-respond` scroll from the keyboard as soon as they
+  open, and print in full. They scrolled inside a box that ignored Page Down
+  until something in it was clicked, and most printed only their first screen, in
+  pale text on white.
+- Back and Forward return to the reader's place on those pages.
+- A structure with two sources no longer shows the same analyst note twice, and
+  a claim opened from the table no longer says it came from the 3D dossier.
+- The open decision's row in an `/evaluation` trace has readable contrast, and
+  each highlight button is named by the words on it.
+- An address with no page is titled "Page not found".
 - On a phone, the claim inspector no longer covers the first-visit guide.
 - The container image now starts on a host with IPv6 disabled in the kernel.
   Before, nginx exited because `deploy/nginx.conf` always listened on

@@ -63,6 +63,15 @@ Guidance for coding agents (and humans) working on this repo.
   `drawState.ts`, and it decides neither, so a new structure appears on it
   without a change there. The fallback loads it with `import()` and hands it
   the router's navigation, so `/` downloads none of it.
+- **A page that is read scrolls the window.** `index.html` pins the shell to the
+  screen and hides its overflow for the canvas routes. A document route marks its
+  `<main data-document>` (`"light"` for a page on paper) and `src/styles.css`
+  hands scrolling back to the window. Never give one an `overflow-y-auto` box of
+  its own: it ignores Page Down until something in it is clicked, and prints one
+  screen. A link or `navigate()` that only changes the page's own search
+  parameters passes `resetScroll: false`, or the reader is thrown to the top; a
+  parameter that names a row brings it into view with `useArriveAt()`. A long
+  page gets a `PageSections` strip. `bun run routes` checks all of this.
 - **The first-visit guide teaches with the model, never about it.**
   `src/lib/onboarding.ts` takes its example building, class and rewind date
   from the ledger, and drops a step the model cannot support rather than
@@ -1935,7 +1944,7 @@ bun run rain:fly:verify       # check every archived digital-fly folder and re-s
                               # records from another engine were left unchecked)
 node tools/rain-figures.mjs   # (dev server) the four perspectives close up, walking,
                               # and at the table -> shots/rain-figures/
-bun run routes                # 140 checks: deep links, refreshes, hostile
+bun run routes                # 220+ checks: deep links, refreshes, hostile
                               # parameters and what the state ones set,
                               # ?liveTraffic= staying opt-in, keyboard order,
                               # filtering, mobile, focus without WebGL, and

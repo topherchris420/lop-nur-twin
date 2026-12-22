@@ -429,7 +429,10 @@ export function SpatialQueryPanel({
               Skip to structure search
             </a>
           </p>
-          <ScrollRegion label="Spatial query results" className="mt-3 overflow-x-auto">
+          <ScrollRegion
+            label="Spatial query results"
+            className="held-header mt-3 overflow-x-auto"
+          >
             <table
               id="spatial-query-results"
               tabIndex={-1}

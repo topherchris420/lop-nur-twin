@@ -49,7 +49,7 @@ export function EvidenceBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] leading-tight font-medium",
+        "evidence-badge inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] leading-tight font-medium",
         CLASSIFICATION_STYLES[classification],
         className,
       )}

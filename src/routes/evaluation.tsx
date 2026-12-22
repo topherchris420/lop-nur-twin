@@ -9,7 +9,9 @@ import {
 } from "@/game/eval/evaluation";
 import { decisionType } from "@/game/eval/outcomeContracts";
 import { pct, usd } from "@/game/eval/report";
+import { parseArchivedRunValue } from "@/lib/params";
 import type { SampleSummary } from "@/game/eval/stats";
+import { PageSections, type PageSection } from "@/components/ui/PageSections";
 import { ScrollRegion } from "@/components/ui/ScrollRegion";
 import {
   LatencyHistogram,
@@ -44,8 +46,17 @@ import {
  * opened from the user's machine. Nothing is fetched from anywhere else.
  */
 
+interface EvaluationSearch {
+  /** An archived run to open, by its directory: `2026-10-05/glide-jev-even`. */
+  run?: string;
+}
+
 export const Route = createFileRoute("/evaluation")({
   component: EvaluationView,
+  // The key is always returned, so the router cannot hand on the raw value.
+  validateSearch: (search: Record<string, unknown>): EvaluationSearch => ({
+    run: parseArchivedRunValue(search["run"]) ?? undefined,
+  }),
 });
 
 /**
@@ -55,6 +66,16 @@ export const Route = createFileRoute("/evaluation")({
  */
 const ARCHIVED = import.meta.glob<{ default: unknown }>(
   "/docs/benchmarks/20*/**/evaluation.json",
+);
+/** Each archived run by its directory, newest first. */
+const ARCHIVED_RUNS: readonly string[] = Object.keys(ARCHIVED)
+  .map((path) => path.replace("/docs/benchmarks/", "").replace("/evaluation.json", ""))
+  .sort()
+  .reverse();
+/** What each run asked, from the definition that was written before it ran. */
+const ARCHIVED_SPECS = import.meta.glob<{ question: string }>(
+  "/docs/benchmarks/20*/**/definition.json",
+  { import: "spec", eager: true },
 );
 /** Shadow agreement written beside an archived evaluation by `--shadow`. */
 const ARCHIVED_SHADOW = import.meta.glob<{ default: unknown }>(
@@ -798,8 +819,29 @@ function EvaluationBody({
     ci: arm.aggregate[e.primaryMetric.id]?.ci95 ?? null,
     note: arm.status === "complete" ? null : `${arm.status}: ${arm.pendingReason ?? ""}`,
   }));
+  const sections = useMemo(
+    (): PageSection[] => [
+      { id: "declared", label: "Declared" },
+      { id: "arms", label: "Arms", count: evaluation.arms.length },
+      { id: "primary", label: "Result" },
+      { id: "warnings", label: "Warnings", count: evaluation.warnings.length },
+      { id: "decisions", label: "Decisions" },
+      { id: "calibration", label: "Confidence" },
+      ...(evaluation.sweeps.length > 0 ? [{ id: "sweep", label: "Latency" }] : []),
+      ...(evaluation.contribution === null
+        ? []
+        : [{ id: "contribution", label: "Contribution" }]),
+      { id: "ledger", label: "Cost" },
+      { id: "validation", label: "Failures" },
+      { id: "episodes", label: "Episodes" },
+      ...(shadow === null ? [] : [{ id: "shadow", label: "Other minds" }]),
+      { id: "notes", label: "Notes" },
+    ],
+    [evaluation, shadow],
+  );
   return (
     <>
+      <PageSections sections={sections} />
       <Section id="declared" title="What was declared before the run">
         <dl className="grid max-w-5xl gap-x-6 gap-y-2 text-sm md:grid-cols-[12rem_1fr]">
           <dt className="text-muted-foreground">Question</dt>
@@ -1135,7 +1177,8 @@ function EvaluationView() {
   // still start EvaluationBody afresh.
   const [loads, setLoads] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const archived = useMemo(() => Object.keys(ARCHIVED).sort().reverse(), []);
+  const { run } = Route.useSearch();
+  const navigate = Route.useNavigate();
 
   useEffect(() => {
     document.title = "Blacksite evaluation — illustrative simulation";
@@ -1154,19 +1197,44 @@ function EvaluationView() {
     setEvaluation(checked.value);
   }, []);
 
-  const loadArchived = useCallback(
-    (path: string) => {
-      const load = ARCHIVED[path];
-      if (!load) return;
-      load()
-        .then((module) => accept(module.default, path))
-        .catch(() => setError(`${path} could not be loaded.`));
-    },
-    [accept],
-  );
+  useEffect(() => {
+    if (run === undefined) {
+      // Back to before a run was opened. A chosen file has no address, and stays.
+      setLabel((open) => (open?.startsWith("/docs/") ? null : open));
+      return;
+    }
+    const path = `/docs/benchmarks/${run}/evaluation.json`;
+    const load = ARCHIVED[path];
+    if (load === undefined) {
+      setLabel(null);
+      setError(`No run called ${run} is archived in this build.`);
+      return;
+    }
+    let cancelled = false;
+    load()
+      .then((module) => {
+        if (!cancelled) accept(module.default, path);
+      })
+      .catch(() => {
+        if (!cancelled) setError(`${path} could not be loaded.`);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [run, accept]);
+
+  // The report is below the list it was chosen from, so opening one goes to it:
+  // to the section a link names, which did not exist when the page loaded, or
+  // to its start.
+  const report = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (loads === 0) return;
+    const named = document.getElementById(window.location.hash.slice(1));
+    (named ?? report.current)?.scrollIntoView({ block: "start" });
+  }, [loads]);
 
   return (
-    <main className="bg-background text-foreground h-full overflow-y-auto">
+    <main data-document className="bg-background text-foreground">
       <div className="mx-auto max-w-[100rem] px-4 py-8 sm:px-8">
         <header>
           <p className="font-mono text-[11px] tracking-[0.3em] text-amber-100 uppercase">
@@ -1218,32 +1286,50 @@ function EvaluationView() {
                   }
                   file
                     .text()
-                    .then((text) => accept(JSON.parse(text), file.name))
+                    .then((text) => {
+                      accept(JSON.parse(text), file.name);
+                      void navigate({ search: {}, resetScroll: false });
+                    })
                     .catch(() => setError(`${file.name} is not JSON.`));
                 }}
               />
             </label>
           </div>
-          {archived.length > 0 ? (
+          {ARCHIVED_RUNS.length > 0 ? (
             <>
-              <p className="text-muted-foreground mt-4 text-xs">
-                Archived in this repository, newest first (every one is a run that
-                happened; none is an example):
+              <p className="text-muted-foreground mt-4 text-sm">
+                Or open a run archived in this repository, newest first. Each is listed by
+                the question it was set before it ran.
               </p>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {archived.map((path) => (
-                  <li key={path}>
-                    <button
-                      type="button"
-                      className={`${button} font-mono text-xs`}
-                      onClick={() => loadArchived(path)}
-                    >
-                      {path
-                        .replace("/docs/benchmarks/", "")
-                        .replace("/evaluation.json", "")}
-                    </button>
-                  </li>
-                ))}
+              <ul className="mt-3 grid gap-2 lg:grid-cols-2">
+                {ARCHIVED_RUNS.map((name) => {
+                  const path = `/docs/benchmarks/${name}/evaluation.json`;
+                  const open = label === path;
+                  return (
+                    <li key={name}>
+                      <button
+                        type="button"
+                        aria-current={open ? "true" : undefined}
+                        className={`focus-visible:ring-ring flex h-full w-full flex-col rounded-md border px-3 py-2.5 text-left focus-visible:ring-2 focus-visible:outline-none ${open ? "border-primary/70 bg-accent/60" : "border-border hover:bg-accent"}`}
+                        onClick={() => {
+                          if (open) report.current?.scrollIntoView({ block: "start" });
+                          else
+                            void navigate({ search: { run: name }, resetScroll: false });
+                        }}
+                      >
+                        <span className="text-muted-foreground block font-mono text-xs">
+                          {name}
+                          {open ? " · open below" : ""}
+                        </span>
+                        <span className="mt-1 block text-sm leading-relaxed">
+                          {ARCHIVED_SPECS[
+                            path.replace("evaluation.json", "definition.json")
+                          ]?.question ?? "No question is recorded for this run."}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </>
           ) : (
@@ -1266,7 +1352,8 @@ function EvaluationView() {
           ) : null}
         </section>
 
-        {evaluation ? (
+        <div ref={report} />
+        {evaluation && label !== null ? (
           <EvaluationBody
             // A new evaluation starts with nothing open: records from another
             // run's episode would otherwise sit under this one's tables.

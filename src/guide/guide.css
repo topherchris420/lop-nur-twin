@@ -9,8 +9,6 @@
     1rem/1.52 system-ui,
     sans-serif;
   color-scheme: light;
-  height: 100%;
-  overflow-y: auto;
 }
 .fg-wrap {
   width: min(90%, 78rem);
@@ -437,4 +435,10 @@
   min-height: 2.75rem;
   text-decoration: underline;
   text-underline-offset: 0.23rem;
+}
+
+@media print {
+  .fg-page {
+    background: #fff;
+  }
 }

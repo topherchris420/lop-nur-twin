@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Crosshair, MoveLeft, RotateCw } from "lucide-react";
 import {
   Link,
@@ -95,6 +96,9 @@ function RouteError({ error }: ErrorComponentProps) {
  */
 function NotFound() {
   const path = typeof window === "undefined" ? "" : window.location.pathname;
+  useEffect(() => {
+    document.title = "Page not found — Lop Nur Twin";
+  }, []);
   return (
     <main className="grid h-full w-full place-items-center overflow-y-auto p-6">
       <div className="hud-panel max-w-md p-8 text-center">

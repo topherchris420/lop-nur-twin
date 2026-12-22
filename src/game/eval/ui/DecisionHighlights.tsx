@@ -176,7 +176,6 @@ export function DecisionHighlights({
                 <button
                   type="button"
                   id={buttonId}
-                  aria-label={`Inspect highlighted decision ${highlight.sequence}: ${highlight.label}`}
                   aria-controls={current ? inspectorId : undefined}
                   aria-current={current ? "true" : undefined}
                   className="text-foreground hover:bg-accent focus-visible:ring-ring flex w-full cursor-pointer flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-sm text-left text-sm underline decoration-dotted underline-offset-2 focus-visible:ring-2 focus-visible:outline-none"
@@ -184,7 +183,7 @@ export function DecisionHighlights({
                 >
                   <strong>{highlight.label}</strong>
                   <span className="font-mono text-xs">
-                    Decision {highlight.sequence} ↗
+                    Decision {highlight.sequence} <span aria-hidden="true">↗</span>
                   </span>
                 </button>
                 <p className="text-muted-foreground mt-1 text-xs">

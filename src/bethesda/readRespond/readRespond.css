@@ -1,6 +1,4 @@
 .rr-shell {
-  height: 100%;
-  overflow-y: auto;
   background: #111913;
   color: #f2ebd9;
   color-scheme: dark;
@@ -188,4 +186,24 @@
   padding-inline: 0.8rem;
   margin-right: 0.7rem;
   cursor: pointer;
+}
+
+@media print {
+  .rr-shell,
+  .rr-shell :is(.rr-panel, .rr-trace, button, select) {
+    background: #fff;
+    color: #111913;
+  }
+  .rr-shell :is(a, .rr-nav span, .rr-kicker, .rr-badge, .rr-groups strong) {
+    color: #3d5a21;
+  }
+  .rr-signal {
+    stroke: #3d6b1c;
+  }
+  .rr-sham {
+    stroke: #a8501c;
+  }
+  .rr-grid {
+    stroke: #c9cfc4;
+  }
 }

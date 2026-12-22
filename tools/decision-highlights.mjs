@@ -27,7 +27,7 @@ const output = join(root, "shots/decision-highlights");
 const require = createRequire(import.meta.url);
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const highlights = 'section[aria-label="Recorded highlights"]';
-const highlightButton = `${highlights} button[aria-label^="Inspect highlighted decision "]`;
+const highlightButton = `${highlights} li button`;
 const inspector = 'section[id$="-inspector"]';
 const table = '[aria-label="Decision trace"]';
 const checks = [];
@@ -119,10 +119,10 @@ async function setContractFilter(page, enabled) {
 async function openWithKeyboard(page, button, label) {
   const target = await button.evaluate((element) => ({
     id: element.id,
-    name: element.getAttribute("aria-label"),
+    name: element.textContent.trim(),
     tabIndex: element.tabIndex,
   }));
-  const sequence = Number(target.name.match(/^Inspect highlighted decision (\d+):/)[1]);
+  const sequence = Number(target.name.match(/Decision (\d+)/)[1]);
   check(
     `${label}: highlight is a named keyboard control`,
     target.id && target.tabIndex === 0,
@@ -379,9 +379,7 @@ try {
       `${label}: limit fixture leaves decision 2005 outside the table`,
       !(await page.$(`${table} button[aria-label^="Inspect decision 2005"]`)),
     );
-    const beyond = await page.waitForSelector(
-      `${highlights} button[aria-label^="Inspect highlighted decision 2005:"]`,
-    );
+    const beyond = await page.waitForSelector(`${highlights} li button[id*="-2005-"]`);
     const target = await openWithKeyboard(page, beyond, `${label} table limit`);
     const previous = await page.waitForSelector(`${inspector} button:first-child`);
     await previous.focus();
@@ -399,9 +397,7 @@ try {
       {},
       table,
     );
-    const filtered = await page.waitForSelector(
-      `${highlights} button[aria-label^="Inspect highlighted decision 2005:"]`,
-    );
+    const filtered = await page.waitForSelector(`${highlights} li button[id*="-2005-"]`);
     const filteredTarget = await openWithKeyboard(
       page,
       filtered,

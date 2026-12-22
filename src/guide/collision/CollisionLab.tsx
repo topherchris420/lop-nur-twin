@@ -216,7 +216,7 @@ export function CollisionLab({
     }
   }
   return (
-    <main className="cl-page">
+    <main data-document="light" className="cl-page">
       <div className="cl-wrap">
         <nav aria-label="Collision lab">
           <a href={`/guide?tick=${archive.exitTick}`}>

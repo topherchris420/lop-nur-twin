@@ -381,7 +381,7 @@ export function DecisionTrace({
                 <tr
                   key={r.sequence}
                   aria-current={isOpen ? "true" : undefined}
-                  className={`border-border border-b align-top ${isOpen ? "bg-accent" : ""}`}
+                  className={`border-border border-b align-top ${isOpen ? "bg-[var(--row-open)]" : ""}`}
                 >
                   <th scope="row" className="px-1 py-0.5 font-medium">
                     <button
