@@ -43,6 +43,7 @@ const _tmpD = new THREE.Vector3();
 const _tmpColor = new THREE.Color();
 const _tmpColor2 = new THREE.Color();
 const _tmpQuat = new THREE.Quaternion();
+const _tmpQuat2 = new THREE.Quaternion();
 const _spawn = makeSpawnParams();
 
 /** 2400 K, the colour of a rifle's flash light on the surroundings. */
@@ -440,10 +441,15 @@ export class FxManager {
     this.fpCasings.eject(_tmpA, _tmpC, _tmpD, _tmpQuat, this.rand);
   }
 
+  /** The turn from the weapon stage's axes to the world's, this frame. */
+  private stageTurn(binding: ViewmodelBinding): THREE.Quaternion {
+    binding.camera.getWorldQuaternion(_tmpQuat2).invert();
+    return binding.worldCamera.getWorldQuaternion(this.scratchQuat).multiply(_tmpQuat2);
+  }
+
   /** The world's up, as seen from the weapon stage this frame. */
   private stageUp(binding: ViewmodelBinding, out: THREE.Vector3): THREE.Vector3 {
-    binding.worldCamera.getWorldQuaternion(this.scratchQuat).invert();
-    return out.set(0, 1, 0).applyQuaternion(this.scratchQuat);
+    return out.set(0, 1, 0).applyQuaternion(this.stageTurn(binding).invert());
   }
 
   /** A first-person case has cleared the frame: let the world land it. */
@@ -456,7 +462,7 @@ export class FxManager {
     // The stage rides with the camera, so the case also carries the player's
     // own motion once it is in the world.
     _tmpB.multiplyScalar(speed).addScaledVector(game.player.velocity, 0.9);
-    binding.worldCamera.getWorldQuaternion(this.scratchQuat).multiply(casing.rotation);
+    this.stageTurn(binding).multiply(casing.rotation);
     this.casings.launch(_tmpA, _tmpB, this.scratchQuat, casing.spin);
   };
 

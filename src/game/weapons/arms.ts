@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { patchShader } from "../../gfx/shaderPatch";
+import { HEM, simulateSleeve, type SleeveCloth, type SleeveDown } from "./cloth";
 import {
   blend,
   ellipsoid,
@@ -100,13 +101,12 @@ function linear(hex: number): V3 {
   return [c((hex >> 16) & 255), c((hex >> 8) & 255), c(hex & 255)];
 }
 
-// Coyote nylon back, darker synthetic leather palm, charcoal rubber armour.
+// Coyote knit back, suede palm, black rubber armour, webbing at the wrist.
 // Desaturated on purpose: a saturated glove under the desert key reads as a toy.
-const GLOVE = linear(0x8a7658);
-const LEATHER = linear(0x5b4d3e);
-const ARMOR = linear(0x4a443d);
-const STRAP = linear(0x4a4239);
-const STITCH = linear(0xa39478);
+const GLOVE = linear(0x8d7b60);
+const LEATHER = linear(0x6b5a47);
+const ARMOR = linear(0x35322f);
+const STRAP = linear(0x57503f);
 
 /* ------------------------------------------------------------------ */
 /* Contact field                                                       */
@@ -477,8 +477,34 @@ function solveHand(placement: HandPlacement, contact: Field, mirror: number): So
 interface GloveFields {
   body: Field;
   armor: Field;
-  cuff: Field;
+  strap: Field;
   shape: Field;
+}
+
+/** A flat strap round a rounded box: squared edges, which a round box has not. */
+function webbing(f: Frame, hx: number, hy: number, hz: number, r: number): Field {
+  const soft = 0.0006;
+  const field: Field = (x, y, z) => {
+    const p: V3 = [x - f.o[0], y - f.o[1], z - f.o[2]];
+    const qx = Math.abs(v3.dot(p, f.x)) - hx + r;
+    const qz = Math.abs(v3.dot(p, f.z)) - hz + r;
+    const round = Math.hypot(Math.max(qx, 0), Math.max(qz, 0));
+    const a = round + Math.min(Math.max(qx, qz), 0) - r + soft;
+    const b = Math.abs(v3.dot(p, f.y)) - hy + soft;
+    return (
+      Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - soft
+    );
+  };
+  field.bound = { c: f.o, r: Math.hypot(hx, hy, hz) };
+  return field;
+}
+
+/** Cloth is never quite tight: under half a millimetre of slack, a few mm long. */
+function looseness(x: number, y: number, z: number): number {
+  return (
+    0.00026 * Math.sin(x * 610 + 2.1 * Math.sin(y * 330)) * Math.sin(z * 540 + y * 260) +
+    0.0002 * Math.sin(y * 830 + 1.7 * Math.sin(z * 410 + x * 290))
+  );
 }
 
 function gloveFields(hand: SolvedHand, contact: Field): GloveFields {
@@ -534,7 +560,19 @@ function gloveFields(hand: SolvedHand, contact: Field): GloveFields {
     0.0175,
     0.0155,
   );
-  const cuff = roundBox(cuffFrame, 0.0305, 0.021, 0.0215, 0.019);
+  const cuff = roundBox(cuffFrame, 0.0298, 0.021, 0.0208, 0.0185);
+  // The closure: webbing round the wrist, and its tab lapped over the back.
+  const strapAt = v3.add(wrist, v3.scale(fa, 0.0145));
+  const band = webbing(frameFrom(strapAt, fa, frame.z), 0.0312, 0.0092, 0.0222, 0.0195);
+  const tabSide = v3.scale(frame.x, -0.007 * mirror);
+  const tab = roundBox(
+    frameFrom(v3.add(v3.add(strapAt, tabSide), v3.scale(frame.z, 0.0185)), fa, frame.z),
+    0.0155,
+    0.0074,
+    0.0052,
+    0.0012,
+  );
+  const strap = union([band, tab]);
 
   const fingerFields: Field[] = [];
   const padFields: Field[] = [];
@@ -570,14 +608,16 @@ function gloveFields(hand: SolvedHand, contact: Field): GloveFields {
     0.011,
   );
   const fingers = union(fingerFields);
-  const body: Field = (x, y, zz) => smin(palm(x, y, zz), fingers(x, y, zz), 0.0065);
+  const body: Field = (x, y, zz) =>
+    smin(palm(x, y, zz), fingers(x, y, zz), 0.0065) - looseness(x, y, zz);
   const withArmor: Field = (x, y, zz) => smin(body(x, y, zz), armor(x, y, zz), 0.0032);
-  const withCuff: Field = (x, y, zz) => smin(withArmor(x, y, zz), cuff(x, y, zz), 0.006);
+  const withCuff: Field = (x, y, zz) =>
+    Math.min(smin(withArmor(x, y, zz), cuff(x, y, zz), 0.006), strap(x, y, zz));
   // Carve the weapon out, with a hair of clearance, so a palm pressed against
   // polymer flattens against it instead of passing through.
   const shape: Field = (x, y, zz) =>
     smax(withCuff(x, y, zz), -(contact(x, y, zz) - 0.0003), 0.0015);
-  return { body, armor, cuff, shape };
+  return { body, armor, strap, shape };
 }
 
 function dirOf(frame: Frame, mirror: number, d: V3): V3 {
@@ -613,102 +653,174 @@ function boundsOf(hand: SolvedHand): { min: V3; max: V3 } {
   return { min, max };
 }
 
-/** Segment nearest to a point, for the palmar test and stitch lines. */
-function nearestSegment(
-  segments: readonly Segment[],
-  p: V3,
-): { seg: Segment | null; d: number } {
-  let best: Segment | null = null;
-  let bestD = Infinity;
-  for (const s of segments) {
-    const ab = v3.sub(s.b, s.a);
-    const t = Math.max(0, Math.min(1, v3.dot(v3.sub(p, s.a), ab) / v3.dot(ab, ab)));
-    const q = v3.add(s.a, v3.scale(ab, t));
-    const d = v3.length(v3.sub(p, q)) - (s.ra + (s.rb - s.ra) * t);
-    if (d < bestD) {
-      bestD = d;
-      best = s;
-    }
-  }
-  return { seg: best, d: bestD };
+/** Where a point is on the nearest finger. */
+interface OnFinger {
+  seg: Segment;
+  /** Distance off the segment's surface, and along it from its near joint. */
+  d: number;
+  t: number;
+  /** Unit direction from the segment's axis out to the point. */
+  out: V3;
 }
 
+function nearestSegment(segments: readonly Segment[], p: V3): OnFinger {
+  let best: OnFinger | null = null;
+  for (const s of segments) {
+    const ab = v3.sub(s.b, s.a);
+    const l = v3.length(ab);
+    const t = v3.dot(v3.sub(p, s.a), ab) / (l * l);
+    const k = Math.max(0, Math.min(1, t));
+    const off = v3.sub(p, v3.add(s.a, v3.scale(ab, k)));
+    const d = v3.length(off) - (s.ra + (s.rb - s.ra) * k);
+    if (!best || d < best.d) best = { seg: s, d, t: t * l, out: v3.normalize(off) };
+  }
+  return best!;
+}
+
+/** Distance from a point to a polyline on the back of the hand, and along it. */
+function seamAt(line: readonly (readonly [number, number])[], x: number, y: number) {
+  let d = Infinity;
+  let along = 0;
+  let run = 0;
+  for (let i = 0; i + 1 < line.length; i += 1) {
+    const [ax, ay] = line[i]!;
+    const [bx, by] = line[i + 1]!;
+    const l = Math.hypot(bx - ax, by - ay);
+    const t = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / (l * l);
+    const k = Math.max(0, Math.min(1, t));
+    const e = Math.hypot(x - ax - (bx - ax) * k, y - ay - (by - ay) * k);
+    if (e < d) {
+      d = e;
+      along = run + t * l;
+    }
+    run += l;
+  }
+  return { d, along };
+}
+
+/** Panel seams over the back, in the hand's own x and y. */
+const BACK_SEAMS = [
+  [
+    [-0.012, -0.004],
+    [-0.0135, 0.02],
+    [-0.0175, 0.045],
+    [-0.0185, 0.07],
+  ],
+  [
+    [0.0145, -0.004],
+    [0.0165, 0.02],
+    [0.0195, 0.045],
+    [0.0205, 0.068],
+  ],
+] as const;
+
+/**
+ * Mesh a hand and say what each point of it is made of.
+ *
+ * The lattice is 2 mm, and a seam is a quarter of that. So nothing here is
+ * painted on the vertices: they carry *distances* to the edges between
+ * materials, to the nearest seam and to the nearest joint. Those are smooth,
+ * interpolate well, and let the shader draw an edge as sharp as the screen.
+ *
+ *   panel  how far inside the suede, off a seam, off the armour, off the strap
+ *   sew    along that seam; from the nearest joint, and how much it creases
+ */
 function bakeHand(hand: SolvedHand, contact: Field, cell: number): BakedMesh {
   const fields = gloveFields(hand, contact);
   const mesh = surfaceNets(fields.shape, boundsOf(hand), cell);
   const count = mesh.positions.length / 3;
-  const colors = new Float32Array(count * 3);
-  const surface = new Float32Array(count * 2);
+  const surface = new Float32Array(count);
+  const panel = new Float32Array(count * 4);
+  const sew = new Float32Array(count * 3);
   const occluder: Field = (x, y, z) => Math.min(fields.shape(x, y, z), contact(x, y, z));
-  const z = hand.frame.z;
-  const y = hand.frame.y;
+  const { frame, mirror } = hand;
 
   for (let v = 0; v < count; v += 1) {
-    const px = mesh.positions[v * 3]!;
-    const py = mesh.positions[v * 3 + 1]!;
-    const pz = mesh.positions[v * 3 + 2]!;
-    const nx = mesh.normals[v * 3]!;
-    const ny = mesh.normals[v * 3 + 1]!;
-    const nz = mesh.normals[v * 3 + 2]!;
-    const p: V3 = [px, py, pz];
-    const n: V3 = [nx, ny, nz];
-
-    // Regions blend over a few millimetres. A hard switch per vertex steps
-    // along the 2 mm lattice and reads as a stain, not a panel.
-    const armorD = fields.armor(px, py, pz);
-    const cuffD = fields.cuff(px, py, pz);
+    const p: V3 = [
+      mesh.positions[v * 3]!,
+      mesh.positions[v * 3 + 1]!,
+      mesh.positions[v * 3 + 2]!,
+    ];
+    const n: V3 = [
+      mesh.normals[v * 3]!,
+      mesh.normals[v * 3 + 1]!,
+      mesh.normals[v * 3 + 2]!,
+    ];
+    const local = v3.sub(p, frame.o);
+    const lx = v3.dot(local, frame.x) * mirror;
+    const ly = v3.dot(local, frame.y);
     const near = nearestSegment(hand.segments, p);
-    const onFinger = near.seg !== null && near.d < 0.0035;
-    // Palmar side: the palm's own normal, or the finger segment's.
-    const palmarRef =
-      onFinger && near.seg ? v3.scale(near.seg.dorsal, -1) : v3.scale(z, -1);
-    const palmar = v3.dot(n, palmarRef);
-    let leather = smoothstep(0.12, 0.42, palmar);
-    if (onFinger && near.seg && near.seg.index === 2 && !near.seg.thumb) {
-      // Reinforced fingertips wrap over the nail.
-      const tipT = v3.dot(
-        v3.sub(p, near.seg.a),
-        v3.normalize(v3.sub(near.seg.b, near.seg.a)),
-      );
-      leather = Math.max(leather, smoothstep(0.011, 0.016, tipT));
-    }
-    const armor = 1 - smoothstep(0.0002, 0.0014, armorD);
-    const strap =
-      (1 - smoothstep(0.0006, 0.002, cuffD)) *
-      smoothstep(-0.002, 0.0005, fields.body(px, py, pz));
-    let color: V3 = v3.lerp(GLOVE, LEATHER, leather);
-    color = v3.lerp(color, ARMOR, armor);
-    color = v3.lerp(color, STRAP, strap);
-    // A pale stitch line round the cuff mouth.
-    const along = v3.dot(v3.sub(p, hand.wrist), hand.forearm);
-    color = v3.lerp(
-      color,
-      STITCH,
-      strap * (1 - smoothstep(0.0006, 0.0014, Math.abs(along - 0.041))),
-    );
-    const rough = 0.82 + (0.74 - 0.82) * leather + (0.6 - 0.82) * armor * (1 - leather);
+    const { seg } = near;
+    const finger = 1 - smoothstep(0.0008, 0.006, near.d);
+    const radius = (seg.ra + seg.rb) / 2;
 
-    const ao = fieldOcclusion(occluder, px, py, pz, nx, ny, nz, 0.0028);
-    const contactAo = Math.max(0, Math.min(1, contact(px, py, pz) / 0.006));
-    const occlusion = Math.min(ao, 0.45 + 0.55 * contactAo);
-    // Knuckles and fingertips scuff lighter; creases collect dust darker.
-    const scuff = Math.max(0, v3.dot(n, y)) * 0.06 * (1 + armor * 0.6);
-    const cavity = 0.8 + 0.2 * ao;
-    colors[v * 3] = Math.min(1, color[0] * cavity + scuff);
-    colors[v * 3 + 1] = Math.min(1, color[1] * cavity + scuff * 0.95);
-    colors[v * 3 + 2] = Math.min(1, color[2] * cavity + scuff * 0.85);
-    surface[v * 2] = rough;
-    surface[v * 2 + 1] = occlusion;
+    // Suede wraps from the palm round the side of the hand and of each
+    // finger. The seam is where it stops, as a distance over the surface.
+    const palmSide = (-v3.dot(n, frame.z) - 0.28) * 0.012;
+    const fingerSide = (-v3.dot(near.out, seg.dorsal) - 0.22) * radius;
+    let suede = palmSide + (fingerSide - palmSide) * finger;
+    let along = ly + (near.t - ly) * finger;
+    if (seg.index === 2 && finger > 0.5) {
+      // A cap over the fingertip, sewn on across the nail.
+      const cap = near.t - (seg.thumb ? 0.011 : 0.0085);
+      if (cap > suede) {
+        suede = cap;
+        along =
+          Math.atan2(v3.dot(near.out, v3.cross(seg.dorsal, axisOf(seg))), 1) * radius;
+      }
+    }
+    let seam = Math.abs(suede);
+    // Panel seams over the back, where the back is.
+    const back = smoothstep(0.25, 0.6, v3.dot(n, frame.z)) * (1 - finger);
+    for (const line of BACK_SEAMS) {
+      const s = seamAt(line, lx, ly);
+      const d = s.d + (1 - back) * 0.01;
+      if (d < seam) {
+        seam = d;
+        along = s.along;
+      }
+    }
+
+    // Creases: cloth gathers across every joint, and at the wrist.
+    const length = v3.length(v3.sub(seg.b, seg.a));
+    const toNear = seg.index === 0 ? Infinity : near.t;
+    const toFar = seg.index === 2 ? -Infinity : near.t - length;
+    const joint = Math.abs(toNear) < Math.abs(toFar) ? toNear : toFar;
+    const wrist = -v3.dot(v3.sub(p, hand.wrist), hand.forearm) - 0.002;
+    const atJoint = finger * Math.exp(-((joint / 0.0075) ** 2));
+    const atWrist = (1 - finger) * 0.7 * Math.exp(-((wrist / 0.008) ** 2));
+
+    panel[v * 4] = suede;
+    panel[v * 4 + 1] = seam;
+    panel[v * 4 + 2] = fields.armor(p[0], p[1], p[2]);
+    const strap = fields.strap(p[0], p[1], p[2]);
+    panel[v * 4 + 3] = strap;
+    if (strap < 0.0025) {
+      // Round the wrist, for the thread along the strap's edges.
+      along = Math.atan2(v3.dot(local, frame.z), lx) * 0.027;
+    }
+    sew[v * 3] = along;
+    sew[v * 3 + 1] = Number.isFinite(joint) && atJoint > atWrist ? joint : wrist;
+    sew[v * 3 + 2] = Math.max(atJoint, atWrist);
+
+    const ao = fieldOcclusion(occluder, p[0], p[1], p[2], n[0], n[1], n[2], 0.0028);
+    const touch = Math.max(0, Math.min(1, contact(p[0], p[1], p[2]) / 0.006));
+    surface[v] = Math.min(ao, 0.45 + 0.55 * touch);
   }
 
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.BufferAttribute(mesh.positions, 3));
   geometry.setAttribute("normal", new THREE.BufferAttribute(mesh.normals, 3));
-  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  geometry.setAttribute("surface", new THREE.BufferAttribute(surface, 2));
+  geometry.setAttribute("armAo", new THREE.BufferAttribute(surface, 1));
+  geometry.setAttribute("panel", new THREE.BufferAttribute(panel, 4));
+  geometry.setAttribute("sew", new THREE.BufferAttribute(sew, 3));
   geometry.setIndex(new THREE.BufferAttribute(mesh.indices, 1));
   geometry.computeBoundingSphere();
   return { geometry, triangles: mesh.indices.length / 3, shape: fields.shape };
+}
+
+function axisOf(s: Segment): V3 {
+  return v3.normalize(v3.sub(s.b, s.a));
 }
 
 /* ------------------------------------------------------------------ */
@@ -720,122 +832,129 @@ function smoothstep(a: number, b: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-function hash1(n: number): number {
-  const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
-  return s - Math.floor(s);
+/** Simulated sleeves, by seed and by which way the arm hangs. */
+const cloths = new Map<string, SleeveCloth>();
+
+function clothFor(seed: number, down: SleeveDown): SleeveCloth {
+  const key = `${seed}:${down.join()}`;
+  let cloth = cloths.get(key);
+  if (!cloth) {
+    cloth = simulateSleeve(seed, down);
+    cloths.set(key, cloth);
+  }
+  return cloth;
 }
 
 /**
- * A combat-shirt sleeve: an elliptical tube along the forearm with a gathered
- * elastic cuff over the glove and compression folds behind it. Folds are
- * creases, not ripples — `1 - |sin|` gives a sharp valley and a soft ridge,
- * which is how fabric actually buckles.
+ * A combat-shirt sleeve: `cloth.ts` finds the folds, this places the tube on
+ * the forearm, gives its mouth a thickness and measures how deep each point
+ * lies among its neighbours.
  */
 function bakeSleeve(hand: SolvedHand, seed: number): BakedMesh {
-  const rings = 56;
-  const radial = 30;
-  const length = 0.42;
   const fa = hand.forearm;
   const side = v3.normalize(v3.sub(hand.frame.x, v3.scale(fa, v3.dot(hand.frame.x, fa))));
   const up = v3.cross(fa, side);
-  const start = v3.add(hand.wrist, v3.scale(fa, 0.028));
+  const start = v3.add(hand.wrist, v3.scale(fa, 0.026));
+  // Weapon space hangs along -y. To the nearest quarter turn is close enough,
+  // and keeps the simulations to a few for the whole arsenal.
+  const down: SleeveDown =
+    Math.abs(side[1]) > Math.abs(up[1])
+      ? [side[1] > 0 ? -1 : 1, 0]
+      : [0, up[1] > 0 ? -1 : 1];
+  const { around, rows, points, length } = clothFor(seed, down);
 
-  const positions: number[] = [];
-  const uvs: number[] = [];
-  const colors: number[] = [];
-  const surface: number[] = [];
-  const phase = [hash1(seed), hash1(seed + 1), hash1(seed + 2), hash1(seed + 3)];
+  // Three rows turned in at the mouth: a hem has an inside, and without one
+  // the sleeve ends like paper.
+  const LIP = [
+    { z: 0.007, r: 0.932 },
+    { z: 0.0014, r: 0.94 },
+    { z: -0.0006, r: 0.968 },
+  ] as const;
+  const total = rows + LIP.length;
+  const grid = new Float32Array(total * around * 3);
+  for (let i = 0; i < total; i += 1) {
+    const lip = LIP[i];
+    const row = Math.max(0, i - LIP.length) * around;
+    for (let j = 0; j < around; j += 1) {
+      const from = (row + j) * 3;
+      const x = points[from]! * (lip ? lip.r : 1);
+      const y = points[from + 1]! * (lip ? lip.r : 1);
+      const z = lip ? lip.z : points[from + 2]!;
+      const at = (i * around + j) * 3;
+      for (let k = 0; k < 3; k += 1) {
+        grid[at + k] = start[k]! + side[k]! * x + up[k]! * y + fa[k]! * z;
+      }
+    }
+  }
+  const point = (i: number, j: number): V3 => {
+    const at =
+      (Math.max(0, Math.min(total - 1, i)) * around + ((j + around) % around)) * 3;
+    return [grid[at]!, grid[at + 1]!, grid[at + 2]!];
+  };
 
-  for (let i = 0; i <= rings; i += 1) {
-    const t = i / rings;
-    // Denser rings near the cuff, where the folds are.
-    const s = Math.pow(t, 1.6) * length;
-    const cuff = Math.max(0, 1 - s / 0.022);
-    // A turned hem stands a couple of millimetres proud at the mouth of the
-    // sleeve, over the glove's gauntlet.
-    const hem = smoothstep(0.016, 0.006, s) * 0.0024;
-    const base = 0.0355 + s * 0.042 - cuff * cuff * 0.004 + hem;
-    const flat = 0.8 + Math.min(1, s / 0.2) * 0.1;
-    for (let j = 0; j <= radial; j += 1) {
-      const a = (j / radial) * Math.PI * 2;
-      // Compression folds: a few diagonal creases, strongest a few cm behind
-      // the cuff where the fabric bunches on the glove.
-      const bunch = Math.exp(-Math.pow((s - 0.045) / 0.04, 2));
-      const crease1 = 1 - Math.abs(Math.sin(s * 95 + a * 1.0 + phase[0]! * 6));
-      const crease2 = 1 - Math.abs(Math.sin(s * 61 - a * 2.0 + phase[1]! * 6));
-      const long = Math.sin(a * 3 + s * 9 + phase[2]! * 6) * 0.5 + 0.5;
-      const elastic = cuff > 0 ? Math.sin(a * 22) * 0.0007 * cuff : 0;
-      // A felled lengthwise seam pulls one side of the sleeve taut. The
-      // asymmetric fold under it deepens towards the elbow.
-      const seamAngle = a - 0.72 + 0.35 * s;
-      const drape =
-        Math.sin(seamAngle * 2 + s * 15) * (0.001 + 0.0029 * Math.min(1, s / 0.14));
-      const fold =
-        drape +
-        (crease1 * 0.0046 + crease2 * 0.003) * (0.35 + bunch) +
-        long * 0.0016 * (1 - cuff);
-      const r = base + fold + elastic;
-      const ca = Math.cos(a);
-      const sa = Math.sin(a);
-      const ox = side[0] * ca * r + up[0] * sa * r * flat;
-      const oy = side[1] * ca * r + up[1] * sa * r * flat;
-      const oz = side[2] * ca * r + up[2] * sa * r * flat;
-      positions.push(
-        start[0] + fa[0] * s + ox,
-        start[1] + fa[1] * s + oy,
-        start[2] + fa[2] * s + oz,
+  const wide = around + 1;
+  const position = new Float32Array(total * wide * 3);
+  const normal = new Float32Array(total * wide * 3);
+  const uv = new Float32Array(total * wide * 2);
+  const surface = new Float32Array(total * wide);
+  const crest = new Float32Array(total * wide);
+  for (let i = 0; i < total; i += 1) {
+    for (let j = 0; j <= around; j += 1) {
+      const v = i * wide + j;
+      const p = point(i, j);
+      const n = v3.normalize(
+        v3.cross(
+          v3.sub(point(i, j + 1), point(i, j - 1)),
+          v3.sub(point(i + 1, j), point(i - 1, j)),
+        ),
       );
-      uvs.push(j / radial, s / 0.1);
-      // Valleys darker; the cuff hem a touch darker still.
-      const valley = 1 - (crease1 * 0.5 + crease2 * 0.3) * (0.3 + bunch) * 0.5;
-      const hem = s < 0.012 ? 0.82 : 1;
-      const shade = valley * hem;
-      colors.push(shade, shade, shade);
-      surface.push(0.9, Math.min(1, 0.55 + s * 3) * valley);
+      // How far the cloth nearby stands above this point, at two sizes.
+      let depth = 0;
+      for (const reach of [2, 5]) {
+        let sum = 0;
+        for (const [di, dj] of RING) {
+          sum += v3.dot(v3.sub(point(i + di * reach, j + dj * reach), p), n);
+        }
+        depth += sum / RING.length / reach;
+      }
+      position.set(p, v * 3);
+      normal.set(n, v * 3);
+      uv[v * 2] = j / around;
+      uv[v * 2 + 1] = i < LIP.length ? -0.001 : length[i - LIP.length]!;
+      const inside = i < 2 ? 0.35 : 1;
+      surface[v] = inside * (1 - 0.72 * smoothstep(-0.00005, 0.0011, depth));
+      crest[v] = smoothstep(0.0001, 0.0011, -depth);
     }
   }
   const indices: number[] = [];
-  for (let i = 0; i < rings; i += 1) {
-    for (let j = 0; j < radial; j += 1) {
-      const a = i * (radial + 1) + j;
-      const b = a + radial + 1;
+  for (let i = 0; i + 1 < total; i += 1) {
+    for (let j = 0; j < around; j += 1) {
+      const a = i * wide + j;
+      const b = a + wide;
       indices.push(a, a + 1, b, b, a + 1, b + 1);
     }
   }
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-  geometry.setAttribute("surface", new THREE.Float32BufferAttribute(surface, 2));
+  geometry.setAttribute("position", new THREE.BufferAttribute(position, 3));
+  geometry.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
+  geometry.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  geometry.setAttribute("armAo", new THREE.BufferAttribute(surface, 1));
+  geometry.setAttribute("crest", new THREE.BufferAttribute(crest, 1));
   geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  // Winding: make the tube face outward whichever way the frame turned.
-  const n = geometry.getAttribute("normal");
-  const p = geometry.getAttribute("position");
-  const probe = radial + 1 + 3;
-  const out = v3.sub(
-    [p.getX(probe), p.getY(probe), p.getZ(probe)],
-    v3.add(
-      start,
-      v3.scale(
-        fa,
-        v3.dot(v3.sub([p.getX(probe), p.getY(probe), p.getZ(probe)], start), fa),
-      ),
-    ),
-  );
-  if (v3.dot(out, [n.getX(probe), n.getY(probe), n.getZ(probe)]) < 0) {
-    const idx = geometry.getIndex()!;
-    const arr = idx.array as Uint16Array | Uint32Array;
-    for (let i = 0; i < arr.length; i += 3) {
-      const t = arr[i]!;
-      arr[i] = arr[i + 2]!;
-      arr[i + 2] = t;
-    }
-    idx.needsUpdate = true;
-    geometry.computeVertexNormals();
-  }
+  geometry.computeBoundingSphere();
   return { geometry, triangles: indices.length / 3, shape: () => Infinity };
 }
+
+const RING = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+  [1, 1],
+  [1, -1],
+  [-1, 1],
+  [-1, -1],
+] as const;
 
 /* ------------------------------------------------------------------ */
 /* Materials                                                           */
@@ -866,107 +985,280 @@ const NOISE_GLSL = /* glsl */ `
     }
     return s;
   }
-  vec3 vmPerturb(vec3 surfPos, vec3 surfNorm, float h, float faceDir) {
+  // dh is the height one pixel right and one pixel up, less the height here.
+  // Asked of the height function itself: dFdx() of a height is one value for
+  // each block of four pixels, and a fine weave came out as a mosaic.
+  vec3 vmPerturb(vec3 surfPos, vec3 surfNorm, vec2 dh, float faceDir) {
     vec3 sx = dFdx(surfPos);
     vec3 sy = dFdy(surfPos);
     vec3 r1 = cross(sy, surfNorm);
     vec3 r2 = cross(surfNorm, sx);
     float det = dot(sx, r1) * faceDir;
-    vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+    vec3 grad = sign(det) * (dh.x * r1 + dh.y * r2);
     return normalize(abs(det) * surfNorm - grad);
   }
 `;
 
 type Finish = "glove" | "sleeve";
 
+const glslColor = (c: V3): string => `vec3(${c.map((v) => v.toFixed(4)).join(", ")})`;
+
 /**
- * Standard material, patched: per-vertex roughness and occlusion from the
- * bake, a procedural micro-relief (pebbled nylon on the glove, ripstop on the
- * sleeve) and, on the sleeve, a four-tone arid camouflage in object space.
- * Object space is weapon space here, so the pattern is glued to the arm and
- * never swims with sway.
+ * What each finish is, as three functions the patch calls:
+ * `vmHeight` its relief in metres, `vmColor` its linear albedo, `vmRough` its
+ * roughness. `fade` takes each detail out by the size of a pixel on it, so
+ * nothing finer than the screen can alias.
+ */
+const SLEEVE_GLSL = /* glsl */ `
+  varying float vCrest;
+
+  // The cloth laid flat again, wrapped on a cylinder so that no pattern has an
+  // edge: the print and the weave follow every fold because this does.
+  vec3 vmCloth(vec2 uv) {
+    float a = uv.x * 6.2831853;
+    return vec3(cos(a) * 0.041, sin(a) * 0.041, uv.y);
+  }
+
+  // Off the lengthwise seam, and along it.
+  vec2 vmSeam(vec2 uv) {
+    float u = fract(uv.x - 0.13 + 0.5) - 0.5;
+    return vec2(u * 0.26, uv.y);
+  }
+
+  float vmStitch(float off, float along, float pitch) {
+    float t = abs(fract(along / pitch) - 0.5) * pitch;
+    vec2 q = vec2(off / 0.00042, t / (pitch * 0.36));
+    return exp(-dot(q, q) * dot(q, q));
+  }
+
+  float vmHeight(vec3 p, vec2 uv, float foot) {
+    vec3 c = vmCloth(uv);
+    vec4 fade = 1.0 - smoothstep(vec4(0.22), vec4(0.6), foot * vec4(1900.0, 750.0, 420.0, 330.0));
+    // Ripstop: a doubled yarn every 5 mm each way, standing off the weave.
+    vec2 cell = abs(fract(vec2(uv.x * 52.0, uv.y * 200.0)) - 0.5);
+    float grid = max(smoothstep(0.42, 0.49, cell.x), smoothstep(0.42, 0.49, cell.y));
+    float weave = vmNoise(vec3(uv.x * 480.0, uv.y * 1900.0, 1.0)) - 0.5;
+    float h = grid * 0.00005 * fade.z + weave * 0.00007 * fade.x;
+    // Crumpling too small for the simulation, sharp-crested like the rest.
+    float a = vmNoise(c * vec3(150.0, 150.0, 105.0));
+    float b = vmNoise(c.yzx * vec3(230.0, 330.0, 230.0) + 7.0);
+    h -= abs(a - 0.5) * 0.0010 + abs(b - 0.5) * 0.00042 * fade.w;
+    // The felled seam: a step, a puckered edge and two rows of thread.
+    vec2 s = vmSeam(uv);
+    float pucker = vmNoise(vec3(uv.y * 190.0, 3.0, uv.x * 9.0)) - 0.5;
+    float welt = smoothstep(0.0058, 0.0050, abs(s.x));
+    h += welt * (0.00045 + pucker * 0.0004);
+    float thread = max(vmStitch(abs(s.x) - 0.0034, s.y, 0.0031),
+      vmStitch(uv.y - ${(HEM - 0.002).toFixed(4)}, uv.x * 0.216, 0.216 / 70.0));
+    h += thread * 0.00022 * fade.y;
+    h -= smoothstep(0.0011, 0.0, abs(uv.y - ${(HEM - 0.002).toFixed(4)})) * 0.00025;
+    return h;
+  }
+
+  vec3 vmColor(vec3 p, vec2 uv, float foot) {
+    vec3 c = vmCloth(uv);
+    // Printed shapes lie across the arm, the way the garment is cut, and are
+    // torn at the edge by a finer noise.
+    vec3 q = c * vec3(17.0, 17.0, 31.0);
+    float torn = vmNoise(q * 5.3) * 0.075 + vmNoise(q * 12.0) * 0.035;
+    float ground = vmNoise(q * 0.55 + 3.0);
+    float n1 = vmFbm(q * 0.95) + torn;
+    float n2 = vmFbm(q * 1.25 + vec3(4.1, 2.3, 7.7)) + torn;
+    float n3 = vmFbm(q * vec3(2.1, 2.1, 2.7) + vec3(9.4, 1.1, 5.3)) + torn;
+    float n4 = vmFbm(q * vec3(2.9, 2.9, 3.6) + vec3(1.4, 6.1, 2.3)) + torn;
+    float w1 = max(fwidth(n1), 0.004);
+    float w2 = max(fwidth(n2), 0.004);
+    float w3 = max(fwidth(n3), 0.004);
+    float w4 = max(fwidth(n4), 0.004);
+    // The ground fades from tan to a green brown, and so does the green.
+    vec3 col = mix(vec3(0.60, 0.53, 0.42), vec3(0.50, 0.46, 0.35), smoothstep(0.3, 0.7, ground));
+    vec3 green = mix(vec3(0.40, 0.405, 0.305), vec3(0.49, 0.475, 0.365), smoothstep(0.55, 0.72, n1));
+    col = mix(col, vec3(0.65, 0.59, 0.48), smoothstep(-w2, w2, n2 - 0.600));
+    col = mix(col, green, smoothstep(-w1, w1, n1 - 0.560));
+    col = mix(col, vec3(0.42, 0.345, 0.265), smoothstep(-w3, w3, n3 - 0.645));
+    col = mix(col, vec3(0.30, 0.25, 0.20), smoothstep(-w4, w4, n4 - 0.690));
+    col = mix(col, vec3(0.69, 0.635, 0.53), smoothstep(-w4, w4, 0.30 + torn - n4 + torn));
+    // Yarns take the dye unevenly; washing takes it off the crests first.
+    float yarn = vmNoise(vec3(uv.x * 420.0, uv.y * 1700.0, 5.0)) - 0.5;
+    col *= 1.0 + yarn * 0.24 * (1.0 - smoothstep(0.25, 0.8, foot * 1700.0));
+    col = mix(col, vec3(0.66, 0.60, 0.50), vCrest * 0.20);
+    // Sun-bleached: the low key is warm enough to turn clean tan yellow.
+    col = mix(vec3(dot(col, vec3(0.3, 0.55, 0.15))), col, 0.76);
+    // Dust in the weave, and grime where a cuff meets the world.
+    col *= 0.93 + 0.17 * vmFbm(c * 46.0);
+    col = mix(col, col * vec3(0.72, 0.68, 0.62), smoothstep(0.012, 0.0, uv.y) * 0.6);
+    vec2 s = vmSeam(uv);
+    float edge = smoothstep(0.0011, 0.0, abs(abs(s.x) - 0.0054));
+    col *= 1.0 - 0.30 * edge;
+    float near = 1.0 - smoothstep(0.22, 0.6, foot * 750.0);
+    float thread = max(vmStitch(abs(s.x) - 0.0034, s.y, 0.0031),
+      vmStitch(uv.y - ${(HEM - 0.002).toFixed(4)}, uv.x * 0.216, 0.216 / 70.0));
+    col = mix(col, vec3(0.60, 0.54, 0.43), thread * 0.75 * near);
+    return pow(max(col, 0.0), vec3(2.2));
+  }
+
+  float vmRough(vec3 p, vec2 uv) { return 0.93; }
+  float vmFuzz() { return 0.55; }
+`;
+
+const GLOVE_GLSL = /* glsl */ `
+  varying vec4 vPanel;
+  varying vec3 vSew;
+
+  float vmIn(float d, float foot) {
+    return smoothstep(-foot * 0.7 - 0.00008, foot * 0.7 + 0.00008, d);
+  }
+
+  // x suede, y armour, z strap.
+  vec3 vmParts(float foot) {
+    return vec3(vmIn(vPanel.x, foot), vmIn(0.0009 - vPanel.z, foot), vmIn(0.0004 - vPanel.w, foot));
+  }
+
+  // One row of thread each side of the seam.
+  float vmThread(float seam, float along) {
+    float pitch = 0.0027;
+    float t = abs(fract(along / pitch) - 0.5) * pitch;
+    vec2 q = vec2((seam - 0.0017) / 0.00036, t / 0.00098);
+    return exp(-dot(q, q) * dot(q, q));
+  }
+
+  // The same thread along both edges of the wrist strap, 18 mm wide.
+  float vmBinding(vec3 sew) {
+    return vmThread(0.0017 + abs(abs(sew.y + 0.0165) - 0.0069), sew.x);
+  }
+
+  float vmCrease(vec3 p, vec3 sew) {
+    float bend = (vmNoise(p * 210.0) - 0.5) * 2.6;
+    float wave = abs(sin(sew.y * 980.0 + bend));
+    return sew.z * (1.0 - wave) * (0.45 + 0.85 * vmNoise(p * 150.0 + 4.0));
+  }
+
+  // The varyings come in as arguments: relief is asked for at the pixels
+  // next door, where they have other values.
+  float vmGlove(vec3 p, vec4 panel, vec3 sew, float foot) {
+    vec3 parts = vmParts(foot);
+    float soft = (1.0 - parts.y) * (1.0 - parts.z);
+    vec3 fade = 1.0 - smoothstep(vec3(0.22), vec3(0.6), foot * vec3(1500.0, 620.0, 800.0));
+    float knit = (vmNoise(p * 1500.0) - 0.5) * 0.00012 * fade.x;
+    float hide = (vmNoise(p * 620.0) - 0.5) * 0.00016 * fade.y;
+    float h = mix(knit, hide, parts.x) * soft;
+    float slack = vmNoise(p * vec3(170.0)) - 0.5;
+    h -= abs(slack) * 0.0009 * soft;
+    h -= vmCrease(p, sew) * 0.00075 * soft;
+    // A seam pulls in and the cloth either side of it rolls up.
+    float seam = panel.y;
+    float pull = 0.75 + 0.5 * vmNoise(vec3(sew.x * 370.0, seam * 200.0, 2.0));
+    h -= exp(-seam * seam / 0.00000036) * 0.0007 * soft;
+    h += exp(-(seam - 0.0012) * (seam - 0.0012) / 0.0000009) * 0.00026 * pull * soft;
+    h += vmThread(seam, sew.x) * 0.0002 * soft * fade.z;
+    // Moulded rubber stands proud, with a flat top and a cut edge.
+    h += parts.y * 0.0004 + smoothstep(0.0, 0.0016, 0.0009 - panel.z) * 0.0005;
+    // Webbing is ribbed across its width.
+    h += parts.z * sin(sew.x * 4200.0) * 0.00005 * fade.x;
+    h += parts.z * vmBinding(sew) * 0.0002 * fade.z;
+    h -= parts.z * abs(slack) * 0.0008;
+    return h;
+  }
+
+  vec3 vmColor(vec3 p, vec2 uv, float foot) {
+    vec3 parts = vmParts(foot);
+    float mottle = vmFbm(p * 70.0);
+    float fine = vmNoise(p * 1300.0) - 0.5;
+    float seen = 1.0 - smoothstep(0.25, 0.8, foot * 1300.0);
+    vec3 knit = ${glslColor(GLOVE)} * (0.82 + 0.36 * mottle) * (1.0 + fine * 0.34 * seen);
+    // Suede darkens where it is handled and shines where it is rubbed.
+    vec3 hide = ${glslColor(LEATHER)} * (0.66 + 0.68 * mottle) * (1.0 + fine * 0.16 * seen);
+    vec3 col = mix(knit, hide, parts.x);
+    float soft = (1.0 - parts.y) * (1.0 - parts.z);
+    float seam = vPanel.y;
+    col *= 1.0 - 0.62 * exp(-seam * seam / 0.0000005) * soft;
+    col *= 1.0 - 0.5 * min(1.0, vmCrease(p, vSew)) * soft;
+    float near = 1.0 - smoothstep(0.22, 0.6, foot * 800.0);
+    col = mix(col, vec3(0.30, 0.245, 0.165), vmThread(seam, vSew.x) * 0.7 * near * soft);
+    // Desert dust: everywhere a little, more on what faces out of a crease.
+    float dust = smoothstep(0.42, 0.75, vmFbm(p * 38.0 + 5.0));
+    col = mix(col, vec3(0.34, 0.27, 0.19), dust * 0.22 * soft);
+    vec3 rubber = ${glslColor(ARMOR)} * (0.8 + 0.4 * mottle);
+    float rubbed = smoothstep(0.0011, 0.0003, abs(0.0008 - vPanel.z));
+    rubber = mix(rubber, vec3(0.16, 0.135, 0.105), 0.06 + 0.2 * dust + rubbed * 0.2);
+    col = mix(col, rubber, parts.y);
+    vec3 web = ${glslColor(STRAP)} * (0.78 + 0.4 * mottle) * (1.0 + fine * 0.4 * seen);
+    web = mix(web, vec3(0.27, 0.22, 0.15), vmBinding(vSew) * 0.7 * near + dust * 0.2);
+    col = mix(col, web, parts.z);
+    // Dirt gathers along the edge of anything that stands proud.
+    col *= 1.0 - 0.45 * smoothstep(0.0013, 0.0003, abs(vPanel.w - 0.0007)) * (1.0 - parts.z);
+    col *= 1.0 - 0.4 * smoothstep(0.0013, 0.0003, abs(vPanel.z - 0.0013)) * (1.0 - parts.y);
+    return max(col, 0.0);
+  }
+
+  float vmRough(vec3 p, vec2 uv) {
+    vec3 parts = vmParts(0.0002);
+    float rubbed = vmFbm(p * 70.0);
+    float r = mix(0.94, 0.70 + 0.22 * rubbed, parts.x);
+    r = mix(r, 0.46 + 0.22 * rubbed, parts.y);
+    return mix(r, 0.86, parts.z);
+  }
+  float vmFuzz() {
+    vec3 parts = vmParts(0.0002);
+    return mix(0.6, 0.35, parts.x) * (1.0 - parts.y);
+  }
+`;
+
+/**
+ * Standard material, patched. The bake says where everything is; the finish's
+ * GLSL above says what it looks like up close.
  *
  * Exported for `src/gfx/shaderPatches.test.ts`, which runs the patch against
  * the installed three.
  */
 export function armMaterial(finish: Finish): THREE.MeshStandardMaterial {
+  const glove = finish === "glove";
   const material = new THREE.MeshStandardMaterial({
-    name: finish === "glove" ? "arm-glove" : "arm-sleeve",
+    name: glove ? "arm-glove" : "arm-sleeve",
     color: 0xffffff,
-    vertexColors: true,
     roughness: 1,
     metalness: 0,
-    envMapIntensity: finish === "glove" ? 0.55 : 0.45,
+    envMapIntensity: glove ? 0.55 : 0.45,
   });
+  const extra = glove
+    ? {
+        declare:
+          "attribute vec4 panel; attribute vec3 sew; varying vec4 vPanel; varying vec3 vSew;",
+        copy: "vPanel = panel; vSew = sew;",
+      }
+    : {
+        declare: "attribute float crest; varying float vCrest;",
+        copy: "vCrest = crest;",
+      };
+  // Relief at this pixel and at the ones to the right and above.
+  const relief = glove
+    ? `float vmH = vmGlove(vObj, vPanel, vSew, vmFoot);
+       vec2 vmDh = vec2(
+         vmGlove(vObj + vmPx, vPanel + dFdx(vPanel), vSew + dFdx(vSew), vmFoot),
+         vmGlove(vObj + vmPy, vPanel + dFdy(vPanel), vSew + dFdy(vSew), vmFoot)) - vmH;`
+    : `float vmH = vmHeight(vObj, vUv, vmFoot);
+       vec2 vmDh = vec2(
+         vmHeight(vObj + vmPx, vUv + dFdx(vUv), vmFoot),
+         vmHeight(vObj + vmPy, vUv + dFdy(vUv), vmFoot)) - vmH;`;
+  const uv = glove ? "vec2(0.0)" : "vUv";
   material.onBeforeCompile = (shader) => {
     shader.vertexShader = patchShader("first-person arms (vertex)", shader.vertexShader, [
       [
         "#include <common>",
         `#include <common>
-         attribute vec2 surface;
-         varying vec2 vSurface;
-         varying vec3 vObj;`,
+         attribute float armAo;
+         varying float vArmAo;
+         varying vec3 vObj;
+         ${extra.declare}`,
       ],
       [
         "#include <begin_vertex>",
         `#include <begin_vertex>
-         vSurface = surface;
-         vObj = position;`,
+         vArmAo = armAo;
+         vObj = position;
+         ${extra.copy}`,
       ],
     ]);
-    const camo =
-      finish === "sleeve"
-        ? `
-        {
-          // Blobs at the real pattern scale, 3-8 cm, with edges as crisp as
-          // printed fabric: each threshold is antialiased to its own pixel
-          // footprint rather than smeared over a fixed band.
-          vec3 q = vObj * 19.0;
-          float n1 = vmFbm(q);
-          float n2 = vmFbm(q * 1.6 + vec3(4.1, 2.3, 7.7));
-          float n3 = vmFbm(q * 2.6 + vec3(9.4, 1.1, 5.3));
-          float w1 = max(fwidth(n1), 0.003);
-          float w2 = max(fwidth(n2), 0.003);
-          float w3 = max(fwidth(n3), 0.003);
-          vec3 base = vec3(0.62, 0.53, 0.40);
-          vec3 khaki = vec3(0.74, 0.66, 0.52);
-          vec3 brown = vec3(0.42, 0.33, 0.24);
-          vec3 olive = vec3(0.46, 0.44, 0.31);
-          vec3 camo = base;
-          camo = mix(camo, khaki, smoothstep(0.54 - w1, 0.54 + w1, n1));
-          camo = mix(camo, olive, smoothstep(0.595 - w2, 0.595 + w2, n2));
-          camo = mix(camo, brown, smoothstep(0.645 - w3, 0.645 + w3, n3) * (1.0 - smoothstep(0.5, 0.6, n1)));
-          // A folded, twin-needle seam follows the sleeve UVs along the arm.
-          // Filter the reinforcing yarn and stitches to their pixel footprint.
-          float u = fract(vUv.x - 0.11 + vUv.y * 0.0056);
-          float margin = min(u, 1.0 - u);
-          float aa = clamp(fwidth(vUv.x), 0.0002, 0.025);
-          float welt = 1.0 - smoothstep(0.010, 0.010 + aa, margin);
-          float rows = 1.0 - smoothstep(0.001, 0.001 + aa, abs(margin - 0.016));
-          float freq = vUv.y * 23.0;
-          float stitch = 0.5 + 0.5 * cos(freq * 6.283185);
-          stitch = mix(stitch, 0.5, smoothstep(0.22, 0.64, fwidth(freq)));
-          // The ripstop grid is relief only (see the normal patch below): drawn
-          // into the albedo it read as a UV checker.
-          camo = mix(camo, vec3(0.57, 0.51, 0.40), 0.15);
-          camo *= 1.0 - 0.16 * welt;
-          camo = mix(camo, vec3(0.70, 0.64, 0.50), rows * stitch * 0.58);
-          diffuseColor.rgb *= pow(camo, vec3(2.2));
-        }`
-        : "";
-    const relief =
-      finish === "glove"
-        ? `float vmH = (vmNoise(vObj * 1400.0) - 0.5) * 0.00012 + (vmNoise(vObj * 420.0) - 0.5) * 0.00008;`
-        : `// Ripstop at a 5 mm pitch and a twill grain under it, both faded
-           // out by their pixel footprint so neither can alias into a lattice.
-           vec2 vmG = vUv * vec2(48.0, 20.0);
-           vec2 vmW = abs(fract(vmG) - 0.5);
-           float vmFade = 1.0 - smoothstep(0.25, 0.6, max(fwidth(vmG).x, fwidth(vmG).y));
-           float vmGrid = smoothstep(0.43, 0.5, max(vmW.x, vmW.y)) * vmFade;
-           float vmTwill = vmNoise(vec3(vObj.x * 2600.0 + vObj.y * 2600.0, vObj.z * 900.0, 0.0));
-           float vmTwillFade = 1.0 - smoothstep(0.3, 0.9, length(fwidth(vObj)) * 2600.0);
-           float vmH = vmGrid * 0.000018 + (vmTwill - 0.5) * 0.00003 * vmTwillFade
-             + (vmNoise(vObj * 900.0) - 0.5) * 0.00005;`;
     shader.fragmentShader = patchShader(
       "first-person arms (fragment)",
       shader.fragmentShader,
@@ -974,42 +1266,50 @@ export function armMaterial(finish: Finish): THREE.MeshStandardMaterial {
         [
           "#include <common>",
           `#include <common>
-         varying vec2 vSurface;
+         varying float vArmAo;
          varying vec3 vObj;
-         ${NOISE_GLSL}`,
+         ${NOISE_GLSL}
+         ${glove ? GLOVE_GLSL : SLEEVE_GLSL}`,
         ],
         [
           "#include <color_fragment>",
           `#include <color_fragment>
-         ${camo}`,
+         vec3 vmPx = dFdx(vObj);
+         vec3 vmPy = dFdy(vObj);
+         float vmFoot = max(length(vmPx), length(vmPy));
+         diffuseColor.rgb *= vmColor(vObj, ${uv}, vmFoot);`,
         ],
         [
           "#include <roughnessmap_fragment>",
-          `float roughnessFactor = roughness * vSurface.x;`,
+          `float roughnessFactor = roughness * vmRough(vObj, ${uv});`,
         ],
         [
           "#include <normal_fragment_maps>",
           `#include <normal_fragment_maps>
-         ${relief}
-         normal = vmPerturb(-vViewPosition, normal, vmH, faceDirection);`,
+         {
+           ${relief}
+           normal = vmPerturb(-vViewPosition, normal, vmDh, faceDirection);
+         }`,
         ],
         [
           "#include <aomap_fragment>",
           `#include <aomap_fragment>
-         float vmAo = vSurface.y;
-         reflectedLight.indirectDiffuse *= vmAo;
-         reflectedLight.indirectSpecular *= vmAo;
-         reflectedLight.directDiffuse *= mix(1.0, vmAo, 0.55);
-         reflectedLight.directSpecular *= vmAo;`,
+         reflectedLight.indirectDiffuse *= vArmAo;
+         reflectedLight.indirectSpecular *= vArmAo;
+         reflectedLight.directDiffuse *= mix(1.0, vArmAo, 0.45);
+         reflectedLight.directSpecular *= vArmAo;
+         // Loose fibre ends catch the light at the edge of the shape, which a
+         // bare diffuse surface lets go dark.
+         float vmRim = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);
+         reflectedLight.directDiffuse *= 1.0 + vmFuzz() * vmRim;
+         reflectedLight.indirectDiffuse *= 1.0 + vmFuzz() * vmRim;`,
         ],
       ],
     );
   };
   // The sleeve samples `vUv`; make sure the UV chunk is compiled in.
-  if (finish === "sleeve") {
-    material.defines = { ...(material.defines ?? {}), USE_UV: "" };
-  }
-  material.customProgramCacheKey = () => `vm-arm-${finish}-v3`;
+  if (!glove) material.defines = { ...(material.defines ?? {}), USE_UV: "" };
+  material.customProgramCacheKey = () => `vm-arm-${finish}-v8`;
   return material;
 }
 

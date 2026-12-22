@@ -41,6 +41,7 @@ import {
   sunElevationRad,
 } from "./render/environment";
 import { NearShadowCascade, installCascadeShadows } from "./render/shadowCascade";
+import { GlobalIlluminationHost } from "./gi/GlobalIlluminationHost";
 
 const CombatEffects = lazy(() => import("./render/CombatEffects"));
 
@@ -593,7 +594,7 @@ function CombatWorld({ onReady }: { onReady: () => void }) {
     [],
   );
   const qualityTier = useTwinStore((s) => s.qualityTier);
-  const post = getQualityProfile(qualityTier).postprocessing;
+  const { postprocessing: post, globalIllumination } = getQualityProfile(qualityTier);
 
   return (
     <>
@@ -608,6 +609,7 @@ function CombatWorld({ onReady }: { onReady: () => void }) {
       <EnvironmentLighting onReady={handleEnvironment} />
       {/* A quality change rebuilds the seeded clutter, including solid props. */}
       <CollisionBaker key={qualityTier} onBaked={handleBaked} />
+      {globalIllumination && <GlobalIlluminationHost key={`gi-${qualityTier}`} />}
       <FxHost onReady={handleFx} />
       <AudioHost world={world} />
       <MirageByDaylight />

@@ -9,6 +9,12 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Added
 
+- Global illumination in Blacksite's two top quality tiers. Probe grids that
+  follow the player are traced through a voxelized copy of the airfield while
+  you play, so shade is lit by the sand and walls around it. The top tier
+  also gets temporal antialiasing and an exposure that adapts to the view.
+  [How Blacksite is lit](docs/BLACKSITE_RENDERING.md) explains it and lists
+  the parameters that show each part alone.
 - On `/analysis`, select a spatial result to inspect its sources, uncertainty
   and model history in place. Open claims follow the spatial query date.
   A link above the results jumps to the structure search.
@@ -34,6 +40,12 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Changed
 
+- On those tiers the first-person weapon is lit by the world's sun and probes
+  where the player stands. It had lights of its own and reflected a sky that
+  did not turn with the player. Its finishes were reworked to suit.
+- The first-person arms were remade. The sleeve's folds come from a cloth
+  simulation run when the arm is built, and the gloves have panels, stitched
+  seams, creased joints, a wrist strap and rubber knuckles.
 - CI runs the fast test tier on every push and pull request; the slow tier
   runs nightly.
 - `bun run toolchain:check` names the command that installs the pinned Bun when

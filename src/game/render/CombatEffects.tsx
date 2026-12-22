@@ -9,7 +9,7 @@ import {
 } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
-import { EffectPass } from "postprocessing";
+import { EffectPass, RenderPass } from "postprocessing";
 import { Bloom, EffectComposer, N8AO, SMAA, Vignette } from "@react-three/postprocessing";
 import {
   AgXToneMappingEffect,
@@ -28,7 +28,9 @@ import { mirageState } from "../world/mirage";
 import { game } from "../core/gameState";
 import { useGameStore } from "../core/gameStore";
 import { AerialPerspectiveEffect } from "./aerialPerspective";
+import { EyeAdaptationPass } from "./eyeAdaptation";
 import { groundAmbientOcclusion } from "./groundedAO";
+import { CameraJitter, JitteredRenderPass, TemporalAAPass } from "./temporalAA";
 import {
   compileComposerFrame,
   warmProgramsThenRender,
@@ -37,10 +39,12 @@ import {
 /**
  * The top tier's post stack: a camera looking across a hot, bright lakebed.
  *
- *   Scene (HDR linear)
+ *   Scene (HDR linear)          lit by the probe grids of ../gi
  *     -> HdrGuard               finite radiance clamp (NaN/Inf protection)
  *     -> N8AO                   metre-scale occlusion: full in shade, a contact line in sun
  *     -> AerialPerspective      height fog toward the sky's own horizon, sun shafts
+ *     -> TemporalAA             jittered frames averaged where they show the same place
+ *     -> EyeAdaptation          meters the world, sets the stops AgX adds
  *     -> HeatHaze               distant air wavers (the visible face of world/mirage.ts)
  *     -> Viewmodel              the weapon, composited unfogged and unoccluded
  *     -> Bloom                  dual-filter mipmap highlight bloom
@@ -50,7 +54,7 @@ import {
  *     -> CombatScreenFeedback   directional hit flash, suppression, low-health vignette
  *     -> CameraMotionBlur       dynamic velocity-driven rotation/slide/sprint motion blur
  *     -> Vignette               natural optical corner falloff
- *     -> SMAA                   subpixel morphological antialiasing
+ *     -> SMAA                   edges of the weapon, which temporal AA cannot follow
  *     -> LensArtifacts          light chromatic aberration + film grain
  *
  * The grade is a confident one on purpose. Scene-linear sunlit sand is ~0.42
@@ -67,6 +71,9 @@ const LOOK = {
     // near 40 of 255; the darkest crevices and dark paint reach single
     // digits; the slope above 1 lets the sun and its corona clip to white.
     exposure: 0.445,
+    // `key` is the luminance the eye meters at the spawn, which this exposure
+    // was set by, so that view keeps it.
+    adaptation: { key: 0.39, strength: 0.4, range: [-0.8, 1.1] },
     slope: 1.18,
     offset: 0,
     power: 1.1,
@@ -99,6 +106,7 @@ const LOOK = {
     // ~30 of 255 with the sky darker still and the moon clipping to white.
     // Low saturation stands in for the eye's night vision.
     exposure: 0.9,
+    adaptation: { key: 0.029, strength: 0.3, range: [-1.2, 0.5] },
     slope: 1.14,
     offset: 0.048,
     power: 1.06,
@@ -141,6 +149,11 @@ function stageLimit(): number {
   return readIntParam("stage", 0, 16) ?? 0;
 }
 
+/** `?taa=0` and `?adapt=0` leave one pass out, for A/B capture. */
+function passEnabled(name: "taa" | "adapt"): boolean {
+  return readEnumParam(name, ["0", "1"] as const) !== "0";
+}
+
 /** `?aoview=1` shows the occlusion buffer alone, for tuning it. */
 function aoView(): boolean {
   return readFlag("aoview");
@@ -167,6 +180,8 @@ export function CombatEffects() {
   const [minimal] = useState(minimalPost);
   const [showAo] = useState(aoView);
   const [stage] = useState(stageLimit);
+  const [temporal] = useState(() => passEnabled("taa") && !minimal && stage === 0);
+  const [adaptive] = useState(() => passEnabled("adapt") && !minimal && stage === 0);
   const inMatch = useGameStore((s) => s.screen === "playing");
   const blur = useGameStore((s) => s.motionBlur);
   const reduced = useTwinStore((s) => s.reducedMotion);
@@ -196,7 +211,24 @@ export function CombatEffects() {
   useEffect(() => () => aerialPass.dispose(), [aerialPass]);
   const haze = useMemo(() => new HeatHazeEffect(), []);
   const combat = useMemo(() => new CombatScreenEffect(), []);
-  const agx = useMemo(() => new AgXToneMappingEffect(), []);
+  const adaptation = useMemo(() => new EyeAdaptationPass(), []);
+  const agx = useMemo(
+    () => new AgXToneMappingEffect({ adaptation: adaptation.output }),
+    [adaptation],
+  );
+  const jitter = useMemo(() => new CameraJitter(), []);
+  const temporalAA = useMemo(
+    () => new TemporalAAPass(jitter, camera as THREE.PerspectiveCamera),
+    [jitter, camera],
+  );
+  // Only with the pass that undoes it: nothing else puts the camera back.
+  const renderPass = useMemo(
+    () => (scene: THREE.Scene, view: THREE.Camera) =>
+      temporal
+        ? new JitteredRenderPass(scene, view, jitter)
+        : new RenderPass(scene, view),
+    [temporal, jitter],
+  );
   const opticalFlare = useMemo(() => new OpticalLensDirtAndFlareEffect(), []);
   const motionBlur = useMemo(() => new CameraMotionBlurEffect(), []);
   const lens = useMemo(() => new LensArtifactsEffect(), []);
@@ -242,6 +274,8 @@ export function CombatEffects() {
   });
   useEffect(() => () => combat.dispose(), [combat]);
   useEffect(() => () => agx.dispose(), [agx]);
+  useEffect(() => () => adaptation.dispose(), [adaptation]);
+  useEffect(() => () => temporalAA.dispose(), [temporalAA]);
   useEffect(() => () => opticalFlare.dispose(), [opticalFlare]);
   useEffect(() => () => motionBlur.dispose(), [motionBlur]);
   useEffect(() => () => lens.dispose(), [lens]);
@@ -252,6 +286,12 @@ export function CombatEffects() {
   }, []);
 
   useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    // For tools: `__adaptation.inspect()` reads what the eye metered.
+    Object.assign(globalThis, { __adaptation: adaptation });
+  }, [adaptation]);
+
+  useEffect(() => {
     activeCombatEffect = combat;
     return () => {
       if (activeCombatEffect === combat) activeCombatEffect = null;
@@ -260,6 +300,7 @@ export function CombatEffects() {
 
   useEffect(() => {
     setPostExposure(look.exposure);
+    adaptation.configure(look.adaptation);
     agx.exposure = look.exposure;
     agx.slope = look.slope;
     agx.offset = look.offset;
@@ -287,6 +328,7 @@ export function CombatEffects() {
     lens.aberration = look.aberration;
     lens.blurStrength = look.radialBlur;
   }, [
+    adaptation,
     agx,
     aerial,
     lens,
@@ -407,6 +449,11 @@ export function CombatEffects() {
   // The fog first, in its own pass (see `aerialPass`); before the weapon,
   // which must never be fogged.
   if (upTo >= 2) passes.push(<primitive key="aerial" object={aerialPass} />);
+  // On fogged light, or the history would hold a crest at two fog densities.
+  // Before the haze, whose wavering it would average away, and before the
+  // weapon, which has a camera of its own.
+  if (temporal) passes.push(<primitive key="taa" object={temporalAA} />);
+  if (adaptive) passes.push(<primitive key="adaptation" object={adaptation} />);
   // Heat haze on the world only: before the first-person weapon is composited,
   // because the depth it reads is the world's, not the rifle's. It displaces
   // the already fogged image, so fog and colour always agree.
@@ -447,6 +494,7 @@ export function CombatEffects() {
       ref={composer}
       multisampling={0}
       frameBufferType={THREE.HalfFloatType}
+      renderPass={renderPass}
     >
       {passes}
     </EffectComposer>

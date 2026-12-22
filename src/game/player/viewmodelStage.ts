@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { horizontalToVerticalFov } from "../core/types";
+import { EyeProbes, illuminationActive } from "../gi/eyeProbes";
 
 /**
  * The viewmodel stage: a private scene, camera and lighting rig for the
@@ -13,9 +14,16 @@ import { horizontalToVerticalFov } from "../core/types";
  * the weapon in a second pass with its own narrower field of view and its own
  * depth range, and that is what this does.
  *
- * The stage keeps its own lights so the weapon is lit consistently no matter
- * where the player stands, with the key light tracking the world's sun so it
- * still reads as being in the same place.
+ * The stage's origin is the player's eye and its axes are the world's, so the
+ * sky map reflects off the receiver where the sky is and slides across it as
+ * the player turns.
+ *
+ * On the tiers with global illumination the weapon is lit by the world and
+ * nothing else: the sun at the world's strength, in as much of it as reaches
+ * the player, and the probe grids for everything the sun does not
+ * (`setWorldLight`). Below that there are no probes to ask, and the stage
+ * lights the weapon with a small rig of its own whose key follows the sun
+ * (`setSun`).
  */
 
 /** Roughly where a held weapon sits in eye space, between grip and muzzle. */
@@ -34,6 +42,10 @@ export class ViewmodelStage {
   readonly camera: THREE.PerspectiveCamera;
   readonly root = new THREE.Group();
 
+  /** Carries the lights that are placed in view space. */
+  private readonly rig = new THREE.Group();
+  private readonly probes: EyeProbes;
+  private readonly eye = new THREE.Vector3();
   private readonly key: THREE.DirectionalLight;
   private readonly fill: THREE.HemisphereLight;
   private readonly rim: THREE.DirectionalLight;
@@ -54,6 +66,8 @@ export class ViewmodelStage {
     // pass gets the whole precision budget to itself.
     this.camera = new THREE.PerspectiveCamera(options.fov, 1, 0.01, 8);
     this.scene.add(this.root);
+    this.scene.add(this.rig);
+    this.probes = new EyeProbes(this.scene);
 
     this.key = new THREE.DirectionalLight(0xfff1da, 1.45);
     this.key.position.set(0.6, 1.1, 0.35);
@@ -77,8 +91,8 @@ export class ViewmodelStage {
     this.key.shadow.normalBias = 0.0012;
     this.key.shadow.radius = 2;
     this.key.castShadow = false;
-    this.scene.add(this.key);
-    this.scene.add(this.key.target);
+    this.rig.add(this.key);
+    this.rig.add(this.key.target);
 
     // Sky stays cool; the ground hemisphere is desert sand, or the glove
     // undersides and the dust cover pick up a blue fill that doesn't exist
@@ -90,7 +104,8 @@ export class ViewmodelStage {
     // desert floor, which is otherwise the hardest case for a black rifle.
     this.rim = new THREE.DirectionalLight(0x9dc4ff, 0.7);
     this.rim.position.set(-0.8, 0.35, -1);
-    this.scene.add(this.rim);
+    this.rig.add(this.rim);
+    this.rig.add(this.rim.target);
 
     // Upward bounce. With only the key and the hemisphere, the palm side of
     // the glove and the inside of the dust cover fall out of the sun and read
@@ -98,8 +113,8 @@ export class ViewmodelStage {
     // the cost, and a shadow on the hands flickers with the sway.
     this.bounce = new THREE.DirectionalLight(0xffd2a8, 0.12);
     this.bounce.position.set(0.08, -0.85, -0.55);
-    this.scene.add(this.bounce);
-    this.scene.add(this.bounce.target);
+    this.rig.add(this.bounce);
+    this.rig.add(this.bounce.target);
 
     // A soft fill from over the shoulder, fixed to the camera. The key
     // follows the sun, so facing away from it leaves the back of the gloves
@@ -107,8 +122,50 @@ export class ViewmodelStage {
     // flattening the key's modelling.
     this.shoulder = new THREE.DirectionalLight(0xf3e6d2, 0.35);
     this.shoulder.position.set(-0.35, 0.7, 0.6);
-    this.scene.add(this.shoulder);
-    this.scene.add(this.shoulder.target);
+    this.rig.add(this.shoulder);
+    this.rig.add(this.shoulder.target);
+  }
+
+  /** Put the stage at the player's eye, turned the way the world is. */
+  setView(camera: THREE.Camera): void {
+    this.eye.copy(camera.position);
+    this.camera.quaternion.copy(camera.quaternion);
+    this.root.quaternion.copy(camera.quaternion);
+    this.rig.quaternion.copy(camera.quaternion);
+    this.camera.updateMatrixWorld(true);
+  }
+
+  /** True when the world's own light reaches the weapon through the probes. */
+  get worldLit(): boolean {
+    return illuminationActive();
+  }
+
+  /**
+   * Light the weapon with the world's light. `direction` is toward the sun or
+   * moon in view space, `reach` the share of it that gets to the player.
+   */
+  setWorldLight(
+    direction: THREE.Vector3,
+    color: THREE.Color,
+    intensity: number,
+    reach: number,
+    environmentIntensity: number,
+  ): void {
+    this.key.position.copy(direction).multiplyScalar(2).add(WEAPON_CENTER);
+    this.key.color.copy(color);
+    this.key.intensity = intensity * reach;
+    this.scene.environmentIntensity = environmentIntensity;
+    // The probes hold all of this already. The lights stay in the scene at
+    // zero: how many there are is part of every program.
+    this.fill.intensity = 0;
+    this.rim.intensity = 0;
+    this.bounce.intensity = 0;
+    this.shoulder.intensity = 0;
+  }
+
+  /** Called by whichever pass draws the stage, right before it does. */
+  prepare(): void {
+    this.probes.sync(this.eye);
   }
 
   /** Point the key light along the world sun and match its colour. */
@@ -227,6 +284,7 @@ export class ViewmodelStage {
     const previousExposure = renderer.toneMappingExposure;
     const previousTarget = renderer.getRenderTarget();
 
+    this.prepare();
     renderer.setRenderTarget(null);
     renderer.autoClear = false;
     renderer.clearDepth();
