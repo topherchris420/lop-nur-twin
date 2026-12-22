@@ -321,12 +321,37 @@ Two subsystems have contracts worth knowing before you touch them:
   as vertical is 121° horizontal at 16:9, which is a fisheye, and under it
   aiming down the sights barely narrows anything.
 
+The light on the two top tiers is traced, and has rules of its own.
+`docs/BLACKSITE_RENDERING.md` explains the system.
+
+- **The probes replace the sky map's diffuse light; they do not add to it.**
+  `gi/giShaders.ts` patches three's light-probe chunks behind
+  `NUM_LIGHT_PROBE_GRIDS`, so routes with no grid compile to stock three. A new
+  ambient light in `/play` has to go into the probes' sky as well, or the
+  tiers will disagree.
+- **What blocks light is read from the scene graph**, from the roots
+  `GlobalIlluminationHost.tsx` names. Set `userData.noGi` on a mesh that must
+  not count, and `userData.giGeometry` on a hidden mesh that stands in for
+  one.
+- **The weapon's stage has the world's axes and the eye for an origin.** A
+  position there is not a view-space position: go through
+  `fx/viewmodelSpace.ts`. Lights that belong to the view go in the stage's
+  `rig`.
+- **`material.envMapIntensity` does nothing for `scene.environment`** in the
+  installed three; only `scene.environmentIntensity` does.
+- **The camera is jittered between the scene pass and `TemporalAAPass`.** A pass
+  placed between them sees the jittered matrices; one that saves a camera
+  matrix for the next frame belongs after.
+
 Three things that will bite anyone extending this:
 
 1. **Tone mapping and exposure are decided in two places.** `Atmosphere` sets
    the renderer's transform; on the top tier `render/CombatEffects.tsx` owns it
    instead and the renderer stays linear. The viewmodel draws in its own pass
-   and reads `getPostExposure()` so both agree. Change one, check the others.
+   and reads `getPostExposure()` so both agree. On tier 2 it takes the
+   renderer's own exposure when the world lights it. Eye adaptation adds its
+   stops inside the AgX pass, after the weapon is composited, so it moves both.
+   Change one, check the others.
 2. **The composer's buffer is scene-linear HDR**, not display-referred. Sunlit
    concrete sits near 2.0 there, so bloom and streak thresholds must be set
    _above_ the diffuse level or the whole ground blooms.

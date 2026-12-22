@@ -776,7 +776,10 @@ export function PlayerRig({
     // present here would grade it again, on top of the bloom.
     if (postEnabled && viewmodelPassActive()) return;
 
-    stage.render(gl2, THREE.AgXToneMapping, postEnabled ? getPostExposure() : 0.68);
+    // Lit by the world, the weapon takes the world's exposure; lit by its own
+    // rig, the one that rig was set by.
+    const exposure = stage.worldLit ? gl2.toneMappingExposure : 0.68;
+    stage.render(gl2, THREE.AgXToneMapping, postEnabled ? getPostExposure() : exposure);
   }, 2);
 
   return null;

@@ -37,6 +37,13 @@ const SETTLED = 160;
 const PRIME = 6;
 /** The longest history, in updates: old light is forgotten over this many. */
 const MEMORY = 96;
+/**
+ * After the light itself changes, this many updates remember only the last few.
+ * Night is a hundredth of day: averaged in at the usual pace, what is left of
+ * the day outshines the moon for seconds.
+ */
+const RELIGHT = 24;
+const RELIGHT_MEMORY = 4;
 
 const NEAR_VOXELS: GridSpec = { size: 0.5, height: 64, floor: -8 };
 const FAR_VOXELS: GridSpec = { size: 2.5, height: 32, floor: -8 };
@@ -201,6 +208,8 @@ export class ProbeGrid extends THREE.Light {
   readonly shift = new THREE.Vector3();
   readonly rays: THREE.WebGLRenderTarget;
   settled = 0;
+  /** Updates left to forget the old light in. */
+  relight = 0;
   private read: THREE.WebGL3DRenderTarget;
   private write: THREE.WebGL3DRenderTarget;
 
@@ -217,7 +226,7 @@ export class ProbeGrid extends THREE.Light {
     this.priority = priority;
     this.read = atlasTarget(resolution, `${name}-a`);
     this.write = atlasTarget(resolution, `${name}-b`);
-    this.texture = this.read.texture as THREE.Data3DTexture;
+    this.texture = this.read.texture;
     this.rays = new THREE.WebGLRenderTarget(
       resolution.x * resolution.z,
       resolution.y * RAYS,
@@ -276,7 +285,7 @@ export class ProbeGrid extends THREE.Light {
 
   swap(): void {
     [this.read, this.write] = [this.write, this.read];
-    this.texture = this.read.texture as THREE.Data3DTexture;
+    this.texture = this.read.texture;
   }
 
   override dispose(): void {
@@ -529,8 +538,11 @@ export class GlobalIllumination {
     if (key === this.lightKey) return;
     this.lightKey = key;
     // New light: the old average is a different place's. Forget most of it.
-    this.near.settled = 0;
-    this.far.settled = 0;
+    for (const grid of [this.near, this.far]) {
+      grid.settled = 0;
+      // The first light has nothing to forget.
+      grid.relight = this.primed ? RELIGHT : 0;
+    }
     (u.sunDir!.value as THREE.Vector3).copy(_sun);
     (u.sunIrradiance!.value as THREE.Color)
       .copy(light.keyColor)
@@ -604,8 +616,9 @@ export class GlobalIllumination {
     f.previous!.value = grid.texture;
     (f.gridRes!.value as THREE.Vector3).copy(grid.resolution);
     (f.gridShift!.value as THREE.Vector3).copy(grid.shift);
-    // While the light is changing the history is short, so it follows.
-    f.memory!.value = grid.settled < SETTLED / 4 ? 16 : MEMORY;
+    f.memory!.value =
+      grid.relight > 0 ? RELIGHT_MEMORY : grid.settled < SETTLED / 4 ? 16 : MEMORY;
+    if (grid.relight > 0) grid.relight -= 1;
     this.quad.material = this.fold;
     for (let slab = 0; slab < SLABS; slab += 1) {
       for (let layer = 0; layer < grid.resolution.y; layer += 1) {

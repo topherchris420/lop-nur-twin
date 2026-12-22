@@ -20,8 +20,8 @@ traced.
    may skip. They are built a tile at a time, nearest first, in a slice of each
    frame, and follow the player by wrapping round rather than moving.
 2. **Probes** (`probeVolume.ts`). Two grids of points follow the player: 24 x 8
-   x 24 at 2.5 m spacing, and 28 x 6 x 28 at 11 m. Each update sends 48 rays from every probe
-   of one grid through the voxels. A ray that meets a wall
+   x 24 at 2.5 m spacing, and 28 x 6 x 28 at 11 m. Each update sends 48 rays
+   from every probe of one grid through the voxels. A ray that meets a wall
    returns the sun on it, if a second ray finds the sun, plus the light the
    probes there held last time. That last term is what makes it global: every
    update adds one more bounce. A ray that meets nothing returns the sky.
@@ -32,8 +32,8 @@ traced.
 4. **Shading** (`giShaders.ts`). three.js has a light-probe chunk; it is
    replaced. Surfaces blend the two grids, ignore probes buried in walls, and
    take this light _instead of_ the sky map's diffuse light. The same probes
-   say how much of the sky a mirror direction can see, which dims
-   reflections under a roof.
+   say how much of the sky a mirror direction can see, which dims reflections
+   under a roof. Past the far grid the sky map takes over again.
 
 What it does not do: soldiers and vehicles that move receive this light but do
 not cast into it, and detail smaller than a voxel is left to the ambient

@@ -466,7 +466,6 @@ const GI_DIFFUSE = `${STOCK_IBL_DIFFUSE}
 			// The ambient and hemisphere terms are in the probes' sky already.
 			irradiance *= 1.0 - giWeight;
 			iblIrradiance = mix( iblIrradiance, giLight * PI, giWeight );
-			giReceived = iblIrradiance;
 			#if defined( USE_ENVMAP ) && defined( ENVMAP_TYPE_PMREM ) && defined( RE_IndirectSpecular )
 				vec3 giMirrorView = reflect( - geometryViewDir, geometryNormal );
 				vec3 giMirror = transformNormalByInverseViewMatrix( giMirrorView, viewMatrix );
@@ -477,6 +476,8 @@ const GI_DIFFUSE = `${STOCK_IBL_DIFFUSE}
 				giOpen = mix( 1.0, clamp( giRatio, 0.0, 1.4 ), giWeight );
 			#endif
 		}
+		// With what the sky still supplies past the grids' edge.
+		giReceived = iblIrradiance + irradiance;
 	}
 	#endif
 `;
