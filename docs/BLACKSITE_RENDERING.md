@@ -49,6 +49,14 @@ say how much of that sun reaches the player (`player/sunReach.ts`). Reflections
 slide over the receiver as you turn, and the rifle darkens when you step behind
 a wall.
 
+The sleeves are simulated cloth (`weapons/cloth.ts`). When an arm is built, a
+tube of fabric longer and wider than the forearm is pushed onto it and settles
+into folds; nothing is simulated while you play. The camouflage is printed on
+the cloth laid flat, so it bends with every fold. Each glove is one sculpted
+surface that knows how far every point is from a seam, a joint and the edge of
+the knit, suede, rubber and webbing, and the shader sews it from that
+(`weapons/arms.ts`).
+
 ## From light to picture (`render/CombatEffects.tsx`, top tier)
 
 The buffer is scene-linear, half-float HDR until one tone-mapping pass near the

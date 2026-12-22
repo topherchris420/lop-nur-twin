@@ -303,7 +303,11 @@ Two subsystems have contracts worth knowing before you touch them:
   tube, not the handguard above it), fingers up the far side, thumb along the
   near side. An overhand hold reads as the hand lying on top of the gun.
   Bakes are cached per contact set and their geometry is shared, so weapon
-  disposal skips meshes marked `sharedGeometry`.
+  disposal skips meshes marked `sharedGeometry`. The glove's vertices carry
+  _distances_ (to a seam, a joint, the edge of each material), not colours: its
+  lattice is 2 mm, so a detail painted on the vertices smears, while the shader
+  draws a distance as sharp as the screen. The sleeve's folds come from
+  `weapons/cloth.ts`; to change them change the cloth's slack, not the mesh.
 - **`world/clutter.ts` cannot use `mergeAndDispose`.** Normalising for merge
   deletes every attribute except position, normal and uv, which is right for
   the weapons it was written for and silently drops the vertex colours all

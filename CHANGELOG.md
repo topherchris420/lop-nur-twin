@@ -42,7 +42,10 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 - On those tiers the first-person weapon is lit by the world's sun and probes
   where the player stands. It had lights of its own and reflected a sky that
-  did not turn with the player. Its finishes and the sleeve were reworked to suit.
+  did not turn with the player. Its finishes were reworked to suit.
+- The first-person arms were remade. The sleeve's folds come from a cloth
+  simulation run when the arm is built, and the gloves have panels, stitched
+  seams, creased joints, a wrist strap and rubber knuckles.
 - CI runs the fast test tier on every push and pull request; the slow tier
   runs nightly.
 - `bun run toolchain:check` names the command that installs the pinned Bun when
