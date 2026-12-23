@@ -9,6 +9,7 @@ import { telemetry } from "@/lib/telemetry";
 import { touchInput, resetTouchInput, isCoarsePointer } from "@/lib/touchInput";
 import { keyboardPan } from "@/lib/keyboardPan";
 import { SITE_SIZE } from "@/lib/layout";
+import { ARRIVAL_DRIFT_RATE, ARRIVAL_PIVOT } from "@/lib/arrival";
 
 const CinematicRig = lazy(() => import("./CinematicRig"));
 
@@ -16,6 +17,8 @@ const EYE_HEIGHT = 1.7;
 const WORLD_LIMIT = SITE_SIZE / 2 - 100;
 const LOOK_SENS = 0.004;
 const MAX_PITCH = Math.PI / 2 - 0.05;
+/** How long a fly-to takes unless the request says otherwise. */
+const FLY_TO_SECONDS = 1.5;
 
 function smootherstep(t: number): number {
   return t * t * t * (t * (t * 6 - 15) + 10);
@@ -39,8 +42,15 @@ function OrbitRig() {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const flyTo = useTwinStore((s) => s.flyTo);
   const reducedMotion = useTwinStore((s) => s.reducedMotion);
+  const arrival = useTwinStore((s) => s.arrival);
+  // The arrival's slow turn, in radians per second. It eases in once the
+  // descent has landed, eases out when the arrival ends, and stops dead the
+  // moment the visitor takes hold of the view.
+  const drift = useRef(0);
+  const held = useRef(false);
   const anim = useRef<{
     t: number;
+    seconds: number;
     fromPos: THREE.Vector3;
     fromTarget: THREE.Vector3;
     toPos: THREE.Vector3;
@@ -64,6 +74,7 @@ function OrbitRig() {
     }
     anim.current = {
       t: 0,
+      seconds: flyTo.seconds ?? FLY_TO_SECONDS,
       fromPos: controls.object.position.clone(),
       fromTarget: controls.target.clone(),
       toPos: new THREE.Vector3(...flyTo.position),
@@ -71,12 +82,16 @@ function OrbitRig() {
     };
   }, [flyTo, reducedMotion]);
 
+  useEffect(() => {
+    if (arrival) held.current = false;
+  }, [arrival]);
+
   useFrame((state, delta) => {
     const controls = controlsRef.current;
     if (!controls) return;
     const a = anim.current;
     if (a) {
-      a.t = Math.min(1, a.t + delta / 1.5);
+      a.t = Math.min(1, a.t + delta / a.seconds);
       const k = smootherstep(a.t);
       controls.object.position.lerpVectors(a.fromPos, a.toPos, k);
       controls.target.lerpVectors(a.fromTarget, a.toTarget, k);
@@ -130,6 +145,23 @@ function OrbitRig() {
         controls.target.z = nz;
       }
     }
+    const turning = arrival && !reducedMotion && !held.current && !a;
+    drift.current +=
+      ((turning ? ARRIVAL_DRIFT_RATE : 0) - drift.current) * Math.min(1, delta * 0.8);
+    if (drift.current > 1e-5 && !a) {
+      // Turn the camera and what it looks at together about the compound, so
+      // the framing the shot was composed with survives the movement. A long
+      // frame (a hidden tab, a slow machine) must not lurch the view.
+      const angle = drift.current * Math.min(delta, 0.1);
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      for (const point of [controls.object.position, controls.target]) {
+        const dx = point.x - ARRIVAL_PIVOT[0];
+        const dz = point.z - ARRIVAL_PIVOT[1];
+        point.x = ARRIVAL_PIVOT[0] + dx * cos - dz * sin;
+        point.z = ARRIVAL_PIVOT[1] + dx * sin + dz * cos;
+      }
+    }
     controls.update();
     // never sink below the ground
     const cam = state.camera;
@@ -149,6 +181,14 @@ function OrbitRig() {
       minDistance={15}
       maxDistance={SITE_SIZE * 0.75}
       maxPolarAngle={Math.PI * 0.49}
+      // A visitor who takes hold of the view has it: a glide still under way
+      // would otherwise fight the drag, and the arrival would drift out from
+      // under it.
+      onStart={() => {
+        anim.current = null;
+        held.current = true;
+        drift.current = 0;
+      }}
       target={[1018, 0, 1410]}
     />
   );

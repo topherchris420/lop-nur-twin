@@ -34,7 +34,7 @@ import type { Bookmark } from "@/lib/bookmarks";
 import { EvidenceLegendList } from "@/components/evidence/EvidenceUi";
 import { EXTERNAL_LINK_PROPS, safeExternalHref } from "@/lib/safeUrl";
 import { useTwinStore } from "@/lib/store";
-import { telemetry } from "@/lib/telemetry";
+import { captureTwinView } from "@/lib/shareView";
 
 const ROLE_LABELS: Record<PublicSource["role"], string> = {
   imagery: "Imagery",
@@ -69,45 +69,6 @@ export function ResearchPanel() {
   // Only fetched once the panel is actually opened; the twin still makes no
   // network request in its default state.
   const manifest = useModelManifest(showResearch);
-
-  /**
-   * The current analytical position, read straight from the store rather than
-   * subscribed to: this runs on a click, and subscribing would re-render the
-   * panel on every camera-adjacent state change for no benefit.
-   */
-  const captureView = useCallback(() => {
-    const state = useTwinStore.getState();
-    // The camera is read from the telemetry the rigs write each frame, and
-    // only once a frame has been drawn: before that it holds placeholders.
-    const camera = state.ready
-      ? {
-          cameraPosition: [telemetry.x, telemetry.y, telemetry.z] as [
-            number,
-            number,
-            number,
-          ],
-          cameraTarget: [telemetry.targetX, 0, telemetry.targetZ] as [
-            number,
-            number,
-            number,
-          ],
-        }
-      : {};
-    return {
-      ...camera,
-      cameraMode: state.cameraMode,
-      snapshotDate: state.snapshotDate,
-      comparisonDate: state.comparisonDate,
-      evidenceMode: state.evidenceMode,
-      selectedId: state.selectedId,
-      measurePoints: state.measurePoints,
-      showUncertainty: state.showUncertainty,
-      showLens: state.showLens,
-      environmentMonth: state.environmentMonth,
-      night: state.night,
-      qualityTier: state.qualityTier,
-    };
-  }, []);
 
   /**
    * Restores a saved view. The camera is moved through the existing `flyToPoint`
@@ -485,7 +446,7 @@ export function ResearchPanel() {
             analysis page.
           </p>
           <BookmarkPanel
-            captureView={captureView}
+            captureView={captureTwinView}
             provenance={
               manifest.status === "ready"
                 ? {

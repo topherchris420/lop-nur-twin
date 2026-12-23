@@ -40,8 +40,13 @@ COPY . .
 # SOURCE_DATE_EPOCH, if supplied, pins the manifest timestamp and makes the
 # whole artifact byte-reproducible:
 #   docker build --build-arg SOURCE_DATE_EPOCH=1700000000 .
+#
+# SITE_ORIGIN is the address this image will be reached at. Link previews and the
+# sitemap need a full address; without it they name the public demo:
+#   docker build --build-arg SITE_ORIGIN=https://twin.example.org .
 ARG SOURCE_DATE_EPOCH
-ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
+ARG SITE_ORIGIN
+ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH} SITE_ORIGIN=${SITE_ORIGIN}
 RUN bun run build
 
 # -------------------------------------------------------------- runtime stage

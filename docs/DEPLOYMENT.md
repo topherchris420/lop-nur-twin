@@ -74,7 +74,12 @@ If your platform pins an older Node, either raise it or install Bun and run
    R.A.I.N. Lab, the cinematic camera) fails as a MIME error and the browser
    keeps the wrong answer. A 404 fails cleanly, and the page says the site has
    been updated and offers a reload (`src/lib/staleBuild.ts`); routes reload
-   once on their own (TanStack Router's lazy route loader).
+   once on their own (TanStack Router's lazy route loader). Each route also has
+   a file of its own, `dist/<route>/index.html`, which Vercel serves before any
+   rewrite: the same app with that page's title, description and link-preview
+   tags, written by `scripts/write-pages.ts` from `src/lib/pageMeta.ts`. The
+   programs that draw link previews do not run scripts, so they read those files
+   and nothing else. An address with no file still falls through to the shell.
 2. **Security headers** on every response: Content-Security-Policy,
    `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`,
    `Cross-Origin-Opener-Policy`, `Permissions-Policy` and
@@ -198,9 +203,16 @@ curl -sI https://<your-deployment>/ | grep -i content-security-policy
 curl -s -o /dev/null -w '%{http_code}\n' https://<your-deployment>/analysis
 curl -s -o /dev/null -w '%{http_code}\n' https://<your-deployment>/play
 curl -s https://<your-deployment>/model-manifest.json | head -20
+curl -s https://<your-deployment>/play | grep -o '<title>[^<]*'
 ```
 
-All four routes should return 200 on a direct request and on a refresh.
+The routes should return 200 on a direct request and on a refresh, and `/play`
+should answer with Blacksite's title, not the twin's.
+
+Link previews, `robots.txt` and `sitemap.xml` need the site's full address. The
+build takes it from Vercel's own `VERCEL_PROJECT_PRODUCTION_URL`, so a custom
+domain needs no setting. Set `SITE_ORIGIN` to override it, or when building for
+another host; with neither, the pages name the public demo.
 
 ### When the live site is older than `main`
 
@@ -358,7 +370,10 @@ Properties:
 - **`--ignore-scripts` on install**, so no dependency postinstall executes
   during an image build. Puppeteer's browser download is skipped: it is a test
   dependency and has no place in a production image.
-- **SPA fallback** via `try_files $uri $uri/ /index.html`, with real files
+- **A page per route,** `<route>/index.html`, served at `/<route>` without a
+  redirect. Build with `--build-arg SITE_ORIGIN=https://…` so link previews and the sitemap
+  name your address instead of the public demo's.
+- **SPA fallback** via `try_files $uri $uri/index.html /index.html`, with real files
   still served as themselves. `/assets/` has its own location ending in
   `=404`, so a chunk a stale tab asks for is a 404, never the app shell.
 - **Health path** at `/healthz`, returning `ok` with no application state

@@ -28,6 +28,7 @@ import {
   parseShadowFile,
   type ShadowFile,
 } from "@/game/eval/ui/ShadowAgreement";
+import { titlePage } from "@/lib/pageMeta";
 
 /**
  * `/evaluation` — read a Blacksite evaluation (`blacksite-evaluation/v1`).
@@ -1181,7 +1182,7 @@ function EvaluationView() {
   const navigate = Route.useNavigate();
 
   useEffect(() => {
-    document.title = "Blacksite evaluation — illustrative simulation";
+    titlePage("/evaluation");
   }, []);
 
   const accept = useCallback((value: unknown, from: string) => {

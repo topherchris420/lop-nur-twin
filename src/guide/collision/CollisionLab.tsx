@@ -24,6 +24,7 @@ import {
   type Scenario,
 } from "./probes";
 import "./collision.css";
+import { titlePage } from "@/lib/pageMeta";
 
 type Search = {
   site: string | undefined;
@@ -178,7 +179,7 @@ export function CollisionLab({
   const picker = useRef<HTMLInputElement>(null);
   const start = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    document.title = "ECHO collision lab · Lop Nur Twin";
+    titlePage("/collision-lab");
   }, []);
   const site =
     archive.sites.find((s) => s.id === search.site) ??

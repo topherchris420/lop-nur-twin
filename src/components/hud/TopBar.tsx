@@ -15,7 +15,8 @@ import { Button } from "@/components/ui/button";
 import { useTwinStore, type CameraMode } from "@/lib/store";
 import { isCoarsePointer } from "@/lib/touchInput";
 import { cn } from "@/lib/utils";
-import { WorldSwitcher, WORLD_RESOLVE_EVENT } from "@/components/WorldSwitcher";
+import { ShareButton } from "@/components/hud/ShareButton";
+import { WorldSwitcher, resolveWorld } from "@/components/WorldSwitcher";
 
 const MODES: Array<{ mode: CameraMode; icon: typeof Orbit; label: string }> = [
   { mode: "orbit", icon: Orbit, label: "Free-fly orbit (1)" },
@@ -47,15 +48,7 @@ export function TopBar() {
         </div>
       </div>
       <div className="topbar-controls hud-panel absolute top-4 right-4 z-10 flex items-center gap-1 p-1.5">
-        <WorldSwitcher
-          followsPanels
-          onResolve={(world) => {
-            if (world !== "lop-nur")
-              window.dispatchEvent(
-                new CustomEvent(WORLD_RESOLVE_EVENT, { detail: world }),
-              );
-          }}
-        />
+        <WorldSwitcher followsPanels onResolve={resolveWorld} />
         {/*
           The shooter is a separate mode, not a camera — it lives behind its own
           route, so it gets a link rather than a store toggle. It keeps a word of
@@ -89,6 +82,9 @@ export function TopBar() {
           </Button>
         ))}
         <div className="bg-border mx-1 h-5 w-px" />
+        {/* A phone's toolbar is full. It shares from a building's record and
+            from the end of the guide instead. */}
+        <ShareButton className="max-sm:hidden" />
         <Button
           variant="ghost"
           size="icon"
@@ -142,20 +138,30 @@ export function ModeHint() {
   const cameraMode = useTwinStore((s) => s.cameraMode);
   const pointerLocked = useTwinStore((s) => s.pointerLocked);
   const coarse = useMemo(isCoarsePointer, []);
-  // the orbit touch hint is onboarding-only — show it briefly, then get out of
-  // the way (the pan-stick labels itself "PAN").
+  const arrival = useTwinStore((s) => s.arrival);
+  const guideOpen = useTwinStore((s) => s.guideOpen);
+  // the orbit hint is onboarding-only — show it briefly, then get out of the
+  // way (the pan-stick labels itself "PAN"). A mouse gets it only on leaving the
+  // arrival, the one moment its owner has a view and no idea how to move it.
   const [orbitHintDone, setOrbitHintDone] = useState(false);
+  const [arrived, setArrived] = useState(false);
+  useEffect(() => {
+    if (arrival) setArrived(true);
+  }, [arrival]);
   useEffect(() => {
     setOrbitHintDone(false);
-    if (cameraMode !== "orbit" || !coarse) return;
+    if (cameraMode !== "orbit" || arrival || !(coarse || arrived)) return;
     const t = window.setTimeout(() => setOrbitHintDone(true), 6000);
     return () => window.clearTimeout(t);
-  }, [cameraMode, coarse]);
+  }, [cameraMode, coarse, arrival, arrived]);
 
   let hint: string | null = null;
-  if (cameraMode === "orbit" && coarse) {
+  if (arrival) return null;
+  if (cameraMode === "orbit" && (coarse || (arrived && !guideOpen))) {
     if (orbitHintDone) return null;
-    hint = "One finger to rotate · pinch to zoom";
+    hint = coarse
+      ? "One finger to rotate · pinch to zoom"
+      : "Drag to look around · scroll to zoom · click a building";
   } else if (cameraMode === "fps" && coarse) {
     hint = "Left stick to walk · drag the right side to look · full push to sprint";
   } else if (cameraMode === "fps" && !pointerLocked) {

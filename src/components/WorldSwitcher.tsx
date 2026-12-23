@@ -4,9 +4,15 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Compass } from "lucide-react";
 import { useTwinStore } from "@/lib/store";
 import { EXTERNAL_LINK_PROPS, safeExternalHref } from "@/lib/safeUrl";
+import { WORLDS, type LayerWorld, type World } from "@/lib/worlds";
 
-export type LayerWorld = "lop-nur" | "bethesda" | "rain-lab";
 export const WORLD_RESOLVE_EVENT = "lop-nur:world-resolution";
+
+/** Asks `AnomalyGate` to open a world that is a layer over the twin. */
+export function resolveWorld(world: LayerWorld): void {
+  if (world !== "lop-nur")
+    window.dispatchEvent(new CustomEvent(WORLD_RESOLVE_EVENT, { detail: world }));
+}
 
 /** A navigation disclosure, with ordinary links and buttons rather than menu roles. */
 export function WorldSwitcher({
@@ -169,79 +175,20 @@ export function WorldSwitcher({
               Explore the worlds
             </p>
             <ul>
-              {(
-                [
-                  ["lop-nur", "Lop Nur", "Public-source reconstruction"],
-                  ["bethesda", "Bethesda", "Mapped city, simulated events"],
-                  ["rain-lab", "R.A.I.N. Lab", "Explore and run research"],
-                ] as const
-              ).map(([world, title, description]) => (
-                <li key={world}>
-                  <button
-                    type="button"
+              {WORLDS.map((world) => (
+                <li key={world.id}>
+                  <WorldChoice
+                    world={world}
+                    current={
+                      world.entry.kind === "layer" && world.entry.layer === current
+                    }
                     className={itemClass}
-                    aria-current={current === world ? "location" : undefined}
-                    onClick={() => choose(world)}
-                  >
-                    <span>
-                      <span className="block text-sm font-medium">{title}</span>
-                      <span className="block text-xs text-slate-300">{description}</span>
-                    </span>
-                    {current === world && (
-                      <span className="text-[10px] text-teal-200">Current</span>
-                    )}
-                  </button>
+                    onChoose={choose}
+                    onLeave={leave}
+                    onClose={closeAndFocus}
+                  />
                 </li>
               ))}
-              <li>
-                <Link className={itemClass} to="/noeterra" onClick={leave}>
-                  <span>
-                    <span className="block text-sm font-medium">Noeterra</span>
-                    <span className="block text-xs text-slate-300">
-                      Civilizations and replay
-                    </span>
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link className={itemClass} to="/play" onClick={leave}>
-                  <span>
-                    <span className="block text-sm font-medium">Blacksite</span>
-                    <span className="block text-xs text-slate-300">
-                      First-person simulation
-                    </span>
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <a
-                  className={itemClass}
-                  href={safeExternalHref(
-                    "https://bethesda-garden-viewer.ciao-chris.chatgpt.site/",
-                  )}
-                  {...EXTERNAL_LINK_PROPS}
-                  onClick={closeAndFocus}
-                  onAuxClick={closeAndFocus}
-                >
-                  <span>
-                    <span className="block text-sm font-medium">Eva&apos;s garden</span>
-                    <span className="block text-xs text-slate-300">
-                      Live observer · opens a new tab
-                    </span>
-                  </span>
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <Link className={itemClass} to="/live" onClick={leave}>
-                  <span>
-                    <span className="block text-sm font-medium">ECHO</span>
-                    <span className="block text-xs text-slate-300">
-                      Persistent fly · read-only witness
-                    </span>
-                  </span>
-                </Link>
-              </li>
             </ul>
             <div className="mt-2 border-t border-white/15 pt-1">
               <Link className={itemClass} to="/guide" onClick={leave}>
@@ -253,5 +200,63 @@ export function WorldSwitcher({
           document.body,
         )}
     </span>
+  );
+}
+
+/** One destination: a button for a layer, a link for a page of its own. */
+function WorldChoice({
+  world,
+  current,
+  className,
+  onChoose,
+  onLeave,
+  onClose,
+}: {
+  world: World;
+  current: boolean;
+  className: string;
+  onChoose: (layer: LayerWorld) => void;
+  onLeave: () => void;
+  onClose: () => void;
+}) {
+  // The first inner span is the world's name alone: the navigation check
+  // (`tools/world-navigation.mjs`) finds a destination by it.
+  const label = (
+    <span>
+      <span className="block text-sm font-medium">{world.title}</span>
+      <span className="block text-xs text-slate-200">{world.invitation}</span>
+      <span className="block text-[11px] text-slate-400">{world.basis}</span>
+    </span>
+  );
+  const { entry } = world;
+  if (entry.kind === "layer")
+    return (
+      <button
+        type="button"
+        className={className}
+        aria-current={current ? "location" : undefined}
+        onClick={() => onChoose(entry.layer)}
+      >
+        {label}
+        {current && <span className="shrink-0 text-[10px] text-teal-200">Current</span>}
+      </button>
+    );
+  if (entry.kind === "route")
+    return (
+      <Link className={className} to={entry.to} onClick={onLeave}>
+        {label}
+      </Link>
+    );
+  return (
+    <a
+      className={className}
+      href={safeExternalHref(entry.href)}
+      {...EXTERNAL_LINK_PROPS}
+      onClick={onClose}
+      onAuxClick={onClose}
+    >
+      {label}
+      <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+    </a>
   );
 }

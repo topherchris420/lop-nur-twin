@@ -1,0 +1,30 @@
+{
+  "id": "/",
+  "name": "Lop Nur Twin",
+  "short_name": "Lop Nur",
+  "description": "A desert airfield, rebuilt in 3D from public sources, and the simulated worlds around it.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#14120e",
+  "theme_color": "#14120e",
+  "categories": ["education", "games", "simulation"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Field guide", "url": "/guide" },
+    { "name": "Play Blacksite", "url": "/play" },
+    { "name": "Noeterra", "url": "/noeterra" },
+    { "name": "Watch the fly live", "url": "/live" }
+  ]
+}

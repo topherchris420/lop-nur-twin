@@ -3,18 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- This title and description are the twin's own. `scripts/write-pages.ts`
+         gives every other route its own after the build, with the tags that link
+         previews are drawn from; the words live in `src/lib/pageMeta.ts`. -->
     <meta
       name="description"
-      content="Lop Nur Twin — an unclassified public-source analytical reconstruction of a desert airfield, with a labelled evidence ledger, an accessible analysis table, and an illustrative simulation layer. Not operational data."
+      content="A desert airfield, rebuilt in 3D from public sources. Choose any building to see what is known, what is inferred and where the record runs out. A reconstruction, not operational data."
     />
     <!-- Keeps this origin out of third-party referrer logs when a citation is
          opened; outbound links also carry rel="noopener noreferrer". -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="color-scheme" content="dark" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23211d16'/%3E%3Cpath d='M6 26 L26 6' stroke='%23d8d3c4' stroke-width='5'/%3E%3Cpath d='M16 26 L26 16' stroke='%23a0906c' stroke-width='3'/%3E%3C/svg%3E"
-    />
+    <meta name="theme-color" content="#14120e" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/app-manifest.json" />
     <title>Lop Nur Twin — public-source digital twin</title>
     <style>
       html,
@@ -24,6 +28,59 @@
         height: 100%;
         background: #14120e;
         overflow: hidden;
+      }
+      /* Up from the first byte until the page's own script draws anything: on a
+         slow connection that is several seconds of what was an empty screen. */
+      .boot {
+        display: none;
+        position: fixed;
+        inset: 0;
+        place-content: center;
+        justify-items: center;
+        gap: 1.25rem;
+        padding-inline: 1.5rem;
+        color: #e9e4d6;
+        font:
+          0.875rem/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+      }
+      #root:empty + .boot {
+        display: grid;
+        animation: boot-in 0.5s 0.25s ease-out both;
+      }
+      .boot svg {
+        width: 4.5rem;
+        height: 4.5rem;
+      }
+      .boot path {
+        stroke-dasharray: 1;
+        animation: boot-draw 2.4s ease-in-out infinite alternate;
+      }
+      .boot p {
+        margin: 0;
+      }
+      .boot-slow {
+        animation: boot-in 0.5s 15s both;
+      }
+      .boot a {
+        color: #e3c98a;
+      }
+      @keyframes boot-in {
+        from {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+      @keyframes boot-draw {
+        from {
+          stroke-dashoffset: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot path {
+          animation: none;
+        }
       }
       /* Shown only when scripts are off or blocked; see the <noscript> below. */
       .no-script {
@@ -61,9 +118,43 @@
         text-decoration: underline;
       }
     </style>
+    <noscript>
+      <style>
+        #root:empty + .boot {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
+    <div class="boot">
+      <svg viewBox="80 80 352 352" fill="none" stroke-linecap="round" aria-hidden="true">
+        <path
+          d="M107.2 104.0 L196.1 408.0"
+          stroke="#e5ae58"
+          stroke-width="26"
+          pathLength="1"
+        />
+        <path
+          d="M104.0 107.0 L394.6 216.3"
+          stroke="#e5ae58"
+          stroke-width="26"
+          pathLength="1"
+        />
+        <path
+          d="M195.5 405.9 L392.5 215.6"
+          stroke="#f4efdf"
+          stroke-width="46"
+          pathLength="1"
+        />
+      </svg>
+      <p role="status">Loading Lop Nur Twin</p>
+      <p class="boot-slow">
+        Still loading. On a slow connection this can take a while;
+        <a href="">reload</a> if it stays like this.
+      </p>
+    </div>
     <!-- Every view here is drawn by scripts. Without them the page was an empty
          dark screen with no word of why; this says so, and points at what can be
          read without them. -->

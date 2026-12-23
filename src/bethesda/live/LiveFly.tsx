@@ -39,6 +39,7 @@ import {
   type Feed,
   type Sample,
 } from "./witnessFeed";
+import { titlePage } from "@/lib/pageMeta";
 
 /** The clay model and its renderer load after the page's words (`diorama/`). */
 const Diorama = lazy(() => import("./diorama/Diorama"));
@@ -96,7 +97,7 @@ export default function LiveFly() {
   const flat = modelFailed || preferFlat;
 
   useEffect(() => {
-    document.title = "The Bethesda fly, live";
+    titlePage("/live");
     // In development only, `?witness=http://127.0.0.1:8790` follows a local observer.
     const local = import.meta.env.DEV
       ? new URLSearchParams(window.location.search).get("witness")

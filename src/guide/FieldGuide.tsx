@@ -15,6 +15,7 @@ import { EXTERNAL_LINK_PROPS, safeExternalHref } from "@/lib/safeUrl";
 import { ExitMap } from "./ExitMap";
 import { lookup, samplesCsv } from "./track";
 import "./guide.css";
+import { titlePage } from "@/lib/pageMeta";
 
 const { samples, exit, gap } = archive;
 const last = samples.length - 1;
@@ -380,7 +381,7 @@ function Replay({ tick }: { tick?: number }) {
 
 export function FieldGuide({ tick }: { tick?: number }) {
   useEffect(() => {
-    document.title = "Field guide · Lop Nur Twin";
+    titlePage("/guide");
   }, []);
   return (
     <main data-document="light" className="fg-page">

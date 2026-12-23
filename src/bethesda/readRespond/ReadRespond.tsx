@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { benchmark, MODEL, TEST_SEEDS, type Frame } from "./model";
 import { makePairedReplay, type PulseRule } from "./pairedReplay";
 import "./readRespond.css";
+import { titlePage } from "@/lib/pageMeta";
 
 const stats = benchmark();
 // Deliberately selected for teaching, not as a representative effect estimate.
@@ -56,7 +57,7 @@ function responseLabel(step: number | null) {
 
 export default function ReadRespond() {
   useEffect(() => {
-    document.title = "Read & Respond · Lop Nur Twin";
+    titlePage("/read-respond");
   }, []);
   const comparisonHeading = useRef<HTMLHeadingElement>(null);
   const [seed, setSeed] = useState(example);

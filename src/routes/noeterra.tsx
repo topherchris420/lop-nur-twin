@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { parseBoundedIntValue, parseIdValue } from "@/lib/params";
 import { NoeterraApp } from "@/noeterra/NoeterraApp";
+import { titlePage } from "@/lib/pageMeta";
 
 /**
  * `/noeterra` — alternate histories played by autonomous civilizations. The
@@ -43,7 +44,7 @@ export const Route = createFileRoute("/noeterra")({
 function NoeterraPage() {
   const search = Route.useSearch();
   useEffect(() => {
-    document.title = "Noeterra — autonomous civilizations · illustrative simulation";
+    titlePage("/noeterra");
   }, []);
   return (
     <main className="relative h-full w-full overflow-hidden">
