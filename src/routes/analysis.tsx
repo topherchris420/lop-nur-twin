@@ -75,6 +75,7 @@ import {
 } from "@/lib/spatialQuery";
 import { getSpatialSubject } from "@/lib/spatialCatalog";
 import { getPlanSubject } from "@/lib/sitePlan";
+import { titlePage } from "@/lib/pageMeta";
 
 /**
  * `/analysis` — the model without the 3D scene.
@@ -260,7 +261,7 @@ function AnalysisView() {
   const setComparisonDate = useTwinStore((state) => state.setComparisonDate);
 
   useEffect(() => {
-    document.title = "Structure analysis table — Lop Nur Twin (public-source model)";
+    titlePage("/analysis");
   }, []);
 
   useArriveAt(highlighted === undefined ? undefined : `row-${highlighted}`);

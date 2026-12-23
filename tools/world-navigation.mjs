@@ -52,6 +52,7 @@ const expected = [
   "Blacksite",
   "Eva's garden",
   "ECHO",
+  "Read & Respond",
 ];
 let browser, server, page;
 let completed = false;
@@ -240,7 +241,7 @@ try {
       items.map((item) => item.querySelector("span span")?.textContent),
     );
     check(
-      "disclosure contains all seven destinations",
+      "disclosure contains all eight destinations",
       JSON.stringify(names) === JSON.stringify(expected),
       JSON.stringify(names),
     );
@@ -283,7 +284,7 @@ try {
       "Tab from the open trigger returns to the first choice",
       (await active()).startsWith("Lop Nur"),
     );
-    for (let i = 0; i < 7; i++) await page.keyboard.press("Tab");
+    for (let i = 0; i < expected.length; i++) await page.keyboard.press("Tab");
     check("Tab reaches the field guide footer", (await active()).includes("Field guide"));
     await page.keyboard.press("Tab");
     check(
@@ -501,6 +502,7 @@ try {
       ["Noeterra", "/noeterra", "Noeterra", "#nt-worlds"],
       ["Blacksite", "/play", "Blacksite", '.bs-setup[aria-label="Match setup"]'],
       ["ECHO", "/live", "The Bethesda fly, live", "aside footer"],
+      ["Read & Respond", "/read-respond", "Read", "main button"],
     ]) {
       await open();
       await clickChoice(title);

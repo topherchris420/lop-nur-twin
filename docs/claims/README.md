@@ -307,7 +307,7 @@ changes that digest, so evidence cannot move under a claim unseen.
 - | FlyWire FAFB v783 reproduction | <b>10</b> / <b>12</b> registered criteria met |<br><sub>`readme.04.connectome` · 2 records in [`docs/benchmarks/fly-neural/`](../../docs/benchmarks/fly-neural/) · evidence `65a3e8af5169`</sub>
 - accepted fewer than <b>25</b>% of the scheduled windows in every condition with a pulse<br><sub>`readme.04.ablation` · 2 records in 2 folders under `experiments/crosslab/component-ablation/` · evidence `b38f84b83ad3`</sub>
 - the ideal positive-outcome probabilities are <b>0.853553</b> for reporting noise and <b>0.5</b> for phase noise. Classify the mechanism as reporting noise if at least <b>13</b> of <b>18</b> independent measurements are positive. The exact false-positive rate is <b>4.8126</b>% and the false-negative rate is <b>3.7766</b>%.<br><sub>`readme.04.finite-clock` · [`docs/finite_clock_discrimination.ipynb`](../../docs/finite_clock_discrimination.ipynb), with `scripts/claims/bound/crosslab.ts` · evidence `7c6f5fe8593a`</sub>
-- **<b>317</b> of the <b>349</b> quantities**<br><sub>`readme.04.recomputed` · 115 records in 38 folders under `/`, with `scripts/claims/check.ts` · evidence `ac1247f9f19a`</sub>
+- **<b>317</b> of the <b>349</b> quantities**<br><sub>`readme.04.recomputed` · 115 records in 38 folders under `/`, with `scripts/claims/check.ts` · evidence `0c3d23c97e29`</sub>
 
 #### 05. What the evidence covers
 
@@ -315,7 +315,7 @@ changes that digest, so evidence cannot move under a claim unseen.
 
 #### 07. Run locally
 
-- Use **Node.js <b>22.18</b>+**<br><sub>`readme.07.node` · [`package.json`](../../package.json) · evidence `e2956f450ae3`</sub>
+- Use **Node.js <b>22.18</b>+**<br><sub>`readme.07.node` · [`package.json`](../../package.json) · evidence `81d3d0e3c8bd`</sub>
 
 #### 10. License and research use
 

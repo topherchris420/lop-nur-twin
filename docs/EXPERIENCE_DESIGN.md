@@ -28,16 +28,39 @@ This is not one game with one universal fantasy. Its worlds have different claim
 3. **Discover:** expose the visible or measured consequence, supporting record, limitations, and a natural next question.
 4. **Explore again:** preserve state when appropriate and make the next comparison reachable without repeating the opening.
 
+## The arrival
+
+A newcomer's first visit to `/` opens on the airfield, not on the instruments
+(`src/components/hud/Arrival.tsx`, framing in `src/lib/arrival.ts`). The camera
+comes down from the plan view to a low view over the apron and then drifts, with
+the panels folded away. Over it are one line on what the place is, one main
+button, and doors to four other worlds. It is the guide's first step at full
+size, so the rules below apply to it, and three more:
+
+- **The picture is the scene.** No image, video or preset stands in for it. The
+  camera points are in the compound's own frame, so moving the compound moves
+  the shot.
+- **The visitor can always just start.** The view answers a drag from the first
+  frame, and the drift stops at that touch and never starts under reduced motion.
+  Opening a building, a shortcut that opens a panel or changes the camera, or
+  Escape ends the arrival.
+- **An invitation carries its label.** Each door says what the visitor will do
+  and what kind of thing the world is. The words come from `src/lib/worlds.ts`,
+  which the Worlds menu reads too.
+
+Its actions are ordinary links and buttons, `/analysis` among them, so it needs
+no 3D to be useful. It fits a 320 × 568 screen without scrolling.
+
 ## The first-visit guide
 
-The twin opens with a dense instrument panel, so a newcomer's first visit to `/`
+The twin has a dense instrument panel, so a newcomer's first visit to `/`
 offers a short guide (`src/components/hud/FirstVisitGuide.tsx`, logic in
 `src/lib/onboarding.ts`). It is the first-visit loop above, done with the twin's
 own controls rather than described:
 
 | Step     | The visitor                                     | What it teaches                                     |
 | -------- | ----------------------------------------------- | --------------------------------------------------- |
-| Welcome  | chooses the guide or to explore alone           | everything here records how it is known             |
+| Arrival  | chooses the guide, another world or neither     | everything here records how it is known             |
 | Lens     | turns on the evidence lens                      | the four classes, painted on the scene              |
 | Claim    | opens Crew accommodation A's record             | a claim opens to its sources and what is unknown    |
 | Timeline | rewinds to the last date it was not established | an outline is absence of evidence, not of the thing |
@@ -51,7 +74,8 @@ Rules it keeps:
   its date.
 - **Never in the way.** It is a card in the bottom dock, not a modal. The scene
   and shortcuts keep working, Escape closes only the guide, and every step can be
-  done by hand. On phones the map, pan-stick and telemetry step aside while it is
+  done by hand. On desktops the side column keeps the dossier's width free, so a
+  record opened from the guide does not cover it. On phones the map, pan-stick and telemetry step aside while it is
   open, so the guide and the timeline fit together.
 - **Offered once.** It opens after the first frame on an undirected first visit.
   It stays closed for a shared link (`?structure=`, `?at=`, `?snapshot=`, `?lens=`
@@ -77,6 +101,20 @@ folder, so removing a world removes its guide.
   Orders (an observer reads a Mind instead), one season played with the game's
   own jump, then **Verify replay**. A shared game link is how most people
   arrive, so it does not count as a deep link. See `docs/NOETERRA.md`.
+
+## When someone passes it on
+
+Most people meet the project through a link someone sent them.
+
+- **Share** copies a link to what is on screen, camera included, or opens the
+  device's own share sheet. A shared link skips the arrival: whoever opens it
+  sees what was shared.
+- **Every route introduces itself.** Its title, description and preview picture
+  are one entry in `src/lib/pageMeta.ts`. These travel without the labels the
+  page carries, so a simulation, a game and a reconstruction each say what they
+  are in the description and on the picture.
+- **The pictures are the project's own.** `bun run share-cards` makes them from
+  the running pages and from stills already published here.
 
 ## Review criteria
 

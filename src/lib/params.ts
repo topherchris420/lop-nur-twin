@@ -225,6 +225,31 @@ export function readSitePointParam(name: string): [number, number] | null {
   return [clamp(x, -limit, limit), clamp(z, -limit, limit)];
 }
 
+/** The heights `?eye=` may place a camera at: standing, to the whole site in view. */
+const EYE_HEIGHT_RANGE = { min: 2, max: 6000 } as const;
+
+/**
+ * `?eye=<x>,<y>,<z>`: where a shared view's camera stood, in local metres, with
+ * the ground position clamped to the modeled site and the height to a range a
+ * camera can use. As with `?at=`, a missing or malformed part rejects the whole.
+ */
+export function readSiteEyeParam(name: string): [number, number, number] | null {
+  const raw = rawParam(name);
+  if (raw === null) return null;
+  const parts = raw.split(",");
+  if (parts.length !== 3) return null;
+  const x = finiteNumber(parts[0] ?? null);
+  const y = finiteNumber(parts[1] ?? null);
+  const z = finiteNumber(parts[2] ?? null);
+  if (x === null || y === null || z === null) return null;
+  const limit = SITE_SIZE / 2;
+  return [
+    clamp(x, -limit, limit),
+    clamp(y, EYE_HEIGHT_RANGE.min, EYE_HEIGHT_RANGE.max),
+    clamp(z, -limit, limit),
+  ];
+}
+
 /**
  * `?look=<deg>` as a heading, wrapped into `[0, 360)`. Returns null when the
  * parameter is absent or malformed so callers keep their own default heading.

@@ -393,7 +393,7 @@ project's control. Consequently:
   `/api/rain/*` (only inside the lab);
 - third-party requests are confined by `connect-src` and made only where a page
   needs them: the opt-in `?liveTraffic=1` ADS-B feed, off by default; and, on
-  the unlisted `/live` page only, ECHO's read-only witness
+  the `/live` page only, ECHO's read-only witness
   (`129-213-139-78.sslip.io`, `src/bethesda/live/witnessFeed.ts`) and the public
   ledger's files on `raw.githubusercontent.com`
   (`src/bethesda/live/publicRecord.ts`);
@@ -420,7 +420,7 @@ flowchart LR
     twin["Lop Nur twin<br/>evidence-linked reconstruction"]
     city["Bethesda in the browser<br/>its own local city and fly"]
     lab["R.A.I.N. Lab + /api/rain<br/>experiments on simulators"]
-    live["/live, unlisted"]
+    live["/live"]
     noe["/noeterra<br/>Rust engine as WebAssembly"]
   end
   subgraph echo["ECHO's VM (Oracle, arm64)"]

@@ -17,6 +17,10 @@ export const WITNESS_ORIGIN = "https://129-213-139-78.sslip.io";
 export const PRESENT_DELAY_MS = 1200;
 /** No message for this long and the page says it has lost the observer. */
 export const SILENT_AFTER_MS = 5000;
+/** The observer's connections are finite, so a tab hidden for this long gives its one up. */
+export const HIDDEN_RELEASE_MS = 60_000;
+/** A refused stream is retried less and less often, never more than this many times slower. */
+const MAX_BACKOFF = 8;
 /** Observations further apart than this are a jump (a pause, a restart): never interpolated across. */
 const JUMP_TICKS = 50;
 const JUMP_M = 20;
@@ -97,10 +101,22 @@ export type Feed =
   | { kind: "lost"; reason: string; last: Witness | null };
 
 /**
+ * How long to wait before attempt `attempt` (0 for the first retry): doubling
+ * from `retryMs`, and somewhere in the later half of each step, so a crowd that
+ * lost the observer in the same second does not come back in the same second.
+ */
+export function retryDelay(attempt: number, retryMs: number, random: number): number {
+  const step = retryMs * Math.min(MAX_BACKOFF, 2 ** attempt);
+  return step * (0.5 + 0.5 * random);
+}
+
+/**
  * Follows the witness stream, calling `onFeed` with every witness and every
  * loss. The browser retries a dropped stream itself; one it refuses (a 429, a
  * proxy error), or one silent for `SILENT_AFTER_MS`, is closed and reopened
- * after `retryMs`. Returns a function that stops all callbacks and retries.
+ * after `retryDelay`. A page hidden for `HIDDEN_RELEASE_MS` lets its stream go
+ * and opens it again when it is next looked at. Returns a function that stops
+ * all callbacks and retries.
  */
 export function followWitness(
   onFeed: (feed: Feed) => void,
@@ -109,7 +125,10 @@ export function followWitness(
   let source: EventSource | null = null,
     retry: ReturnType<typeof setTimeout> | undefined,
     silence: ReturnType<typeof setTimeout> | undefined,
+    release: ReturnType<typeof setTimeout> | undefined,
     last: Witness | null = null,
+    attempt = 0,
+    released = false,
     stopped = false;
   const disconnect = () => {
     clearTimeout(silence);
@@ -122,11 +141,14 @@ export function followWitness(
   };
   const reconnect = () => {
     disconnect();
-    if (!stopped && retry === undefined)
-      retry = setTimeout(() => {
-        retry = undefined;
-        open();
-      }, retryMs);
+    if (!stopped && !released && retry === undefined)
+      retry = setTimeout(
+        () => {
+          retry = undefined;
+          open();
+        },
+        retryDelay(attempt++, retryMs, Math.random()),
+      );
   };
   const watchSilence = () => {
     clearTimeout(silence);
@@ -160,6 +182,7 @@ export function followWitness(
         return;
       }
       last = parsed;
+      attempt = 0;
       onFeed({ kind: "witness", witness: parsed, at: now() });
     };
     current.onerror = () => {
@@ -168,10 +191,36 @@ export function followWitness(
       onFeed({ kind: "lost", reason: "the observer cannot be reached; retrying", last });
     };
   };
+  const onVisibility = () => {
+    clearTimeout(release);
+    if (document.visibilityState === "hidden") {
+      release = setTimeout(() => {
+        released = true;
+        clearTimeout(retry);
+        retry = undefined;
+        disconnect();
+        onFeed({
+          kind: "lost",
+          reason: "this page stopped following while its tab was hidden; reconnecting",
+          last,
+        });
+      }, HIDDEN_RELEASE_MS);
+    } else if (released) {
+      released = false;
+      attempt = 0;
+      open();
+    }
+  };
+  const page = typeof document === "undefined" ? null : document;
+  page?.addEventListener("visibilitychange", onVisibility);
   onFeed({ kind: "connecting" });
   open();
+  // A tab opened in the background has no change of visibility to wait for.
+  if (page?.visibilityState === "hidden") onVisibility();
   return () => {
     stopped = true;
+    page?.removeEventListener("visibilitychange", onVisibility);
+    clearTimeout(release);
     clearTimeout(retry);
     disconnect();
   };

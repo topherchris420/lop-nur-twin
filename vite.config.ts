@@ -17,6 +17,7 @@ import { createInteropHandler } from "./server/rain/interop.js";
 import { isAllowedApiHost } from "./server/hostCheck.js";
 import { configureRuntime } from "./src/rain/runtime.js";
 import { LIMITS } from "./src/bethesda/rain/contracts.js";
+import { PAGES } from "./src/lib/pageMeta.js";
 
 /**
  * The response headers the deployed site is expected to serve.
@@ -345,6 +346,20 @@ export default defineConfig(({ mode }) => ({
   preview: { headers: SECURITY_HEADERS },
   plugins: [
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
+    // Vercel and nginx answer a route with its own file, `<route>/index.html`
+    // (`scripts/write-pages.ts`). The preview server would answer with the shell
+    // instead, and the checks that run against it would never see those files.
+    {
+      name: "page-per-route",
+      configurePreviewServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          const [route = "", query] = (req.url ?? "").split("?");
+          if (route !== "/" && Object.hasOwn(PAGES, route))
+            req.url = `${route}/index.html${query === undefined ? "" : `?${query}`}`;
+          next();
+        });
+      },
+    },
     // Keep the gzip reader and full street model in the build process.
     // Each code-split view gets just its own projection.
     {

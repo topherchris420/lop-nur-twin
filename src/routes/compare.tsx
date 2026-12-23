@@ -22,6 +22,7 @@ import {
 } from "@/lib/modelHistory";
 import { parseRevisionValue } from "@/lib/params";
 import { ScrollRegion } from "@/components/ui/ScrollRegion";
+import { titlePage } from "@/lib/pageMeta";
 
 /**
  * `/compare` — two model manifests, side by side.
@@ -488,7 +489,7 @@ function CompareView() {
   const bundledText = useRef<string | null>(null);
 
   useEffect(() => {
-    document.title = "Model manifest comparison — Lop Nur Twin (public-source model)";
+    titlePage("/compare");
   }, []);
 
   const accept = useCallback((side: Side, text: string, label: string) => {

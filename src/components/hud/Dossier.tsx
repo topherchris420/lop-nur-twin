@@ -15,6 +15,7 @@ import { EvidenceBadge, ProvenanceFooter } from "@/components/evidence/EvidenceU
 import { ClaimInspector } from "@/components/evidence/ClaimInspector";
 import { subjectDrawState } from "@/lib/sceneVisibility";
 import { useTwinStore } from "@/lib/store";
+import { ShareButton } from "@/components/hud/ShareButton";
 
 function localAxis(value: number, positive: string, negative: string): string {
   return `${Math.abs(value).toFixed(0)} m ${value >= 0 ? positive : negative}`;
@@ -101,6 +102,9 @@ export function Dossier() {
         ) : (
           <StructureFacts def={def} />
         )}
+        <ShareButton variant="outline" size="default" className="flex">
+          Share this record
+        </ShareButton>
         <Separator />
         <ProvenanceFooter />
       </CardContent>

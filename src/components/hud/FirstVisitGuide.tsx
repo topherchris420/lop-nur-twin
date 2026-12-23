@@ -1,7 +1,17 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { GuideCard } from "@/components/ui/GuideCard";
+import { Arrival } from "@/components/hud/Arrival";
+import { ShareButton } from "@/components/hud/ShareButton";
+import { ARRIVAL_SECONDS, arrivalView } from "@/lib/arrival";
 import { readGuideOfferContext, shouldOfferGuide, writeGuideOutcome } from "@/lib/guide";
 import { EVIDENCE_CLASSIFICATION_META } from "@/lib/evidence";
 import { effectiveClassification } from "@/lib/evidenceMode";
@@ -28,6 +38,10 @@ import { cn } from "@/lib/utils";
  * by hand. It opens by itself once per browser (`onboarding.ts` decides when),
  * and Help reopens it. What it says about the building and the date is read
  * from the ledger, never typed here.
+ *
+ * When it opens by itself its welcome is the arrival (`Arrival.tsx`): the
+ * instruments wait and the camera comes down to the airfield. Reopened from
+ * Help, it is an ordinary card, because that visitor is already at work.
  */
 export function FirstVisitGuide() {
   const ready = useTwinStore((s) => s.ready);
@@ -41,6 +55,9 @@ export function FirstVisitGuide() {
   const snapshotDate = useTwinStore((s) => s.snapshotDate);
   const setSnapshotDate = useTwinStore((s) => s.setSnapshotDate);
   const setCameraMode = useTwinStore((s) => s.setCameraMode);
+  const arrival = useTwinStore((s) => s.arrival);
+  const setArrival = useTwinStore((s) => s.setArrival);
+  const requestFlyTo = useTwinStore((s) => s.requestFlyTo);
 
   const steps = useMemo(() => availableGuideSteps(GUIDE_SUBJECT_ID), []);
   const counted: GuideStep[] = steps.filter((step) => step !== "welcome");
@@ -51,16 +68,45 @@ export function FirstVisitGuide() {
   const autoOpening = useRef(false);
   const [takeFocus, setTakeFocus] = useState(false);
 
-  // Offer the guide once, after the first frame, so it never sits on the boot
-  // screen and is never decided before the page knows how it was reached.
+  // Whether this visit is offered the guide is settled before the first paint,
+  // so the instruments of a visit that will arrive never show and then vanish.
+  // Leaving the page ends the arrival: the store outlives the route.
+  useLayoutEffect(() => {
+    setArrival(
+      shouldOfferGuide(readGuideOfferContext(GUIDE_STORAGE_KEY, PURPOSEFUL_PARAMS)),
+    );
+    return () => setArrival(false);
+  }, [setArrival]);
+
+  // The guide itself waits for the first frame, so it never sits on the boot
+  // screen. The camera starts down as that screen lifts.
   useEffect(() => {
     if (!ready || decided.current) return;
     decided.current = true;
-    if (shouldOfferGuide(readGuideOfferContext(GUIDE_STORAGE_KEY, PURPOSEFUL_PARAMS))) {
-      autoOpening.current = true;
-      setOpen(true);
-    }
-  }, [ready, setOpen]);
+    if (!useTwinStore.getState().arrival) return;
+    autoOpening.current = true;
+    setOpen(true);
+    const view = arrivalView(window.innerWidth / window.innerHeight);
+    requestFlyTo(view.position, view.target, ARRIVAL_SECONDS);
+  }, [ready, setOpen, requestFlyTo]);
+
+  // Using the twin ends the arrival: whoever opens a building, a panel or
+  // another camera wants the instruments that go with it.
+  useEffect(() => {
+    if (!arrival) return;
+    return useTwinStore.subscribe((state, previous) => {
+      const used =
+        state.selectedId !== null ||
+        state.showIndex ||
+        state.showResearch ||
+        state.showHelp ||
+        state.measureMode ||
+        state.cameraMode !== "orbit" ||
+        state.compactHud !== previous.compactHud ||
+        state.snapshotDate !== previous.snapshotDate;
+      if (used) setArrival(false);
+    });
+  }, [arrival, setArrival]);
 
   // A reopened guide starts again from the top and takes focus, because the
   // visitor asked for it; the first, automatic offer does not steal focus.
@@ -92,8 +138,22 @@ export function FirstVisitGuide() {
   const nextStep = steps[steps.indexOf(step) + 1];
   const close = (outcome: "finished" | "dismissed") => {
     writeGuideOutcome(GUIDE_STORAGE_KEY, outcome);
+    setArrival(false);
     setOpen(false);
   };
+
+  if (arrival && step === "welcome")
+    return (
+      <Arrival
+        id="first-visit-guide"
+        onStart={() => {
+          setArrival(false);
+          setTakeFocus(true);
+          go(nextStep);
+        }}
+        onExplore={() => close("dismissed")}
+      />
+    );
 
   const position = counted.indexOf(step);
   let title: string;
@@ -224,7 +284,11 @@ export function FirstVisitGuide() {
           <Button variant="outline" onClick={() => setSnapshotDate(null)}>
             Back to the present
           </Button>
-        ) : null;
+        ) : (
+          <ShareButton variant="outline" size="default">
+            Share this view
+          </ShareButton>
+        );
       break;
   }
 

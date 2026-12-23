@@ -9,6 +9,22 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Added
 
+- An arrival. A first visit to the twin opens on the airfield, with the camera
+  coming down over the apron and the instruments folded away: what the place is,
+  a guide, and doors to Blacksite, Bethesda, Noeterra and ECHO. The view can be
+  dragged straight away, opening anything brings the instruments back, and shared
+  links skip it.
+- **Share**, in the toolbar and on every open record. It copies a link to what is
+  on screen, camera included, or opens a phone's own share sheet. The new
+  `?eye=x,y,z` carries where the camera stood.
+- A title, description and preview picture for every page, so a link pasted into
+  a message shows the page it leads to. They were all the same page before, with
+  no picture. Also a sitemap and `robots.txt`.
+- The twin can be installed from the browser, with an icon drawn from the site's
+  three runways.
+- A loading mark from the first byte, where a slow connection showed an empty
+  screen.
+- Read & Respond is in the Worlds menu.
 - `/analysis` and an opened `/evaluation` run have a strip of their sections that
   stays at the top of the screen and marks the one being read.
 - `/evaluation` lists each archived run by the question it was set before it
@@ -45,6 +61,12 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Changed
 
+- The Worlds menu says what each place invites you to do beside what kind of
+  thing it is.
+- `/live` no longer reconnects in step with everyone else after an outage: it
+  waits longer each time it is refused, by a random share. A tab hidden for a
+  minute gives up its place on the observer and takes one again when it is next
+  looked at.
 - `/analysis` is less than half as long. The structures table was 29,731 px tall
   on a desktop, most of it empty, with its last two columns off the screen; it is
   4,861 px and fits. Its column names stay in view, structure names stay put when

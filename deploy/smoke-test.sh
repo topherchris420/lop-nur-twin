@@ -103,7 +103,11 @@ status() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
 headers() { curl -s -D - -o /dev/null "$@" | tr -d '\r'; }
 
 check "/healthz answers ok" test "$(curl -sf "$BASE/healthz")" = ok
-check "/analysis falls back to the app shell" test "$(status "$BASE/analysis")" = 200
+check "/analysis is served without a redirect" test "$(status "$BASE/analysis")" = 200
+check "/play introduces itself, not the twin" \
+  grep -q '<title>Blacksite' <<<"$(curl -s "$BASE/play")"
+check "an unknown address falls back to the app shell" \
+  test "$(status "$BASE/no-such-page")" = 200
 H=$(headers "$BASE/analysis")
 check "/analysis sends the Content-Security-Policy" grep -qi '^content-security-policy: ' <<<"$H"
 check "/analysis sends X-Content-Type-Options" grep -qi '^x-content-type-options: nosniff' <<<"$H"

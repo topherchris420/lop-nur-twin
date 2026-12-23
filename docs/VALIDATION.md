@@ -219,9 +219,9 @@ claim — see [`docs/ACCESSIBILITY.md`](ACCESSIBILITY.md).
 ## Worlds, the city and the lab
 
 `bun run verify:worlds` owns an offline production preview of the existing build.
-It checks the twin's seven-destination disclosure, focused keyboard behavior,
+It checks the twin's eight-destination disclosure, focused keyboard behavior,
 held-camera-key release, the first-person pointer-lock boundary, V hiding,
-phone and landscape containment, the garden's new-tab target, the three route
+phone and landscape containment, the garden's new-tab target, the four route
 destinations, city/lab history and the original resolver/coordinate entrances.
 City and lab chunks must remain absent before selection, and navigation must
 attempt no research writes. The focused disclosure has its own serious/critical

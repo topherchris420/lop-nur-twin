@@ -82,6 +82,7 @@ export const GUIDE_STORAGE_KEY = "lop-nur-twin:first-visit-guide:v1";
 export const PURPOSEFUL_PARAMS: readonly string[] = Object.freeze([
   "structure",
   "at",
+  "eye",
   "look",
   "snapshot",
   "compare",

@@ -7,6 +7,7 @@ import { useGameStore } from "@/game/core/gameStore";
 import { useTwinStore, type QualityTier } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { canCreateWebGLContext } from "@/lib/webgl";
+import { titlePage } from "@/lib/pageMeta";
 
 /**
  * `/play` — Blacksite, the first-person engagement simulator, running on the
@@ -31,8 +32,7 @@ function Play() {
   const lobby = webgl && screen === "menu";
 
   useEffect(() => {
-    document.title =
-      "Blacksite — illustrative simulation on the Lop Nur public-source model";
+    titlePage("/play");
   }, []);
 
   return (

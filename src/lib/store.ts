@@ -20,6 +20,8 @@ export interface FlyToRequest {
   position: [number, number, number];
   /** orbit target / look-at point */
   target: [number, number, number];
+  /** how long the glide takes; the rig's own pace when absent */
+  seconds?: number;
   /** monotonically increasing so identical destinations still re-trigger */
   seq: number;
 }
@@ -71,6 +73,7 @@ interface TwinState {
   requestFlyTo: (
     position: [number, number, number],
     target: [number, number, number],
+    seconds?: number,
   ) => void;
 
   /** Fold the instruments without changing the evidence or camera. */
@@ -88,6 +91,13 @@ interface TwinState {
    */
   guideOpen: boolean;
   setGuideOpen: (open: boolean) => void;
+  /**
+   * Whether an undirected first visit is still arriving (`arrival.ts`): the
+   * instruments wait, the camera drifts, and the guide's welcome is written
+   * over the view. It ends when the visitor chooses, or uses anything.
+   */
+  arrival: boolean;
+  setArrival: (arrival: boolean) => void;
 
   /** When true, minimap clicks drop measurement vertices instead of flying. */
   measureMode: boolean;
@@ -231,11 +241,16 @@ export const useTwinStore = create<TwinState>()((set) => ({
   select: (selectedId) => set({ selectedId }),
 
   flyTo: null,
-  requestFlyTo: (position, target) =>
+  requestFlyTo: (position, target, seconds) =>
     set((s) => ({
       // fly-to is an orbit-camera gesture; switch modes if needed
       cameraMode: "orbit",
-      flyTo: { position, target, seq: (s.flyTo?.seq ?? 0) + 1 },
+      flyTo: {
+        position,
+        target,
+        ...(seconds === undefined ? {} : { seconds }),
+        seq: (s.flyTo?.seq ?? 0) + 1,
+      },
     })),
 
   compactHud: false,
@@ -248,6 +263,8 @@ export const useTwinStore = create<TwinState>()((set) => ({
   toggleResearch: () => set((s) => ({ showResearch: !s.showResearch, showIndex: false })),
   guideOpen: false,
   setGuideOpen: (guideOpen) => set({ guideOpen }),
+  arrival: false,
+  setArrival: (arrival) => set({ arrival }),
 
   measureMode: false,
   toggleMeasureMode: () =>

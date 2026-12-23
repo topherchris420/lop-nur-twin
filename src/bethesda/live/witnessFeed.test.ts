@@ -4,7 +4,9 @@ import { witness, type LifeObservation } from "../life/observation";
 import {
   addSample,
   followWitness,
+  HIDDEN_RELEASE_MS,
   presentPose,
+  retryDelay,
   SILENT_AFTER_MS,
   span,
   type Feed,
@@ -224,6 +226,95 @@ describe("following the witness", () => {
       expect(vi.getTimerCount()).toBe(0);
     },
   );
+});
+
+describe("a crowd following the witness", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+    FakeSource.made = [];
+  });
+
+  /** A page that can be hidden and shown. */
+  function fakePage() {
+    const page = new EventTarget() as EventTarget & { visibilityState: string };
+    page.visibilityState = "visible";
+    vi.stubGlobal("document", page);
+    return (state: "hidden" | "visible") => {
+      page.visibilityState = state;
+      page.dispatchEvent(new Event("visibilitychange"));
+    };
+  }
+
+  it("waits longer each time it is refused, up to a limit, and never in step", () => {
+    const earliest = [0, 1, 2, 3, 4, 20].map((n) => retryDelay(n, 1000, 0));
+    const latest = [0, 1, 2, 3, 4, 20].map((n) => retryDelay(n, 1000, 1));
+    expect(earliest).toEqual([500, 1000, 2000, 4000, 4000, 4000]);
+    expect(latest).toEqual([1000, 2000, 4000, 8000, 8000, 8000]);
+  });
+
+  it("backs off while refused and starts again once served", () => {
+    vi.useFakeTimers();
+    vi.spyOn(Math, "random").mockReturnValue(1);
+    vi.stubGlobal("EventSource", FakeSource);
+    const stop = followWitness(() => {}, { retryMs: 1000 });
+    const refuse = () => {
+      const s = FakeSource.made.at(-1)!;
+      s.readyState = FakeSource.CLOSED;
+      s.onerror!();
+    };
+    refuse();
+    vi.advanceTimersByTime(1000);
+    expect(FakeSource.made).toHaveLength(2);
+    refuse();
+    vi.advanceTimersByTime(1999);
+    expect(FakeSource.made).toHaveLength(2);
+    vi.advanceTimersByTime(1);
+    expect(FakeSource.made).toHaveLength(3);
+    FakeSource.made[2]!.onmessage!({
+      data: JSON.stringify(witness(base, Date.parse(base.observedUtc))),
+    });
+    refuse();
+    vi.advanceTimersByTime(1000);
+    expect(FakeSource.made).toHaveLength(4);
+    stop();
+  });
+
+  it("gives its connection up while hidden and takes one again when looked at", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("EventSource", FakeSource);
+    const show = fakePage();
+    const feeds: Feed[] = [];
+    const stop = followWitness((f) => feeds.push(f), { retryMs: 1000 });
+    const data = JSON.stringify(witness(base, Date.parse(base.observedUtc)));
+    const tick = (ms: number) => {
+      // The observer keeps sending, so only the hidden tab can end the stream.
+      for (let t = 0; t < ms; t += 1000) {
+        vi.advanceTimersByTime(1000);
+        FakeSource.made.at(-1)!.onmessage?.({ data });
+      }
+    };
+    show("hidden");
+    tick(HIDDEN_RELEASE_MS - 1000);
+    show("visible");
+    tick(HIDDEN_RELEASE_MS);
+    expect(FakeSource.made).toHaveLength(1);
+    expect(FakeSource.made[0]!.closed).toBe(false);
+
+    show("hidden");
+    tick(HIDDEN_RELEASE_MS);
+    expect(FakeSource.made[0]!.closed).toBe(true);
+    expect(feeds.at(-1)).toMatchObject({ kind: "lost", last: { status: "live" } });
+    vi.advanceTimersByTime(10 * HIDDEN_RELEASE_MS);
+    expect(FakeSource.made).toHaveLength(1);
+
+    show("visible");
+    expect(FakeSource.made).toHaveLength(2);
+    stop();
+    show("hidden");
+    expect(vi.getTimerCount()).toBe(0);
+  });
 });
 
 describe("spans", () => {

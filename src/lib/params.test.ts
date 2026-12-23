@@ -14,6 +14,7 @@ import {
   readIdParam,
   readIntParam,
   readIsoDateParam,
+  readSiteEyeParam,
   readSitePointParam,
   parseRevisionValue,
 } from "./params";
@@ -166,6 +167,31 @@ describe("readSitePointParam", () => {
     for (const value of ["", "1", ",", "1,", ",1", "1,foo", "1,2,3"]) {
       expect(withSearch(`?at=${value}`, () => readSitePointParam("at"))).toBeNull();
     }
+  });
+});
+
+describe("readSiteEyeParam", () => {
+  it("clamps the camera to the site and to a height it can use", () => {
+    const half = SITE_SIZE / 2;
+    const read = (value: string) =>
+      withSearch(`?eye=${value}`, () => readSiteEyeParam("eye"));
+    expect(read("100,58,-200")).toEqual([100, 58, -200]);
+    expect(read("1e308,1e308,-1e308")).toEqual([half, 6000, -half]);
+    expect(read("0,-40,0")).toEqual([0, 2, 0]);
+  });
+
+  it("rejects anything that is not three finite numbers", () => {
+    for (const value of [
+      "",
+      "1,2",
+      "1,2,3,4",
+      "a,b,c",
+      "1,,3",
+      "NaN,1,1",
+      "Infinity,1,1",
+    ])
+      expect(withSearch(`?eye=${value}`, () => readSiteEyeParam("eye"))).toBeNull();
+    expect(withSearch("", () => readSiteEyeParam("eye"))).toBeNull();
   });
 });
 

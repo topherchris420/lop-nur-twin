@@ -653,8 +653,9 @@ export function checkReproducibility(
  * Everything that remains is already reconstructible by clicking around the
  * interface, which is the test for whether a setting belongs in a URL.
  */
-export function shareableSearchParams(bookmark: Bookmark): Record<string, string> {
-  const { view } = bookmark;
+export function shareableSearchParams({
+  view,
+}: Pick<Bookmark, "view">): Record<string, string> {
   const params: Record<string, string> = {
     evidence: view.evidenceMode,
     month: String(view.environmentMonth + 1),

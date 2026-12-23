@@ -19,8 +19,9 @@ import { TimelineControl } from "@/components/hud/TimelineControl";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import { STRUCTURES, getStructure } from "@/lib/layout";
 import { flyToPoint, flyToStructure } from "@/lib/flyTo";
-import { parseIdValue, readSitePointParam } from "@/lib/params";
+import { parseIdValue, readSiteEyeParam, readSitePointParam } from "@/lib/params";
 import { useTwinStore } from "@/lib/store";
+import { titlePage } from "@/lib/pageMeta";
 
 interface TwinSearch {
   /** `?structure=<id>` opens that dossier — the deep link `/analysis` hands back. */
@@ -59,7 +60,7 @@ function TwinView() {
   const select = useTwinStore((state) => state.select);
 
   useEffect(() => {
-    document.title = "Lop Nur Twin — public-source digital twin";
+    titlePage("/");
   }, []);
 
   // Handles both a cold load of `/?structure=…` and a client-side hand-off
@@ -75,10 +76,14 @@ function TwinView() {
   // `?at=<x>,<z>` is the camera target a shared bookmark link carries, in
   // local metres and clamped to the site. Read once, after `?structure=`, so a
   // link naming both opens the dossier and then frames the saved view — the
-  // order an in-app bookmark applies them in.
+  // order an in-app bookmark applies them in. A link made by Share also says
+  // where the camera stood (`?eye=<x>,<y>,<z>`), so it opens on the same picture.
   useEffect(() => {
     const at = readSitePointParam("at");
-    if (at !== null) flyToPoint(at[0], at[1]);
+    if (at === null) return;
+    const eye = readSiteEyeParam("eye");
+    if (eye === null) flyToPoint(at[0], at[1]);
+    else useTwinStore.getState().requestFlyTo(eye, [at[0], 0, at[1]]);
   }, []);
 
   // Without a 3D view its fallback covers the page, pointing to the routes
@@ -86,6 +91,7 @@ function TwinView() {
   const compact = useTwinStore((state) => state.compactHud);
   const sceneUnavailable = useTwinStore((state) => state.sceneUnavailable);
   const guideOpen = useTwinStore((state) => state.guideOpen);
+  const arrival = useTwinStore((state) => state.arrival);
   const mainRef = useRef<HTMLElement>(null);
   const dockRef = useRef<HTMLDivElement>(null);
 
@@ -110,7 +116,11 @@ function TwinView() {
   }, [guideOpen, sceneUnavailable]);
 
   return (
-    <main ref={mainRef} className="relative h-full w-full select-none">
+    <main
+      ref={mainRef}
+      className="relative h-full w-full select-none"
+      data-arrival={arrival ? "" : undefined}
+    >
       {/* The twin's only level-one heading. The scene has no text of its own, and
           a screen reader's list of headings would otherwise open at the timeline. */}
       <h1 className="sr-only">Lop Nur Twin: the evidence-linked 3D reconstruction</h1>

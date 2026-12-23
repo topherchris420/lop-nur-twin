@@ -13,6 +13,19 @@ Guidance for coding agents (and humans) working on this repo.
   downloads (drei helpers that fetch CDN assets, e.g. `<Environment preset>`,
   are off-limits). All randomness must flow through `mulberry32`/`seededNoise2D`
   in `src/lib/noise.ts` so a given seed always reproduces the same site.
+  The app's icons and the link-preview pictures (`public/icon*`,
+  `public/apple-touch-icon.png`, `public/share/`) are the exception: programs
+  that never run the app read them, and nothing in the app loads one. Make them
+  with `bun run share-cards`, never by hand.
+- **A route introduces itself in one place.** Its tab title, description and
+  link-preview picture are an entry in `src/lib/pageMeta.ts`; the route calls
+  `titlePage()` and `scripts/write-pages.ts` writes the rest after the build.
+  A new route needs an entry there; `scripts/page-head.test.ts` fails without
+  one. Mark a page nobody should find by searching `unlisted`.
+- **A world is described in one place,** `src/lib/worlds.ts`, which the Worlds
+  menu and the arrival both read. An invitation is always shown with its
+  `basis`, the line that says whether it is a reconstruction, a simulation or
+  fiction.
 - **`src/lib/layout.ts` is the single source of truth** for geometry placement,
   while `src/lib/siteData.ts` owns public sources, evidence types, the local
   CRS/datum and climatology. The 3D scene, minimap, index, cinematic path and
@@ -75,7 +88,9 @@ Guidance for coding agents (and humans) working on this repo.
 - **The first-visit guide teaches with the model, never about it.**
   `src/lib/onboarding.ts` takes its example building, class and rewind date
   from the ledger, and drops a step the model cannot support rather than
-  inventing one. Keep it a dock card, not a modal; keep it closed for shared
+  inventing one. Its first step is the arrival (`Arrival.tsx`): the airfield,
+  one line and a few doors, with the instruments folded away until the visitor
+  chooses or touches anything. Keep it in the dock, not a modal; keep it closed for shared
   links and automated browsers; read `?tour=` through `params.ts`. Changing
   what it teaches means bumping `GUIDE_STORAGE_KEY` so returning visitors are
   offered it again. See `docs/EXPERIENCE_DESIGN.md`. Bethesda's and
@@ -598,7 +613,7 @@ it adds `src/rain/` (the research runtime), `server/rain/` and `api/rain/`
 of `.env.example`, the R.A.I.N. names in `tools/jev-secret-scan.mjs` and
 `src/game/pilot/secretBoundary.test.ts`, and the `verify:rain-lab`/`rain:*`
 scripts. Individual continuity adds the files its own section lists. Its autonomous researcher adds `src/rain/autonomy/`,
-`tools/rain-autonomous.mjs` and the `.rain-research/` line of `.gitignore`. The unlisted
+`tools/rain-autonomous.mjs` and the `.rain-research/` line of `.gitignore`. The
 `/live` page adds `src/routes/live.tsx`, the observer's origin in the
 `connect-src` of all three CSP copies and the `/live` section of
 `tools/routes.mjs`. The unlisted `/metrology` page adds
@@ -1133,9 +1148,8 @@ verified to be; a copy is always someone else.**
   untrusted: it reaches a shell only through `replayPlan.ts`. Never loosen what
   counts as a match, add to the caches `replay.ts` excepts by name, re-run until a
   line passes, or edit `replays.jsonl`: a failed replay is a finding, and it stays.
-- **`/live` is unlisted.** Nothing on the site links to it, so Bethesda stays
-  hidden to visitors who were not given the link. It follows the observer's
-  stream (`src/bethesda/live/witnessFeed.ts`) and only interpolates between
+- **`/live` only watches.** The Worlds menu and the arrival link to it as ECHO.
+  It follows the observer's stream (`src/bethesda/live/witnessFeed.ts`) and only interpolates between
   two observations it received; it never extrapolates, steps or predicts the
   fly, and draws none when there is no observation.
 - **Exogenous inputs are life events.** Anything that changes a life other
@@ -1253,8 +1267,8 @@ first. Outside the folder it adds `scripts/echo-metrology.ts`,
 `scripts/echo-metrology-connectome.ts` (with its test),
 `docs/ECHO_INTELLIGENCE_METROLOGY.md`, `docs/benchmarks/echo-metrology/` (and
 its `.prettierignore` line), the `echo:metrology` script, the unlisted
-`/metrology` page (`src/routes/metrology.tsx`, its `tools/a11y.mjs` entry and
-its line in `routeTree.gen.ts`), two names in
+`/metrology` page (`src/routes/metrology.tsx`, its `tools/a11y.mjs` entry, its
+entry in `src/lib/pageMeta.ts` and its line in `routeTree.gen.ts`), two names in
 `src/bethesda/plasticity/scope.test.ts`, claim 25 in `docs/RESEARCH_CLAIMS.md`,
 a row in README section 04 and one in `docs/README.md`.
 

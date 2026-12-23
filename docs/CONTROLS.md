@@ -32,19 +32,24 @@ so telemetry does not drive React renders every frame.
 
 ## Worlds navigation
 
-The **Worlds** button in the twin's top toolbar opens seven destinations. The
+The **Worlds** button in the twin's top toolbar opens eight destinations. The
 **Play Blacksite** shortcut remains beside it, and the field guide is available
 at the bottom of the Worlds list.
 
-| Destination  | Where it opens                                           |
-| :----------- | :------------------------------------------------------- |
-| Lop Nur      | The current analytical twin; choosing it closes the list |
-| Bethesda     | A mapped city session inside the twin                    |
-| R.A.I.N. Lab | The lab inside a new Bethesda session                    |
-| Noeterra     | `/noeterra`, the civilization simulation                 |
-| Blacksite    | `/play`, the first-person simulation                     |
-| Eva's garden | The external live observer, in a new tab                 |
-| ECHO         | `/live`, the persistent fly's read-only witness          |
+| Destination    | Where it opens                                           |
+| :------------- | :------------------------------------------------------- |
+| Lop Nur        | The current analytical twin; choosing it closes the list |
+| Bethesda       | A mapped city session inside the twin                    |
+| R.A.I.N. Lab   | The lab inside a new Bethesda session                    |
+| Noeterra       | `/noeterra`, the civilization simulation                 |
+| Blacksite      | `/play`, the first-person simulation                     |
+| Eva's garden   | The external live observer, in a new tab                 |
+| ECHO           | `/live`, the persistent fly's read-only witness          |
+| Read & Respond | `/read-respond`, the escape-timing teaching model        |
+
+The list is `src/lib/worlds.ts`. The arrival offers four of the same worlds in
+the same words, so a world is described in one place. Each entry carries what it
+is (a reconstruction, a simulation, fiction) beside what it invites you to do.
 
 Use **Tab** and **Shift+Tab** to move through the list. **Escape** closes it and
 returns focus to Worlds; clicking elsewhere also closes it. Keyboard movement and
@@ -64,7 +69,7 @@ door. See the [Bethesda guide](BETHESDA_ANOMALY.md) and
 
 For a local navigation regression, run `bun run verify:worlds` after a build, or
 `bun run verify:worlds -- --dev` against the working source. The check owns its
-loopback server with the research runtime disabled; it exercises the seven
+loopback server with the research runtime disabled; it exercises the eight
 destinations, keyboard focus, camera isolation, V hiding, lazy loading, phone
 layout, history, and the original discovery shortcuts. Add `--screenshots` to
 capture review images in `shots/world-navigation/`. External network requests are
@@ -91,25 +96,31 @@ not exist on the calendar (`2025-02-30`) is rejected rather than rolled forward.
 checks what the state ones actually set, and proves that no value but `1` or
 `true` makes `?liveTraffic=` contact the third party.
 
-| Parameter              | Effect                                                                                |
-| :--------------------- | :------------------------------------------------------------------------------------ |
-| `?quality=0..3`        | Pins a quality tier and disables the adaptive ladder.                                 |
-| `?month=1..12`         | Selects the initial climatology month. June by default.                               |
-| `?evidence=<mode>`     | `observed`, `reported`, `interpretation` or `full-simulation`.                        |
-| `?snapshot=YYYY-MM-DD` | Sets the evidence timeline to a date the temporal ledger holds.                       |
-| `?year=<year>`         | Legacy: maps an old year-slider link to the matching timeline date.                   |
-| `?compare=YYYY-MM-DD`  | Second date for a change comparison.                                                  |
-| `?uncertainty=1`       | Draws spatial uncertainty envelopes (quality tier 2 and above).                       |
-| `?lens=1`              | Switches the evidence lens on: scene and map painted by evidence status.              |
-| `?night=1`             | Starts at night.                                                                      |
-| `?structure=<id>`      | Opens that dossier on `/`, or highlights that row on `/analysis`.                     |
-| `?at=<x>,<z>`          | Frames the camera on that point, in local metres, clamped to the site.                |
-| `?liveTraffic=1`       | Opt-in only (`1` or `true`). The single third-party request the application can make. |
-| `?tour=1` / `?tour=0`  | Opens or suppresses the page's first-visit guide, whatever this browser remembers.    |
+| Parameter              | Effect                                                                                         |
+| :--------------------- | :--------------------------------------------------------------------------------------------- |
+| `?quality=0..3`        | Pins a quality tier and disables the adaptive ladder.                                          |
+| `?month=1..12`         | Selects the initial climatology month. June by default.                                        |
+| `?evidence=<mode>`     | `observed`, `reported`, `interpretation` or `full-simulation`.                                 |
+| `?snapshot=YYYY-MM-DD` | Sets the evidence timeline to a date the temporal ledger holds.                                |
+| `?year=<year>`         | Legacy: maps an old year-slider link to the matching timeline date.                            |
+| `?compare=YYYY-MM-DD`  | Second date for a change comparison.                                                           |
+| `?uncertainty=1`       | Draws spatial uncertainty envelopes (quality tier 2 and above).                                |
+| `?lens=1`              | Switches the evidence lens on: scene and map painted by evidence status.                       |
+| `?night=1`             | Starts at night.                                                                               |
+| `?structure=<id>`      | Opens that dossier on `/`, or highlights that row on `/analysis`.                              |
+| `?at=<x>,<z>`          | Frames the camera on that point, in local metres, clamped to the site.                         |
+| `?eye=<x>,<y>,<z>`     | With `?at=`, where the camera stands. **Share** writes it so a link opens on the same picture. |
+| `?liveTraffic=1`       | Opt-in only (`1` or `true`). The single third-party request the application can make.          |
+| `?tour=1` / `?tour=0`  | Opens or suppresses the page's first-visit guide, whatever this browser remembers.             |
 
 A **shareable bookmark link** is built from this set and nothing else. The
 analyst note, the tags and the measurement path are never placed in a URL — see
 [`docs/THREAT_MODEL.md`](THREAT_MODEL.md).
+
+**Share** in the top toolbar, and **Share this record** in a dossier, copy a link
+of the same kind for what is on screen, or open the device's own share sheet on
+a touch screen. A shared link adds `?eye=` and leaves out the quality tier, which
+describes the sender's machine rather than the view.
 
 Blacksite has its own parameters (`?autoplay=1`, `?mode=`, `?at=` and `?look=`
 for the opening spawn and heading, `?near=`, for the
