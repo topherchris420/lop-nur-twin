@@ -8,7 +8,7 @@
 import { SITE_PROFILE } from "../../../src/lib/siteData.js";
 import type { Binding } from "../check.js";
 import { README } from "../documents.js";
-import { readBytes, readJson, readText, str } from "../records.js";
+import { readBytes, readJsonField, readText } from "../records.js";
 import { fixed, says } from "../statement.js";
 
 const VIDEO = "public/film/RAIN-Lab-Short.mp4";
@@ -73,9 +73,10 @@ export const readme: readonly Binding[] = [
     doc: README,
     section: "07",
     statement: () => {
-      const engine = /^>=(\d+\.\d+)(?:\.0)?$/.exec(
-        str(readJson("package.json"), "engines.node"),
-      );
+      // Only engines.node is evidence; dependency updates rewrite the rest of the file.
+      const node = readJsonField("package.json", "engines.node");
+      const engine =
+        typeof node === "string" ? /^>=(\d+\.\d+)(?:\.0)?$/.exec(node) : null;
       if (!engine) throw new Error("package.json: engines.node is not >=x.y");
       return says`Use **Node.js ${engine[1]!}+**`;
     },

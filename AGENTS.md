@@ -1881,7 +1881,11 @@ exists to keep: **a number in a document is the number in its record.**
 - **Bindings read; they run nothing.** Committed files only, by repository
   path, through `records.ts`: no network, no simulation, no store, and no write
   anywhere but `docs/claims/`. A value from this repository's own model (the
-  twin's counts) names its modules in `model`.
+  twin's counts) names its modules in `model`. When a sentence rests on one
+  field of a file that changes for other reasons, read it with
+  `readJsonField`: the record becomes `path#field` and its digest covers that
+  value alone. The Node requirement reads `package.json#engines.node` this way,
+  so dependency updates no longer move its evidence.
 - **Bound or explained.** Every entry of the register has a binding or a line
   in `NOT_RECOMPUTED` that says why not: its evidence is not in this tree, or
   nobody has written the binding yet and the line names the record to start
