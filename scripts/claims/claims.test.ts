@@ -3,6 +3,7 @@
  * the instrument that holds them is itself tested: its counting rule, its
  * arithmetic, and that every binding can fail.
  */
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -10,7 +11,7 @@ import { BINDINGS, NOT_RECOMPUTED, README_NOT_RECOMPUTED } from "./bindings";
 import { check, reportJson, type Binding, type DocumentProfile } from "./check";
 import { PROFILES, README, REGISTER } from "./documents";
 import { numerals } from "./numerals";
-import { at, num, only, readJson, traced } from "./records";
+import { at, fileSha256, num, only, readJson, readJsonField, traced } from "./records";
 import { renderReport, REPORT_JSON, REPORT_MD } from "./report";
 import { fixed, grouped, says, signed, type Statement } from "./statement";
 import { median, signTest, upperTailHalf } from "./stats";
@@ -210,6 +211,17 @@ describe("the check", () => {
     );
     expect(value).toBe(24);
     expect(files).toEqual(["docs/benchmarks/fly-individuality/report.json"]);
+  });
+
+  it("names one JSON field as its own record, digested by value", () => {
+    const { value, files } = traced(() => readJsonField("package.json", "engines.node"));
+    expect(value).toMatch(/^>=\d+\.\d+/);
+    expect(files).toEqual(["package.json#engines.node"]);
+    // A dependency update rewrites package.json but leaves this digest alone.
+    expect(fileSha256("package.json#engines.node")).toBe(
+      createHash("sha256").update(JSON.stringify(value)).digest("hex"),
+    );
+    expect(() => readJsonField("package.json", "engines.nothing")).toThrow(/nothing at/);
   });
 });
 

@@ -22,16 +22,37 @@ const ROOT = process.cwd();
 let trace: Set<string> | null = null;
 const cache = new Map<string, Buffer>();
 
-function bytes(path: string): Buffer {
-  if (path.startsWith("/") || path.includes("\\") || path.split("/").includes(".."))
+function load(path: string): Buffer {
+  if (
+    path.startsWith("/") ||
+    path.includes("\\") ||
+    path.includes(FIELD) ||
+    path.split("/").includes("..")
+  )
     throw new Error(`records are named by repository path, not "${path}"`);
-  trace?.add(path);
   let found = cache.get(path);
   if (!found) {
     found = readFileSync(join(ROOT, path));
     cache.set(path, found);
   }
   return found;
+}
+
+function bytes(path: string): Buffer {
+  const found = load(path);
+  trace?.add(path);
+  return found;
+}
+
+/** Separates a file from the one JSON field read from it, in a field record's name. */
+const FIELD = "#";
+
+function parseJson(path: string, text: string): unknown {
+  try {
+    return JSON.parse(text) as unknown;
+  } catch (cause) {
+    throw new Error(`${path} is not JSON: ${String(cause)}`);
+  }
 }
 
 /** Runs `fn` and returns its value with every record it read, sorted. */
@@ -63,11 +84,24 @@ export function readGzipText(path: string): string {
 }
 
 export function readJson(path: string): unknown {
-  try {
-    return JSON.parse(readText(path)) as unknown;
-  } catch (cause) {
-    throw new Error(`${path} is not JSON: ${String(cause)}`);
-  }
+  return parseJson(path, readText(path));
+}
+
+/**
+ * One field of a committed JSON file, traced as the record `path#field`. Its
+ * digest covers that field's value and nothing else in the file, so the
+ * evidence moves exactly when the value does.
+ *
+ * Use it for a sentence that rests on one field of a file rewritten for
+ * unrelated reasons: README section 07's Node requirement comes from
+ * `engines.node`, while every dependency update rewrites the rest of
+ * `package.json`. Reading the whole file made each of those updates look like
+ * moved evidence and failed `claims:check` until `docs/claims/` was rebuilt.
+ */
+export function readJsonField(path: string, field: string): unknown {
+  const value = at(parseJson(path, load(path).toString("utf8")), field);
+  trace?.add(`${path}${FIELD}${field}`);
+  return value;
 }
 
 /** One JSON value per non-empty line. */
@@ -93,8 +127,16 @@ export function listFiles(dir: string, pattern: RegExp): string[] {
   return names.map((name) => `${dir}/${name}`);
 }
 
+/**
+ * A record's SHA-256: of the file's bytes, or for a field record
+ * (`path#field`, from `readJsonField`) of that field's value as JSON.
+ */
 export function fileSha256(path: string): string {
-  return createHash("sha256").update(bytes(path)).digest("hex");
+  const split = path.indexOf(FIELD);
+  if (split === -1) return createHash("sha256").update(bytes(path)).digest("hex");
+  const file = path.slice(0, split);
+  const value = at(parseJson(file, load(file).toString("utf8")), path.slice(split + 1));
+  return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
 /** One digest for a set of records: SHA-256 over `path sha256` lines, sorted by path. */
