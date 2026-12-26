@@ -75,6 +75,27 @@ const payload = (p: Post) => ({
 });
 
 describe("Open Studio admission", () => {
+  it("rejects substituted identities and altered oscillator inputs before dispatch", () => {
+    const ask = vi.fn(async () => answer);
+    for (const changed of [
+      { subject_id: "unrelated" },
+      { subject_id: "research-oscillator-000000000000" },
+      { omega_a: subject.omega_b },
+    ]) {
+      expect(
+        () =>
+          new Session({
+            id: "test",
+            brief,
+            authorization: "test grant",
+            subject: { ...subject, ...changed },
+            driver: { generation: "model", model: env.RAIN_LLM_MODEL, ask },
+          }),
+      ).toThrow("Invalid studio grant");
+    }
+    expect(ask).not.toHaveBeenCalled();
+  });
+
   it("binds a one-use human review and does no work until explicitly advanced", async () => {
     const send = vi.fn(async () => Response.json(payload(post)));
     const call = route(send);

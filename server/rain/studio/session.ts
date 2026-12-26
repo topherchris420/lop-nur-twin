@@ -1,4 +1,4 @@
-import { refuseOriginal } from "../../../src/bethesda/firstContact/originals.js";
+import { isDeepStrictEqual } from "node:util";
 import {
   checked,
   briefSchema,
@@ -16,7 +16,11 @@ import {
   rosterErrors,
   rosterSha256,
 } from "../../../src/rain/collaboration/roster.js";
-import { compare, type Case } from "../../../src/rain/collaboration/evaluation.js";
+import {
+  compare,
+  generateCase,
+  type Case,
+} from "../../../src/rain/collaboration/evaluation.js";
 import { gamma } from "../../../src/rain/collaboration/physics.js";
 import { CollabJournal } from "../../../src/rain/collaboration/ledger.js";
 import { SessionArtifactWriter } from "../../../src/rain/meeting/artifact.js";
@@ -119,11 +123,15 @@ export class Session {
   constructor(input: Grant) {
     const { id, brief, subject, driver, authorization } = input;
     checked(brief, briefSchema);
-    refuseOriginal(subject.subject_id);
+    // The collaboration generator guards original identities. Admit only the
+    // exact synthetic case it constructs, including the physical parameters.
+    const index = Number(subject.case_id.slice(2));
     if (
       !authorization ||
       rosterErrors().length ||
-      !subject.subject_id.startsWith("research-oscillator-")
+      !Number.isSafeInteger(index) ||
+      index < 0 ||
+      !isDeepStrictEqual(subject, generateCase(subject.split, index, subject.seed))
     )
       throw new Error("Invalid studio grant");
     this.grant = {
