@@ -1,7 +1,9 @@
-.os .urban a {
-  color: var(--blue);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.os .urban-address {
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  font: 14px/1.5 monospace;
+  user-select: all;
 }
 .os .urban-file {
   display: block;

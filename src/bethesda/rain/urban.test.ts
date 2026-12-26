@@ -162,7 +162,8 @@ describe("Urban Studio", () => {
     expect(local).toContain("Scripted concepts");
     expect(local).toContain("Exhibit all four");
     expect(local).not.toMatch(/\?lot=|NaN|Infinity|48110941|-77\.0104426/);
-    expect(local).toContain('rel="noopener noreferrer"');
+    expect(initial + local).not.toMatch(/<a\s|href=|window\.open/);
+    expect(initial).toContain("www.openstreetmap.org/copyright");
     for (const seat of PERSPECTIVES) expect(local).toContain(seat);
     for (const id of ["48102054", "52299330", "12345678"]) {
       const html = render(

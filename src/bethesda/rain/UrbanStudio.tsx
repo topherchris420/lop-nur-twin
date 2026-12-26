@@ -1,5 +1,4 @@
 import { useId, useMemo, useState } from "react";
-import { EXTERNAL_LINK_PROPS, safeExternalHref } from "../../lib/safeUrl";
 import {
   cubicFeet,
   drawStudio,
@@ -26,26 +25,9 @@ function Source({ s }: { s: Screen }) {
     <p className="os-note">
       {id ? (
         <>
-          <a
-            href={safeExternalHref("https://www.openstreetmap.org/way/" + id)}
-            {...EXTERNAL_LINK_PROPS}
-          >
-            Way {id}
-          </a>
-          {" · "}
-          <a
-            href={safeExternalHref("https://www.openstreetmap.org/copyright")}
-            {...EXTERNAL_LINK_PROPS}
-          >
-            © OpenStreetMap contributors
-          </a>
-          {" · "}
-          <a
-            href={safeExternalHref("https://opendatacommons.org/licenses/odbl/1-0/")}
-            {...EXTERNAL_LINK_PROPS}
-          >
-            ODbL 1.0
-          </a>
+          Way {id} · © OpenStreetMap contributors · ODbL 1.0
+          <br />
+          www.openstreetmap.org/copyright
         </>
       ) : (
         "User outline · unverified"
@@ -56,18 +38,13 @@ function Source({ s }: { s: Screen }) {
 
 const number = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
 
-function CityLink({ s }: { s: Screen | null }) {
+function CityAddress({ s }: { s: Screen | null }) {
   const id = s && wayId(s.source);
   // Only these public tour stops have a reciprocal city view.
   const stop =
     id && ["48110941", "48102054", "52299330"].includes(id) ? "?lot=" + id : "";
   return (
-    <a
-      href={safeExternalHref("https://phaseroot.vercel.app/city" + stop)}
-      {...EXTERNAL_LINK_PROPS}
-    >
-      Mannahatta × OpenCities
-    </a>
+    <code className="urban-address">{"https://phaseroot.vercel.app/city" + stop}</code>
   );
 }
 
@@ -254,8 +231,8 @@ export function DesignTable({
           </label>
           <Screening s={s} imported={imported} />
           <p className="os-note">
-            Explore the city in <CityLink s={s} />. Only a supported public stop ID
-            travels with the link.
+            Copy the Mannahatta × OpenCities address to another tab.
+            <CityAddress s={s} />
           </p>
           <button className="rc-link" onClick={end}>
             End this round and clear the exhibit
@@ -344,8 +321,8 @@ export default function UrbanStudio() {
             <span className="rc-kicker">R.A.I.N. Urban Studio · Mannahatta</span>
             <h3>One lot, four proposals.</h3>
             <p className="rc-deck">
-              Explore a neighborhood in <CityLink s={site} />. Bring back a screening
-              file, or use the example here.
+              Use the example or bring back a screening file from Mannahatta × OpenCities.
+              <CityAddress s={site} />
             </p>
             <p>
               James, Jasmine, Luca and Elena trade drawings and challenges in a scripted
@@ -391,7 +368,8 @@ export default function UrbanStudio() {
             </p>
             <p className="os-note">
               End the round, choose New session or close Open Studio to clear your work.
-              Links open a new tab without sending your corners.
+              Copy the city address into a separate tab to explore. It never includes your
+              corners.
             </p>
           </section>
           {site && (

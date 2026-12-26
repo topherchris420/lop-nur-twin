@@ -55,8 +55,9 @@ testable. The first drawing deliberately leaves out mass and damping.
 
 Select **Urban Studio** in the commons outside a live session. Start with Half
 Street SW in Washington, DC, or visit [Mannahatta × OpenCities](https://phaseroot.vercel.app/city),
-choose a lot and load its local screening JSON here. Only the three public
-tour stop IDs can appear in a return link to Mannahatta. A custom outline
+choose a lot and load its local screening JSON here. The lab displays addresses
+as plain text. Copy the city address to a separate tab. Only the three public
+tour stop IDs can appear in it. A custom outline
 stays in the tab. The city viewer and its attribution stay on Mannahatta.
 
 Choose **Start design round**, then move the assumed entrance. James places a
