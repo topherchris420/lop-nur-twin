@@ -1,0 +1,18 @@
+{
+  "schema": "rain-studio-study/v1",
+  "question": "Is steady displacement amplitude at A greater than at B? Use the ratio A/B. Support at or above 1.005, refute at or below 0.995, otherwise abstain.",
+  "pairs": 16,
+  "seed": "First 8 hex of SHA-256(canonical protocol digest + ':' + split + ':' + zero-based index), unsigned. Split is dry or live. Never choose or exclude a seed after seeing it.",
+  "generator": "Existing collaboration generateCase held-out generator at 9648a0db51690b4b0042b316f28781e93017b70e with the new seed. No historical draws. Independent closed-form steady amplitude on rounded inputs. Never send reference answer or seed to a seat.",
+  "arms": ["conventional", "creative"],
+  "order": "Even cases conventional first, odd cases creative first. Fresh state in each arm. Same local model ID, role prompts, temperature zero, no retries or intervention. Both discuss and may revise. Only creative may invent explanatory artifacts.",
+  "seats": ["hypothesis", "design", "criticism", "verification"],
+  "seconds": 180,
+  "tokens": 65536,
+  "completion": 512,
+  "experiments": 4,
+  "schedule": "A and B in 10 s template before turn 1, then A and B over max(8/gamma,20 slower periods) at rate fraction 0.02 before turn 3. Existing compare and rain-criteria/v1. Same evidence release in both arms.",
+  "outcomes": "Elena's fourth structured decision, no vote. Any directional error including a decision on an indeterminate case is a false confident call. Abstain is correct only in the indifference band. Invalid, interrupted, refused and missing stay in the denominator as incomplete, never as correct or abstentions. Report paired discordances, losses, per-case and aggregate costs, conditional errors and descriptive Wilson intervals. No superiority claim.",
+  "correction": "Initial directional error becomes correct. For a verified artifact link, turn 3 must include a diagram citing long with numeric A/B matching recorded long RMS within 0.00001, its decision and verified long judgment must match the analytic direction, and turn 4 must explicitly credit it and cite long. Content and causal benefit require independent review. Also report regressions from correct initial decisions.",
+  "dry": "Same scripted control policy in both arms. Read the available criterion on each turn. In creative only, draw the observed long ratio on turn 3 and cite it at turn 4. This tests attribution and recording mechanically, never language-model ability."
+}
