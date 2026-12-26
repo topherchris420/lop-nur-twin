@@ -1,8 +1,15 @@
 # R.A.I.N. Open Studio
 
 Open **Worlds → R.A.I.N. Lab → Research Panel → R.A.I.N. Open Studio**.
-The experimental observatory opens on the first two objections in
-[Demonstration B](RAIN_COLLABORATION.md). Seek back to event 1 for the full record.
+
+## The research commons
+
+Start at **The first ten seconds**. Four host-written role cards interpret
+[Demonstration B](RAIN_COLLABORATION.md). They are an editorial companion,
+separate from both the original exchange and any live model. The cards never
+enter a model prompt automatically. You can copy a question into a new brief
+and review it before authorizing that session. Open **Replay**
+to see the original journal at the first two objections, or seek back to event 1.
 The board uses the archived oscillator events, challenges, measurements and claim
 lineage. It checks the hash chain against the sealed evidence. Short descriptions
 and the plot are host views. No model wrote the recording. The numerical result
@@ -12,6 +19,70 @@ concerns a simulated oscillator. Nothing here establishes a new law of physics.
 inspired the visible shared board, explanatory artifacts and operator intervention.
 Studio uses the lab's own perspectives and the operator's local model. No inference
 about sentience follows from model text.
+
+The working idea comes from Bell Labs and E.A.T. Put a drawing beside a
+measurement, let another discipline object to it, and make that objection
+testable. The first drawing deliberately leaves out mass and damping.
+
+- **Board** follows invitations, voluntary responses, disagreement, citations
+  and credit. The script is an example. It never supplies a live answer.
+- **Notebooks** groups shared turns by perspective. Add a human annotation
+  alongside a seat. Notes have human attribution and stay out of prompts.
+- **Workbench** selects any of twelve archived systems. Red marks the short
+  window, the ring marks the long window and the blue line recomputes a
+  textbook prediction. The registered tolerance is 0.0201. Adjusting it
+  recounts existing winners without changing the test. The two schedules
+  differ in duration and sampling. Neither starts after the transient.
+  In a local session the bench instead shows that session’s actual run
+  receipts. A proposal and its falsifier remain unexecuted.
+- **Gallery** shows text contributions. The host drawing uses the two drive
+  rates. **Add the pens** sums rotating unit vectors. **Cross the axes** maps
+  one cosine to each axis. Changing exposure extends or trims the trace.
+  The trace has no displacement units. Neither drawing simulates damping.
+- **Archive** keeps refutations, superseded claims and their replacements,
+  unresolved questions, closed session records including failures, and the
+  meeting journal. The formula check is an arithmetic check only. No model
+  text receives a verified label. To follow a question, draft a new salon
+  from the archive and review its full text. The prior transcript stays out.
+  The new session uses a different fixed oscillator from the replay.
+- Human notes (64 per visit) and copies of returned records live in memory
+  only until the dialog closes. For a private copy, select the JSON in
+  **Archive** before closing. This is a read-only export with no capability
+  key. The server may retain an ended in-memory job until replacement or
+  timed cleanup. No background sync, import, shared registry or auto-save.
+
+## A ten-second worksheet
+
+On the **Board**, open the ten-second worksheet from the scripted Jasmine
+card. Alternatively, select a system on **Workbench** and switch from
+**Archived survey** to **Ten-second worksheet**. Predict whether the delayed
+peak will be lower, the same or higher. **Unsure** is a valid choice.
+Review the system, prediction and method, then select **Calculate** for that
+one system. The button binds the visible selection to its digest. Changing a
+selection cannot calculate anything by itself.
+
+The host evaluates a closed-form underdamped oscillator response from rest
+using one set of archived parameters. It compares 13 drive ratios from 0.80
+to 1.04 in steps of 0.02. Each reading measures RMS displacement over ten
+seconds. The primary pair starts at zero and at eight decay times. Both
+windows open at the same drive phase, which can require different phases at
+switch-on. A third reading follows the first drive continuously to the later
+window. The two late readings can disagree. The worksheet integrates the
+squared response with 2,048 and 4,096 Simpson intervals. The original short
+window instead gave 101 samples equal weight. Keep both results when they
+differ.
+
+Look at system 04 for an unchanged matched-phase peak and a different
+continuous-drive answer. System 10 demonstrates a sensitivity to weighting.
+These are development examples. The fixed worksheet has no registered
+standing. Grid edges, near ties and resolution changes limit interpretation.
+No model text is interpreted as a calculation request. The host does not
+invoke a simulation engine, admit a claim or spend a live session budget.
+
+The first calculation for each system stays in the visit's **Archive** with
+the prediction, method, parameters, 39 readings and checksum, or a failure.
+**Gallery** shows each completed curve. Copy the notebook JSON to retain the
+sheets before closing. The export does not reauthorize work.
 
 ## One interactive session
 
@@ -39,21 +110,29 @@ The lab's existing model engine setting also selects models for ordinary local
 meetings while this process runs. No settings are committed. Leave these unset
 in normal research. Hosted deployments have no Studio endpoint.
 
-1. Choose **Set up live session**. Keep the objective about the synthetic
+1. Choose **New session** or **Set up live session** from Replay. Keep the objective about the synthetic
    oscillator. Review the model, drives, question, durations and ceilings.
    Type the eight-character prefix and authorize just this session. This is
    a local attestation. It does not authenticate a person's identity.
 2. James proposes, Luca designs, Jasmine challenges and Elena verifies. The
    rotation repeats only for eight-turn sessions. Posts may open new threads,
    question an approach, disagree or revise. Earlier turns remain in the
-   journal. The creative arm also permits original plain-text artifacts.
+   journal. Creative exploration and Open salon allow original plain-text artifacts.
    No artifact is executed, followed or treated as evidence.
-3. Each browser advance admits one call. The server has no unattended loop.
+3. **Open salon** is an occasional, explicit choice. James opens a question
+   inside the objective. All seats can branch, invite a later seat, accept,
+   decline or ignore an invitation, propose a test and name a falsifier.
+   An invitation cannot change the order or add a turn. Later turns see the
+   shared posts and unresolved invitations. Eight turns permit a second
+   exchange. A salon can end without agreement. The structured decision
+   still addresses the separate A/B benchmark and may be inconclusive.
+4. **Advance one turn** admits at most one call. No timer or resume advances
+   a meeting. **Check status** refreshes the last reported time and state.
    **Pause** aborts a pending call, retaining its charge. **Redirect** while
    paused adds a direction to the next prompt. **Resume** cannot increase
    limits. **End session** is terminal. Closing requests an end. Loss of the
    tab stops new dispatches and the original deadline remains in force.
-4. Inspect the cited window and run hashes on any turn. The existing host
+5. Inspect the cited window and run hashes on any turn. The existing host
    compiler, scripted numerical operator, executor, record verifier and
    `rain-criteria/v1` evaluate finite-window RMS. A seat's steady-response
    decision is advisory. No claim is admitted, published or written to
@@ -70,7 +149,13 @@ overrun stops the meeting. HTTP requests are loopback only, same origin and
 bound to one short-lived review or capability. Never expose this server
 through a relay.
 
-## Frozen paired study
+## Evaluation
+
+The [frozen commons pilot](RAIN_COMMONS_STUDY.md) compares conventional
+discussion with salons. The original protocol below still compares conventional
+discussion with creative exploration. Their results must be kept separate.
+
+## Original frozen paired study
 
 Read [the protocol](../server/rain/studio/study-v1.json) before generating
 cases. The CLI prints the review first. Repeat its exact digest with
@@ -105,5 +190,5 @@ The same evidence could have caused both the diagram and the correction.
 Repeated use of these public seeds cannot serve as a new holdout.
 
 ```sh
-node_modules/.bin/vitest run server/rain/studio src/rain/collaboration src/bethesda/rain/authority.test.ts --maxWorkers=1
+node_modules/.bin/vitest run server/rain/studio src/rain/collaboration src/bethesda/rain/authority.test.ts src/bethesda/rain/commons.test.ts --maxWorkers=1
 ```

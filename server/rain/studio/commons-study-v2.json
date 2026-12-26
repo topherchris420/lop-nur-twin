@@ -1,0 +1,28 @@
+{
+  "schema": "rain-commons-study/v2",
+  "base": "57d9cc3301581b3c9b029f38965df63df4c29312",
+  "roster": "80b4c6987205f1466dafe77ce0e05b3912765d461ced66a0dd6203e03474ab53",
+  "generator": "1aa5afa13861976ae39cf247876cf60da20eb9560b37d3a2e081c7a8dc3447d3",
+  "studio": "6b37667c7e9a059ab9e60a27ec56a3f0f27f1dc586385ef1d52734d0a11a6481",
+  "pairs": 16,
+  "draw": "generateCase('held_out', i, unsigned first 8 hex digits of SHA256(canonical protocol digest + ':' + split + ':' + i)). Zero-based i. Separate dry and live. Abort on collision. No rerolls. Before live draws, seal code, model weights, tokenizer, template, settings and hardware. Public seeds are reusable benchmarks, never a secret holdout.",
+  "brief": {
+    "objective": "Compare steady displacement at drives A and B. Explain your reasoning so a colleague could check it. Where useful, pose a new testable question. Make uncertainty explicit.",
+    "turns": 8,
+    "seconds": 180,
+    "tokens": 131072,
+    "experiments": 4
+  },
+  "completion": 512,
+  "arms": ["conventional", "salon"],
+  "contrast": "Even i conventional first, odd i salon first. Same local model at temperature zero. Fresh contexts, same seats James, Luca, Jasmine, Elena twice. Both may question, disagree and revise. Conventional uses technical prose. Salon selects its own thread, can invite, respond, design tests and make artifacts. This contrasts entire policies. Prompt length and actual usage may differ.",
+  "evidence": "Identical A and B at 10 s before turn 1 and max(8/gamma,20 slower periods), rate fraction 0.02 before turn 3. Scripted.DemoOperator via Studio Session. No proposed extra test executed. Withhold truth, seeds and other arm. Compare exact ordered durations, ratios, verdicts, frequencies, RMS, errors and steps between independent runs, excluding clocks and generated IDs.",
+  "primary": "Per assigned case, a supported correction requires a wrong directional turn 1 and a completed turn 8 that cites long, is directional, matches both its verified finite-window criterion and the closed-form steady direction. This benchmark proxy is not a novel discovery. Also count all supported final directions and regressions from a correct turn 1.",
+  "errors": "Independent steady A/B on rounded inputs. Support >=1.005, refute <=0.995, otherwise abstain. Count every wrong directional post including on indeterminate cases, and separately wrong final decisions. Report final errors per assigned and per decided, abstentions, incomplete cases and missing usage. Incomplete is never correct or abstaining.",
+  "review": "Two independent reviewers, masked arm labels and identities, shuffled presentation, record likely unmasking. Inspect every accepted turn including partial work. Log item IDs, exact claims, citations and reasons separately before comparison. Require both reviewers on the same item for credit. Retain disagreements, missing reviews and each raw score. No imputation.",
+  "discoveries": "One per case at most. Both reviewers independently identify the same nontrivial claim beyond the assigned direction, trace it to a specific post and verified records, and reproduce it by explicit arithmetic or analytic derivation. Claims needing new data remain unresolved. Count distinct contradicted factual assertions, separating unsupported assertions from demonstrated errors. Report rates over all audited distinct assertions and audit coverage.",
+  "questions": "One per case at most. Both reviewers must find the same question beyond the brief and earlier board, identify a feasible discriminating test, its falsifier and how the answer would change interpretation. A question mark or invitation earns no credit.",
+  "artifacts": "Evaluate the turn-8 explanation in either arm, including an explicitly credited artifact if present. Each reviewer scores 0 or 1 for fidelity to measurements, legible mapping, actionable checking procedure and explicit limitations. Report each total and the paired means on jointly reviewed complete pairs. Separately score all optional artifacts with this rubric and report counts. Absent is missing, never zero.",
+  "procedure": "Human reviews and steps each live turn. Stop on failure, interruption, redirect, missing evidence, refusal, expiry, changed settings or failed reproduction. No retries. Keep costs and reason, mark unrun arms incomplete. Never pool dry and live. Report all assigned denominators, matched complete counts and discordances in both directions. Descriptive pilot only, no superiority or causal inference.",
+  "dry": "Identical scripted latest-window decision rule. Both ask a fixed question and explain A/B. Only salon exercises the invitation, response and diagram fields. Zero model usage. No human rating inferred. Reproduce the normalized outcome digest on the same platform, separately retaining timestamps and raw receipts."
+}

@@ -7,7 +7,12 @@ import {
 import { soulText } from "../../../src/rain/meeting/souls.js";
 import { TEAM, type Perspective } from "../../../src/rain/meeting/perspectives.js";
 import { MODEL_ID } from "../../../src/rain/protocol.js";
-import type { Brief, Reading, Turn } from "../../../src/bethesda/rain/studioProtocol.js";
+import {
+  salonAgenda,
+  type Brief,
+  type Reading,
+  type Turn,
+} from "../../../src/bethesda/rain/studioProtocol.js";
 import plan from "./study-v1.json" with { type: "json" };
 
 export type Local = Pick<ModelMeetingSettings, "model" | "baseUrl">;
@@ -38,16 +43,30 @@ export type Context = {
   name: Perspective;
   responsibility: string;
   turn: number;
+  remaining?: number;
   brief: Brief;
   board: Turn[];
   readings: Reading[];
   redirects: string[];
   system: object;
 };
+export const salonInstructions = [
+  "Open salon. Choose what is worth investigating within the operator's objective and the simulated oscillator. Turn 1 must pose an original question grounded in a reading. Anyone may open another, pursue a surprise, dissent, or leave a question unresolved. No vote or required conclusion.",
+  "Invite only a name in canInvite. Respond only to an invitation in invitationsToYou. Accept to work on it in your text, decline, or leave it open. Follow prior collaborations and test proposals against new readings. Cite turns with reply. You cannot speak or decide for a partner.",
+  "You may bridge science, engineering, mathematics, philosophy, music and visual art with an original plain-text artifact. Say what the analogy misses. Art cannot prove a result. Propose a test with an observation that would contradict the idea. Proposals are never executed.",
+  "The decision field concerns only this separate steady-response benchmark. Use inconclusive when uncertain.",
+].join("\n");
+export const salonFormat = [
+  'Return one JSON object only. All keys required. Use null for absent values. {"move":"note|question|disagree|revise","text":"reason, <=800 chars","reply":null,"cite":"short|long","decision":"supported|refuted|inconclusive","artifact":null,"credit":null,"salon":{"question":null,"invite":null,"response":null,"experiment":null}}',
+  'Cite an available window. Optional values: question is text, invite is a name, response is {"turn":1,"choice":"accept|decline"}, experiment is {"test":"...","falsifier":"..."}. Limit question, test and falsifier to 200 chars each.',
+  'Optional artifact: {"kind":"diagram|sketch|poem|analogy","text":"plain text <=600 chars","ratio":null}. Only a diagram may supply a numeric ratio, equal to the cited finite-window RMS A/B within 0.00001. No other fields.',
+].join("\n");
 export function prompt(c: Context) {
   const member = TEAM.find((m) => m.name === c.name)!;
-  const instruction =
-    c.brief.mode === "creative"
+  const salon = c.brief.mode === "salon";
+  const instruction = salon
+    ? salonInstructions
+    : c.brief.mode === "creative"
       ? "You may invent an original poem, sketch, diagram or analogy to probe the evidence. Art is explanatory only. Use null if unhelpful."
       : "Conduct a conventional technical meeting. Use plain scientific prose only. Set artifact and credit to null.";
   const messages = [
@@ -65,7 +84,9 @@ export function prompt(c: Context) {
         "Start a thread, ask a fresh question, disagree or revise. Use reply for a previous turn number (required for disagree or revise). Credit an earlier artifact only if it changed your reasoning.",
         instruction,
         plan.question,
-        'Return just one JSON object. Use null for missing references. Required fields: {"move":"note|question|disagree|revise","text":"reason, <=800 characters","reply":null,"cite":"short|long","decision":"supported|refuted|inconclusive","artifact":null,"credit":null}. Cite an available reading. If present artifact is {"kind":"diagram|sketch|poem|analogy","text":"plain text <=600 characters","ratio":null}. A diagram may report the cited measured A/B as numeric ratio. No other fields.',
+        salon
+          ? salonFormat
+          : 'Return just one JSON object. Use null for missing references. Required fields: {"move":"note|question|disagree|revise","text":"reason, <=800 characters","reply":null,"cite":"short|long","decision":"supported|refuted|inconclusive","artifact":null,"credit":null}. Cite an available reading. If present artifact is {"kind":"diagram|sketch|poem|analogy","text":"plain text <=600 characters","ratio":null}. A diagram may report the cited measured A/B as numeric ratio. No other fields.',
       ].join("\n"),
     },
     {
@@ -88,6 +109,9 @@ export function prompt(c: Context) {
             })),
           })),
           board: c.board,
+          ...(salon && {
+            agenda: salonAgenda(c.board, c.name, c.remaining ?? c.brief.turns - c.turn),
+          }),
           operatorDirections: c.redirects,
         }),
       ),

@@ -3,6 +3,8 @@ import {
   checked,
   briefSchema,
   postSchema,
+  salonPostSchema,
+  validPostLinks,
   version,
   type Brief,
   type Turn,
@@ -38,15 +40,16 @@ const kinds = [
 
 // Reply and artifact edges may point only backwards, never into another session.
 export function validatePost(raw: unknown, c: Context) {
-  const p = checked<Post>(raw, postSchema);
+  const p = checked<Post>(raw, c.brief.mode === "salon" ? salonPostSchema : postSchema);
   if (
-    !c.readings.some((r) => r.window === p.cite) ||
-    (p.reply !== null && !c.board.some((t) => t.turn === p.reply)) ||
-    (p.credit !== null && !c.board.some((t) => t.turn === p.credit && t.post.artifact)) ||
-    (c.brief.mode === "conventional" && (p.artifact || p.credit)) ||
-    (p.move === "disagree" &&
-      (!p.reply || c.board.find((t) => t.turn === p.reply)?.name === c.name)) ||
-    (p.move === "revise" && !p.reply)
+    !validPostLinks(
+      p,
+      c.name,
+      c.board,
+      c.readings,
+      c.brief.mode,
+      c.remaining ?? c.brief.turns - c.turn,
+    )
   )
     throw new Error("Invalid reference");
   return p;
@@ -269,6 +272,7 @@ export class Session {
         name: seat.holder,
         responsibility,
         turn: index + 1,
+        ...(brief.mode === "salon" && { remaining: brief.turns - this.attempts - 1 }),
         brief,
         board: this.board,
         readings: this.readings,

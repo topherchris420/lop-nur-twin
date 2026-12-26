@@ -3,12 +3,13 @@ import {
   briefSchema,
   checked,
   closed,
+  salonPostSchema,
   type Brief,
 } from "../../../src/bethesda/rain/studioProtocol.js";
 import { generateCase } from "../../../src/rain/collaboration/evaluation.js";
 import { rosterSha256 } from "../../../src/rain/collaboration/roster.js";
 import { sha256Json } from "../../../src/rain/sha256.js";
-import { configured, localChat } from "./provider.js";
+import { configured, localChat, salonFormat, salonInstructions } from "./provider.js";
 import { Session } from "./session.js";
 import plan from "./study-v1.json" with { type: "json" };
 
@@ -75,7 +76,11 @@ export function studioHandler(env: Record<string, string | undefined>, send = fe
           A: subject.omega_a,
           B: subject.omega_b,
           roster: rosterSha256(),
-          policy: sha256Json(plan),
+          policy: sha256Json(
+            cmd.brief.mode === "salon"
+              ? { plan, salonInstructions, salonFormat, salonPostSchema }
+              : plan,
+          ),
           key,
         };
         const digest = sha256Json(scope);
@@ -124,8 +129,17 @@ export function studioHandler(env: Record<string, string | undefined>, send = fe
       }
       if (!job || job.key !== cmd.key) return refused(403);
       const s = job.session;
-      if (cmd.action === "advance") await s.advance(cmd.expected);
-      else if (cmd.action === "redirect") s.control(cmd.action, cmd.text);
+      if (cmd.action === "advance") {
+        try {
+          await s.advance(cmd.expected);
+        } catch (error) {
+          // The operator may have been reading when the clock ran out.
+          // Preserve the terminal receipt. Other invalid turns remain errors.
+          const last = s.snapshot();
+          if (last.phase === "expired") return respond(last);
+          throw error;
+        }
+      } else if (cmd.action === "redirect") s.control(cmd.action, cmd.text);
       else if (cmd.action !== "status" && cmd.action !== "start") s.control(cmd.action);
       return respond(s.snapshot());
     } catch {

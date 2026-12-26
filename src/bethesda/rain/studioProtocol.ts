@@ -6,16 +6,24 @@ import { PERSPECTIVES, type Perspective } from "../../rain/meeting/perspectives.
 
 export const studioPath = "/api/rain/studio";
 export const version = "rain-open-studio/v1";
+// The original paired study iterates modes. Never silently add a third arm.
 export const modes = ["conventional", "creative"] as const;
 export type Mode = (typeof modes)[number];
+export type SessionMode = Mode | "salon";
 export type Decision = "supported" | "refuted" | "inconclusive";
 export type Brief = {
   objective: string;
-  mode: Mode;
+  mode: SessionMode;
   turns: number;
   seconds: number;
   tokens: number;
   experiments: number;
+};
+export type Salon = {
+  question: string | null;
+  invite: Perspective | null;
+  response: { turn: number; choice: "accept" | "decline" } | null;
+  experiment: { test: string; falsifier: string } | null;
 };
 export type Post = {
   move: "note" | "question" | "disagree" | "revise";
@@ -29,6 +37,7 @@ export type Post = {
     ratio: number | null;
   } | null;
   credit: number | null;
+  salon?: Salon;
 };
 export type Turn = { turn: number; name: Perspective; post: Post };
 export type Reading = {
@@ -86,13 +95,13 @@ const number = { type: "number", minimum: 0, maximum: 1e9 };
 const list = (items: Schema, maxItems: number) => ({ type: "array", items, maxItems });
 export const briefSchema = closed({
   objective: prose(400),
-  mode: { enum: modes },
+  mode: { enum: [...modes, "salon"] },
   turns: { enum: [4, 8] },
   seconds: int(300, 30),
   tokens: int(131072, 8192),
   experiments: { enum: [2, 4] },
 });
-export const postSchema = closed({
+const postFields = {
   move: { enum: ["note", "question", "disagree", "revise"] },
   text: prose(800),
   reply: ref,
@@ -109,6 +118,19 @@ export const postSchema = closed({
     ],
   },
   credit: ref,
+};
+export const postSchema = closed(postFields);
+const nullable = (schema: Schema) => ({ oneOf: [{ type: "null" }, schema] });
+export const salonPostSchema = closed({
+  ...postFields,
+  salon: closed({
+    question: nullable(prose(200)),
+    invite: nullable({ enum: PERSPECTIVES }),
+    response: nullable(
+      closed({ turn: int(8, 1), choice: { enum: ["accept", "decline"] } }),
+    ),
+    experiment: nullable(closed({ test: prose(200), falsifier: prose(200) })),
+  }),
 });
 const reading = closed({
   window: cite,
@@ -143,7 +165,11 @@ export const snapshotSchema = closed({
   secondsLeft: int(300),
   experiments: int(4),
   board: list(
-    closed({ turn: int(8, 1), name: { enum: PERSPECTIVES }, post: postSchema }),
+    closed({
+      turn: int(8, 1),
+      name: { enum: PERSPECTIVES },
+      post: { oneOf: [postSchema, salonPostSchema] },
+    }),
     8,
   ),
   readings: list(reading, 2),
@@ -161,6 +187,64 @@ export function checked<T>(raw: unknown, schema: Schema): T {
       : !x || typeof x !== "object" || Object.values(x).every(safe);
   if (!safe(raw)) throw new Error("Unsafe studio text");
   return raw as T;
+}
+
+const rotation: readonly Perspective[] = ["James", "Luca", "Jasmine", "Elena"];
+
+// These are pointers into the immutable board. Neither an invitation nor a
+// proposal buys a turn or changes a seat's research responsibility.
+export function salonAgenda(board: Turn[], name: Perspective, remaining: number) {
+  const answered = new Set(board.map((t) => t.post.salon?.response?.turn));
+  const peers = Array.from(
+    { length: remaining },
+    (_, i) => rotation[(board.length + 1 + i) % rotation.length]!,
+  );
+  return {
+    canInvite: [...new Set(peers.filter((peer) => peer !== name))],
+    invitationsToYou: board
+      .filter((t) => t.post.salon?.invite === name && !answered.has(t.turn))
+      .map((t) => t.turn),
+    collaborations: board.flatMap(({ post, turn }) => {
+      const r = post.salon?.response;
+      return r?.choice === "accept" ? [{ invitation: r.turn, acceptance: turn }] : [];
+    }),
+    questions: board.filter((t) => t.post.salon?.question).map((t) => t.turn),
+    proposals: board.filter((t) => t.post.salon?.experiment).map((t) => t.turn),
+  };
+}
+
+/** Both the host and the viewer validate edges against earlier turns only. */
+export function validPostLinks(
+  post: Post,
+  name: Perspective,
+  board: Turn[],
+  readings: Reading[],
+  mode: SessionMode,
+  remaining: number,
+) {
+  const reading = readings.find((r) => r.window === post.cite);
+  const parent = post.reply && board.find((t) => t.turn === post.reply);
+  if (
+    !reading ||
+    (post.reply !== null && !parent) ||
+    (post.credit !== null &&
+      !board.some((t) => t.turn === post.credit && t.post.artifact)) ||
+    (mode === "conventional" && (post.artifact || post.credit)) ||
+    (post.move === "disagree" && (!parent || parent.name === name)) ||
+    (post.move === "revise" && !parent)
+  )
+    return false;
+  if (mode !== "salon") return !post.salon;
+  const s = post.salon;
+  if (!s || (!board.length && !s.question) || remaining < 0) return false;
+  const agenda = salonAgenda(board, name, remaining);
+  return (
+    (!s.invite || agenda.canInvite.includes(s.invite)) &&
+    (!s.response || agenda.invitationsToYou.includes(s.response.turn)) &&
+    (post.artifact?.ratio == null ||
+      (post.artifact.kind === "diagram" &&
+        Math.abs(post.artifact.ratio - reading.ratio) <= 1e-5))
+  );
 }
 export function verifyChain(events: unknown, head: string) {
   if (!Array.isArray(events) || !events.length || events.length > 80) return false;
@@ -189,14 +273,22 @@ export function snapshotOf(raw: unknown, id: string): Snapshot {
     (s.phase === "complete" && (s.board.length !== s.brief.turns || !s.artifact)) ||
     s.reported > s.charged ||
     s.secondsLeft > s.brief.seconds ||
+    s.board.length > s.attempts ||
+    s.readings.length * 2 > s.experiments ||
+    s.readings.some((r, i) => r.window !== (i ? "long" : "short")) ||
     s.board.some(
       (t, i) =>
         t.turn !== i + 1 ||
-        t.name !== ["James", "Luca", "Jasmine", "Elena"][i % 4] ||
-        !s.readings.some((r) => r.window === t.post.cite) ||
-        (t.post.reply !== null && t.post.reply >= t.turn) ||
-        (t.post.credit !== null &&
-          (t.post.credit >= t.turn || !s.board[t.post.credit - 1]?.post.artifact)),
+        t.name !== rotation[i % rotation.length] ||
+        (i < 2 && t.post.cite === "long") ||
+        !validPostLinks(
+          t.post,
+          t.name,
+          s.board.slice(0, i),
+          s.readings,
+          s.brief.mode,
+          s.brief.turns - t.turn,
+        ),
     ) ||
     !Array.isArray(journal) ||
     !verifyChain(journal, journal.at(-1)?.sha256) ||
@@ -209,9 +301,24 @@ export function snapshotOf(raw: unknown, id: string): Snapshot {
     journal[0]?.data.generation !== "model" ||
     journal
       .filter((e) => e.generation === "model")
-      .some((e, i) => e.actor !== "rain-" + s.board[i]?.name.toLowerCase()) ||
+      .some((e, i) => {
+        const turn = s.board[i];
+        const reading = s.readings.find((r) => r.window === turn?.post.cite);
+        return (
+          !turn ||
+          !reading ||
+          e.actor !== "rain-" + turn.name.toLowerCase() ||
+          !Array.isArray(e.data.reading) ||
+          sha256Json(e.data.reading) !== sha256Json(reading.runs.map((r) => r.hash))
+        );
+      }) ||
     (journal.at(-1)?.kind === "episode.closed"
       ? journal.at(-1).data.phase !== s.phase ||
+        journal.at(-1).data.reason !== s.reason ||
+        journal.at(-1).data.charged !== s.charged ||
+        journal.at(-1).data.reported !== s.reported ||
+        journal.at(-1).data.attempts !== s.attempts ||
+        journal.at(-1).data.experiments !== s.experiments ||
         journal.at(-1).data.artifactHash !== s.artifactHash
       : !["running", "paused"].includes(s.phase)) ||
     sha256Json(
