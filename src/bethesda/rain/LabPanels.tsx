@@ -6,7 +6,16 @@ import { DiscoveryWorkbench } from "./DiscoveryWorkbench";
  * every capability, every number and every label. Text that came from R.A.I.N.
  * or a proposal is rendered as text — never as HTML, never as a link.
  */
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   CRITERIA_RULE,
   DEFINITION_SCHEMA,
@@ -932,6 +941,8 @@ function MathematicalSubstrate({
   );
 }
 
+const OpenStudio = lazy(() => import("./OpenStudio"));
+
 export function ResearchPanel({
   store,
   go,
@@ -944,6 +955,7 @@ export function ResearchPanel({
   onOpenWorlds?: () => void;
 }) {
   const m = store.meeting;
+  const [studio, setStudio] = useState(false);
   const [question, setQuestion] = useState(m?.record.question ?? "");
   const meetingId = m?.record.meeting_id;
   // Show the question the meeting answered, whichever way it arrived.
@@ -958,6 +970,14 @@ export function ResearchPanel({
   return (
     <div>
       <h2 className="text-base">Research Panel</h2>
+      <button type="button" className={button + " mt-2"} onClick={() => setStudio(true)}>
+        R.A.I.N. Open Studio · Experimental
+      </button>
+      {studio && (
+        <Suspense fallback={<p role="status">Loading oscillator replay…</p>}>
+          <OpenStudio close={() => setStudio(false)} />
+        </Suspense>
+      )}
       <DiscoveryWorkbench />
       {onOpenWorlds && (
         <section

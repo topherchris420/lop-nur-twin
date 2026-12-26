@@ -13,6 +13,7 @@ import { MAX_BODY_BYTES, createJevDecisionHandler } from "./server/jev/handler.j
 import { createLlmDecisionHandler } from "./server/llm/handler.js";
 import { createGlideDecisionHandler } from "./server/glide/handler.js";
 import { createRainHandler } from "./server/rain/handler.js";
+import { studioHandler } from "./server/rain/studio/handler.js";
 import { createInteropHandler } from "./server/rain/interop.js";
 import { isAllowedApiHost } from "./server/hostCheck.js";
 import { configureRuntime } from "./src/rain/runtime.js";
@@ -385,6 +386,15 @@ export default defineConfig(({ mode }) => ({
       "/api/rain/discovery",
       createDiscoveryHandler(loadEnv(mode, process.cwd(), "RAIN_"), process.cwd()),
       2048,
+    ),
+    decisionApi(
+      "rain-local-studio",
+      "/api/rain/studio",
+      studioHandler({
+        ...loadEnv(mode, process.cwd(), "RAIN_"),
+        VERCEL: process.env["VERCEL"],
+      }),
+      4096,
     ),
     rainInteropApi(loadEnv(mode, process.cwd(), "RAIN_")),
     rainApi(
