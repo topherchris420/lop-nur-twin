@@ -971,10 +971,10 @@ export function ResearchPanel({
     <div>
       <h2 className="text-base">Research Panel</h2>
       <button type="button" className={button + " mt-2"} onClick={() => setStudio(true)}>
-        R.A.I.N. Open Studio · Experimental
+        R.A.I.N. Open Studio · Research commons
       </button>
       {studio && (
-        <Suspense fallback={<p role="status">Loading oscillator replay…</p>}>
+        <Suspense fallback={<p role="status">Opening the research commons…</p>}>
           <OpenStudio close={() => setStudio(false)} />
         </Suspense>
       )}

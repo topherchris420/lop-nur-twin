@@ -1,15 +1,7 @@
 import { useEffect, useState } from "react";
-import episode from "../../../docs/benchmarks/rain-collaboration/episode-assumption-v1.json" with { type: "json" };
-import evidence from "../../../docs/benchmarks/rain-collaboration/evidence-E-assumption-v1.json" with { type: "json" };
-import { sha256Json } from "../../rain/sha256.js";
-import { verifyChain } from "./studioProtocol";
-
-const { sha256, ...body } = evidence;
+import { episode, evidence, intact } from "./commons";
+export { intact } from "./commons";
 const events = episode.journal;
-export const intact =
-  sha256 === episode.evidence_sha256 &&
-  sha256Json(body) === sha256 &&
-  verifyChain(events, evidence.provenance.journal_head_sha256);
 const stages = [
   "Open question",
   "Hypothesis",

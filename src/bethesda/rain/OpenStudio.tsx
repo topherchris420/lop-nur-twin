@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { MODEL_ID } from "../../rain/protocol";
 import { sha256Json } from "../../rain/sha256";
-import { MODEL_ROLES } from "../../rain/meeting/perspectives";
+import type { Sheet } from "./worksheet";
+import { ResearchCommons } from "./ResearchCommons";
+import { intact, sourceOf, type Note } from "./commons";
 import {
   briefSchema,
   checked,
@@ -11,7 +13,7 @@ import {
   type Brief,
   type Snapshot,
 } from "./studioProtocol";
-import { RecordDetail, StudioReplay } from "./StudioReplay";
+import { RecordDetail } from "./StudioReplay";
 import "./openStudio.css";
 
 const initial: Brief = {
@@ -56,9 +58,9 @@ const reviewSchema = closed({
   }),
   digest: hash,
 });
+const onLoopback = () => ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 async function call(action: string, args: object) {
-  if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname))
-    throw new Error("Local only");
+  if (!onLoopback()) throw new Error("Local only");
   const response = await fetch(studioPath, {
     method: "POST",
     redirect: "error",
@@ -70,90 +72,26 @@ async function call(action: string, args: object) {
   if (!response.ok) throw new Error("Studio unavailable");
   return (await response.json()) as unknown;
 }
-function LiveBoard({ s }: { s: Snapshot }) {
-  return (
-    <div className="os-columns">
-      <section>
-        <h4>
-          Shared board <small>Model · latest first</small>
-        </h4>
-        {s.board.length === 0 && <p>No accepted turns yet.</p>}
-        <ol reversed>
-          {[...s.board].reverse().map(({ name, post: p, turn }) => (
-            <li key={turn} className="os-entry">
-              <span>
-                <b>{name}</b> · {p.move} {p.reply && " → #" + p.reply}{" "}
-                <small>#{turn}</small>
-              </span>
-              <small>{MODEL_ROLES[name]} · model</small>
-              <p>{p.text}</p>
-              <strong>{p.decision}</strong> · {p.cite} window{" "}
-              {p.credit && " · credits #" + p.credit}
-              <RecordDetail
-                label="Cited simulation"
-                value={s.readings.find((r) => r.window === p.cite)}
-              />
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section>
-        <h4>
-          Artifacts <small>Explanatory only</small>
-        </h4>
-        {!s.board.some((t) => t.post.artifact) && <p>No artifacts contributed.</p>}
-        {s.board.map(
-          ({ turn, name, post }) =>
-            post.artifact && (
-              <figure key={turn}>
-                <figcaption>
-                  #{turn} · {name} · {post.artifact.kind}
-                </figcaption>
-                <pre>{post.artifact.text}</pre>
-                {post.artifact.ratio !== null && (
-                  <p>Proposed A/B · {post.artifact.ratio}</p>
-                )}
-                <RecordDetail
-                  label={"Source · " + post.cite + " window"}
-                  value={s.readings.find((r) => r.window === post.cite)}
-                />
-              </figure>
-            ),
-        )}
-        <h4>Simulation records</h4>
-        {s.readings.map((r) => (
-          <RecordDetail
-            key={r.window}
-            label={r.window + " · A/B " + r.ratio.toFixed(6) + " · " + r.verdict}
-            value={r}
-          />
-        ))}
-        <p className="os-note">
-          The host judges each finite window. Model decisions about steady response remain
-          proposals. No claims enter the registry.
-        </p>
-        <RecordDetail
-          label="Inspect collaboration ledger"
-          value={JSON.parse(s.journal)}
-        />
-        {s.artifactHash && (
-          <RecordDetail
-            label="Meeting file and checked SHA-256"
-            value={{ sha256: s.artifactHash, file: JSON.parse(s.artifact ?? "null") }}
-          />
-        )}
-      </section>
-    </div>
-  );
-}
-function Live({ back }: { back: () => void }) {
-  const [brief, edit] = useState(initial),
+type Memory = {
+  shelf: { notes: Note[]; sessions: Snapshot[]; sheets: Sheet[] };
+  file: (s: Sheet) => void;
+  add: (note: Note) => void;
+};
+function Live({
+  back,
+  seed,
+  archive,
+  ...memory
+}: Memory & { back: () => void; seed: Brief; archive: (s: Snapshot) => void }) {
+  const [brief, edit] = useState(seed),
     [review, show] = useState<Review | null>(null);
   const [prefix, type] = useState(""),
     [direction, setDirection] = useState("");
   const [s, display] = useState<Snapshot | null>(null),
     [error, fail] = useState("");
-  const [busy, lock] = useState(false);
+  const [uncertain, setUncertain] = useState(false);
+  const [busy, lock] = useState(false),
+    [advancing, wait] = useState(false);
   const key = useRef(""),
     sequence = useRef(0);
   const active = s && (s.phase === "running" || s.phase === "paused");
@@ -171,7 +109,8 @@ function Live({ back }: { back: () => void }) {
   }, []);
   async function act(action: string, extra: object = {}) {
     const ticket = ++sequence.current;
-    if (action !== "advance") lock(true);
+    if (action === "advance") wait(true);
+    else lock(true);
     fail("");
     try {
       if (action === "review") {
@@ -195,42 +134,41 @@ function Live({ back }: { back: () => void }) {
             pattern: "^[a-f0-9]{32}$",
           }),
       );
+      const opened = JSON.parse(next.journal)[0].data;
       if (
         !review ||
+        opened.authorization !== review.digest ||
+        opened.A !== review.scope.A ||
+        opened.B !== review.scope.B ||
+        opened.roster !== review.scope.roster ||
+        sha256Json(opened.oscillator) !== sha256Json(review.scope.oscillator) ||
         next.model !== review.scope.model ||
         sha256Json(next.brief) !== sha256Json(review.scope.brief)
       )
         throw new Error();
+      setUncertain(false);
       display(next);
       if (action === "redirect") setDirection("");
-      if (!["running", "paused"].includes(next.phase)) key.current = "";
+      if (!["running", "paused"].includes(next.phase)) {
+        key.current = "";
+        archive(next);
+      }
     } catch {
+      if (ticket === sequence.current && action === "start") setUncertain(true);
       if (ticket === sequence.current)
         fail(
           action === "review"
-            ? "Live studio requires an enabled local lab and an authorized loopback model. Check your limits or return to replay."
-            : "No confirmed update. Automatic turns stopped. Check session status or close to request an end.",
+            ? "Live studio requires an enabled local lab and an authorized loopback model. Check your limits or return to the commons."
+            : "No confirmed update. Check session status or close to request an end.",
         );
     } finally {
-      if (ticket === sequence.current) lock(false);
+      if (ticket === sequence.current) {
+        lock(false);
+        wait(false);
+      }
     }
   }
-  // Always use the latest session capability. No autonomous server polling or background loop.
-  const advance = useRef(act);
-  useEffect(() => {
-    advance.current = act;
-  });
-  useEffect(() => {
-    if (!s || !active || error || busy) return;
-    const timer = setTimeout(
-      () =>
-        void (s.phase === "running"
-          ? advance.current("advance", { expected: s.attempts })
-          : advance.current("status")),
-      s.phase === "running" ? 900 : 3000,
-    );
-    return () => clearTimeout(timer);
-  }, [s, active, error, busy]);
+  // Never dispatch on a timer, a render, a resume or a visibility change.
   return (
     <>
       {error && (
@@ -242,6 +180,12 @@ function Live({ back }: { back: () => void }) {
         <div className="os-setup">
           <section>
             <span>Local model session · Experimental</span>
+            {!onLoopback() && (
+              <p className="rc-red">
+                Preview only. You can explore the brief here. Review and authorization
+                require an enabled local lab.
+              </p>
+            )}
             <h3>Review the research brief</h3>
             <fieldset disabled={!!review || busy}>
               <label>
@@ -260,6 +204,7 @@ function Live({ back }: { back: () => void }) {
                     edit({ ...brief, mode: e.target.value as Brief["mode"] })
                   }
                 >
+                  <option value="salon">Open salon · choose a question</option>
                   <option value="creative">Creative exploration</option>
                   <option value="conventional">Conventional</option>
                 </select>
@@ -310,7 +255,17 @@ function Live({ back }: { back: () => void }) {
             {!review && (
               <button
                 className="os-primary"
-                disabled={busy}
+                disabled={
+                  busy ||
+                  !onLoopback() ||
+                  !brief.objective.trim() ||
+                  brief.tokens < 8192 ||
+                  brief.tokens > 131072 ||
+                  !Number.isInteger(brief.tokens) ||
+                  !Number.isInteger(brief.seconds) ||
+                  brief.seconds < 30 ||
+                  brief.seconds > 300
+                }
                 onClick={() => void act("review")}
               >
                 Review limits and model
@@ -328,44 +283,70 @@ function Live({ back }: { back: () => void }) {
                   label="Authorization scope"
                   value={{ ...review.scope, key: "private" }}
                 />
-                <label>
-                  Enter the first 8 characters of <b>{review.digest.slice(0, 8)}</b>
-                  <input
-                    autoComplete="off"
-                    maxLength={8}
-                    value={prefix}
-                    onChange={(e) => type(e.target.value)}
-                  />
-                </label>
-                <button
-                  disabled={busy || prefix !== review.digest.slice(0, 8)}
-                  className="os-primary"
-                  onClick={() => void act("start", { prefix, reviewed: true })}
-                >
-                  Authorize this session
-                </button>
-                <button
-                  disabled={busy}
-                  onClick={() => {
-                    show(null);
-                    type("");
-                    fail("");
-                  }}
-                >
-                  Edit
-                </button>
+                {uncertain ? (
+                  <>
+                    <button disabled={busy} onClick={() => void act("status")}>
+                      Check status
+                    </button>
+                    <button className="os-stop" onClick={() => void act("end")}>
+                      End session
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <label>
+                      Enter the first 8 characters of <b>{review.digest.slice(0, 8)}</b>
+                      <input
+                        autoComplete="off"
+                        maxLength={8}
+                        value={prefix}
+                        onChange={(e) => type(e.target.value)}
+                      />
+                    </label>
+                    <button
+                      disabled={busy || prefix !== review.digest.slice(0, 8)}
+                      className="os-primary"
+                      onClick={() => void act("start", { prefix, reviewed: true })}
+                    >
+                      Authorize this session
+                    </button>
+                    <button
+                      disabled={busy}
+                      onClick={() => {
+                        show(null);
+                        type("");
+                        fail("");
+                      }}
+                    >
+                      Edit
+                    </button>
+                  </>
+                )}
               </>
             )}
             <button disabled={busy} onClick={back}>
-              Back to replay
+              Back to commons
             </button>
           </section>
           <section>
             <h4>One synthetic oscillator</h4>
+            {brief.mode === "salon" && (
+              <p>
+                <b>Open salon.</b> James chooses a question inside your objective. Each
+                seat may branch, invite a colleague, decline, disagree, propose a test
+                with a falsifier, or contribute an artifact. No extra run follows a
+                proposal. Eight turns allow a second exchange.
+              </p>
+            )}
+            <p>
+              <b>Manual advance.</b> Authorization starts the clock. Each press allows one
+              attempt. Time continues while you read. The session uses its own synthetic
+              inputs, separate from Demonstration B.
+            </p>
             <p>
               James proposes, Luca designs, Jasmine challenges and Elena checks. Each may
-              start a thread. Creative sessions allow original text sketches, diagrams,
-              poetry and analogies.
+              start a thread. Creative sessions and salons allow original text sketches,
+              diagrams, poetry and analogies.
             </p>
             <p>
               The host compares two drives over 10 seconds, then optionally over at least
@@ -383,8 +364,8 @@ function Live({ back }: { back: () => void }) {
               and cancels an in-flight turn without a refund.
             </p>
             <p>
-              Records are temporary. Closing requests an end. A review expires after two
-              minutes.
+              Records are temporary. Closing requests an end and clears this view. A
+              review expires after two minutes.
             </p>
           </section>
         </div>
@@ -393,8 +374,7 @@ function Live({ back }: { back: () => void }) {
           <div className="os-pinned">
             <header className="os-objective">
               <span>
-                {/fixture|test-local/i.test(s.model) ? "Transport fixture" : "Live model"}{" "}
-                · {s.model} · {s.brief.mode}
+                {sourceOf(s)} · {s.model} · {s.brief.mode}
               </span>
               <h3>{s.brief.objective}</h3>
               {s.redirects.slice(-1).map((r, i) => (
@@ -412,6 +392,15 @@ function Live({ back }: { back: () => void }) {
             <div className="os-tools">
               {active ? (
                 <>
+                  {s.phase === "running" && (
+                    <button
+                      className="os-primary"
+                      disabled={busy || advancing || !!error}
+                      onClick={() => void act("advance", { expected: s.attempts })}
+                    >
+                      {advancing ? "Waiting for turn…" : "Advance one turn"}
+                    </button>
+                  )}
                   <button
                     disabled={busy || !!error}
                     onClick={() => void act(s.phase === "running" ? "pause" : "resume")}
@@ -435,25 +424,21 @@ function Live({ back }: { back: () => void }) {
                       </button>
                     </>
                   )}
-                  {error && (
+                  {(!advancing || error) && (
                     <button disabled={busy} onClick={() => void act("status")}>
                       Check status
                     </button>
                   )}
-                  <button
-                    className="os-stop"
-                    disabled={busy}
-                    onClick={() => void act("end")}
-                  >
+                  <button className="os-stop" onClick={() => void act("end")}>
                     End session
                   </button>
                 </>
               ) : (
-                <button onClick={back}>Return to replay</button>
+                <button onClick={back}>Return to commons</button>
               )}
             </div>
           </div>
-          <LiveBoard s={s} />
+          <ResearchCommons {...memory} session={s} />
         </>
       )}
     </>
@@ -461,7 +446,35 @@ function Live({ back }: { back: () => void }) {
 }
 export default function OpenStudio({ close }: { close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null),
-    [live, setLive] = useState(false);
+    [seed, prepare] = useState<Brief | null>(null);
+  const [notes, note] = useState<Note[]>([]),
+    [sessions, save] = useState<Snapshot[]>([]);
+  const [sheets, file] = useState<Sheet[]>([]);
+  const memory: Memory = {
+    shelf: { notes, sessions, sheets },
+    file: (sheet) =>
+      file((old) =>
+        old.some((x) => x.scope.index === sheet.scope.index) ? old : [...old, sheet],
+      ),
+    add: (n) => note((old) => [...old, n]),
+  };
+  function setup(question?: string) {
+    prepare(
+      question
+        ? {
+            ...initial,
+            mode: "salon",
+            turns: 8,
+            seconds: 300,
+            tokens: 131072,
+            objective:
+              "Study the simulated oscillator. Explore the following question within the available readings. " +
+              question,
+          }
+        : initial,
+    );
+    dialog.current?.scrollTo(0, 0);
+  }
   useEffect(() => {
     const d = dialog.current!;
     d.showModal();
@@ -476,17 +489,55 @@ export default function OpenStudio({ close }: { close: () => void }) {
       onKeyDown={(e) => e.stopPropagation()}
     >
       <div className="os-title">
+        <svg
+          viewBox="0 0 44 44"
+          width="39"
+          height="39"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          {[0, 30, 60, 90, 120, 150].map((n) => (
+            <ellipse
+              key={n}
+              cx="22"
+              cy="22"
+              rx="8"
+              ry="20"
+              transform={"rotate(" + n + " 22 22)"}
+            />
+          ))}
+        </svg>
         <h2 id="os-title">R.A.I.N. Open Studio</h2>
-        <small>Experimental observatory</small>
-        <button onClick={close}>Close studio</button>
+        <small>Research commons</small>
+        {!seed && intact && (
+          <button className="os-primary" onClick={() => setup()}>
+            New session
+          </button>
+        )}
+        <button aria-label="Close studio" onClick={close}>
+          Close
+        </button>
       </div>
-      {live ? (
-        <Live back={() => setLive(false)} />
+      {!intact ? (
+        <p role="alert">Recording integrity check failed. Studio unavailable.</p>
+      ) : seed ? (
+        <Live
+          {...memory}
+          seed={seed}
+          archive={(s) => save((old) => [...old, s])}
+          back={() => {
+            prepare(null);
+            dialog.current?.scrollTo(0, 0);
+          }}
+        />
       ) : (
-        <StudioReplay setup={() => setLive(true)} />
+        <ResearchCommons {...memory} setup={setup} />
       )}
       <footer>
-        Research roles describe software behavior. No sentience is inferred.
+        Local only · Notes, worksheets and session copies clear when you close the studio.
+        Research roles describe software behavior.
       </footer>
     </dialog>
   );
