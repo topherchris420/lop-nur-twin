@@ -49,7 +49,47 @@ testable. The first drawing deliberately leaves out mass and damping.
   only until the dialog closes. For a private copy, select the JSON in
   **Archive** before closing. This is a read-only export with no capability
   key. The server may retain an ended in-memory job until replacement or
-  timed cleanup. No background sync, import, shared registry or auto-save.
+  timed cleanup. No background sync, notebook import, shared registry or auto-save.
+
+## Urban Studio
+
+Select **Urban Studio** in the commons outside a live session. Start with Half
+Street SW in Washington, DC, or visit [Mannahatta × OpenCities](https://phaseroot.vercel.app/city),
+choose a lot and load its local screening JSON here. Only the three public
+tour stop IDs can appear in a return link to Mannahatta. A custom outline
+stays in the tab. The city viewer and its attribution stay on Mannahatta.
+
+Choose **Start design round**, then move the assumed entrance. James places a
+rain garden opposite it. Jasmine tests paving at the threshold. Luca splits
+the planting between two margins. Elena asks how to separate two trials on
+one site. Select each name to see a plan and another seat’s objection. Pin
+a sketch, change the entrance, then pin another to compare. **Exhibit all
+four** replaces the local display with the current set. Entering live setup,
+ending the round or closing Open Studio clears it.
+
+These four roles are scripted. They never send a prompt, start a model,
+write a claim or change a simulation. Their north-up diagrams cut strips
+from the outline until the **area** matches the requested share. An irregular
+boundary can produce separate patches. A tree border represents an idea,
+without a tree count or runoff credit. The assumed entrance, circulation,
+grade, soil and physical fit all need field checks.
+
+The screening panel repeats Mannahatta’s central estimates for two
+**separate** interventions against an all-asphalt baseline. Do not add the
+two or use them as predictions for the drawings. The local reader checks
+the closed `mannahatta-urban-v1` shape, size (8 KiB), source syntax,
+bounds, outline geometry and basic volume consistency. It cannot establish
+authenticity or field accuracy. Imports stay outside the notebook and archive.
+
+[Example outline](../src/bethesda/rain/urban-example.json) ©
+[OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+[Way 48110941](https://www.openstreetmap.org/way/48110941), version 8, from
+Mannahatta’s December 26, 2026 snapshot. The final repeated vertex is omitted.
+The reference screen uses one inch of rain, a 6% garden and 30% paving.
+Keep the attribution with this outline and publish database derivatives
+under ODbL. See [NOTICE](../NOTICE) and the
+[OpenCities data terms](https://github.com/william-wei-zhu/opencities/blob/main/DATA-LICENSE.md).
 
 ## A ten-second worksheet
 

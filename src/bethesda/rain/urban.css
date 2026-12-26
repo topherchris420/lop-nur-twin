@@ -1,0 +1,85 @@
+.os .urban a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.os .urban-file {
+  display: block;
+  margin-top: 20px;
+  font-weight: 600;
+}
+.os .urban-file input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  background: var(--sheet);
+}
+.os .urban-trees {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.os .urban-trees input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--blue);
+}
+.os .urban-screen,
+.os .urban-wall {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.os .urban-screen .rc-values {
+  gap: 16px;
+}
+.os .urban-screen .rc-values dd {
+  font-size: 21px;
+}
+.os .urban .urban-options {
+  margin-top: 10px;
+}
+.os .urban-options div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  border-bottom: 1px dotted var(--line);
+  padding: 6px 0;
+}
+.os .urban-options dd {
+  font-weight: bold;
+  color: var(--blue);
+}
+.os .urban h5 {
+  font:
+    25px/1.12 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.os .urban figure p {
+  font-size: 15px;
+}
+.os .urban figure .os-note,
+.os .urban figure .urban-key {
+  font-size: 12px;
+}
+.os .urban-key {
+  padding-block: 8px;
+  border-block: 1px solid var(--line);
+}
+.os .urban-wall > h4 {
+  margin: 12px 32px 0;
+}
+@media (min-width: 801px) {
+  .os .urban-wall .os-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px 20px;
+  }
+}
+@media (max-width: 800px) {
+  .os .urban-wall > h4 {
+    margin-inline: 16px;
+  }
+}
