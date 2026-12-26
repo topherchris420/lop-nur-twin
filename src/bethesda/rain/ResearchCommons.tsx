@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { MODEL_ROLES, type Perspective } from "../../rain/meeting/perspectives";
 import {
   companion,
@@ -15,7 +15,10 @@ import type { Sheet } from "./worksheet";
 import { Plate, Bench, Readings } from "./Instruments";
 import type { Snapshot, Turn } from "./studioProtocol";
 
-type View = "Board" | "Notebooks" | "Workbench" | "Gallery" | "Archive" | "Replay";
+const UrbanStudio = lazy(() => import("./UrbanStudio"));
+
+type View =
+  "Board" | "Notebooks" | "Workbench" | "Gallery" | "Archive" | "Replay" | "Urban Studio";
 const seats: Perspective[] = ["James", "Luca", "Jasmine", "Elena"];
 const sections: View[] = ["Board", "Notebooks", "Workbench", "Gallery", "Archive"];
 type Shelf = { notes: Note[]; sessions: Snapshot[]; sheets: Sheet[] };
@@ -286,6 +289,7 @@ function Archive({ session: s, shelf, setup }: Props) {
 
 export function ResearchCommons(props: Props) {
   const { session: s, setup, shelf, add, file } = props;
+  const [urbanVisited, visitUrban] = useState(false);
   const [view, change] = useState<View>("Board"),
     [seat, choose] = useState<Perspective>("James"),
     [draft, write] = useState(""),
@@ -300,23 +304,33 @@ export function ResearchCommons(props: Props) {
     proposals = board.filter((t) => t.post.salon?.experiment);
   const source = s ? s.id : "Demonstration B";
   function open(v: View) {
+    if (v === "Urban Studio") visitUrban(true);
     change(v);
     document.querySelector(".os[open]")?.scrollTo(0, 0);
   }
   return (
     <>
       <nav aria-label="Research commons" className="rc-nav">
-        {(s ? sections : [...sections, "Replay" as const]).map((v) => (
-          <button
-            key={v}
-            aria-current={view === v ? "page" : undefined}
-            onClick={() => open(v)}
-          >
-            {v}
-          </button>
-        ))}
-        <small>{sourceOf(s)}</small>
+        {(s ? sections : [...sections, "Replay" as const, "Urban Studio" as const]).map(
+          (v) => (
+            <button
+              key={v}
+              aria-current={view === v ? "page" : undefined}
+              onClick={() => open(v)}
+            >
+              {v}
+            </button>
+          ),
+        )}
+        <small>{view === "Urban Studio" ? "Scripted designs" : sourceOf(s)}</small>
       </nav>
+      {!s && urbanVisited && (
+        <div hidden={view !== "Urban Studio"}>
+          <Suspense fallback={<p role="status">Opening the drawing table…</p>}>
+            <UrbanStudio />
+          </Suspense>
+        </div>
+      )}
       <div className="rc-page" key={view}>
         {view === "Board" && (
           <div className={s ? "os-columns" : "os-columns rc-board"}>

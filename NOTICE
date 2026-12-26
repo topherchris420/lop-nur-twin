@@ -199,3 +199,18 @@ connectome. Nature (2026), https://doi.org/10.1038/s41586-026-10735-w, and the
 Dataverse deposit. The results in `docs/benchmarks/fly-neural/banc/` are model
 outputs derived from BANC data and carry its terms
 (`docs/benchmarks/fly-neural/banc/LICENSE.md`).
+
+R.A.I.N. Urban Studio
+---------------------
+
+The example in src/bethesda/rain/urban-example.json contains the open ring
+of OpenStreetMap way 48110941, version 8, via Mannahatta (snapshot on
+2026-12-26). The outline is © OpenStreetMap contributors, available under
+the Open Database License 1.0 (ODbL). Keep the credit and share published
+derivatives of the database under ODbL. The screening estimates are from
+Mannahatta. OpenCities provides the external city viewer via Mannahatta.
+https://www.openstreetmap.org/way/48110941
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://github.com/topherchris420/cognisync-terrain-weaver
+https://github.com/william-wei-zhu/opencities/blob/main/DATA-LICENSE.md
