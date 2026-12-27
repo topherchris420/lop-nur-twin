@@ -248,11 +248,13 @@ describe("authority, by construction", () => {
           /<a\s+href="\/rain-reasoning\/index\.html"\s+target="_blank"\s+rel="noopener noreferrer"\s*>\s*Open the Algorithmic Reasoning Workshop \(new tab\)\s*<\/a>/g;
         const fixed = text.match(hostWorkshop);
         expect(fixed).toHaveLength(1);
+        const fixedLink = fixed?.[0];
+        if (!fixedLink) throw new Error("missing offline workshop link");
         for (const unsafe of [
-          fixed![0]!.replace('href="/rain-reasoning/index.html"', "href={modelUrl}"),
-          fixed![0]!.replace("/rain-reasoning/index.html", "https://example.com"),
-          fixed![0]!.replace('target="_blank"', 'target="_blank" onClick={modelAction}'),
-          fixed![0]!.replace(
+          fixedLink.replace('href="/rain-reasoning/index.html"', "href={modelUrl}"),
+          fixedLink.replace("/rain-reasoning/index.html", "https://example.com"),
+          fixedLink.replace('target="_blank"', 'target="_blank" onClick={modelAction}'),
+          fixedLink.replace(
             "Open the Algorithmic Reasoning Workshop (new tab)",
             "{modelText}",
           ),
