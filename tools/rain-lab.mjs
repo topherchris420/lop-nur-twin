@@ -270,7 +270,8 @@ async function enterBethesda(s, origin) {
   // The twin is up: its HUD, or without WebGL the fallback that stands in for it.
   await s.waitFor(
     () =>
-      document.body.innerText.includes("EVIDENCE TIMELINE") ||
+      // The evidence key is on every screen; a phone starts with the timeline folded.
+      document.body.innerText.includes("EVIDENCE STATUS") ||
       document.body.innerText.includes("could not start WebGL"),
   );
   await s.page.keyboard.press("Backquote");

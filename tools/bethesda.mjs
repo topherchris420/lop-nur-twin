@@ -420,13 +420,8 @@ try {
       return [to[0] - from[0], to[1] - from[1]];
     };
     await phone.goto(origin + "/?quality=1", { waitUntil: "domcontentloaded" });
-    await phone.waitForFunction(
-      () => document.body.innerText.includes("EVIDENCE TIMELINE"),
-      {
-        polling: 100,
-        timeout: 90000,
-      },
-    );
+    // A phone starts with the panels folded, so the evidence key says it is up.
+    await until(() => document.body.innerText.includes("EVIDENCE STATUS"));
     // The phone's way in: the site index takes Bethesda's coordinates.
     await phone.evaluate(() =>
       [...document.querySelectorAll("button")]
