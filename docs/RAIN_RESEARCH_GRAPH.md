@@ -1,8 +1,36 @@
 # R.A.I.N. Research Observatory · Research graph
 
-Open **Worlds → R.A.I.N. Lab → Research Panel → R.A.I.N. Open Studio → Workbench → Research graph** outside a live session. The exhibit and benchmark use fictional records with explicit links. No papers, models, study cases or network services are needed. Nothing goes into a journal or changes an authorization. Leaving the instrument clears its controls.
+Open **Worlds → R.A.I.N. Lab → Research Panel → R.A.I.N. Open Studio → Workbench → Research graph** outside a live session. **Trace links** and **Benchmark** use fictional records. **Evidence pilot** opens a separate, read-only graph of manuscript passages. No model or network service is needed. Nothing enters a journal, changes an authorization or seeds a study.
 
-## What depends on a clock?
+## Evidence pilot
+
+Start with **What missed tolerance?** Select **Reconstruction rules** to see the two-hop path through the independent reconstruction. Lower the limit to one hop. The target becomes unresolved. Restore the limit and inspect **12 findings retained** from the miss. That link qualifies a claim and cannot carry a dependency path.
+
+| Reading         | What to inspect                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DRR revisions   | The [review](RAIN_LITERATURE_REVIEW.md#dynamic-resonance-rooting-which-version-to-read) links the historical Computational Framework to November 2026 v3. Friction Mechanism is a separate proposal with no revision link. The guarantee assumes independent, circularly stationary coordinates and uniform full-group rotations. The pinned manuscript treats calibration of restricted offsets separately.                                  |
+| DRR outcomes    | Twelve reconstructed findings held. None of 123 comparisons reached significance after Holm correction. This leaves equivalence open. The reverse correlation at φ = 0.9 missed the 0.01 tolerance (0.228 versus 0.2177). All three external holdouts missed their registered claims. Follow each to its own reported outcome.                                                                                                                |
+| Coherence Depth | Under **Can the error figures stand?**, follow the percentages to Proposition 12 and step (39). The [endpoint counterexample](RAIN_LITERATURE_REVIEW.md#coherence-depth) contradicts the general pointwise step. Withdrawal of the bound is a review recommendation. The manuscript itself withdraws the above-one criterion and its detection rates. Examine the finite-grid assumption, rate ceiling and omitted summation term separately. |
+
+The 34 records and 38 directed links are editorial readings. Each link states a reason and cites both endpoints. Select **Inspect any record** to reach disconnected records. A path follows only _assumes_, _requires_ and _tests_ under the same two checked algorithms as the synthetic exhibit. Revision, contradiction, limitation and other context remain visible in their original direction. No similarity search, experiment replay or inference of scientific truth is involved.
+
+### Checking the source passages
+
+The pilot cites three files in the [17-document snapshot](../src/rain/data/source.json), the review, and two external DRR files. The other fourteen corpus entries have no curated links yet. Corpus paths name decoded entries inside [the pinned bundle](https://github.com/topherchris420/lop-nur-twin/blob/d043d03f5d05637510b4a994137858897b6090fe/src/rain/data/corpus.json). The manifest records the original library revision. This check uses the preserved import directly. The review and DRR sources are separate from the citation corpus.
+
+[Passages](../src/bethesda/rain/evidencePassages.json) preserve the source text, including line breaks and imperfect mathematical typography. Inspect the file SHA-256, one-based inclusive lines and half-open UTF-16 offsets in the reader. Source addresses are plain text. Only excerpts travel to the browser. The [graph](../src/bethesda/rain/evidencePilot.ts) and passages share a canonical SHA-256 of `a79277d7511446573460e51d011311ccd6cd91c3e3c894f86b238833ab445fd0`. This detects changes to the reviewed snapshot. It is neither a signature nor an independent replication.
+
+Run from the checkout root with Node 22.18 or later. The offline check verifies the corpus and manifest pins, checks 22 local excerpts against the actual documents and binds all 38 excerpts to the graph digest. To recheck the other 16 against full source files, supply unmodified copies of [v3 main.tex](https://github.com/topherchris420/dynamic-resonance-rooting/blob/1b1ab6b7372d3457c5a2760789f60d2def3dc49d/paper/drr-v3/main.tex) and the [reconstruction README](https://github.com/topherchris420/dynamic-resonance-rooting/blob/715267186343866511dc2201548444a3e7707b76/results/expected/v3_reconstruction/README.md) in that order. The checker makes no network requests.
+
+```sh
+node scripts/run-ts.mjs scripts/verify-evidence-pilot.ts
+node scripts/run-ts.mjs scripts/verify-evidence-pilot.ts /path/to/main.tex /path/to/README.md
+node_modules/.bin/vitest run src/bethesda/rain/evidencePilot.test.ts src/bethesda/rain/researchTraversal.test.ts --maxWorkers=1
+```
+
+For a new reading, review the exact quote and surrounding context before updating the pins. Keep historical files intact. The traversal test compares both engines with independent all-pairs distances for every start, both directions and every cap from 0 through 33. The synthetic benchmark below is unchanged.
+
+## Synthetic example · What depends on a clock?
 
 Start at **Clock sync**. Two hypotheses, three trials and two draft papers depend on it in the sample. Select **Echo paper** and set aside **L01**. The direct assumption behind the echo estimate disappears from the search. The draft remains reachable through the phase hypothesis and joint trial. Restore the link and reverse the search to work from the paper back to its inputs.
 

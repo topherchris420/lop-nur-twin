@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { mulberry32 } from "../../lib/noise";
 import {
   benchmark,
@@ -573,40 +573,53 @@ function Benchmarks() {
   );
 }
 
+const EvidencePilot = lazy(() => import("./EvidencePilotView"));
+
 export default function ResearchGraph() {
-  const [bench, show] = useState(false);
+  const [view, show] = useState("sample");
+  const pilot = view === "pilot";
   return (
     <section className="rg" aria-label="Research Observatory">
       <div className="rg-head">
         <div>
           <div className="rg-kicker">
-            R.A.I.N. &nbsp; / &nbsp; Synthetic research graphs
+            R.A.I.N. &nbsp; / &nbsp;{" "}
+            {pilot ? "Evidence pilot" : "Synthetic research graphs"}
           </div>
           <h3>
             Research <em>Observatory</em>
           </h3>
         </div>
         <div className="rg-tabs" role="group" aria-label="Observatory view">
-          <button aria-pressed={!bench} onClick={() => show(false)}>
+          <button aria-pressed={view === "sample"} onClick={() => show("sample")}>
             Trace links
           </button>
-          <button aria-pressed={bench} onClick={() => show(true)}>
+          <button aria-pressed={view === "benchmark"} onClick={() => show("benchmark")}>
             Benchmark
+          </button>
+          <button aria-pressed={pilot} onClick={() => show("pilot")}>
+            Evidence pilot
           </button>
         </div>
       </div>
-      <div hidden={bench}>
+      <div hidden={view !== "sample"}>
         <p className="rg-question">
           If the sensor clocks drift, which studies need another look? Select a record to
           trace its dependencies.
         </p>
         <Links />
       </div>
-      <div hidden={!bench}>
+      <div hidden={view !== "benchmark"}>
         <Benchmarks />
       </div>
+      {pilot && (
+        <Suspense fallback={<p role="status">Opening passages…</p>}>
+          <EvidencePilot />
+        </Suspense>
+      )}
       <div className="rg-foot">
-        Fictional records · Read-only demonstration · No model or live study
+        {pilot ? "Curated source passages" : "Fictional records"} · Read-only
+        demonstration · No model or live study
       </div>
     </section>
   );

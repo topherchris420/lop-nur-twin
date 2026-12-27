@@ -1,0 +1,352 @@
+{
+  "sources": {
+    "framework": {
+      "kind": "Corpus",
+      "repository": "topherchris420/lop-nur-twin",
+      "commit": "d043d03f5d05637510b4a994137858897b6090fe",
+      "path": "Dynamic Resonance Rooting.md",
+      "sha256": "f34bf5c23db820e84ea959169ead030c1e0cd2c92a40b7c1e587eb1ebb2facd6"
+    },
+    "friction": {
+      "kind": "Corpus",
+      "repository": "topherchris420/lop-nur-twin",
+      "commit": "d043d03f5d05637510b4a994137858897b6090fe",
+      "path": "Dynamic Resonance Rooting (Friction Mechanism).md",
+      "sha256": "2f441329852bcbd0e8e2ea6756475b9eac0b49ee644b98a55636907d0e352cf0"
+    },
+    "depth": {
+      "kind": "Corpus",
+      "repository": "topherchris420/lop-nur-twin",
+      "commit": "d043d03f5d05637510b4a994137858897b6090fe",
+      "path": "Coherence Depth.md",
+      "sha256": "6db049aa84d216ba563769bd7ba7893b61cc1f5f2d335355374b46a4a7a648e6"
+    },
+    "review": {
+      "kind": "Review",
+      "repository": "topherchris420/lop-nur-twin",
+      "commit": "d043d03f5d05637510b4a994137858897b6090fe",
+      "path": "docs/RAIN_LITERATURE_REVIEW.md",
+      "sha256": "564f85570d7a88a2bb7c570cbf7a232687fe6949a4c74396e62558326d6b9fec"
+    },
+    "v3": {
+      "kind": "Manuscript",
+      "repository": "topherchris420/dynamic-resonance-rooting",
+      "commit": "1b1ab6b7372d3457c5a2760789f60d2def3dc49d",
+      "path": "paper/drr-v3/main.tex",
+      "sha256": "56a9cc70701be918c3dedb38d410aa213b96cb0eb4064a0f2d49a174f569c611"
+    },
+    "reconstruction": {
+      "kind": "Reconstruction",
+      "repository": "topherchris420/dynamic-resonance-rooting",
+      "commit": "715267186343866511dc2201548444a3e7707b76",
+      "path": "results/expected/v3_reconstruction/README.md",
+      "sha256": "52925afc197d6f8e5af81683d379dc66fb33ed85201591362edb4f30c278144e"
+    }
+  },
+  "passages": {
+    "diagnostic": {
+      "source": "framework",
+      "first": 111,
+      "last": 115,
+      "start": 6860,
+      "end": 7176,
+      "quote": "Rooting should be read as diagnostic influence evidence, not causal\nidentification. DRR reports should therefore avoid phrases such as proves\ncontrol, proves causality, or predicts policy. The correct language is that\nDRR detects candidate lead-lag structure whose scientific meaning\nrequires independent validation."
+    },
+    "oscillator": {
+      "source": "framework",
+      "first": 185,
+      "last": 189,
+      "start": 10158,
+      "end": 10479,
+      "quote": "The reproduction harness evaluates a synthetic coupled-oscillator\nbenchmark with a known target frequency and known directed lag. A live\nrun reports exact frequency recovery at 12.5 Hz, zero frequency error, a\nresonance depth of 0.9043, and detection of the expected edge dim_0 ->\ndim_1 at lag 2 using lagged correlation."
+    },
+    "benchmark": {
+      "source": "framework",
+      "first": 208,
+      "last": 212,
+      "start": 11326,
+      "end": 11680,
+      "quote": "A validation program should proceed in layers. Synthetic benchmarks\nshould vary noise, lag, coupling strength, sampling rate, missingness, and\nregime shifts. Semi-synthetic benchmarks should inject known oscillatory\nand directed structures into real background signals. Domain benchmarks\nshould compare DRR against simpler baselines and accepted methods."
+    },
+    "friction": {
+      "source": "friction",
+      "first": 1,
+      "last": 2,
+      "start": 0,
+      "end": 94,
+      "quote": "# Resonant Friction Reduction as a Mechanism for\nState Transitions in Complex Adaptive Systems"
+    },
+    "proposition": {
+      "source": "depth",
+      "first": 375,
+      "last": 380,
+      "start": 16294,
+      "end": 16505,
+      "quote": "From coherence depth, we derive an alternative bound.\nProposition 12 (Coherence-Based Error Bound). If Cα(u) <\nC for the normalized signal on [0, T ], then\n|π(x) − Li(x)| ≤ C ·\nr 2 log T\nπ · √x for x = eT . (37)"
+    },
+    "bound": {
+      "source": "depth",
+      "first": 384,
+      "last": 388,
+      "start": 16580,
+      "end": 16679,
+      "quote": "By Cauchy-Schwarz and the L2 bound from coherence\ndepth,\n|u(t)| ≤ ∥u∥2\n√T ≤ Cα(u) · ∥u0∥2\n√T , (39)"
+    },
+    "caution": {
+      "source": "depth",
+      "first": 391,
+      "last": 394,
+      "start": 16783,
+      "end": 17014,
+      "quote": "Note (this version). Step (39) bounds the pointwise value |u(t)|\nby an L2 norm and has not been rechecked. The comparison with\n(36) in the previous version used coherence depths near 1.02,\nwhich Lemma 8 rules out, and is withdrawn."
+    },
+    "percent": {
+      "source": "depth",
+      "first": 485,
+      "last": 493,
+      "start": 20488,
+      "end": 20789,
+      "quote": "E. Error Bound Validation\nThese figures depend on Proposition 12 and have not been\nrechecked in this version.\nWe compared actual errors |u(tk)| against predicted bounds\nfrom Proposition 12:\n• Mean relative error: 4.7%\n• Maximum relative error: 9.3% (at transition near x =\n107)\n• 95th percentile: 6.8%"
+    },
+    "range": {
+      "source": "depth",
+      "first": 290,
+      "last": 298,
+      "start": 11826,
+      "end": 12301,
+      "quote": "Lemma 8 (Limit and Convergence of Coherence Depth). Work\nin the discrete setting with N samples, and write ûj for the\nunitary DFT of u, so that ∥u∥2² is proportional to Σj |ûj|².\nThen C(n)α(u) is non-increasing in n and converges to\nCα(u) = |û0| / (Σj |ûj|²)^{1/2}, (17)\nthe normalized mean (DC component) of u. In particular\n0 ≤ Cα(u) ≤ 1 for every u, and the limit does not depend on α\nor β. The convergence is geometric:\n0 ≤ C(n)α(u)² − Cα(u)² ≤ λα^{2n} (1 − Cα(u)²), (18)"
+    },
+    "profile": {
+      "source": "depth",
+      "first": 302,
+      "last": 307,
+      "start": 12438,
+      "end": 12787,
+      "quote": "∥R(n)α(u)∥2² ∝ |û0|² + Σj≠0 |ûj|² Mα(ωj)^{2n}. (20)\nThe first term is constant because Mα(0) = 1. For j ≠ 0 we have\n|ωj| ≥ ω1, so 0 < Mα(ωj) ≤ λα < 1 by Lemma 3(4). The sum is\ntherefore non-increasing in n and at most λα^{2n} Σj≠0 |ûj|².\nDividing by Σj |ûj|² gives (17) and (18); (19) follows from\na − b = (a² − b²)/(a + b) with a + b ≥ 2Cα(u). (21)"
+    },
+    "threshold": {
+      "source": "depth",
+      "first": 364,
+      "last": 369,
+      "start": 15785,
+      "end": 16167,
+      "quote": "Corollary 11 (withdrawn). The previous version stated a detection\ncriterion: if Cα(u) > 1 + ϵ, some zero has ℜ(ρ) > 1/2 + δ(ϵ, α, T ).\nSince Cα(u) ≤ 1 for every u, the hypothesis never holds and the\ncriterion gives no information. It is withdrawn. Whether a\ncorrected statistic, such as the profile (28) compared with an\nRH reference signal, can bound δ is left open (Section IX-D)."
+    },
+    "rates": {
+      "source": "depth",
+      "first": 523,
+      "last": 531,
+      "start": 21842,
+      "end": 22377,
+      "quote": "The response is set mainly by the amplitude A. At A = 0.1 the\nlimiting depth does not separate δ = 0.001 from δ = 0.010 to four\ndecimals, and the dependence on δ shows only at A ≥ 0.5. The\nprevious version's detection threshold Cα > 1 + ϵthresh, its\ntrue-positive rate (92%) and its false-positive rate (3.1%)\nrelied on depths above 1 and are withdrawn. A test that separates\nδ from amplitude needs a statistic other than the limiting depth,\nfor example the profile (28) near γ0 compared with an RH\nreference signal; this is left open."
+    },
+    "separation": {
+      "source": "depth",
+      "first": 523,
+      "last": 525,
+      "start": 21842,
+      "end": 22030,
+      "quote": "The response is set mainly by the amplitude A. At A = 0.1 the\nlimiting depth does not separate δ = 0.001 from δ = 0.010 to four\ndecimals, and the dependence on δ shows only at A ≥ 0.5. The"
+    },
+    "empirical": {
+      "source": "depth",
+      "first": 479,
+      "last": 484,
+      "start": 20171,
+      "end": 20487,
+      "quote": "In every window the differences C(n)α − Cα decay geometrically,\nwith ratio 0.125 per iteration for n ≥ 5, (43)\nmatching the rate λα² in (19), where λα = Mα(ω1) = 0.354 at\nω1 = 0.887 for α = 0.85, β = 0.5. The previous version's value\nλempirical = 0.231, and its prediction from supω≠0 Mα(ω), could\nnot be reproduced."
+    },
+    "conversion": {
+      "source": "depth",
+      "first": 186,
+      "last": 193,
+      "start": 8827,
+      "end": 9013,
+      "quote": "For the normalized signal (2), using the relation π(x) =\nψ(x)\nlog x + O(x1/2), we obtain\nu(t) ∼ X\nρ=β+iγ\ne(β−1/2)teiγt\nρ . (5)\nThis spectral decomposition is fundamental to our analysis."
+    },
+    "versions": {
+      "source": "review",
+      "first": 116,
+      "last": 121,
+      "start": 6755,
+      "end": 7271,
+      "quote": "The [November 25, 2026 v3 manuscript, _Calibrated Resonance and Lead–Lag\nDiagnostics for Complex Adaptive Systems_](https://github.com/topherchris420/dynamic-resonance-rooting/blob/1b1ab6b7372d3457c5a2760789f60d2def3dc49d/paper/drr-v3/main.pdf)\nis the current public paper linked by the DRR project. The imported\n_Computational Framework_ is a historical snapshot of the same research\nline, not a second active paper. The Friction Mechanism paper develops a\nseparate optimization proposal and stays a distinct entry."
+    },
+    "replay": {
+      "source": "review",
+      "first": 123,
+      "last": 128,
+      "start": 7273,
+      "end": 7848,
+      "quote": "The [registered reconstruction and replay](https://github.com/topherchris420/dynamic-resonance-rooting/blob/715267186343866511dc2201548444a3e7707b76/results/expected/v3_reconstruction/README.md#replay-the-registered-study)\nrecovered the twelve preregistered findings. None of the 123 comparisons\nwas significant after correction; that does not establish equivalence,\nand a separate long-run diagnostic missed its registered tolerance. The\nmanuscript also reports three external holdouts that did not support their\nclaims. Use v3's limitations when citing present-day results."
+    },
+    "spike": {
+      "source": "review",
+      "first": 52,
+      "last": 56,
+      "start": 2766,
+      "end": 3115,
+      "quote": "- **Withdraw the pointwise bound in §V.B, Proposition 12, and any error\n  percentages inferred from it.** With `T = 1`, let the signal be 1 on\n  `[1−ε,1]` and 0 elsewhere. Its endpoint is 1 and its L² norm is\n  `√ε`. Subtracting its limiting mean leaves endpoint error `1−ε`;\n  small integrated residual does not control that point. A finite sampled"
+    },
+    "repair": {
+      "source": "review",
+      "first": 56,
+      "last": 58,
+      "start": 3042,
+      "end": 3243,
+      "quote": "  small integrated residual does not control that point. A finite sampled\n  inequality can be stated with its grid-dependent constant, or a continuous\n  one with an explicit regularity/norm assumption."
+    },
+    "rate": {
+      "source": "review",
+      "first": 59,
+      "last": 63,
+      "start": 3244,
+      "end": 3592,
+      "quote": "- **Keep the finite multiplier analysis, with a scope correction.**\n  Guard the zero-norm input to the depth ratio. The largest non-DC\n  multiplier is a rate bound, not a required observed rate: a signal with\n  no first-bin power cannot attain the first-bin rate. State whether the\n  asymptotic quantity is power, norm, or residual to the DC limit."
+    },
+    "phase": {
+      "source": "review",
+      "first": 64,
+      "last": 67,
+      "start": 3593,
+      "end": 3866,
+      "quote": "  An off-grid or damped mode spills across bins. Equal spectra with\n  different phases share the same norm-based depth profile; do not infer\n  unique phase organization. Document how the reported α was selected\n  relative to the grid and keep distinct held-out/null checks."
+    },
+    "summation": {
+      "source": "review",
+      "first": 68,
+      "last": 72,
+      "start": 3867,
+      "end": 4212,
+      "quote": "- **Do not replace a prime-counting identity by a heuristic.** Passing\n  from ψ to π requires partial summation and the prime-power correction.\n  The integral term contains a main contribution of order\n  `x/log²(x)`, not a remainder of order `√x`. A clean alternative is\n  to analyze an explicitly defined ψ signal with its summation convention."
+    },
+    "null": {
+      "source": "v3",
+      "first": 281,
+      "last": 284,
+      "start": 14669,
+      "end": 14983,
+      "quote": "Suppose that under $H_0$ the $n$ coordinate processes are mutually independent\nand each is circularly stationary on $\\mathbb{Z}_T$, i.e., its law is invariant\nunder cyclic rotation. Let $G=\\mathbb{Z}_T^n$ act by independent rotations of\nthe columns, let $g_1,\\dots,g_B$ be drawn i.i.d.\\ uniformly from $G$, and set"
+    },
+    "guarantee": {
+      "source": "v3",
+      "first": 285,
+      "last": 286,
+      "start": 14984,
+      "end": 15087,
+      "quote": "$X^{(b)}=g_bX$. Then $\\Pr\\{\\exists\\, i\\ne j:\\padj_{ij}\\le\\alpha\\}\\le\\alpha$ for\nevery $\\alpha\\in(0,1)$."
+    },
+    "offsets": {
+      "source": "v3",
+      "first": 299,
+      "last": 309,
+      "start": 15637,
+      "end": 16416,
+      "quote": "Throughout, we keep two statements apart: the guarantee of\nProp.~\\ref{prop:exact}, which is exact under circular stationarity and mutual\nindependence, and the calibration of the implemented test, which is an\nempirical estimate reported with a Wilson interval. The implementation departs\nfrom Prop.~\\ref{prop:exact} in two ways. Real\nseries are stationary rather than circularly stationary, so rotation creates a\nseam. Offsets are drawn uniformly from the subset of $G$ whose pairwise\ncircular separations exceed $L$, which avoids surrogates that re-create the\nobserved alignment. Neither departure is covered by the proposition, so their\neffect is measured. Family-wise error is 0.040--0.062 across AR(1)\ncoefficients 0--0.97 (Table~\\ref{tab:size}). Section~\\ref{sec:nulls} shows"
+    },
+    "failures": {
+      "source": "v3",
+      "first": 89,
+      "last": 96,
+      "start": 3767,
+      "end": 4334,
+      "quote": "systems, against 40\\% for the current test. \\emph{Third}, we measure where the\nimplemented circular-shift test stays calibrated, beyond the idealized\nconditions under which its family-wise error is guaranteed. Its measured\nfamily-wise error is 0.048--0.060 on\nfractional Gaussian noise up to Hurst exponent 0.95 and 0.055 under GARCH(1,1),\nbut it reaches 0.28 on random walks, 0.145 on independent coherent oscillators\nat a shared frequency, and 0.150 on independent series that share an amplitude\ntrend. A seam ablation points to the cause of the oscillator failure."
+    },
+    "holdouts": {
+      "source": "v3",
+      "first": 876,
+      "last": 878,
+      "start": 46474,
+      "end": 46647,
+      "quote": "Table~\\ref{tab:external} summarizes the three external tests. Each fixed its\ndata, holdout, baselines, decision rule, and tolerance before scoring. None\nsupported its claim."
+    },
+    "qbo": {
+      "source": "v3",
+      "first": 890,
+      "last": 890,
+      "start": 46987,
+      "end": 47111,
+      "quote": "NOAA QBO disruptions & Holdout false-alarm rate .272 vs.\\ .05 tolerance; no unique hit & not\\_supported (false-alarm rate)\\\\"
+    },
+    "returns": {
+      "source": "v3",
+      "first": 892,
+      "last": 892,
+      "start": 47126,
+      "end": 47262,
+      "quote": "Daily crypto returns, 2023--25 & MSE gain .34\\% vs.\\ zero return, .08\\% vs.\\ ridge; Holm $p=1.0$ & not supported (2 of 5 gates failed)\\\\"
+    },
+    "delay": {
+      "source": "v3",
+      "first": 894,
+      "last": 894,
+      "start": 47277,
+      "end": 47417,
+      "quote": "Lead--lag breakdown & Pooled delay 41.7 obs.\\ worse than signed correlation; false-alarm gate failed & not supported (3 of 3 gates failed)\\\\"
+    },
+    "tradeoff": {
+      "source": "v3",
+      "first": 1037,
+      "last": 1045,
+      "start": 55494,
+      "end": 56184,
+      "quote": "All three success gates failed. Realized held-out false-alarm rates on the\nunchanged scenario were not comparable across methods: 0\\% for DRR, 7.3\\% for\nthe spectral-only ablation, and 6.3\\% for VAR change-point detection. Pooled\nover the four true-change scenarios, DRR was 41.7 observations slower than\nsigned correlation (95\\% CI $-51.9$ to $-31.9$). It was faster on coupling drops\n(20.3 observations, Holm $p=0.030$) and gradual drops (16.3, $p=0.006$), but much\nslower on reversals ($-158.0$) and lag shifts ($-45.3$). Signed correlation\ndetected 95.8\\% of reversals, against 20.8\\% for DRR and 39.6\\% for its\nrooting-only ablation. One plausible contributor is that the fingerprint's"
+    },
+    "criteria": {
+      "source": "v3",
+      "first": 666,
+      "last": 669,
+      "start": 35098,
+      "end": 35346,
+      "quote": "Each published rate is compared with its rebuilt rate by a two-sided Fisher exact\ntest, with Holm correction across all 123 rates. Long-run correlations must agree\nwithin 0.01. The QBO values must agree under stated rounding and side-of-0.05\nrules."
+    },
+    "scope": {
+      "source": "v3",
+      "first": 97,
+      "last": 106,
+      "start": 4335,
+      "end": 5080,
+      "quote": "\\emph{Fourth}, we report three preregistered external tests. None supported its\nclaim. On NOAA quasi-biennial-oscillation winds the holdout false-alarm rate was\n0.272 against a 0.05 tolerance. In a daily cryptocurrency-return holdout, DRR\nfeatures improved squared error by 0.34\\%, short of the registered 1\\% and not\nsignificant after correction. In a lead--lag breakdown study, signed correlation\ndetected reversals faster. The original v3 study scripts were lost. An\nindependent reconstruction, registered before any run, reproduces all 12 of its\nregistered findings, and none of the 123 Monte Carlo rates it compares differs\nsignificantly from the published value. DRR outputs are diagnostics, not causal,\npolicy, or supervisory conclusions."
+    },
+    "lost": {
+      "source": "reconstruction",
+      "first": 3,
+      "last": 3,
+      "start": 30,
+      "end": 580,
+      "quote": "This implementation is an independent reconstruction of the experimental procedures described in Woodyard (2026), using the documented mathematical definitions, simulation parameters, random seeds, and repository snapshot. The original execution scripts and machine-readable results were unavailable. Implementation choices not specified in the manuscript are explicitly documented as reconstruction assumptions. All reported replication results are generated by the reconstructed implementation and are not represented as recovered original outputs."
+    },
+    "holm": {
+      "source": "reconstruction",
+      "first": 30,
+      "last": 30,
+      "start": 2121,
+      "end": 2345,
+      "quote": "- None of the 123 Monte Carlo rate comparisons with the paper was statistically significant after Holm correction of the two-sided Fisher tests. This does not establish equivalence; the manuscript discusses the tests’ power."
+    },
+    "tolerance": {
+      "source": "reconstruction",
+      "first": 31,
+      "last": 31,
+      "start": 2346,
+      "end": 2562,
+      "quote": "- Five of six long-run correlations were within the registered 0.01 tolerance. The reverse correlation at φ = 0.9 missed it: 0.228 as published, 0.218 in the reconstruction, and 0.219 from the theoretical expression."
+    },
+    "findings": {
+      "source": "reconstruction",
+      "first": 33,
+      "last": 33,
+      "start": 2629,
+      "end": 2671,
+      "quote": "- Registered findings that hold: 12 of 12."
+    },
+    "miss": {
+      "source": "reconstruction",
+      "first": 187,
+      "last": 187,
+      "start": 15001,
+      "end": 15056,
+      "quote": "| raw reverse corr phi=0.9 | 0.228 | 0.2177 | differs |"
+    }
+  }
+}

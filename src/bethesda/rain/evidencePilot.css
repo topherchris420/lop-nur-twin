@@ -1,0 +1,141 @@
+.ep {
+  overflow-wrap: anywhere;
+}
+.ep-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+}
+.os .ep-prompts button[aria-pressed="true"] {
+  color: var(--ice);
+  border-color: var(--ice);
+}
+.ep .rg-controls {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+.ep-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  border: 1px solid var(--rule);
+  margin-bottom: 14px;
+}
+.ep-tree,
+.ep-reader {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 26px);
+}
+.ep-tree {
+  background: #091624;
+}
+.os .ep-tree button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 6px;
+  border-color: var(--rule);
+}
+.os .ep-tree button[aria-pressed="true"] {
+  background: #173747;
+  border-color: var(--ice);
+}
+.ep-tree b,
+.ep-edge b {
+  color: var(--ice);
+}
+.ep-tree b {
+  font: 15px monospace;
+  margin-right: 6px;
+}
+.os .ep-tree select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 5px;
+}
+.os .ep-reader h4 {
+  font:
+    normal clamp(24px, 3vw, 36px)/1.15 Georgia,
+    serif;
+  color: var(--frost);
+  margin: 0 0 8px;
+}
+.ep-reader h4 + span {
+  color: var(--amber);
+}
+.ep-context {
+  border-left: 2px dashed var(--coral);
+  padding-left: 14px;
+  margin: 20px 0;
+}
+.ep-context :is(.rg-kicker, b) {
+  color: var(--coral);
+}
+.ep-edge {
+  margin: 14px 0;
+}
+.os .ep-edge p {
+  margin: 4px 0 8px;
+}
+.ep-excerpt {
+  margin: 22px 0 12px;
+}
+.ep-excerpt strong {
+  font-size: 14px;
+}
+.ep-excerpt blockquote {
+  white-space: pre-wrap;
+  font:
+    16px/1.5 Georgia,
+    serif;
+  margin: 10px 0 0;
+  padding: 16px;
+  background: #14293d;
+  border-left: 2px solid var(--ice);
+}
+.ep-route {
+  color: var(--amber);
+}
+.ep-route button {
+  display: block;
+  margin-top: 10px;
+}
+.ep code {
+  font-size: 12px;
+  user-select: all;
+}
+@media (max-width: 800px) {
+  .ep-split,
+  .ep .rg-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ep .rg-controls {
+    gap: 8px;
+  }
+}
+.ep .rg-tabs {
+  justify-content: flex-start;
+  flex: 0 1 auto;
+}
+.ep-tree p {
+  margin: 8px 0 14px;
+}
+.ep-tree label {
+  display: block;
+  margin-top: 16px;
+}
+.ep-reader h4 {
+  scroll-margin-top: 110px;
+}
+.ep-quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.ep-quotes .ep-excerpt {
+  min-width: 0;
+}
+.ep-quotes .ep-excerpt:only-child,
+.ep-quotes .ep-excerpt:has(~ .ep-excerpt:nth-child(3)):first-child {
+  grid-column: 1/-1;
+}
