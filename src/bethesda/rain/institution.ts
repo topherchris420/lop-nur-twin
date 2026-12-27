@@ -20,7 +20,7 @@ import {
   proposeRule,
   proposeTeam,
   question,
-  responds,
+  invitationAnswer,
   resultOf,
   salonQuestion,
   windowTitles,
@@ -543,14 +543,13 @@ function advance(s: Institution, at: string, v: ReturnType<typeof status>): Inst
   const opening = last(events, "question")!;
   if (!joined) {
     const declined = last(events, "decline");
-    if (!declined && !responds(team, selection.experiment))
+    const answer = invitationAnswer(team, selection.experiment);
+    if (!declined && !answer.accepts)
       return append(
         s,
         at,
         invited,
-        "I want to challenge the design from outside the pair. " +
-          reserve +
-          ", take the second chair?",
+        answer.reason + " " + reserve + ", take the second chair?",
         { type: "decline", invite: reserve },
         [opening.seq],
       );
@@ -561,7 +560,9 @@ function advance(s: Institution, at: string, v: ReturnType<typeof status>): Inst
       partner,
       "I’ll join " +
         lead +
-        ". Compare all thirteen marks. What would change our minds? " +
+        ". " +
+        (declined ? "" : answer.reason + " ") +
+        "Compare all thirteen marks. What would change our minds? " +
         question(lead, rule).falsifier,
       { type: "join", partner, critic: declined ? invited : reserve },
       declined ? [opening.seq, declined.seq] : [opening.seq],

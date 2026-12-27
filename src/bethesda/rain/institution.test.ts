@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { checkEventChain } from "../../rain/interop/contract";
-import { PERSPECTIVES } from "../../rain/meeting/perspectives";
+import { PERSPECTIVES, type Perspective } from "../../rain/meeting/perspectives";
 import { sha256Json } from "../../rain/sha256";
 import { connections } from "./InstitutionMap";
 import * as lab from "./institutionLab";
@@ -81,17 +81,27 @@ describe("a visit to the offline institution", () => {
   });
 
   it("lets each seat lead and a declining collaborator challenge the eventual pair", () => {
-    const decisions = new Set<boolean>();
+    const accepted = new Set<Perspective>();
+    const declined = new Set<Perspective>();
     for (const lead of PERSPECTIVES) {
+      const partners = new Set<Perspective>();
       for (const i of available(start())) {
         const t = lab.proposeTeam(i, lead);
         expect(new Set(Object.values(t))).toEqual(new Set(PERSPECTIVES));
-        decisions.add(lab.responds(t, i));
+        const response = lab.invitationAnswer(t, i);
+        (response.accepts ? accepted : declined).add(t.invited);
+        partners.add(response.accepts ? t.invited : t.reserve);
       }
+      expect(partners).toEqual(new Set(PERSPECTIVES.filter((p) => p !== lead)));
     }
-    expect(decisions.size).toBe(2);
+    expect(accepted).toEqual(new Set(PERSPECTIVES));
+    expect(declined).toEqual(accepted);
+    const paired = finish(group(start(), { experiment: 9 }));
+    expect(status(paired).joined?.data.partner).toBe("Elena");
+    expect(last(paired.events, "coin")?.data.author).toBe("Elena");
+    expect(last(paired.events, "salon")?.data.author).toBe("Elena");
     const i = available(start()).find(
-      (n) => !lab.responds(lab.proposeTeam(n, "James"), n),
+      (n) => !lab.invitationAnswer(lab.proposeTeam(n, "James"), n).accepts,
     )!;
     const s = finish(group(start(), { experiment: i, evaluation: i === 0 ? 1 : 0 }));
     const { joined, charter, events } = status(s);

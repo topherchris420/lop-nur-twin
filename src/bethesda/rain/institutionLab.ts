@@ -76,18 +76,42 @@ export function proposeTeam(index: number, lead: Perspective): Team {
   if (damping / Math.sqrt(mass * stiffness) > 0.4) order.reverse();
   return { lead, reviewer, invited: order[0]!, reserve: order[1]! };
 }
-export function responds(team: Team, index: number) {
-  // A seat can decline to co-design in order to challenge the interpretation.
-  // The response depends on that seat's interest and the proposed system.
+export function invitationAnswer(team: Team, index: number) {
+  // Preferences use the offered system alone. They are dramaturgy, never
+  // thresholds for evidence. The next chair can be accepted or declined.
   const { damping, mass, stiffness } = episode.held_out[index]!.oscillator;
   const drag = damping / (2 * Math.sqrt(mass * stiffness));
-  return team.invited === "Jasmine"
-    ? drag < 0.25
-    : team.invited === "Elena"
-      ? drag < 0.2
-      : team.invited === "Luca"
-        ? drag > 0.16
-        : drag < 0.3;
+  const decaySeconds = (2 * mass) / damping;
+  const cycles = (10 * Math.sqrt(stiffness / mass)) / (2 * Math.PI);
+  function reply(accepts: boolean, yes: string, no: string) {
+    return { accepts, reason: accepts ? yes : no };
+  }
+  switch (team.invited) {
+    case "James":
+      return reply(
+        decaySeconds >= 3,
+        "A decay time of at least three seconds gives me a long opening to study.",
+        "The decay time is under three seconds. I’ll question the timing from outside the pair.",
+      );
+    case "Jasmine":
+      return reply(
+        drag < 0.25,
+        "I want to catch a change of phase moving the peak.",
+        "With this much damping I’d prefer to challenge the reading.",
+      );
+    case "Luca":
+      return reply(
+        cycles < 3,
+        "Fewer than three natural cycles in ten seconds. I can give each one a line.",
+        "That is a crowded ten seconds for my drawing. Let me be its first critic.",
+      );
+    case "Elena":
+      return reply(
+        drag >= 0.25,
+        "A broad crest could hide a close finish. I’ll mark the runner-up.",
+        "I’m looking for a broader crest. I’ll check your argument from outside the pair.",
+      );
+  }
 }
 
 export function worksheet(index: number) {

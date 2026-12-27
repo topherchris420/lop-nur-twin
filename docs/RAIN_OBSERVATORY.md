@@ -53,6 +53,13 @@ standing.
 
 ## Follow a thread
 
+- Try James on system 10. Elena takes the second chair and names the pattern.
+  On system 01 she steps aside to critique it. Every initiator can work with
+  each of the other three people. The script uses preferences when choosing
+  whether to accept an invitation. James seeks a decay time of at least three
+  seconds. Luca wants fewer than three natural cycles in ten seconds. Jasmine
+  prefers a damping ratio below 0.25 and Elena prefers 0.25 or above. These
+  choices affect the conversation only. The examiner applies one criterion.
 - **Exchange** shows the latest dispatch first. Select a seat to follow its
   correspondence. Expand the communication links for a text alternative to
   the map. Each line leads to a numbered dispatch. The slider reconstructs
