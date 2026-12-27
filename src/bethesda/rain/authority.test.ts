@@ -240,6 +240,28 @@ describe("authority, by construction", () => {
         expect(text.match(hostDownload)).toHaveLength(1);
         text = text.replace(hostDownload, "");
       }
+      // The offline workshop is a fixed host-authored, same-origin document.
+      // Admit exactly this literal link and its static label, not model URLs,
+      // JSX expressions, additional attributes or additional anchors.
+      if (f === "ResearchCommons.tsx") {
+        const hostWorkshop =
+          /<a\s+href="\/rain-reasoning\/index\.html"\s+target="_blank"\s+rel="noopener noreferrer"\s*>\s*Open the Algorithmic Reasoning Workshop \(new tab\)\s*<\/a>/g;
+        const fixed = text.match(hostWorkshop);
+        expect(fixed).toHaveLength(1);
+        const fixedLink = fixed?.[0];
+        if (!fixedLink) throw new Error("missing offline workshop link");
+        for (const unsafe of [
+          fixedLink.replace('href="/rain-reasoning/index.html"', "href={modelUrl}"),
+          fixedLink.replace("/rain-reasoning/index.html", "https://example.com"),
+          fixedLink.replace('target="_blank"', 'target="_blank" onClick={modelAction}'),
+          fixedLink.replace(
+            "Open the Algorithmic Reasoning Workshop (new tab)",
+            "{modelText}",
+          ),
+        ])
+          expect(unsafe.match(hostWorkshop)).toBeNull();
+        text = text.replace(hostWorkshop, "");
+      }
       expect(text, f).not.toMatch(/<a\s|href=/);
     }
   });

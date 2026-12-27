@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>R.A.I.N. | Algorithmic Reasoning Workshop</title>
+    <link rel="stylesheet" href="./workshop.css" />
+    <script type="module" src="./workshop.js"></script>
+  </head>
+  <body>
+    <main>
+      <noscript
+        ><p>
+          JavaScript is required for the step-by-step local instrument. Nothing is sent to
+          a server.
+        </p></noscript
+      >
+      <header>
+        <p class="eyebrow">
+          R.A.I.N. Research Commons · Instrument 01 / Offline demonstration
+        </p>
+        <h1>Thought, one step at a time.</h1>
+        <p class="lede">
+          What happens when a small, fixed operation repeats until a question is answered?
+          Inspect each step, then compare with an independent exact algorithm.
+        </p>
+        <aside class="boundary">
+          <strong>Not an AI transformer.</strong> These are original, host-written
+          algorithms inspired by
+          <a
+            href="https://github.com/mbzuai-oryx/LoopedWSP"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Looped Weight-Space Programming</a
+          >. No pretrained weights, model calls, training, personal data, research claim
+          admission or live study. The comparison is teaching material, not a benchmark of
+          LoopedWSP.
+        </aside>
+      </header>
+      <section aria-labelledby="parity">
+        <p class="eyebrow">Elena / Parity bench</p>
+        <h2 id="parity">One bit changes the whole.</h2>
+        <p>
+          Read a binary string, one bit per pass. The running XOR is checked independently
+          against the count of ones modulo two. This is the same XOR rule used in
+          <em>The Memory Register</em>, applied here to a single binary sequence.
+        </p>
+        <form id="parity-form">
+          <label for="bits">Binary sequence (1–64 bits)</label>
+          <div class="controls">
+            <input
+              id="bits"
+              maxlength="64"
+              value="0110101"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+            /><button>Prepare trace</button>
+          </div>
+        </form>
+        <p id="parity-error" role="alert"></p>
+        <div class="steps" id="parity-symbols" aria-hidden="true"></div>
+        <div class="controls">
+          <button id="parity-prev">Previous bit</button
+          ><button id="parity-next">Next bit</button
+          ><button id="parity-end">Finish trace</button>
+        </div>
+        <p id="parity-status" class="readout" role="status" aria-live="polite"></p>
+      </section>
+      <section aria-labelledby="maze">
+        <p class="eyebrow">Luca / Graph bench</p>
+        <h2 id="maze">A wave finds its way.</h2>
+        <p>
+          One synchronous pass spreads known distances outwards from the goal. Once it
+          reaches the start, follow decreasing distances back to the goal. A queue-based
+          breadth-first search provides the independent exact answer.
+        </p>
+        <form id="maze-form">
+          <label for="layout">Synthetic maze</label>
+          <select id="layout">
+            <option value="0">01 · The long way round</option>
+            <option value="1">02 · Multiple routes and cycles</option>
+            <option value="2">03 · No connection</option>
+          </select>
+          <label for="budget">Maximum passes (0–49)</label>
+          <div class="controls">
+            <input
+              id="budget"
+              type="number"
+              min="0"
+              max="49"
+              value="49"
+              required
+            /><button>Prepare wave</button>
+          </div>
+        </form>
+        <p id="maze-error" role="alert"></p>
+        <div
+          id="maze-grid"
+          class="grid"
+          role="img"
+          aria-label="Maze: S is start, G is goal, # is wall, numbers are discovered distances."
+        ></div>
+        <div class="controls">
+          <button id="maze-prev">Previous pass</button
+          ><button id="maze-next">Next pass</button
+          ><button id="maze-end">Finish trace</button>
+        </div>
+        <p id="maze-status" class="readout" role="status" aria-live="polite"></p>
+        <p class="caption">
+          A pass budget ending early is unresolved, not a declaration that no path exists.
+          Work counts are edge inspections for each implementation, not hardware timing or
+          FLOPs.
+        </p>
+      </section>
+      <footer>
+        <p>
+          <strong>Evidence first.</strong> A matching result checks these algorithms on
+          the displayed input; it does not establish general reasoning, emergent
+          intelligence, or superiority over classical algorithms.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

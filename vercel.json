@@ -110,7 +110,7 @@
       "destination": "/api/rain/math?op=:op"
     },
     {
-      "source": "/((?!api/|assets/|film(?:/|$)).*)",
+      "source": "/((?!api/|assets/|film(?:/|$)|rain-reasoning(?:/|$)).*)",
       "destination": "/index.html"
     }
   ],
