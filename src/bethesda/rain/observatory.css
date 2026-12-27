@@ -610,6 +610,19 @@
   background: var(--wash);
   margin-bottom: 16px;
 }
+.io-attached,
+.io-paired {
+  border-block: 1px solid var(--line);
+  padding: 18px 0;
+  margin-block: 18px;
+}
+.os .io-paired [role="status"] {
+  padding: 12px;
+  background: var(--wash);
+}
+.os .io-paired [role="status"] p {
+  margin: 6px 0 0;
+}
 .os .io-study table {
   width: 100%;
   font-variant-numeric: tabular-nums;
@@ -634,8 +647,16 @@
   margin: 12px 0;
 }
 .os .io-pairs button {
+  display: grid;
+  justify-items: center;
+  font: bold 12px var(--type);
   padding: 7px 0;
   color: var(--deep);
+}
+.io-pairs span {
+  font:
+    16px/1 Arial,
+    sans-serif;
 }
 .os .io-pairs [data-winner="Fixed"] {
   color: white;

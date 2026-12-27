@@ -73,7 +73,9 @@ standing.
 - **Study** opens only a restricted local `summary.json`. It displays all
   assignments and identifies unmatched pairs and losses. A checksum and
   structural checks detect corruption. They cannot establish authorship.
-  Leaving Study discards the comparison. It never seeds the demonstration.
+  The arrows point to the only arm with a supported direction. An equals sign
+  marks a tie and a dash marks an unmatched pair. Select any number to see
+  that pair. Leaving Study closes the comparison. It never seeds the demonstration.
 
 ### What can change
 
@@ -135,6 +137,13 @@ outside the checkout in an existing private directory.
 node tools/offline-observatory.mjs /private/observatory.html
 node tools/verify-observatory.mjs /private/observatory.html
 ```
+
+To bundle a completed scripted calibration with a private operator copy, add
+`--scripted-summary /private/teams/institution-v3-dry/summary.json` to the build
+command. Open **Study → Open included comparison**. Only this file contains
+the attachment. Closing the view does not erase the data from that HTML file.
+Keep it away from blind readers. The builder refuses model reports, reader
+packets and unbounded text. Normal site builds have no attachment.
 
 Open the HTML in a browser. The copy includes the gallery images, has no live
 session setup and blocks network connections. The browser check uses Puppeteer

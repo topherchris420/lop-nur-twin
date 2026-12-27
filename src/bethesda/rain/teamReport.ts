@@ -67,9 +67,14 @@ export function checkedReport(input: unknown) {
       if (
         a.falsePosts > a.posts ||
         a.disagreements > a.posts ||
+        (a.posts === 0) !== (a.bytes === 0) ||
+        (a.falseFinal && !a.falsePosts) ||
+        (a.regression && !a.falseFinal && !a.abstained) ||
+        (a.falsePosts === a.posts && (a.regression || a.supported || a.abstained)) ||
+        (a.reassigned && a.posts < 5) ||
         a.reported > a.reserved ||
         (report.generation === "scripted" && a.reserved !== 0) ||
-        (a.usefulDisagreement && (!a.supported || !a.disagreements)) ||
+        (a.usefulDisagreement && (!a.supported || !a.disagreements || !a.falsePosts)) ||
         (a.incomplete &&
           (a.supported || a.falseFinal || a.abstained || a.regression || pair.matched)) ||
         (!a.incomplete && a.posts !== 8) ||

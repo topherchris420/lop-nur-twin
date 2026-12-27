@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { createContext, useContext, useRef, useState } from "react";
 import { numberOf } from "./institutionLab";
 import {
   checkedReport,
@@ -9,12 +9,15 @@ import {
 } from "./teamReport";
 import type { Formation } from "./studioProtocol";
 
+// Only the optional private HTML build supplies a value. No report appears
+// in a visit's shelf, charter, journal or export.
+export const ScriptedCopy = createContext<TeamReport | null>(null);
+
 function Comparison({ report: r }: { report: TeamReport }) {
-  const [selected, select] = useState(0);
   const fields: [string, keyof ArmSummary][] = [
     ["Supported answers", "supported"],
     ["False final directions", "falseFinal"],
-    ["False posts", "falsePosts"],
+    ["Wrong directions in posts", "falsePosts"],
     ["All posts", "posts"],
     ["Abstentions", "abstained"],
     ["Regressions", "regression"],
@@ -28,17 +31,6 @@ function Comparison({ report: r }: { report: TeamReport }) {
   ];
   const sum = (mode: Formation, key: keyof ArmSummary) =>
     r.pairs.reduce((s, p) => s + Number(p[mode][key]), 0);
-  const describe = (a: ArmSummary) =>
-    a.incomplete
-      ? "Incomplete"
-      : a.supported
-        ? "Supported"
-        : a.abstained
-          ? "Abstained"
-          : a.falseFinal
-            ? "False"
-            : "Other";
-  const pair = r.pairs[selected]!;
   return (
     <div>
       <h4>
@@ -69,46 +61,92 @@ function Comparison({ report: r }: { report: TeamReport }) {
         </tbody>
       </table>
       <p className="io-small">
-        Dark teal marks an answer supported only in the fixed arm. Rust marks flexible
-        only. A dot marks a tie and a dash marks an unmatched pair.
-      </p>
-      <div className="io-pairs">
-        {r.pairs.map((p, i) => {
-          const winner = !p.matched
-            ? "Unmatched"
-            : p.fixed.supported === p.flexible.supported
-              ? "Tie"
-              : p.fixed.supported
-                ? "Fixed"
-                : "Flexible";
-          return (
-            <button
-              key={i}
-              data-winner={winner}
-              aria-label={"Pair " + (i + 1) + " · " + winner}
-              aria-pressed={i === selected}
-              onClick={() => select(i)}
-            >
-              {winner === "Unmatched" ? "–" : winner === "Tie" ? "·" : winner[0]}
-            </button>
-          );
-        })}
-      </div>
-      <p role="status">
-        Pair {numberOf(selected + 1)} · Fixed {describe(pair.fixed).toLowerCase()} ·
-        Flexible {describe(pair.flexible).toLowerCase()} ·{" "}
-        {pair.matched
-          ? "Change of " + (pair.flexible.bytes - pair.fixed.bytes) + " bytes"
-          : "Excluded from paired comparisons"}
-      </p>
-      <p className="io-small">
         Machine scores only. Human assessments of discoveries, assertions and artwork stay
         in the separate reader record. A checksum does not authenticate a file.
       </p>
     </div>
   );
 }
+function PairView({ pairs }: Pick<TeamReport, "pairs">) {
+  const results = pairs.map((p) =>
+    !p.matched
+      ? "Unmatched"
+      : p.fixed.supported === p.flexible.supported
+        ? "Tie"
+        : p.fixed.supported
+          ? "Fixed"
+          : "Flexible",
+  );
+  const [selected, select] = useState(() =>
+    Math.max(
+      0,
+      results.findIndex((r) => r === "Fixed" || r === "Flexible"),
+    ),
+  );
+  const symbols = { Fixed: "←", Flexible: "→", Tie: "=", Unmatched: "–" };
+  const count = (value: keyof typeof symbols) =>
+    results.filter((r) => r === value).length;
+  const describe = (a: ArmSummary) =>
+    a.incomplete
+      ? "incomplete"
+      : a.supported
+        ? "supported"
+        : a.abstained
+          ? "abstained"
+          : a.falseFinal
+            ? "false direction"
+            : "unsupported";
+  const pair = pairs[selected]!;
+  const difference = pair.flexible.bytes - pair.fixed.bytes;
+  return (
+    <div className="io-paired">
+      <h4>Compare supported directions</h4>
+      <p>
+        ← {count("Fixed")} fixed only · → {count("Flexible")} flexible only ·{" "}
+        {count("Tie")} tied · {count("Unmatched")} unmatched
+      </p>
+      <div className="io-pairs" role="group" aria-label="Inspect each assignment pair">
+        {results.map((winner, i) => (
+          <button
+            key={i}
+            data-winner={winner}
+            aria-label={"Pair " + numberOf(i + 1) + " · " + winner}
+            aria-pressed={i === selected}
+            onClick={() => select(i)}
+          >
+            {numberOf(i + 1)}
+            <span aria-hidden="true">{symbols[winner]}</span>
+          </button>
+        ))}
+      </div>
+      <div role="status" aria-atomic="true">
+        <b>Pair {numberOf(selected + 1)}</b> · Fixed {describe(pair.fixed)} · Flexible{" "}
+        {describe(pair.flexible)}
+        <p className="io-small">
+          {pair.fixed.regression && "Fixed lost a correct opening answer. "}
+          {pair.flexible.regression && "Flexible lost a correct opening answer. "}
+          {!pair.matched
+            ? "Excluded from paired comparisons."
+            : difference === 0
+              ? "Both boards used the same number of bytes."
+              : "The flexible team sent " +
+                Math.abs(difference) +
+                (difference > 0 ? " more " : " fewer ") +
+                (Math.abs(difference) === 1 ? "byte." : "bytes.")}{" "}
+          {pair.fixed.usefulDisagreement && pair.flexible.usefulDisagreement
+            ? "Both teams met the useful disagreement criterion."
+            : pair.fixed.usefulDisagreement
+              ? "Only the fixed team met the useful disagreement criterion."
+              : pair.flexible.usefulDisagreement
+                ? "Only the flexible team met the useful disagreement criterion."
+                : "No qualifying disagreement recorded."}
+        </p>
+      </div>
+    </div>
+  );
+}
 export default function StudyDesk() {
+  const attached = useContext(ScriptedCopy);
   const [report, show] = useState<TeamReport | null>(null);
   const [error, fail] = useState(false);
   const latest = useRef(0);
@@ -138,6 +176,14 @@ export default function StudyDesk() {
           Each arm gets eight turns, four numerical runs, 180 seconds and a ceiling of
           131,072 tokens. The scripted calibration uses none of those tokens.
         </p>
+        {report && <PairView key={report.sha256} pairs={report.pairs} />}
+        {report?.generation === "scripted" && (
+          <p className="io-small">
+            The scripts set different thresholds for abstaining. James waits within 1.5%
+            of equality, Jasmine within 3%. Luca uses the ordinary decision band. These
+            choices can change the outcome when the lead changes.
+          </p>
+        )}
         <details>
           <summary>How scoring works</summary>
           <p>
@@ -160,6 +206,22 @@ export default function StudyDesk() {
         </details>
       </div>
       <div>
+        {attached && !report && (
+          <div className="io-attached">
+            <h4>Included in this private copy</h4>
+            <p>Scripted calibration · {pairCount} pairs · zero model calls</p>
+            <button
+              className="os-primary"
+              onClick={() => {
+                latest.current++;
+                fail(false);
+                show(attached);
+              }}
+            >
+              Open included comparison
+            </button>
+          </div>
+        )}
         <label className="io-upload">
           Open a private comparison
           <input
@@ -184,9 +246,10 @@ export default function StudyDesk() {
           </>
         ) : (
           <p>
-            Choose the study’s <b>summary.json</b> to inspect all {pairCount} pairs,
-            including losses. This view runs no study and sends nothing. Leaving the page
-            clears the comparison. No result enters a group’s context.
+            {attached ? "Or choose" : "Choose"} a study’s <b>summary.json</b> to inspect
+            all {pairCount} pairs, including losses. This view runs no study and sends
+            nothing. Leaving the page closes the comparison. No result enters a group’s
+            context.
           </p>
         )}
       </div>

@@ -2,6 +2,7 @@
 import { createElement, useState } from "react";
 import { createRoot } from "react-dom/client";
 import OpenStudio from "../src/bethesda/rain/OpenStudio.tsx";
+import { ScriptedCopy } from "../src/bethesda/rain/StudyDesk.tsx";
 
 function Visit() {
   const [open, setOpen] = useState(true);
@@ -19,4 +20,10 @@ function Visit() {
         ),
       );
 }
-createRoot(document.getElementById("studio")).render(createElement(Visit));
+createRoot(document.getElementById("studio")).render(
+  createElement(
+    ScriptedCopy.Provider,
+    { value: __SCRIPTED_COPY__ },
+    createElement(Visit),
+  ),
+);

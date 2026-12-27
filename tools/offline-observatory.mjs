@@ -8,19 +8,45 @@ import { fileURLToPath } from "node:url";
 import { build } from "vite";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const [destination, ...rest] = process.argv.slice(2);
-if (!destination?.endsWith(".html") || rest.length)
-  throw new Error("Use node tools/offline-observatory.mjs /private/observatory.html");
+const [destination, option, file, ...rest] = process.argv.slice(2);
+if (
+  !destination?.endsWith(".html") ||
+  (option !== undefined && (option !== "--scripted-summary" || !file)) ||
+  rest.length
+)
+  throw new Error(
+    "Use node tools/offline-observatory.mjs /private/observatory.html [--scripted-summary /private/summary.json]",
+  );
 const output = join(realpathSync(dirname(destination)), basename(destination));
 if (!relative(root, output).startsWith(".." + sep))
   throw new Error("Choose a file outside the checkout");
+let copy = null;
+if (file) {
+  // Never inject a raw file, reader packet, live comparison or free text.
+  await import("../scripts/ts-hooks.mjs");
+  const { checkedReport } = await import("../src/bethesda/rain/teamReport.ts");
+  const { readBoundedRecord } = await import("../scripts/read-bounded-record.ts");
+  try {
+    const source = realpathSync(file);
+    if (!relative(root, source).startsWith(".." + sep)) throw new Error();
+    const text = readBoundedRecord(source);
+    if (Buffer.byteLength(text) > 65536) throw new Error();
+    copy = checkedReport(JSON.parse(text));
+    if (copy.generation !== "scripted") throw new Error();
+  } catch {
+    throw new Error("Select a valid, private v3 scripted summary outside the checkout");
+  }
+}
 const result = await build({
   root,
   configFile: false,
   envDir: false,
   publicDir: false,
   logLevel: "warn",
-  define: { "process.env.NODE_ENV": JSON.stringify("production") },
+  define: {
+    "process.env.NODE_ENV": JSON.stringify("production"),
+    __SCRIPTED_COPY__: JSON.stringify(copy),
+  },
   build: {
     write: false,
     target: "es2022",

@@ -150,6 +150,25 @@ try {
   assert.match(await text(), /Read-only record/);
   await tab("Study");
   await inspect("study desk");
+  assert.equal(await count(".io-pairs button"), 0);
+  if (await count(".io-attached")) {
+    await click("Open included comparison");
+    await wait(".io-paired");
+    assert.equal(await count(".io-pairs button"), 24);
+    assert.match(await text(), /Scripted calibration/i);
+    await inspect("included scripted comparison");
+    await viewport(320, 700);
+    await click("20", ".io-pairs");
+    assert.match(await text(), /Pair 20 · Fixed/);
+    await inspect("mobile pair comparison");
+    await click("Clear comparison");
+    assert.equal(await count(".io-paired"), 0);
+    await click("Open included comparison");
+    await tab("Exchange");
+    await tab("Study");
+    assert.equal(await count(".io-paired"), 0);
+    await viewport(1280, 850);
+  }
   await commons("Gallery");
   await wait(".io-gallery");
   assert.equal(await count(".io-gallery .io-piece"), 2);
@@ -167,6 +186,7 @@ try {
     JSON.parse(t.value),
   );
   assert.equal(copy.schema, "rain-commons-notebook/v2");
+  assert.doesNotMatch(JSON.stringify(copy), /rain-organization-summary/);
   assert.equal(copy.notes[0].citation.sha256, copy.observatory.events[3].sha256);
   assert.equal(copy.observatory.events.at(-1).data.type, "end");
   assert.equal(
