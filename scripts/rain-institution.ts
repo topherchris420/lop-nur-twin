@@ -10,7 +10,11 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import { runTeams, type TeamRow } from "../server/rain/studio/institutionStudy.js";
+import {
+  comparisonSlip,
+  runTeams,
+  type TeamRow,
+} from "../server/rain/studio/institutionStudy.js";
 import {
   readingCopy,
   reconcile,
@@ -94,6 +98,7 @@ if (action === "--reconcile") {
         execution,
       );
       if (report.stopped || report.matched !== scope.plan.pairs) process.exitCode = 1;
+      save(output, "summary", comparisonSlip(rows, scope));
       for (const n of [1, 2] as const) {
         const { packet, privateKey } = readingCopy(rows, approval, n);
         save(output, "private-key-" + n, privateKey);

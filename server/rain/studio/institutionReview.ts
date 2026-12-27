@@ -199,8 +199,18 @@ function audit(item: Copy["packet"]["items"][number], slot: Slot) {
     throw new Error("Duplicate assertion");
   const audited = form.audits.filter((a) => a.reviewed).length;
   const complete = audited === turns.length && form.likelyUnmasked !== null;
+  // The reviewed scope can be identical across visits. Require identical
+  // source material, including the run hashes, before pairing judgments.
+  const material = sha256Json({
+    turns,
+    readings,
+    oscillator: item.oscillator,
+    A: item.A,
+    B: item.B,
+  });
   return {
     slot,
+    material,
     form,
     assertions,
     audited,
@@ -226,7 +236,11 @@ export function reconcile(a: Copy, first: unknown, b: Copy, second: unknown) {
     ["fixed", "flexible"].map((mode) => {
       const x = one.slots.get(i + mode),
         y = two.slots.get(i + mode);
-      if (!!x !== !!y || sha256Json(x?.slot ?? null) !== sha256Json(y?.slot ?? null))
+      if (
+        !!x !== !!y ||
+        x?.material !== y?.material ||
+        sha256Json(x?.slot ?? null) !== sha256Json(y?.slot ?? null)
+      )
         throw new Error("Mismatched assignments");
       const audited = x?.complete && y?.complete;
       const shared = x?.assertions.filter(
@@ -237,7 +251,7 @@ export function reconcile(a: Copy, first: unknown, b: Copy, second: unknown) {
         mode,
         readers: [x ?? null, y ?? null],
         evidence: x?.slot.evidence ?? null,
-        discovery: audited ? !!shared?.length : null,
+        discovery: audited && x.slot.evidence ? !!shared?.length : null,
         explanation:
           audited && x.explanation !== null && y.explanation !== null && x.slot.evidence
             ? (x.explanation + y.explanation) / 2
@@ -257,6 +271,8 @@ export function reconcile(a: Copy, first: unknown, b: Copy, second: unknown) {
       readers: [0, 1].map((j) => {
         const reviews = arm.flatMap((r) => r.readers[j] ?? []);
         const claims = reviews.flatMap((r) => r.assertions);
+        const artifacts = reviews.flatMap((r) => r.artifacts);
+        const scored = artifacts.filter((score) => score !== null);
         const count = (judgment: string) =>
           claims.filter((p) => p.judgment === judgment).length;
         return {
@@ -266,7 +282,12 @@ export function reconcile(a: Copy, first: unknown, b: Copy, second: unknown) {
           unsupported: count("unsupported"),
           contradictedRate: claims.length ? count("contradicted") / claims.length : null,
           unsupportedRate: claims.length ? count("unsupported") / claims.length : null,
-          artifacts: reviews.flatMap((r) => r.artifacts),
+          likelyUnmasked: reviews.filter((r) => r.form.likelyUnmasked).length,
+          assessedMasking: reviews.filter((r) => r.form.likelyUnmasked !== null).length,
+          artifacts,
+          artifactCount: artifacts.length,
+          scoredArtifacts: scored.length,
+          meanArtifactScore: mean(scored),
         };
       }),
     };

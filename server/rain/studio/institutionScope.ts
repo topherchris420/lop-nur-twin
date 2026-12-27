@@ -10,12 +10,18 @@ import {
 } from "./commonsScope.js";
 import plan from "./institution-study-v3.json" with { type: "json" };
 
-export const protocol =
-  "da59e6d099799e18abead5473201ed1f65941d47e4b7db91cc867af0504286de";
-
+import {
+  teamProtocol as protocol,
+  pairCount,
+} from "../../../src/bethesda/rain/teamReport.js";
+export { protocol };
 function design() {
   const commons = calibrationScope();
-  if (sha256Json(plan) !== protocol || commons.protocol !== plan.commons)
+  if (
+    plan.pairs !== pairCount ||
+    sha256Json(plan) !== protocol ||
+    commons.protocol !== plan.commons
+  )
     throw new Error("Study drift. Freeze a new protocol.");
   const arms = plan.pairs * plan.arms.length;
   const { brief } = commons.plan;

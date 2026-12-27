@@ -23,6 +23,7 @@ import {
 } from "./commonsLive.js";
 import { score } from "./commonsStudy.js";
 import { teamInventory, type TeamScope } from "./institutionScope.js";
+import { checkedReport } from "../../../src/bethesda/rain/teamReport.js";
 import { Session, type Driver } from "./session.js";
 
 // Same policy in both arms. It sees only the public turn context. In particular
@@ -325,4 +326,64 @@ export async function runTeams(
   };
   emit({ report });
   return report;
+}
+
+// A small, closed projection for the read-only Observatory viewer.
+export function comparisonSlip(rows: TeamRow[], scope: TeamScope) {
+  if (rows.length !== scope.plan.pairs * 2)
+    throw new Error("Incomplete assignment register");
+  const take = (i: number, mode: Formation) => {
+    const row = rows.find((r) => r.mode === mode && r.i === i);
+    if (!row) throw new Error("Missing assignment");
+    const {
+      incomplete,
+      supported,
+      abstained,
+      falseFinal,
+      regression,
+      usefulDisagreement,
+      disagreements,
+      falsePosts,
+      posts,
+      bytes,
+      reserved,
+      reported,
+      reassigned,
+    } = row.result;
+    return {
+      incomplete,
+      supported,
+      abstained,
+      falseFinal,
+      regression,
+      usefulDisagreement,
+      disagreements,
+      falsePosts,
+      posts,
+      bytes,
+      reserved,
+      reported,
+      reassigned,
+    };
+  };
+  const body = {
+    schema: "rain-organization-summary/v1",
+    protocol: scope.protocol,
+    generation: scope.generation,
+    commit: scope.commit,
+    pairs: Array.from({ length: scope.plan.pairs }, (_, i) => {
+      const [a, b] = rows.filter((r) => r.i === i);
+      if (!a || !b) throw new Error("Missing pair");
+      return {
+        matched:
+          !a.result.incomplete &&
+          !b.result.incomplete &&
+          !!a.result.evidence &&
+          a.result.evidence === b.result.evidence,
+        fixed: take(i, "fixed"),
+        flexible: take(i, "flexible"),
+      };
+    }),
+  };
+  return checkedReport({ ...body, sha256: sha256Json(body) });
 }

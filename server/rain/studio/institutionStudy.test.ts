@@ -8,11 +8,13 @@ import {
   type Turn,
 } from "../../../src/bethesda/rain/studioProtocol.js";
 import { sha256Json } from "../../../src/rain/sha256.js";
+import { checkedReport } from "../../../src/bethesda/rain/teamReport.js";
 import { generateCase } from "../../../src/rain/collaboration/evaluation.js";
 import { checkInventory } from "./commonsScope.js";
 import { calibrationScope } from "./commonsStudy.js";
 import {
   interaction,
+  comparisonSlip,
   pairResults,
   runTeams,
   teamOrder,
@@ -286,6 +288,57 @@ it("pairs independent exact items, keeps dissent and missing ratings, refuses in
   const tampered = structuredClone(y);
   tampered.items[0]!.turns[0]!.text = "changed";
   expect(() => reconcile(a, x, b, tampered)).toThrow("Changed");
+  const otherVisit = structuredClone(rows);
+  otherVisit[0]!.snapshot!.board[0]!.post.text = "A different visit";
+  const alternate = readingCopy(otherVisit, "fixture", 2);
+  expect(() => reconcile(a, x, alternate, reviewed(alternate, "Lin", false))).toThrow(
+    "Mismatched",
+  );
+  const partial = structuredClone(rows);
+  partial[0]!.result.evidence = null;
+  const c = readingCopy(partial, "fixture", 1),
+    d = readingCopy(partial, "fixture", 2);
+  const report = reconcile(c, reviewed(c, "Ada", true), d, reviewed(d, "Lin", true));
+  expect(report.assignments[0]).toMatchObject({ discovery: null, explanation: null });
+  expect(report.fixed.readers[0]).toMatchObject({
+    artifactCount: 2,
+    meanArtifactScore: null,
+  });
   Object.assign(x.items[0]!.form.audits[1]!.items[0]!, { quote: "Invented" });
   expect(() => reconcile(a, x, b, y)).toThrow("quotation");
+}, 30000);
+
+it("projects every assignment without the key or prompt and refuses altered summaries", async () => {
+  const { rows } = await exercise();
+  const fixtures = Array.from({ length: plan.pairs }, (_, i) =>
+    rows.slice(0, 2).map((r) => ({ ...r, i })),
+  ).flat();
+  expect(() => comparisonSlip(rows, dry)).toThrow();
+  const safe = comparisonSlip(fixtures, dry);
+  expect(safe.pairs).toHaveLength(24);
+  expect(safe.pairs[0]!.matched).toBe(true);
+  expect(JSON.stringify(safe)).not.toMatch(
+    /James|Luca|Jasmine|Elena|truth|journal|seed|subject|sessions|approval/,
+  );
+  expect(checkedReport(JSON.parse(JSON.stringify(safe)))).toEqual(safe);
+  const { sha256, ...body } = safe;
+  expect(sha256Json(body)).toEqual(sha256);
+  const changed = structuredClone(body);
+  changed.pairs[1]!.fixed.bytes++;
+  expect(() => checkedReport({ ...changed, sha256 })).toThrow();
+  for (const edit of [
+    { reassigned: true },
+    { disagreements: 9 },
+    { falsePosts: 9 },
+    { incomplete: true },
+    { reserved: 1 },
+    { supported: true, abstained: true },
+    { extra: "text" },
+  ]) {
+    const lie = structuredClone(body);
+    Object.assign(lie.pairs[0]!.fixed, edit);
+    expect(() => checkedReport({ ...lie, sha256: sha256Json(lie) })).toThrow();
+  }
+  const short = { ...body, pairs: body.pairs.slice(1) };
+  expect(() => checkedReport({ ...short, sha256: sha256Json(short) })).toThrow();
 }, 30000);
