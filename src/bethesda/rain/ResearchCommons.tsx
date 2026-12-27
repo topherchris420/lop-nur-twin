@@ -18,6 +18,7 @@ import type { Institution } from "./institution";
 import type { Room } from "./Palimpsest";
 
 const Palimpsest = lazy(() => import("./Palimpsest"));
+const ResearchGraph = lazy(() => import("./ResearchGraph"));
 const CreativeExhibition = lazy(() => import("./CreativeExhibition"));
 const UrbanStudio = lazy(() => import("./UrbanStudio"));
 const Observatory = lazy(() => import("./Observatory"));
@@ -333,10 +334,10 @@ export function ResearchCommons(props: Props) {
     [seat, choose] = useState<Perspective>("James"),
     [draft, write] = useState(""),
     [noteRef, cite] = useState(0),
-    [worksheet, showSheet] = useState(false),
+    [instrument, selectInstrument] = useState<"survey" | "sheet" | "graph">("survey"),
     [index, chooseSystem] = useState(1);
   function openSheet() {
-    showSheet(true);
+    selectInstrument("sheet");
     open("Workbench");
   }
   const board = s?.board ?? companion,
@@ -386,7 +387,9 @@ export function ResearchCommons(props: Props) {
                 ? "Scripted designs"
                 : view === "Gallery" && !s
                   ? "External art + scripted companion"
-                  : sourceOf(s)}
+                  : !s && view === "Workbench" && instrument === "graph"
+                    ? "Synthetic research graph"
+                    : sourceOf(s)}
         </small>
       </nav>
       {!s && room && (
@@ -491,7 +494,13 @@ export function ResearchCommons(props: Props) {
                 </button>
               )}
               {s ? <OpenQuestions s={s} /> : <Plate />}
-              <button className="rc-link" onClick={() => open("Workbench")}>
+              <button
+                className="rc-link"
+                onClick={() => {
+                  selectInstrument("survey");
+                  open("Workbench");
+                }}
+              >
                 {s ? "Inspect the measurements" : "Compare twelve systems"} →
               </button>
             </aside>
@@ -616,14 +625,30 @@ export function ResearchCommons(props: Props) {
                   role="group"
                   aria-label="Workbench instruments"
                 >
-                  <button aria-pressed={!worksheet} onClick={() => showSheet(false)}>
+                  <button
+                    aria-pressed={instrument === "survey"}
+                    onClick={() => selectInstrument("survey")}
+                  >
                     Archived survey
                   </button>
-                  <button aria-pressed={worksheet} onClick={() => showSheet(true)}>
+                  <button
+                    aria-pressed={instrument === "sheet"}
+                    onClick={() => selectInstrument("sheet")}
+                  >
                     Ten-second worksheet
                   </button>
+                  <button
+                    aria-pressed={instrument === "graph"}
+                    onClick={() => selectInstrument("graph")}
+                  >
+                    Research graph
+                  </button>
                 </div>
-                {worksheet ? (
+                {instrument === "graph" ? (
+                  <Suspense fallback={<p role="status">Opening the research graph…</p>}>
+                    <ResearchGraph />
+                  </Suspense>
+                ) : instrument === "sheet" ? (
                   <WindowWorksheet
                     sheets={shelf.sheets}
                     file={file}

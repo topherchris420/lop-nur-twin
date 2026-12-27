@@ -768,7 +768,7 @@ export default function Observatory({
     <div className="io">
       <div className="io-mast">
         <div>
-          <h3>Observatory</h3>
+          <h3>Commons Observatory</h3>
           <p>Scripted seats · No model calls</p>
         </div>
         <nav aria-label="Observatory">

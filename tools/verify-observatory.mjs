@@ -194,6 +194,20 @@ try {
     3,
   );
   assert.equal(copy.sessions.length, 0);
+  await commons("Workbench");
+  await click("Research graph", ".rc-bench-nav");
+  await wait(".rg-map");
+  assert.match(await text(), /Synthetic research graph/i);
+  await click("Benchmark", ".rg-tabs");
+  await click("Run benchmark", ".rg-bench");
+  await wait(".rg-table");
+  await commons("Board");
+  await click("Compare twelve systems");
+  assert.equal(
+    await page.$eval('.rc-bench-nav [aria-pressed="true"]', (b) => b.innerText),
+    "Archived survey",
+  );
+  await commons("Archive");
   await click("Read The Memory of Sound", ".pa-entry");
   await wait(".pa-salon");
   assert.match(await text(), /ChatGPT discussion in one shared context/);
@@ -205,7 +219,11 @@ try {
   const afterSalon = await page.$eval('[aria-label="Local notebook JSON"]', (t) =>
     JSON.parse(t.value),
   );
-  assert.deepEqual(afterSalon, copy, "The external salon cannot enter the journal");
+  assert.deepEqual(
+    afterSalon,
+    copy,
+    "Graph results and the external salon stay separate",
+  );
   await click("Close", ".os-title");
   await click("Start another", "main");
   await wait(".io-diagram");

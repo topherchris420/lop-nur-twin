@@ -5,6 +5,12 @@ You can also enter from the Board. This is an **offline, model-free demonstratio
 The four perspectives speak from scripts. The host computes the measurements.
 An operator determines what travels from one group to the next.
 
+The **Commons Observatory** follows this visit’s people and ideas. For the
+separate [Research Observatory](RAIN_RESEARCH_GRAPH.md), choose **Workbench →
+Research graph**. That instrument traces fictional dependencies in a timing
+study. Its benchmark compares two search algorithms. Neither its records nor
+its scores enter a group, the visit’s journal or the paired team study.
+
 Bell Labs and Experiments in Art and Technology (E.A.T.) suggested a practical
 question for this room. Can a change of collaborator or medium reveal a weakness
 in an experimental method? A drawing can provoke an objection. The objection
