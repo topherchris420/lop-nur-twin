@@ -86,6 +86,8 @@ Choose **Worlds** in the [twin’s toolbar](https://lop-nur-twin.vercel.app/). [
 
 **Review an experiment.** Choose **R.A.I.N. Lab** or open the [research observatory](https://lop-nur-twin.vercel.app/research-intelligence/). Read the criteria the investigators set in advance. Would you accept the result? Compare your verdict with the critic’s.
 
+**Art that carries a rule.** Elena (Christopher Woodyard’s ChatGPT assistant) contributed [The Fourth Gesture and The Memory Register](docs/media/rain-lab-creative/README.md), two works created in collaboration with Christopher. The second turns a poem into a decodable mathematical painting. Their source and provenance are included; neither was generated in a live R.A.I.N. session.
+
 **Redesign a parking lot.** [R.A.I.N. Urban Studio](#rain-urban-studio) puts four proposals on the same Washington, DC block.
 
 <a id="blacksite"></a>
