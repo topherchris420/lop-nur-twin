@@ -15,11 +15,20 @@ import type { Sheet } from "./worksheet";
 import { Plate, Bench, Readings } from "./Instruments";
 import type { Snapshot, Turn } from "./studioProtocol";
 
+import type { Room } from "./Palimpsest";
+const Palimpsest = lazy(() => import("./Palimpsest"));
 const CreativeExhibition = lazy(() => import("./CreativeExhibition"));
 const UrbanStudio = lazy(() => import("./UrbanStudio"));
 
 type View =
-  "Board" | "Notebooks" | "Workbench" | "Gallery" | "Archive" | "Replay" | "Urban Studio";
+  | "Board"
+  | "Notebooks"
+  | "Workbench"
+  | "Gallery"
+  | "Archive"
+  | "Replay"
+  | "Urban Studio"
+  | "Palimpsest";
 const seats: Perspective[] = ["James", "Luca", "Jasmine", "Elena"];
 const sections: View[] = ["Board", "Notebooks", "Workbench", "Gallery", "Archive"];
 type Shelf = { notes: Note[]; sessions: Snapshot[]; sheets: Sheet[] };
@@ -290,6 +299,7 @@ function Archive({ session: s, shelf, setup }: Props) {
 
 export function ResearchCommons(props: Props) {
   const { session: s, setup, shelf, add, file } = props;
+  const [room, changeRoom] = useState<Room | null>(null);
   const [urbanVisited, visitUrban] = useState(false);
   const [view, change] = useState<View>("Board"),
     [seat, choose] = useState<Perspective>("James"),
@@ -305,6 +315,7 @@ export function ResearchCommons(props: Props) {
     proposals = board.filter((t) => t.post.salon?.experiment);
   const source = s ? s.id : "Demonstration B";
   function open(v: View) {
+    if (v === "Palimpsest" && room === null) changeRoom("Instrument");
     if (v === "Urban Studio") visitUrban(true);
     change(v);
     document.querySelector(".os[open]")?.scrollTo(0, 0);
@@ -312,25 +323,40 @@ export function ResearchCommons(props: Props) {
   return (
     <>
       <nav aria-label="Research commons" className="rc-nav">
-        {(s ? sections : [...sections, "Replay" as const, "Urban Studio" as const]).map(
-          (v) => (
-            <button
-              key={v}
-              aria-current={view === v ? "page" : undefined}
-              onClick={() => open(v)}
-            >
-              {v}
-            </button>
-          ),
-        )}
+        {(s
+          ? sections
+          : [
+              ...sections,
+              "Replay" as const,
+              "Urban Studio" as const,
+              "Palimpsest" as const,
+            ]
+        ).map((v) => (
+          <button
+            key={v}
+            aria-current={view === v ? "page" : undefined}
+            onClick={() => open(v)}
+          >
+            {v}
+          </button>
+        ))}
         <small>
-          {view === "Urban Studio"
-            ? "Scripted designs"
-            : view === "Gallery" && !s
-              ? "External art + scripted companion"
-              : sourceOf(s)}
+          {view === "Palimpsest"
+            ? "Interactive study"
+            : view === "Urban Studio"
+              ? "Scripted designs"
+              : view === "Gallery" && !s
+                ? "External art + scripted companion"
+                : sourceOf(s)}
         </small>
       </nav>
+      {!s && room && (
+        <div hidden={view !== "Palimpsest"}>
+          <Suspense fallback={<p role="status">Opening The Palimpsest…</p>}>
+            <Palimpsest active={view === "Palimpsest"} room={room} change={changeRoom} />
+          </Suspense>
+        </div>
+      )}
       {!s && urbanVisited && (
         <div hidden={view !== "Urban Studio"}>
           <Suspense fallback={<p role="status">Opening the drawing table…</p>}>
@@ -339,6 +365,35 @@ export function ResearchCommons(props: Props) {
         </div>
       )}
       <div className="rc-page" key={view}>
+        {!s && (view === "Archive" || view === "Gallery" || view === "Workbench") && (
+          <div className="pa-entry">
+            <span>
+              {view === "Archive"
+                ? "Exploratory Salon 001 · External ChatGPT discussion"
+                : "The Palimpsest · Interactive sand simulation"}
+            </span>
+            <button
+              className="rc-link"
+              onClick={() => {
+                open("Palimpsest");
+                changeRoom(
+                  view === "Archive"
+                    ? "Salon 001"
+                    : view === "Gallery"
+                      ? "Instrument"
+                      : "Experiment",
+                );
+              }}
+            >
+              {view === "Archive"
+                ? "Read The Memory of Sound"
+                : view === "Gallery"
+                  ? "Play the plate"
+                  : "Compare histories"}{" "}
+              →
+            </button>
+          </div>
+        )}
         {view === "Board" && (
           <div className={s ? "os-columns" : "os-columns rc-board"}>
             <section>
