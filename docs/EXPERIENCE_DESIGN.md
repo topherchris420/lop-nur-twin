@@ -48,6 +48,10 @@ size, so the rules below apply to it, and three more:
   and what kind of thing the world is. The words come from `src/lib/worlds.ts`,
   which the Worlds menu reads too.
 
+On a phone the instruments stay folded after it, one tap away under **Show
+panels** (`src/lib/hudPanels.ts`): open, they cover about half the airfield the
+visitor just chose to explore. The guide shows the timeline it teaches either way.
+
 Its actions are ordinary links and buttons, `/analysis` among them, so it needs
 no 3D to be useful. It fits a 320 × 568 screen without scrolling.
 

@@ -8,7 +8,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Box, Map as MapIcon, Minus, Plus, RotateCcw, RotateCw } from "lucide-react";
+import {
+  ArrowLeft,
+  Box,
+  Map as MapIcon,
+  Minus,
+  Plus,
+  RotateCcw,
+  RotateCw,
+} from "lucide-react";
 import type { LifeObservation, ObservedWeather, Witness } from "../life/observation";
 import { NEARBY_M } from "../life/observation";
 import {
@@ -37,9 +45,14 @@ import {
   SILENT_AFTER_MS,
   span,
   type Feed,
+  type LostCause,
   type Sample,
 } from "./witnessFeed";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { WorldSwitcher } from "@/components/WorldSwitcher";
 import { titlePage } from "@/lib/pageMeta";
+import { requestWorld } from "@/lib/worldRequest";
+import { lostWords, noFlyWords } from "./absence";
 
 /** The clay model and its renderer load after the page's words (`diorama/`). */
 const Diorama = lazy(() => import("./diorama/Diorama"));
@@ -86,6 +99,7 @@ const FLAT_ZOOM_MAX = 16;
  * own.
  */
 export default function LiveFly() {
+  const navigate = useNavigate();
   const [feed, setFeed] = useState<Feed>({ kind: "connecting" });
   const [now, setNow] = useState(() => performance.now());
   const samples = useRef<Sample[]>([]);
@@ -121,6 +135,7 @@ export default function LiveFly() {
 
   const view = present(feed, now);
   const o = view.observation;
+  const absent = noFlyWords(view);
 
   return (
     <main className="bg-background text-foreground flex h-full w-full flex-col overflow-y-auto lg:flex-row lg:overflow-hidden">
@@ -148,6 +163,26 @@ export default function LiveFly() {
           </ModelBoundary>
         )}
         <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
+          <nav
+            aria-label="Leave this page"
+            className="hud-panel flex items-center gap-1 p-1"
+          >
+            <Link
+              to="/"
+              className="focus-visible:outline-primary hover:bg-accent flex h-8 items-center gap-1.5 rounded-md px-2 text-xs focus-visible:outline-2"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              Lop Nur Twin
+            </Link>
+            <WorldSwitcher
+              current="echo"
+              side="left"
+              onResolve={(world) => {
+                requestWorld(world);
+                void navigate({ to: "/" });
+              }}
+            />
+          </nav>
           <StatusPill status={view.status} />
           {o?.checkpointing ? (
             <span className="hud-panel px-2 py-1 font-mono text-[10px] tracking-widest uppercase">
@@ -216,16 +251,21 @@ export default function LiveFly() {
           </button>
         </div>
         {!o ? (
-          <div className="absolute inset-0 grid place-items-center p-6">
-            <div className="hud-panel max-w-sm p-5 text-center text-sm">
+          // Over the whole picture, so it must let go of the controls around its card.
+          <div className="pointer-events-none absolute inset-0 grid place-items-center px-14 py-6">
+            <div className="hud-panel pointer-events-auto max-w-sm p-5 text-center text-sm">
               <p className="font-mono text-[10px] tracking-[0.3em] uppercase">
-                {view.status === "connecting" ? "Connecting" : "No fly shown"}
+                {absent.title}
               </p>
-              <p className="text-muted-foreground mt-2">
-                {view.status === "connecting"
-                  ? "Reaching the observer of the one living fly."
-                  : `${view.reason}. This page draws no fly of its own in its place.`}
-              </p>
+              <p className="text-muted-foreground mt-2">{absent.text}</p>
+              {view.status === "connecting" ? null : (
+                <a
+                  className="mt-3 inline-block text-amber-200 underline underline-offset-4"
+                  href="/guide"
+                >
+                  Watch ECHO’s recorded exit instead
+                </a>
+              )}
             </div>
           </div>
         ) : null}
@@ -247,7 +287,9 @@ export default function LiveFly() {
           >
             Replay ECHO’s recorded exit · 4 Nov 2026
           </a>
-          {view.reason && o ? (
+          {o && view.status === "lost" ? (
+            <p className="mt-2 text-sm text-amber-300">{lostWords(view.cause)}</p>
+          ) : o && view.reason ? (
             <p className="mt-2 text-sm text-amber-300">{view.reason}.</p>
           ) : null}
         </header>
@@ -289,24 +331,29 @@ export default function LiveFly() {
 
 type Status = Witness["status"] | "connecting" | "lost";
 
+type View = { observation: LifeObservation | null } & (
+  | { status: "connecting"; reason: null }
+  | { status: "lost"; cause: LostCause; reason: null }
+  | { status: Witness["status"]; reason: string | null }
+);
+
 /** What to show: the witness, unless the stream has gone quiet or been lost. */
-function present(
-  feed: Feed,
-  now: number,
-): { status: Status; reason: string | null; observation: LifeObservation | null } {
+function present(feed: Feed, now: number): View {
   if (feed.kind === "connecting")
     return { status: "connecting", reason: null, observation: null };
   if (feed.kind === "lost")
     return {
       status: "lost",
-      reason: feed.reason,
+      cause: feed.cause,
+      reason: null,
       observation: feed.last?.observation ?? null,
     };
   const { witness: w, at } = feed;
   if (now - at > SILENT_AFTER_MS)
     return {
       status: "lost",
-      reason: `no word from the observer for ${span((now - at) / 1000)}`,
+      cause: "unreachable",
+      reason: null,
       observation: w.observation,
     };
   return { status: w.status, reason: w.reason, observation: w.observation };
@@ -319,7 +366,7 @@ function StatusPill({ status }: { status: Status }) {
     stale: "Stale",
     unavailable: "Unavailable",
     connecting: "Connecting",
-    lost: "Observer lost",
+    lost: "No connection",
   }[status];
   return (
     <span

@@ -92,6 +92,8 @@ A WebGL 1 context alone also opens the plan.
 In the 3D twin, **V** or **Hide panels** folds the telemetry, timeline and
 map while leaving the current date and evidence key available. **Show panels**
 restores the instruments. Starting measurement with **M** also restores them.
+On a phone-sized screen, which a zoomed desktop window also is, they start
+folded and the **Worlds** button stays.
 
 ## Automated testing
 

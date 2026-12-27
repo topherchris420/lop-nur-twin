@@ -122,7 +122,8 @@ describe("following the witness", () => {
       at: 7,
       witness: { status: "live" },
     });
-    expect(feeds[3]).toMatchObject({ last: { status: "live" } });
+    expect(feeds[2]).toMatchObject({ cause: "unreadable", last: null });
+    expect(feeds[3]).toMatchObject({ cause: "unreachable", last: { status: "live" } });
     vi.advanceTimersByTime(1000);
     expect(FakeSource.made).toHaveLength(2);
     stop();
@@ -136,7 +137,11 @@ describe("following the witness", () => {
     const stop = followWitness((f) => feeds.push(f), { retryMs: 1000 });
     vi.advanceTimersByTime(SILENT_AFTER_MS);
     expect(FakeSource.made[0]!.closed).toBe(true);
-    expect(feeds.at(-1)).toMatchObject({ kind: "lost", last: null });
+    expect(feeds.at(-1)).toMatchObject({
+      kind: "lost",
+      cause: "unreachable",
+      last: null,
+    });
     vi.advanceTimersByTime(1000);
     expect(FakeSource.made).toHaveLength(2);
     stop();
@@ -305,7 +310,11 @@ describe("a crowd following the witness", () => {
     show("hidden");
     tick(HIDDEN_RELEASE_MS);
     expect(FakeSource.made[0]!.closed).toBe(true);
-    expect(feeds.at(-1)).toMatchObject({ kind: "lost", last: { status: "live" } });
+    expect(feeds.at(-1)).toMatchObject({
+      kind: "lost",
+      cause: "hidden",
+      last: { status: "live" },
+    });
     vi.advanceTimersByTime(10 * HIDDEN_RELEASE_MS);
     expect(FakeSource.made).toHaveLength(1);
 

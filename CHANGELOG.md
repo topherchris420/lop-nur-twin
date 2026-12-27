@@ -17,6 +17,8 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 - **Share**, in the toolbar and on every open record. It copies a link to what is
   on screen, camera included, or opens a phone's own share sheet. The new
   `?eye=x,y,z` carries where the camera stood.
+- A way on from `/live`: a link back to the twin and the **Worlds** menu, over the
+  picture. The installed app has no Back button, so the page was a dead end there.
 - A title, description and preview picture for every page, so a link pasted into
   a message shows the page it leads to. They were all the same page before, with
   no picture. Also a sitemap and `robots.txt`.
@@ -61,6 +63,11 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Changed
 
+- On a phone the twin's panels start folded. Open, they covered about half the
+  airfield. **Show panels** brings them back, and **Worlds** stays in the toolbar
+  while they are folded. A link that carries a date still opens the timeline.
+- When `/live` cannot reach the fly it says so in plain words, says whether it is
+  trying again, and links to the recorded exit.
 - The Worlds menu says what each place invites you to do beside what kind of
   thing it is.
 - `/live` no longer reconnects in step with everyone else after an outage: it
@@ -87,6 +94,8 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Fixed
 
+- `/live`'s map, zoom and turn buttons work while it has no fly to show. The
+  message about it lay over them and took their clicks.
 - `/analysis`, `/compare`, `/evaluation`, `/metrology`, `/guide`,
   `/collision-lab` and `/read-respond` scroll from the keyboard as soon as they
   open, and print in full. They scrolled inside a box that ignored Page Down

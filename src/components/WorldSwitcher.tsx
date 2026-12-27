@@ -3,8 +3,10 @@ import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Compass } from "lucide-react";
 import { useTwinStore } from "@/lib/store";
+import { cn } from "@/lib/utils";
 import { EXTERNAL_LINK_PROPS, safeExternalHref } from "@/lib/safeUrl";
-import { WORLDS, type LayerWorld, type World } from "@/lib/worlds";
+import { isPhoneScreen, usePhoneScreen } from "@/lib/hudPanels";
+import { WORLDS, type LayerWorld, type World, type WorldId } from "@/lib/worlds";
 
 export const WORLD_RESOLVE_EVENT = "lop-nur:world-resolution";
 
@@ -14,20 +16,28 @@ export function resolveWorld(world: LayerWorld): void {
     window.dispatchEvent(new CustomEvent(WORLD_RESOLVE_EVENT, { detail: world }));
 }
 
-/** A navigation disclosure, with ordinary links and buttons rather than menu roles. */
+/**
+ * A navigation disclosure, with ordinary links and buttons rather than menu
+ * roles. `followsPanels` hides it with the twin's panels, except on a phone,
+ * whose panels start folded and where it is the way to everywhere else. `side`
+ * is the edge of the screen the list opens from.
+ */
 export function WorldSwitcher({
   current = "lop-nur",
   onResolve,
   onNavigate,
   followsPanels = false,
+  side = "right",
 }: {
-  current?: LayerWorld;
+  current?: WorldId;
   onResolve: (world: LayerWorld) => void;
   onNavigate?: () => void;
   followsPanels?: boolean;
+  side?: "left" | "right";
 }) {
   const [open, setOpen] = useState(false);
   const compact = useTwinStore((state) => state.compactHud);
+  const phone = usePhoneScreen();
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
@@ -45,7 +55,7 @@ export function WorldSwitcher({
   useEffect(() => {
     if (!followsPanels) return;
     return useTwinStore.subscribe((state, previous) => {
-      if (!state.compactHud || previous.compactHud) return;
+      if (!state.compactHud || previous.compactHud || isPhoneScreen()) return;
       // Move focus before React removes the active disclosure or its trigger.
       if (contains(document.activeElement))
         document.getElementById("hud-panels-toggle")?.focus();
@@ -86,7 +96,7 @@ export function WorldSwitcher({
   };
   const itemClass =
     "flex min-h-12 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300";
-  if (followsPanels && compact) return null;
+  if (followsPanels && compact && !phone) return null;
 
   return (
     <span className="world-switcher">
@@ -129,7 +139,10 @@ export function WorldSwitcher({
             data-world-navigation="open"
             aria-label="World switcher"
             onClick={(event) => event.stopPropagation()}
-            className="fixed top-16 right-3 z-[100] max-h-[calc(100dvh-5rem)] w-80 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-xl border border-white/20 bg-[#0c191d] p-2 text-slate-100 shadow-2xl sm:right-4"
+            className={cn(
+              "fixed top-16 z-[100] max-h-[calc(100dvh-5rem)] w-80 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-xl border border-white/20 bg-[#0c191d] p-2 text-slate-100 shadow-2xl",
+              side === "left" ? "left-3" : "right-3 sm:right-4",
+            )}
             onKeyDown={(event) => {
               if (event.key === "Tab") {
                 const items =
@@ -179,9 +192,7 @@ export function WorldSwitcher({
                 <li key={world.id}>
                   <WorldChoice
                     world={world}
-                    current={
-                      world.entry.kind === "layer" && world.entry.layer === current
-                    }
+                    current={world.id === current}
                     className={itemClass}
                     onChoose={choose}
                     onLeave={leave}
@@ -245,6 +256,7 @@ function WorldChoice({
     return (
       <Link className={className} to={entry.to} onClick={onLeave}>
         {label}
+        {current && <span className="shrink-0 text-[10px] text-teal-200">Current</span>}
       </Link>
     );
   return (

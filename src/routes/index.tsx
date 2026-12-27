@@ -16,6 +16,7 @@ import { FirstVisitGuide } from "@/components/hud/FirstVisitGuide";
 import { TouchControls } from "@/components/hud/TouchControls";
 import { OrbitJoystick } from "@/components/hud/OrbitJoystick";
 import { TimelineControl } from "@/components/hud/TimelineControl";
+import { usePhoneScreen } from "@/lib/hudPanels";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import { STRUCTURES, getStructure } from "@/lib/layout";
 import { flyToPoint, flyToStructure } from "@/lib/flyTo";
@@ -92,6 +93,9 @@ function TwinView() {
   const sceneUnavailable = useTwinStore((state) => state.sceneUnavailable);
   const guideOpen = useTwinStore((state) => state.guideOpen);
   const arrival = useTwinStore((state) => state.arrival);
+  // The guide has a step on the timeline, so a phone's folded panels lend it back.
+  const phone = usePhoneScreen();
+  const showTimeline = !compact || (phone && guideOpen && !arrival);
   const mainRef = useRef<HTMLElement>(null);
   const dockRef = useRef<HTMLDivElement>(null);
 
@@ -140,7 +144,7 @@ function TwinView() {
               <FirstVisitGuide />
               <CinematicCaption />
               <ModeHint />
-              {!compact && <TimelineControl />}
+              {showTimeline && <TimelineControl />}
             </div>
             <div className="hud-dock-side">
               <OrbitJoystick />

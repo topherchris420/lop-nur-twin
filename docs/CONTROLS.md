@@ -24,7 +24,8 @@ coerced — see the "hostile parameters" section of
 **On phones and tablets**, orbit mode responds to the usual one-finger drag,
 pinch-zoom and two-finger pan. First-person mode shows on-screen controls: a
 left thumb-stick to walk (push it to the edge to sprint) and the right half of
-the screen to look around.
+the screen to look around. On a phone the panels start folded, so the airfield
+has the screen; **Show panels** opens the readout, map and timeline.
 
 The top-left HUD shows live grid easting/northing, altitude and heading. It is
 updated imperatively with a `requestAnimationFrame` loop writing into DOM refs,
@@ -55,7 +56,11 @@ Use **Tab** and **Shift+Tab** to move through the list. **Escape** closes it and
 returns focus to Worlds; clicking elsewhere also closes it. Keyboard movement and
 camera shortcuts pause while a world choice is focused. **V** hides the menu and
 its button with the panels, moving focus to **Show panels** if needed. Restoring
-the panels leaves the menu closed.
+the panels leaves the menu closed. On a phone the button stays when the panels
+are folded.
+
+ECHO's page (`/live`) has the same menu. Bethesda and the lab open over the twin
+from there too, and Back returns through the twin to ECHO.
 
 Bethesda and the lab load only after selection. Their history entries preserve
 **Back: lab → same city → Lop Nur**. A reload or a Forward to a closed session
