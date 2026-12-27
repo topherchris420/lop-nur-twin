@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://lop-nur-twin.vercel.app/?tour=1"><strong>Open the twin</strong></a> ·
   <a href="#02-explore-the-worlds">Worlds</a> ·
+  <a href="https://lop-nur-twin.vercel.app/film/sleeve/">What the Sleeve Heard</a> ·
   <a href="#07-run-locally">Run&nbsp;locally</a>
 </p>
 
@@ -332,6 +333,18 @@ The delayed-pulse study ran without a language model. In the separate [collabora
 <a id="09-the-rest-of-the-laboratory"></a>
 
 ## 09. Recordings and film
+
+### What the Sleeve Heard
+
+<a href="https://lop-nur-twin.vercel.app/film/sleeve/"><img src="public/film/sleeve/poster.jpg" width="800" alt="A daughter holds a coat sleeve to her ear. A red thread runs from the moonlit sea into the cuff."></a>
+
+_My mother kept the ocean folded in her coat._
+
+In this art film, each word of _Salt in the Seams_ has a stitch on a red thread. Each note lights the words that made it. Watch the sleeve when the last note rings.
+
+[**Watch the film**](https://lop-nur-twin.vercel.app/film/sleeve/) · 0:44 · Music captions and visual transcript. In the simulator, choose **Worlds → What the Sleeve Heard**. To change the ending, open [the listening room](https://arpa-h.vercel.app/#listening-room), select **Salt in the Seams** and change “ocean” to “sea”.
+
+### More from the twin
 
 - **The World Kept the Record** · [Watch with captions or read the transcript](https://lop-nur-twin.vercel.app/film/tour/) · [Download the MP4](https://github.com/topherchris420/lop-nur-twin/raw/refs/heads/main/docs/media/Lop-Nur-Twin-Film.mp4)
 - **Lop Nur** · [Orbit the airfield](docs/media/readme/lop-nur-orbit.gif) or [rewind the evidence timeline](docs/media/readme/evidence-timeline.gif).

@@ -288,6 +288,17 @@ try {
     check("Tab reaches the field guide footer", (await active()).includes("Field guide"));
     await page.keyboard.press("Tab");
     check(
+      "Tab reaches the art film without fetching its media",
+      (await active()).includes("What the Sleeve Heard") &&
+        (await page.evaluate(() =>
+          document.activeElement?.matches(
+            'a[href="/film/sleeve/"][target="_blank"][rel~="noopener"][rel~="noreferrer"]',
+          ),
+        )) &&
+        !requests.some((url) => url.startsWith(origin + "/film/sleeve/")),
+    );
+    await page.keyboard.press("Tab");
+    check(
       "Tab after the portal continues to Play Blacksite",
       (await active()).includes("Play"),
     );

@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PAGES, SHARE_CARDS, type PagePath } from "../src/lib/pageMeta";
 import { RUNWAYS, STRIPS } from "../src/lib/layout";
@@ -100,7 +100,11 @@ describe("the written pages", () => {
   });
 
   it("gives the films a card in their own words", () => {
-    const sources = ["docs/media/fly-film/watch.html", "film/tour/index.html"];
+    const sources = [
+      "docs/media/fly-film/watch.html",
+      "film/tour/index.html",
+      "public/film/sleeve/index.html",
+    ];
     FILM_PAGES.forEach((film, i) => {
       const source = read(sources[i]!);
       const title = /<title>([^<]*)</.exec(source)![1]!;
@@ -108,6 +112,21 @@ describe("the written pages", () => {
       expect(html).toContain(`<meta property="og:title" content="${title}" />`);
       expect(html).toContain(`content="${ORIGIN}${film.image}"`);
     });
+  });
+
+  it("ships the sleeve film, caption track and poster at the player’s addresses", () => {
+    const film = FILM_PAGES.find(({ path }) => path === "/film/sleeve/")!;
+    const dir = `public${film.path}`;
+    const player = read(`${dir}index.html`);
+    expect(film.image).toBe(`${film.path}poster.jpg`);
+    expect(jpegSize(`public${film.image}`)).toEqual([film.width, film.height]);
+    expect(player).toMatch(/<video\b[^>]*\sposter="\.\/poster\.jpg"/);
+    expect(player).toMatch(
+      /<(?:video|source)\b[^>]*\ssrc="\.\/what-the-sleeve-heard\.mp4"/,
+    );
+    expect(statSync(`${dir}what-the-sleeve-heard.mp4`).size).toBeGreaterThan(0);
+    expect(player).toMatch(/<track\b[^>]*\ssrc="\.\/captions\.vtt"/);
+    expect(read(`${dir}captions.vtt`)).toMatch(/^WEBVTT\s/);
   });
 
   it("escapes what the words contain", () => {
