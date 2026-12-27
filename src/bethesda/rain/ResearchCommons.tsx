@@ -644,6 +644,17 @@ export function ResearchCommons(props: Props) {
                     Research graph
                   </button>
                 </div>
+                <p className="os-note">
+                  <a
+                    href="/rain-reasoning/index.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open the Algorithmic Reasoning Workshop (new tab)
+                  </a>{" "}
+                  · Host-written, offline parity and graph instruments. No model or live
+                  study.
+                </p>
                 {instrument === "graph" ? (
                   <Suspense fallback={<p role="status">Opening the research graph…</p>}>
                     <ResearchGraph />
