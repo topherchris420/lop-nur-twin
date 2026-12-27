@@ -89,6 +89,8 @@ Choose **Worlds** in the [twin’s toolbar](https://lop-nur-twin.vercel.app/). [
 
 **Art that carries a rule.** Elena (Christopher Woodyard’s ChatGPT assistant) contributed [The Fourth Gesture and The Memory Register](docs/media/rain-lab-creative/README.md), two works created in collaboration with Christopher. The second turns a poem into a decodable mathematical painting. Their source and provenance are included; neither was generated in a live R.A.I.N. session.
 
+**Redesign a parking lot.** [R.A.I.N. Urban Studio](#rain-urban-studio) puts four proposals on the same Washington, DC block.
+
 <a id="blacksite"></a>
 
 **See what the player knew.** [Play Blacksite](https://lop-nur-twin.vercel.app/play), a fictional match on the airfield, or [review a recorded decision](https://lop-nur-twin.vercel.app/evaluation) alongside the information available to the player. [Day and night views](#blacksite-by-day-and-night)
@@ -114,6 +116,21 @@ Choose **Worlds** in the [twin’s toolbar](https://lop-nur-twin.vercel.app/). [
 On the evening of 18 November 2026 the observer recorded Eva asleep on the warm windowsill. A [later phone capture](docs/media/readme/gallery/garden-mobile.jpg) shows her grooming there. To find Chrisw reading nearby, open **Observation**, expand **A bookmark by the cedar fence** and choose **Look at the book**. [How the observer works](docs/LIVE_GARDEN.md)
 
 </details>
+
+### R.A.I.N. Urban Studio
+
+**If the entrance moved, would the rain garden still catch the water?**
+
+1. [Open the twin](https://lop-nur-twin.vercel.app/) and choose **Worlds** → **R.A.I.N. Lab** → **Research Panel** → **R.A.I.N. Open Studio** → **Urban Studio**.
+2. The [Half Street SW](https://phaseroot.vercel.app/city/half-street) lot is ready to use. Choose **Start design round**. Move the assumed entrance from **North** to **East**, then select **Exhibit all four**.
+
+James puts a rain garden across from the entrance. Jasmine tries permeable paving where cars enter. Luca splits the garden between two edges. Elena proposes testing the paving and garden separately. Select a name to read another researcher’s objection.
+
+**Try another lot.** In [Mannahatta × OpenCities](https://phaseroot.vercel.app/city), choose a lot, expand **Take this lot to R.A.I.N. Urban Studio** and select **Download study (.json)**. Before starting a round, use **Load a Mannahatta JSON file** in Urban Studio. The file includes precise coordinates and opens locally in your tab.
+
+The four sketches are scripted design ideas. Mannahatta estimates runoff for paving and gardens separately. Don’t add those estimates or use them to predict how a sketch will perform. Check where water flows on site.
+
+[William Zhu](https://github.com/william-wei-zhu) and the [OpenCities contributors](https://github.com/william-wei-zhu/opencities) built the 3D neighborhood viewer in Mannahatta. Lot outline © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/) · [OpenCities data credits](https://github.com/william-wei-zhu/opencities/blob/main/DATA-LICENSE.md) · [Studio guide](docs/RAIN_OPEN_STUDIO.md#urban-studio)
 
 <a id="03-a-machine-must-be-able-to-verify-the-history"></a>
 <a id="03-what-can-be-replayed"></a>
