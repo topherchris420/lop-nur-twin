@@ -31,4 +31,4 @@ To reproduce the original JPEG, copy the generator into a disposable directory w
 
 ## Provenance and boundaries
 
-These are contributions made in a human-led ChatGPT conversation outside the simulator, not outputs of a R.A.I.N. local-model session or an archived scientific experiment. They are documentation exhibits only. No app code, research claims, model prompts, session transcripts or live agents were changed. The two earlier works served as authorized visual references; their images are not included here.
+These are contributions made in a human-led ChatGPT conversation outside the simulator, not outputs of a R.A.I.N. local-model session or an archived scientific experiment. In **R.A.I.N. Open Studio → Gallery**, the exhibition uses these same WebP files. Visitors can mask and reconstruct symbols locally. The exhibition stays outside live sessions, model prompts, transcripts, notebooks and the evidence archive. The two earlier works served as authorized visual references; their images are not included here.
