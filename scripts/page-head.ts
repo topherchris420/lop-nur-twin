@@ -118,6 +118,13 @@ export const FILM_PAGES = [
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
   },
+  {
+    path: "/film/sleeve/",
+    image: "/film/sleeve/poster.jpg",
+    alt: "Beneath a gold moon, a young woman closes her eyes and holds a coat sleeve embroidered with waves to her ear.",
+    width: 1280,
+    height: 720,
+  },
 ] as const;
 
 /** A film page as built, with a card made of its own words. */
@@ -147,7 +154,7 @@ export function robotsTxt(origin: string): string {
   return `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
 }
 
-/** Every route that is not `unlisted`, and the two films. */
+/** Every route that is not `unlisted`, and all the films. */
 export function sitemapXml(origin: string): string {
   const listed = Object.entries(PAGES).filter(([, page]) => !("unlisted" in page));
   const urls = [...listed.map(([path]) => path), ...FILM_PAGES.map((film) => film.path)]

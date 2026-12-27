@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { resolveWorld } from "@/components/WorldSwitcher";
+import { SleeveFilmLink } from "@/components/SleeveFilmLink";
 import { ARRIVAL_WORLD_IDS, getWorld, type World } from "@/lib/worlds";
 
 /**
@@ -79,6 +80,7 @@ export function Arrival({
             </li>
           ))}
         </ul>
+        <SleeveFilmLink className="mt-1" />
       </nav>
     </section>
   );

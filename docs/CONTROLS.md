@@ -34,8 +34,10 @@ so telemetry does not drive React renders every frame.
 ## Worlds navigation
 
 The **Worlds** button in the twin's top toolbar opens eight destinations. The
-**Play Blacksite** shortcut remains beside it, and the field guide is available
-at the bottom of the Worlds list.
+**Play Blacksite** shortcut remains beside it. Below the list, open the field
+guide or watch [**What the Sleeve Heard**](https://lop-nur-twin.vercel.app/film/sleeve/).
+The film opens in a new tab so you can return to the same session. The welcome
+screen also links to the film.
 
 | Destination    | Where it opens                                           |
 | :------------- | :------------------------------------------------------- |
