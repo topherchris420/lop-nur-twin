@@ -806,7 +806,7 @@
 }
 @media (max-width: 520px) {
   .os .rc-nav {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0 3px;
   }
   .os .rc-nav button {
@@ -814,8 +814,12 @@
     min-height: 36px;
   }
 }
-@media (max-width: 380px) {
-  .os .rc-nav {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.os .pa-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px clamp(16px, 3vw, 32px);
+  border-bottom: 1px solid var(--line);
+  background: var(--wash);
 }

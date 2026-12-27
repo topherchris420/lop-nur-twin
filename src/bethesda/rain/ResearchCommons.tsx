@@ -15,7 +15,9 @@ import type { Sheet } from "./worksheet";
 import { Plate, Bench, Readings } from "./Instruments";
 import type { Snapshot, Turn } from "./studioProtocol";
 import type { Institution } from "./institution";
+import type { Room } from "./Palimpsest";
 
+const Palimpsest = lazy(() => import("./Palimpsest"));
 const CreativeExhibition = lazy(() => import("./CreativeExhibition"));
 const UrbanStudio = lazy(() => import("./UrbanStudio"));
 const Observatory = lazy(() => import("./Observatory"));
@@ -29,7 +31,8 @@ type View =
   | "Gallery"
   | "Archive"
   | "Replay"
-  | "Urban Studio";
+  | "Urban Studio"
+  | "Palimpsest";
 const seats: Perspective[] = ["James", "Luca", "Jasmine", "Elena"];
 const sections: View[] = ["Board", "Notebooks", "Workbench", "Gallery", "Archive"];
 type Shelf = {
@@ -322,6 +325,7 @@ export function ResearchCommons(props: Props) {
   const { session: s, setup, shelf, add, file } = props;
   const journal = !s && props.record ? shelf.observatory : undefined;
   const [arriveAt, trace] = useState<number | null>(null);
+  const [room, changeRoom] = useState<Room | null>(null);
   const [urbanVisited, visitUrban] = useState(false);
   const [view, change] = useState<View>(
       journal && props.initial ? props.initial : "Board",
@@ -342,6 +346,7 @@ export function ResearchCommons(props: Props) {
   const cited = journal?.events[noteRef - 1];
   function open(v: View) {
     trace(null);
+    if (v === "Palimpsest" && room === null) changeRoom("Instrument");
     if (v === "Urban Studio") visitUrban(true);
     change(v);
     document.querySelector(".os[open]")?.scrollTo(0, 0);
@@ -358,6 +363,7 @@ export function ResearchCommons(props: Props) {
         ...sections.slice(1),
         "Replay",
         "Urban Studio",
+        "Palimpsest",
       ];
   return (
     <>
@@ -374,13 +380,22 @@ export function ResearchCommons(props: Props) {
         <small>
           {view === "Observatory"
             ? "Offline demonstration"
-            : view === "Urban Studio"
-              ? "Scripted designs"
-              : view === "Gallery" && !s
-                ? "External art + scripted companion"
-                : sourceOf(s)}
+            : view === "Palimpsest"
+              ? "Interactive study"
+              : view === "Urban Studio"
+                ? "Scripted designs"
+                : view === "Gallery" && !s
+                  ? "External art + scripted companion"
+                  : sourceOf(s)}
         </small>
       </nav>
+      {!s && room && (
+        <div hidden={view !== "Palimpsest"}>
+          <Suspense fallback={<p role="status">Opening The Palimpsest…</p>}>
+            <Palimpsest active={view === "Palimpsest"} room={room} change={changeRoom} />
+          </Suspense>
+        </div>
+      )}
       {!s && urbanVisited && (
         <div hidden={view !== "Urban Studio"}>
           <Suspense fallback={<p role="status">Opening the drawing table…</p>}>
@@ -398,6 +413,35 @@ export function ResearchCommons(props: Props) {
               open={open}
             />
           </Suspense>
+        )}
+        {!s && (view === "Archive" || view === "Gallery" || view === "Workbench") && (
+          <div className="pa-entry">
+            <span>
+              {view === "Archive"
+                ? "Exploratory Salon 001 · External ChatGPT discussion"
+                : "The Palimpsest · Interactive sand simulation"}
+            </span>
+            <button
+              className="rc-link"
+              onClick={() => {
+                open("Palimpsest");
+                changeRoom(
+                  view === "Archive"
+                    ? "Salon 001"
+                    : view === "Gallery"
+                      ? "Instrument"
+                      : "Experiment",
+                );
+              }}
+            >
+              {view === "Archive"
+                ? "Read The Memory of Sound"
+                : view === "Gallery"
+                  ? "Play the plate"
+                  : "Compare histories"}{" "}
+              →
+            </button>
+          </div>
         )}
         {view === "Board" && (
           <div className={s ? "os-columns" : "os-columns rc-board"}>

@@ -174,6 +174,18 @@ try {
     3,
   );
   assert.equal(copy.sessions.length, 0);
+  await click("Read The Memory of Sound", ".pa-entry");
+  await wait(".pa-salon");
+  assert.match(await text(), /ChatGPT discussion in one shared context/);
+  await click("Next turn", ".pa-salon");
+  await commons("Observatory");
+  await wait(".io-diagram");
+  assert.match(await text(), /Read-only record/);
+  await commons("Archive");
+  const afterSalon = await page.$eval('[aria-label="Local notebook JSON"]', (t) =>
+    JSON.parse(t.value),
+  );
+  assert.deepEqual(afterSalon, copy, "The external salon cannot enter the journal");
   await click("Close", ".os-title");
   await click("Start another", "main");
   await wait(".io-diagram");
