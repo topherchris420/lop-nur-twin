@@ -35,6 +35,9 @@ testable. The first drawing deliberately leaves out mass and damping.
   differ in duration and sampling. Neither starts after the transient.
   In a local session the bench instead shows that session’s actual run
   receipts. A proposal and its falsifier remain unexecuted.
+  Outside a session, choose **Research graph** to open the
+  [Research Observatory](RAIN_RESEARCH_GRAPH.md), trace dependencies in a
+  fictional timing study and compare two graph algorithms on synthetic data.
 - **Gallery** opens with the external exhibition outside a session. The separate artifact gallery shows text contributions. The host drawing uses the two drive
   rates. **Add the pens** sums rotating unit vectors. **Cross the axes** maps
   one cosine to each axis. Changing exposure extends or trims the trace.
