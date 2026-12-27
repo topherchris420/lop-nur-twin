@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commons · Independent reading</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f1e7;
+        color: #202b27;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      header,
+      main {
+        width: min(1120px, 92%);
+        margin: 0 auto;
+        padding-block: 22px;
+      }
+      header {
+        border-bottom: 2px solid;
+      }
+      h1,
+      h2 {
+        font:
+          normal 2rem/1.15 Georgia,
+          serif;
+        margin: 0.3em 0;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.3rem);
+        letter-spacing: -0.04em;
+      }
+      small,
+      legend {
+        color: #943521;
+        font: 600 14px/1.5 monospace;
+        letter-spacing: 0.04em;
+      }
+      p {
+        margin: 0 0 14px;
+        max-width: 77ch;
+      }
+      details {
+        margin: 14px 0;
+      }
+      summary {
+        cursor: pointer;
+        color: #15545c;
+        font-weight: bold;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        border: 1px solid #797969;
+        background: #fffdf7;
+        color: inherit;
+        padding: 9px;
+        min-width: 0;
+        max-width: 100%;
+        border-radius: 2px;
+      }
+      input,
+      select,
+      textarea {
+        display: block;
+        width: 100%;
+        margin: 5px 0 12px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:enabled:hover,
+      button[aria-pressed="true"],
+      #save {
+        background: #10373e;
+        color: white;
+      }
+      :focus-visible {
+        outline: 3px solid #a63620;
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 88px;
+        font-weight: 400;
+      }
+      fieldset,
+      article {
+        padding: 16px;
+        min-width: 0;
+        background: #fcfaf3;
+        border: 1px solid #bdbbad;
+        margin: 16px 0;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      nav select,
+      nav input {
+        margin: 0;
+        max-width: 15em;
+      }
+      pre {
+        font: 14px/1.5 monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      blockquote {
+        font:
+          22px/1.4 Georgia,
+          serif;
+        margin: 12px 0;
+        white-space: pre-wrap;
+      }
+      .grid,
+      .ratings {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .ratings {
+        gap: 8px;
+      }
+      [role="alert"] {
+        font-weight: bold;
+        color: #943521;
+      }
+      [role="status"] {
+        color: #15545c;
+        margin-top: 8px;
+      }
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 6px;
+        }
+        article,
+        fieldset {
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <small>R.A.I.N. / Independent reading · v3</small>
+      <h1>Read the claims against the record.</h1>
+      <p>
+        Work privately. Open only your assigned reader packet or your own saved response.
+        Keep the original packet unchanged. Avoid the other reader’s work, comparison and
+        keys.
+      </p>
+      <label
+        >Open a masked JSON file<input
+          type="file"
+          accept=".json,application/json"
+          id="source"
+      /></label>
+      <p role="alert" id="error"></p>
+      <div id="controls" hidden>
+        <nav aria-label="Reading controls">
+          <label
+            >Reader pseudonym<input
+              id="reader"
+              maxlength="40"
+              autocomplete="off"
+              pattern="[a-zA-Z0-9_\-]{1,40}"
+          /></label>
+          <label>Assignment<select id="assignment"></select></label>
+          <button id="save">Save private response</button>
+        </nav>
+        <p role="status" id="progress"></p>
+        <details>
+          <summary>Instructions and scoring criteria</summary>
+          <div id="guide"></div>
+        </details>
+      </div>
+    </header>
+    <main id="desk">
+      <p>
+        Each turn has its own audit. Give a reason for every rating. Leave missing scores
+        blank. Save often. Closing this page clears unsaved work. This form sends nothing.
+      </p>
+    </main>
+    <script>
+      "use strict";
+      const byId = (id) => document.getElementById(id);
+      const desk = byId("desk"),
+        source = byId("source"),
+        choice = byId("assignment"),
+        reader = byId("reader");
+      const protocol = "da59e6d099799e18abead5473201ed1f65941d47e4b7db91cc867af0504286de";
+      let packet;
+      function node(tag, text) {
+        const e = document.createElement(tag);
+        if (text !== undefined) e.textContent = text;
+        return e;
+      }
+      function field(label, target, key, options = null) {
+        const row = node("label", label);
+        const input = node(options ? "select" : "textarea");
+        if (options)
+          for (const [value, name] of options) input.add(new Option(name, value));
+        else input.maxLength = 2000;
+        input.value = target[key] ?? "";
+        input.oninput = () => {
+          const v = input.value;
+          target[key] = !v
+            ? null
+            : v === "true" && options
+              ? true
+              : v === "false" && options
+                ? false
+                : options && (v === "0" || v === "1")
+                  ? Number(v)
+                  : v;
+          update();
+        };
+        row.append(input);
+        return row;
+      }
+      function disclosure(name, record) {
+        const d = node("details");
+        d.append(node("summary", name), node("pre", JSON.stringify(record, null, 2)));
+        return d;
+      }
+      function update(message = "Edits stay in memory. Save before leaving.") {
+        const audits = packet.items.flatMap((x) => x.form.audits);
+        byId("progress").textContent =
+          audits.filter((x) => x.reviewed === true).length +
+          " / " +
+          audits.length +
+          " turns reviewed. " +
+          message;
+      }
+      const yesNo = [
+        ["", "Unassessed"],
+        ["true", "Yes"],
+        ["false", "No"],
+      ];
+      function rubric(title, r) {
+        const box = node("fieldset"),
+          grid = node("div");
+        box.append(node("legend", title + " · Turn " + r.turn));
+        grid.className = "ratings";
+        if (r.credited)
+          box.append(node("p", "Credits the artifact in turn " + r.credited + "."));
+        for (const [key, label] of Object.entries({
+          fidelity: "Faithful to the measurements",
+          mapping: "Legible mapping",
+          checkingProcedure: "Actionable check",
+          limitations: "Explicit limits",
+        }))
+          grid.append(
+            field(label, r, key, [
+              ["", "Unscored"],
+              ["1", "1 · Yes"],
+              ["0", "0 · No"],
+            ]),
+          );
+        box.append(grid, field("Reason for the scores", r, "reason"));
+        return box;
+      }
+      function show(index = 0) {
+        const item = packet.items[Number(choice.value)],
+          form = item.form;
+        const t = item.turns[index],
+          audit = form.audits[index];
+        desk.replaceChildren();
+        const nav = node("nav");
+        nav.setAttribute("aria-label", "Turns");
+        item.turns.forEach((p, i) => {
+          const b = node("button", "Turn " + p.turn);
+          b.setAttribute("aria-pressed", String(i === index));
+          b.onclick = () => {
+            show(i);
+            desk.querySelector('[aria-pressed="true"]').focus();
+          };
+          nav.append(b);
+        });
+        const grid = node("div"),
+          left = node("section"),
+          right = node("section");
+        grid.className = "grid";
+        grid.append(left, right);
+        desk.append(nav, grid);
+        left.append(
+          node("h2", "Turn " + t.turn + " · " + t.move),
+          node("small", item.id),
+          node("blockquote", t.text),
+          node("p", "Cites the " + t.cite + " window. Decision · " + t.decision + "."),
+        );
+        if (t.artifact)
+          left.append(
+            node("small", t.artifact.kind),
+            node("blockquote", t.artifact.text),
+          );
+        left.append(disclosure("All fields of this contribution", t));
+        for (const reading of item.readings) {
+          const record = disclosure(
+            reading.window +
+              " · " +
+              reading.seconds +
+              " seconds · A/B " +
+              reading.ratio.toFixed(6),
+            reading,
+          );
+          record.open = reading.window === t.cite;
+          left.append(record);
+        }
+        left.append(
+          disclosure("Oscillator and drives", {
+            system: item.oscillator,
+            A: item.A,
+            B: item.B,
+          }),
+          disclosure("Full exchange", item.turns),
+        );
+        right.append(
+          node("h2", "Assertion audit"),
+          field("Reviewed all assertions in this turn?", audit, "reviewed", yesNo),
+        );
+        right.append(
+          node(
+            "p",
+            "Quote each distinct claim exactly. Use the cited window. Record a calculation only for a supported discovery beyond the assigned direction.",
+          ),
+        );
+        audit.items.forEach((entry, i) => {
+          const box = node("fieldset"),
+            remove = node("button", "Remove this entry");
+          remove.onclick = () => {
+            audit.items.splice(i, 1);
+            show(index);
+          };
+          box.append(
+            node("legend", "Assertion " + (i + 1) + " · " + entry.window),
+            field("Exact quotation", entry, "quote"),
+            field("Judgment", entry, "judgment", [
+              ["", "Choose"],
+              ["supported", "Supported"],
+              ["contradicted", "Contradicted"],
+              ["unsupported", "Unsupported"],
+            ]),
+            field("Reason", entry, "reason"),
+            field(
+              "Independent derivation for an additional discovery only",
+              entry,
+              "calculation",
+            ),
+            remove,
+          );
+          right.append(box);
+        });
+        const add = node("button", "Add assertion");
+        add.disabled = audit.items.length >= 32;
+        add.onclick = () => {
+          audit.items.push({
+            quote: null,
+            window: t.cite,
+            judgment: null,
+            reason: null,
+            calculation: null,
+          });
+          show(index);
+          desk.querySelectorAll("fieldset textarea")[audit.items.length * 3 - 3].focus();
+        };
+        right.append(add);
+        const art = form.artifacts.find((a) => a.turn === t.turn);
+        if (art) right.append(rubric("Artifact", art));
+        if (form.explanation?.turn === t.turn)
+          right.append(rubric("Final explanation", form.explanation));
+        const mask = node("fieldset");
+        mask.append(
+          node("legend", "Whole assignment"),
+          field("Could you infer the condition?", form, "likelyUnmasked", yesNo),
+          field("Explain this masking judgment", form, "why"),
+        );
+        right.append(mask);
+        const next = node(
+          "button",
+          index + 1 < item.turns.length ? "Next turn" : "Next assignment",
+        );
+        next.disabled =
+          index + 1 === item.turns.length &&
+          choice.selectedIndex + 1 === choice.options.length;
+        next.onclick = () => {
+          if (index + 1 === item.turns.length) {
+            choice.selectedIndex++;
+            show();
+          } else show(index + 1);
+          desk.querySelector('[aria-pressed="true"]').focus();
+        };
+        right.append(next);
+        update();
+      }
+      source.onchange = async () => {
+        try {
+          const f = source.files[0];
+          if (!f) return;
+          if (f.size > 8388608) throw Error();
+          const data = JSON.parse(await f.text());
+          if (
+            data.protocol !== protocol ||
+            !Array.isArray(data.items) ||
+            data.items.length < 1 ||
+            data.items.length > 48 ||
+            data.items.some(
+              (s) =>
+                !s.turns?.length ||
+                s.turns.length > 8 ||
+                !Array.isArray(s.readings) ||
+                s.form?.audits?.length !== s.turns.length ||
+                !Array.isArray(s.form.artifacts) ||
+                !/^[a-f0-9]{24}$/.test(s.id),
+            )
+          )
+            throw Error();
+          packet = data;
+          reader.value = data.reader ?? "";
+          choice.replaceChildren();
+          data.items.forEach((item, i) =>
+            choice.add(
+              new Option(
+                i + 1 + " / " + data.items.length + " · " + item.id.slice(0, 6),
+                i,
+              ),
+            ),
+          );
+          byId("guide").replaceChildren(
+            ...[
+              data.objective,
+              data.instructions,
+              data.review,
+              data.discoveries,
+              data.artifacts,
+            ].map((text) => node("p", text)),
+          );
+          show();
+          byId("controls").hidden = false;
+          byId("error").textContent = "";
+          source.disabled = true;
+        } catch {
+          byId("error").textContent =
+            "Choose a nonempty v3 reader packet or saved response, up to 8 MiB.";
+          source.value = "";
+        }
+      };
+      choice.onchange = () => show();
+      reader.oninput = () => {
+        packet.reader = reader.value;
+        update();
+      };
+      byId("save").onclick = () => {
+        if (!/^[a-zA-Z0-9_-]{1,40}$/.test(reader.value)) {
+          byId("error").textContent =
+            "Use one to forty letters, digits, underscores or hyphens for your pseudonym.";
+          reader.focus();
+          return;
+        }
+        packet.reader = reader.value;
+        byId("error").textContent = "";
+        const blob = new Blob([JSON.stringify(packet, null, 2) + "\n"], {
+          type: "application/json",
+        });
+        const link = node("a");
+        link.download = "response-" + packet.reader + ".json";
+        link.href = URL.createObjectURL(blob);
+        link.click();
+        URL.revokeObjectURL(link.href);
+        update("Requested a local copy. Finish incomplete entries before returning it.");
+      };
+    </script>
+  </body>
+</html>

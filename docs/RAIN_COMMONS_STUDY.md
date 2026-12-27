@@ -1,5 +1,9 @@
 # Does a salon help?
 
+For the separate comparison of fixed roles with voluntary changes of
+responsibility, see the [Observatory study](RAIN_OBSERVATORY.md#compare-fixed-and-flexible-teams).
+It keeps this protocol, its calibration and its reserved cases separate.
+
 The [v2 protocol](../server/rain/studio/commons-study-v2.json) compares
 conventional technical discussion with the open salon. It leaves the
 [Open Studio v1 study](RAIN_OPEN_STUDIO.md) intact. The canonical SHA-256
