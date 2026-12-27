@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { EXTERNAL_LINK_PROPS, safeExternalHref } from "@/lib/safeUrl";
 import { isPhoneScreen, usePhoneScreen } from "@/lib/hudPanels";
 import { WORLDS, type LayerWorld, type World, type WorldId } from "@/lib/worlds";
+import { SleeveFilmLink } from "@/components/SleeveFilmLink";
 
 export const WORLD_RESOLVE_EVENT = "lop-nur:world-resolution";
 
@@ -206,6 +207,10 @@ export function WorldSwitcher({
                 <span className="text-xs">Field guide and research context</span>
                 <span aria-hidden="true">→</span>
               </Link>
+              <SleeveFilmLink
+                className="w-full justify-between bg-amber-200/5 px-2 hover:bg-amber-200/10"
+                onOpen={closeAndFocus}
+              />
             </div>
           </nav>,
           document.body,

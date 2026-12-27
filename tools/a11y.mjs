@@ -56,6 +56,19 @@ async function openArchivedRun(page) {
   await page.waitForSelector("#arms", { timeout: 15000 });
 }
 
+/** Request captions independently of the film, even with preload="none". */
+async function checkCaptions(page) {
+  const selector = 'video track[kind="captions"]';
+  await page.$eval(selector, (element) => {
+    element.track.mode = "hidden";
+  });
+  await page.waitForFunction(
+    (query) => document.querySelector(query).track.cues?.length > 0,
+    {},
+    selector,
+  );
+}
+
 /** The second width every route is scanned at: a phone, or a desktop zoomed in. */
 const NARROW_VIEWPORT = { width: 390, height: 844 };
 
@@ -88,12 +101,19 @@ const ROUTES = [
     settle: 200,
     prepare: async (page) => {
       await page.waitForSelector("h3 button");
-      await page.$eval('track[kind="captions"]', (element) => {
-        element.track.mode = "hidden";
-      });
-      await page.waitForFunction(
-        () => document.querySelector("track").track.cues?.length > 0,
+      await checkCaptions(page);
+    },
+  },
+  {
+    path: "/film/sleeve/",
+    label: "What the Sleeve Heard, native player and captions",
+    gate: true,
+    settle: 200,
+    prepare: async (page) => {
+      await page.waitForSelector(
+        'video[controls][playsinline][preload="none"]:not([autoplay])',
       );
+      await checkCaptions(page);
     },
   },
   { path: "/analysis", label: "Accessible analysis table", gate: true, settle: 1500 },
