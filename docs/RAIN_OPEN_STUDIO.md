@@ -59,6 +59,38 @@ Choose **The Memory Register**. Select a mark with a pointer or tab to the paint
 
 The poem supplies the words. Only the two parity bits can be recovered. The [decoder](media/rain-lab-creative/decoder.md) lists every symbol. Run `bun run test:run src/bethesda/rain/memoryRegister.test.ts` for the browser logic and `python docs/media/rain-lab-creative/verify-memory-register.py` with NumPy and Pillow for an independent check of the rendered dots.
 
+## The Palimpsest
+
+Outside a session, choose **Palimpsest** or enter from **Gallery**, **Workbench** or **Archive**. [Exploratory Salon 001 · The Memory of Sound](SALON_001.md) preserves the eight-turn discussion that led to this work, including the withdrawn interpretation and Elena’s poem.
+
+### Play and pass
+
+The opening 440 Hz pattern is prepared by software. Click a tone or focus it and press Enter or Space. Sound starts off. Optional sine tones and the animation compress five simulated seconds into about one second. **Pass the plate** hands the current arrangement to the next person at the same screen with sound off. The display keeps the last eight tones. **Reset sand** returns to a reproducible scatter. Closing the studio clears visitor state and reports. No identity, microphone, network, model or study authorization is involved in the exhibit.
+
+**Sand** shows 24,576 simulated grains. **Reconstructed** adds their previous positions in blue. **Imagined** rotates a sample of motion lines into a drawing. There is no measured layer. The frequencies select invented fields on a unit disk. Every half second each grain drifts partway toward a nearby zero along the local normal, with the boundary clipped to the disk. Only positions carry over. The simulation omits collisions, friction, real plate modes and sensor noise.
+
+### Compare histories
+
+The experiment starts independently of the instrument. A is always the reference. Each of the two preparation slots lasts five simulated seconds. The final drive is always 440 Hz.
+
+| History | Preparation in Hz                                                                  |
+| ------- | ---------------------------------------------------------------------------------- |
+| A       | 220 then 330                                                                       |
+| B       | 330 then 220                                                                       |
+| C       | 440 then 440                                                                       |
+| D       | Silence in both slots                                                              |
+| E       | One seeded pair drawn with replacement from the three tones, shared across repeats |
+
+Try A against B, then restore the initial scatter before the final drive. This control bypasses preparation. A against A and the reset control should give zero excess at every time. A random pair can coincide with another history.
+
+Six consecutive seeds each generate 512 grains, paired across histories. Observe positions at 1, 5, 10, 30, 60 and 120 simulated seconds. For each snapshot, apply one common five-second probe on a copy. Compare the resulting displacement vectors separately. A probe never changes subsequent observations.
+
+For each pair of clouds, project onto eight equally spaced axes over a half circle, sort each projection and average absolute differences in plate radii. This finite approximation to sliced Wasserstein distance differs from full two-dimensional optimal transport. Subtract the mean of the two within-history means (15 pairs apiece) from the mean across histories (30 pairs with different starting seeds). Keep negative values. Pairs share scatters and the times share trajectories. The chart spaces observations equally. The JSON includes the design, realized tones, seeds, all pair distances and a SHA-256 digest of the canonical report. Copy it from the latest eight runs before closing. Floating-point details can vary across engines.
+
+The simulation illustrates a retained trace and a response. Given complete positions and a probe, the next state is determined. These distances cannot test for hidden mechanical states, recoverability on unseen trials, statistical significance or real material memory. No results enter a research ledger or the frozen comparison. Independent reviews remain outstanding.
+
+Run `node_modules/.bin/vitest run src/bethesda/rain/palimpsest.test.ts` for the synthetic checks.
+
 ## Urban Studio
 
 Select **Urban Studio** in the commons outside a live session. Start with Half
