@@ -1061,6 +1061,24 @@ for (const view of [
       hasTouch: view.touch,
     },
   });
+  // A phone-sized screen starts with its panels folded, and keeps the way to the
+  // other worlds. Everything measured below is about the panels once open.
+  const phoneSized = view.width < 640 || view.height <= 420;
+  const start = await page.evaluate(() => ({
+    folded:
+      document.querySelector("#hud-panels-toggle").getAttribute("aria-expanded") ===
+        "false" && !document.querySelector(".minimap-panel, .timeline-panel"),
+    worlds: !!document.querySelector(".world-switcher-trigger"),
+  }));
+  check(
+    `${view.name}: panels start ${phoneSized ? "folded" : "open"}, Worlds in reach`,
+    start.folded === phoneSized && start.worlds,
+    JSON.stringify(start),
+  );
+  if (phoneSized) {
+    await page.click("#hud-panels-toggle");
+    await page.waitForSelector(".timeline-panel");
+  }
   const layout = await page.evaluate(() => {
     const box = (name, el) => {
       const r = el?.getBoundingClientRect();
@@ -1126,6 +1144,10 @@ for (const view of [
         TEMPORAL_SNAPSHOT_DATES[0],
       ),
     );
+    check(
+      `${view.name}: folding the panels ${view.touch ? "keeps" : "hides"} Worlds`,
+      ((await page.$(".world-switcher-trigger")) !== null) === view.touch,
+    );
     await page.keyboard.press("m");
     await page.waitForSelector(".minimap-panel");
     check(
@@ -1161,6 +1183,38 @@ for (const view of [
     opened.inside && !opened.underBar,
     JSON.stringify(opened),
   );
+  await page.close();
+}
+
+// On a phone the timeline comes back for the two visits that need it: a link
+// that carries a date, and the guide, whose last lesson is on it.
+for (const [name, query] of [
+  ["a dated link", `/?snapshot=${TEMPORAL_SNAPSHOT_DATES[0]}`],
+  ["the guide", "/?tour=1"],
+]) {
+  const { page } = await open(`${previewOrigin}${query}`, {
+    settle: 1000,
+    viewport: { width: 390, height: 844, isMobile: true, hasTouch: true },
+  });
+  if (query.includes("tour")) {
+    const start = await page.waitForSelector("::-p-aria(Start the guide)", {
+      timeout: 60000,
+    });
+    await start.click();
+  }
+  const shown = await page.waitForSelector(".timeline-panel", { visible: true }).then(
+    () => true,
+    () => false,
+  );
+  check(`phone: ${name} shows the timeline`, shown);
+  if (query.includes("tour")) {
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !document.querySelector(".first-visit-guide"));
+    check(
+      "phone: closing the guide leaves the panels folded",
+      (await page.$(".timeline-panel, .minimap-panel")) === null,
+    );
+  }
   await page.close();
 }
 
@@ -1549,7 +1603,9 @@ console.log("\n=== /live: the page outlives its picture ===");
   );
   check(
     "/live without a witness draws no fly of its own",
-    shown.text.includes("This page draws no fly of its own in its place"),
+    // The answer above closes after one message, so the page may already be
+    // reconnecting; either way it says there is no fly to see.
+    /This page won’t draw a stand-in|this page can’t show it/.test(shown.text),
     "the page's own words",
   );
   check(
@@ -1596,6 +1652,47 @@ console.log("\n=== /live: the page outlives its picture ===");
     bare.errors[0] ?? "clean",
   );
   await bare.page.close();
+
+  // The observer out of reach, on a phone: said plainly, with ways onward.
+  const cut = await open(`${previewOrigin}/live`, {
+    settle: 7000,
+    webgl: false,
+    viewport: { width: 390, height: 844, isMobile: true, hasTouch: true },
+    onRequest: (request) =>
+      void (request.url().startsWith(WITNESS_ORIGIN)
+        ? request.abort()
+        : request.continue()),
+  });
+  const said = await describe(cut.page);
+  check(
+    "/live says plainly that it cannot reach the fly",
+    said.text.includes("We can’t reach ECHO right now. Trying again."),
+    "the page's own words",
+  );
+  check(
+    "/live leads back to the twin, to the worlds and to the recorded exit",
+    await cut.page.evaluate(() =>
+      ['a[href="/"]', ".world-switcher-trigger", 'section a[href="/guide"]'].every(
+        (selector) => document.querySelector(`main ${selector}`) !== null,
+      ),
+    ),
+  );
+  // The message lies over the picture: every control there must still take a tap.
+  const blocked = await cut.page.evaluate(() =>
+    [...document.querySelectorAll("main section :is(a, button)")]
+      .filter((control) => {
+        const r = control.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return !control.contains(hit);
+      })
+      .map((control) => control.getAttribute("aria-label") ?? control.textContent),
+  );
+  check(
+    "/live's message covers none of the page's controls",
+    blocked.length === 0,
+    blocked.join(", ") || "clear",
+  );
+  await cut.page.close();
 }
 
 await browser.close();

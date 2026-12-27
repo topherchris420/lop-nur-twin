@@ -11,6 +11,7 @@ import { resolvesBethesda } from "../bethesda/discovery";
 import { isChunkLoadError, reloadPage, STALE_BUILD_NOTICE } from "@/lib/staleBuild";
 import { closeLayer, forgetLayers, onLayersChange, pushLayer } from "@/lib/historyLayers";
 import { useNavigate } from "@tanstack/react-router";
+import { peekWorldRequest, takeWorldRequest } from "@/lib/worldRequest";
 import { WORLD_RESOLVE_EVENT } from "./WorldSwitcher";
 const Bethesda = lazy(() => import("../bethesda/App"));
 class Boundary extends Component<
@@ -130,12 +131,16 @@ export const ANOMALY_EVENT = "lop-nur:anomalous-resolution";
 const LAYER = "anomaly";
 export function AnomalyGate({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
+  // A world chosen on another page (`/live`) opens in place of the twin, which
+  // would otherwise build its scene only to take it down again.
   const [phase, setPhase] = useState<"dormant" | "resolver" | "transition" | "city">(
-      "dormant",
+      () => (peekWorldRequest() === null ? "dormant" : "transition"),
     ),
     [text, setText] = useState(""),
     [error, setError] = useState("");
-  const [openLabOnArrival, setOpenLabOnArrival] = useState(false);
+  const [openLabOnArrival, setOpenLabOnArrival] = useState(
+    () => peekWorldRequest() === "rain-lab",
+  );
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -172,6 +177,7 @@ export function AnomalyGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     // An entry left over from before a reload opens nothing.
     forgetLayers(() => false);
+    if (takeWorldRequest() !== null) pushLayer(LAYER);
     return onLayersChange((layers) => {
       const open = phaseRef.current === "transition" || phaseRef.current === "city";
       if (open && !layers.includes(LAYER)) {

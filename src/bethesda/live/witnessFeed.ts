@@ -94,11 +94,14 @@ export function presentPose(
   };
 }
 
+/** Why the page has no current witness; `absence.ts` puts each into words. */
+export type LostCause = "unreachable" | "unreadable" | "hidden";
+
 /** What the page shows: the witness as served, or why the page has none. */
 export type Feed =
   | { kind: "connecting" }
   | { kind: "witness"; witness: Witness; at: number }
-  | { kind: "lost"; reason: string; last: Witness | null };
+  | { kind: "lost"; cause: LostCause; last: Witness | null };
 
 /**
  * How long to wait before attempt `attempt` (0 for the first retry): doubling
@@ -155,11 +158,7 @@ export function followWitness(
     silence = setTimeout(() => {
       if (stopped) return;
       reconnect();
-      onFeed({
-        kind: "lost",
-        reason: "the observer stopped sending observations; retrying",
-        last,
-      });
+      onFeed({ kind: "lost", cause: "unreachable", last });
     }, SILENT_AFTER_MS);
   };
   const open = () => {
@@ -174,11 +173,8 @@ export function followWitness(
       try {
         parsed = parseWitness(JSON.parse(e.data));
       } catch (err) {
-        onFeed({
-          kind: "lost",
-          reason: `the observer sent a witness this page cannot read (${err instanceof Error ? err.message : String(err)})`,
-          last: null,
-        });
+        console.warn("The observer sent a witness this page cannot read:", err);
+        onFeed({ kind: "lost", cause: "unreadable", last: null });
         return;
       }
       last = parsed;
@@ -188,7 +184,7 @@ export function followWitness(
     current.onerror = () => {
       if (stopped || source !== current) return;
       if (current.readyState === EventSource.CLOSED) reconnect();
-      onFeed({ kind: "lost", reason: "the observer cannot be reached; retrying", last });
+      onFeed({ kind: "lost", cause: "unreachable", last });
     };
   };
   const onVisibility = () => {
@@ -199,11 +195,7 @@ export function followWitness(
         clearTimeout(retry);
         retry = undefined;
         disconnect();
-        onFeed({
-          kind: "lost",
-          reason: "this page stopped following while its tab was hidden; reconnecting",
-          last,
-        });
+        onFeed({ kind: "lost", cause: "hidden", last });
       }, HIDDEN_RELEASE_MS);
     } else if (released) {
       released = false;

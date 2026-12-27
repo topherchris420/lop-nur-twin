@@ -514,7 +514,9 @@ try {
       await page.waitForSelector(content);
       check(
         `${title} reaches its rendered destination`,
-        new URL(page.url()).pathname === path && !(await page.$(trigger)),
+        new URL(page.url()).pathname === path &&
+          // ECHO's page carries the menu itself, so it is never a dead end.
+          Boolean(await page.$(trigger)) === (title === "ECHO"),
       );
       await backToTwin();
     }
@@ -574,6 +576,52 @@ try {
           !(await page.$('[data-rain-lab="active"]')),
       );
     }
+
+    // The worlds that are layers over the twin, chosen from a page that is not it.
+    await open();
+    await clickChoice("ECHO");
+    await wait(() => location.pathname === "/live");
+    await page.waitForSelector(trigger);
+    await open();
+    check(
+      "ECHO's page offers every world and marks its own",
+      await page.evaluate((expected) => {
+        const nav = document.querySelector('nav[aria-label="World switcher"]');
+        const here = [...nav.querySelectorAll("li")].filter((item) =>
+          item.textContent.endsWith("Current"),
+        );
+        return (
+          nav.querySelectorAll("li").length === expected &&
+          here.length === 1 &&
+          here[0].querySelector("span span").textContent === "ECHO"
+        );
+      }, expected.length),
+    );
+    await clickChoice("R.A.I.N. Lab");
+    await page.waitForSelector('[data-rain-lab="active"]');
+    check(
+      "the lab chosen on ECHO's page opens over the twin with both layers",
+      new URL(page.url()).pathname === "/" &&
+        JSON.stringify(await currentLayers()) === '["anomaly","rain-lab"]',
+      JSON.stringify(await currentLayers()),
+    );
+    await page.goBack({ waitUntil: "domcontentloaded" });
+    await wait(() => !document.querySelector('[data-rain-lab="active"]'));
+    await backToTwin();
+    check(
+      "Back from there reaches the twin, with nothing left to reopen",
+      (await currentLayers()).length === 0 && !(await page.$('[data-bethesda="active"]')),
+    );
+    await page.goBack({ waitUntil: "domcontentloaded" });
+    await wait(() => location.pathname === "/live");
+    check("a second Back returns to ECHO's page", true);
+    await page.waitForSelector('main a[href="/"]');
+    await page.click('main a[href="/"]');
+    await page.waitForSelector(".topbar-controls");
+    check(
+      "ECHO's page links back to the twin itself",
+      new URL(page.url()).pathname === "/" && (await currentLayers()).length === 0,
+    );
 
     // The legacy entrances are an independent scenario. A fresh process avoids
     // accumulating software WebGL contexts across all the prior world visits.

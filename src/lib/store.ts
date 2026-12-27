@@ -7,6 +7,7 @@ import {
   type EvidenceMode,
 } from "./evidenceMode";
 import { TEMPORAL_SNAPSHOT_DATES, isIsoDate, snapshotDateForYear } from "./temporal";
+import { isPhoneScreen, startsFolded } from "./hudPanels";
 import type { MeasurePoint } from "./measure";
 import { readEnumParam, readFlag, readIntParam, readIsoDateParam } from "./params";
 
@@ -253,7 +254,10 @@ export const useTwinStore = create<TwinState>()((set) => ({
       },
     })),
 
-  compactHud: false,
+  compactHud: startsFolded(isPhoneScreen(), {
+    snapshotDate: initialSnapshotDate(),
+    comparisonDate: normalizeSnapshotDate(readIsoDateParam("compare")),
+  }),
   toggleCompactHud: () => set((s) => ({ compactHud: !s.compactHud })),
   showIndex: false,
   toggleIndex: () => set((s) => ({ showIndex: !s.showIndex, showResearch: false })),

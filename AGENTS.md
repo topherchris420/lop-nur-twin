@@ -1151,7 +1151,9 @@ verified to be; a copy is always someone else.**
 - **`/live` only watches.** The Worlds menu and the arrival link to it as ECHO.
   It follows the observer's stream (`src/bethesda/live/witnessFeed.ts`) and only interpolates between
   two observations it received; it never extrapolates, steps or predicts the
-  fly, and draws none when there is no observation.
+  fly, and draws none when there is no observation. What it says instead is in
+  `absence.ts`. It carries the Worlds menu; a layer chosen there reaches
+  `AnomalyGate` through `src/lib/worldRequest.ts`, in memory, so no URL opens one.
 - **Exogenous inputs are life events.** Anything that changes a life other
   than its genesis is an event recorded in the checkpoint that follows it,
   so a life can be re-lived from its record. The city's headless life takes
