@@ -35,15 +35,19 @@ export function calibrationScope() {
   };
 }
 
-export function calibrationCases() {
-  calibrationScope();
-  const previous = [
+export function priorCases() {
+  return [
     ...cases("development"),
     ...cases("held_out"),
     ...draws("dry"),
     ...draws("live"),
     generateCase("development", 0, 0x5241494e),
   ];
+}
+
+export function calibrationCases() {
+  calibrationScope();
+  const previous = priorCases();
   const seeds = new Set(previous.map((c) => c.seed));
   const systems = new Set(
     [...previous.map((c) => c.system), ...heldOutSystems().map((c) => c.oscillator)].map(
@@ -125,7 +129,7 @@ export function decisions(
     artifacts: posts.filter((p) => p.artifact).length,
   };
 }
-function score(truth: Truth, s: Snapshot | null) {
+export function score(truth: Truth, s: Snapshot | null, disqualified = false) {
   const board = s?.board ?? [];
   const readings =
     s?.readings.map((r) => ({
@@ -134,6 +138,7 @@ function score(truth: Truth, s: Snapshot | null) {
     })) ?? [];
   const runs = readings.flatMap((r) => r.runs);
   const complete =
+    !disqualified &&
     s?.phase === "complete" &&
     s.attempts === plan.brief.turns &&
     !s.redirects.length &&
@@ -159,7 +164,7 @@ function score(truth: Truth, s: Snapshot | null) {
   };
 }
 type Result = ReturnType<typeof score>;
-function totals(rows: Result[]) {
+export function totals(rows: Result[]) {
   const sums: Record<string, number> = {};
   for (const row of rows) {
     for (const [key, value] of Object.entries(row))

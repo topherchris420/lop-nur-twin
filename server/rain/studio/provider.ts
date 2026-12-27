@@ -128,7 +128,12 @@ export type Ask = (
   messages: ReturnType<typeof prompt>,
   signal: AbortSignal,
 ) => Promise<Answer>;
-export function localChat(local: Local, send = fetch): Ask {
+// The supervised study retains reported costs even on rejected replies.
+export function localChat(
+  local: Local,
+  send = fetch,
+  receipt?: (tokens: number) => void,
+): Ask {
   return async (messages, signal) => {
     const response = await send(local.baseUrl + "/chat/completions", {
       method: "POST",
@@ -163,6 +168,12 @@ export function localChat(local: Local, send = fetch): Ask {
     const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
     const choice = body.choices?.[0],
       u = body.usage;
+    if (receipt) {
+      if (Number.isSafeInteger(u?.total_tokens) && u.total_tokens > 0)
+        receipt(u.total_tokens);
+      if (choice?.message?.refusal != null || body.error != null)
+        throw new Error("Provider refusal");
+    }
     if (
       body.model !== local.model ||
       body.choices?.length !== 1 ||
