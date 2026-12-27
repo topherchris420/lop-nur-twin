@@ -4,9 +4,7 @@ import {
   fsyncSync,
   mkdirSync,
   openSync,
-  readFileSync,
   realpathSync,
-  statSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
@@ -23,15 +21,13 @@ import {
 import { scriptedScope, teamLiveReview } from "../server/rain/studio/institutionScope.js";
 import { sha256Json } from "../src/rain/sha256.js";
 import { authorizeTerminal, cleanCommit, privateDirectory } from "./commons-terminal.js";
+import { readBoundedRecord } from "./read-bounded-record.js";
 
 const [action, file, extra, last, ...rest] = process.argv.slice(3);
 const read = (path: string): unknown => {
   const real = realpathSync(path);
   privateDirectory(dirname(real));
-  const stat = statSync(real);
-  if (!stat.isFile() || stat.size > 8 * 1024 * 1024)
-    throw new Error("Invalid study file");
-  return JSON.parse(readFileSync(real, "utf8"));
+  return JSON.parse(readBoundedRecord(real));
 };
 const save = (dir: string, name: string, data: unknown) =>
   writeFileSync(join(dir, name + ".json"), JSON.stringify(data, null, 2) + "\n", {
