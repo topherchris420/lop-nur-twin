@@ -144,7 +144,12 @@ export const companion: Turn[] = [
     },
   }),
 ];
-export type Note = { seat: Perspective; source: string; text: string };
+export type Note = {
+  seat: Perspective;
+  source: string;
+  text: string;
+  citation?: { seq: number; sha256: string };
+};
 export const sourceOf = (s?: Snapshot) =>
   !s
     ? "Scripted companion"

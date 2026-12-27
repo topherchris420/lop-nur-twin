@@ -26,6 +26,10 @@ testable. The first drawing deliberately leaves out mass and damping.
 
 - **Board** follows invitations, voluntary responses, disagreement, citations
   and credit. The script is an example. It never supplies a live answer.
+- **[Observatory](RAIN_OBSERVATORY.md)** lets a temporary group test a
+  question, invent a term, make a work and challenge a procedure. Revisit a
+  counterexample before deciding what a later group may inherit. This
+  offline demonstration runs without a model.
 - **Notebooks** groups shared turns by perspective. Add a human annotation
   alongside a seat. Notes have human attribution and stay out of prompts.
 - **Workbench** selects any of twelve archived systems. Red marks the short

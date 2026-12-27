@@ -26,6 +26,7 @@ new interpretations separate from the frozen primary records.
 | Understand Eva and the garden              | [Live garden](LIVE_GARDEN.md), [Eva and ECHO audit](EVA_ECHO_AUDIT.md)                                                                                                 |
 | Assess the Lop Nur reconstruction          | [Site model](SITE_MODEL.md), [provenance](DATA_PROVENANCE.md), [uncertainty](UNCERTAINTY_MODEL.md), [temporal model](TEMPORAL_MODEL.md), [white paper](WHITE_PAPER.md) |
 | Run research in the R.A.I.N. Lab           | [Lab guide](RAIN_LAB_BETHESDA.md), [scientific workflow](RAIN_SCIENTIFIC_INTELLIGENCE.md), [discovery](RAIN_EXPERIMENTAL_DISCOVERY.md)                                 |
+| Visit the research commons                 | [Open Studio](RAIN_OPEN_STUDIO.md), [Observatory](RAIN_OBSERVATORY.md), [supervised comparison](RAIN_COMMONS_STUDY.md)                                                 |
 | Work on the connectome models              | [Connectome backend](ECHO_CONNECTOME.md), [adaptive intelligence](ECHO_ADAPTIVE_INTELLIGENCE.md), [`fly-neural/`](../fly-neural/README.md)                             |
 | See where Eva and ECHO could go next       | [Project Genesis](PROJECT_GENESIS.md), [research compound eye](FLY_VISION.md)                                                                                          |
 | Contribute code                            | [CONTRIBUTING.md](../CONTRIBUTING.md), [AGENTS.md](../AGENTS.md), [architecture](SYSTEM_ARCHITECTURE.md), [validation](VALIDATION.md)                                  |

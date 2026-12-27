@@ -117,6 +117,19 @@ On the evening of 18 November 2026 the observer recorded Eva asleep on the warm 
 
 </details>
 
+### R.A.I.N. Observatory
+
+**Would you change the lab’s method after seeing a drawing?**
+
+Open **Worlds → R.A.I.N. Lab → Research Panel → R.A.I.N. Open Studio → Observatory**.
+Let James invite a collaborator, follow the measurement into the Gallery and
+hear the objection before the group tests a second system. Approve a change,
+reverse it or leave a counterexample for the next group to revisit.
+
+The [Observatory guide](docs/RAIN_OBSERVATORY.md) explains
+the scripted roles, the calculations and the separate fixed versus flexible
+team comparison.
+
 ### R.A.I.N. Urban Studio
 
 **If the entrance moved, would the rain garden still catch the water?**

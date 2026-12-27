@@ -191,13 +191,38 @@ export function checked<T>(raw: unknown, schema: Schema): T {
 
 const rotation: readonly Perspective[] = ["James", "Luca", "Jasmine", "Elena"];
 
-// These are pointers into the immutable board. Neither an invitation nor a
-// proposal buys a turn or changes a seat's research responsibility.
-export function salonAgenda(board: Turn[], name: Perspective, remaining: number) {
+// Only the separate paired study can change the second round. Even there an
+// offer buys no extra turn, and a verification seat cannot join the pair.
+export type Formation = "fixed" | "flexible";
+export function focalPartner(board: Turn[]) {
+  const invite = board[0]?.post.salon?.invite;
+  if (invite !== "Luca" && invite !== "Jasmine") return null;
+  const recipient = board[rotation.indexOf(invite)];
+  const response = recipient?.post.salon?.response;
+  return recipient?.name === invite &&
+    response?.turn === 1 &&
+    response.choice === "accept"
+    ? invite
+    : null;
+}
+export function roundOrder(board: Turn[], formation?: Formation): readonly Perspective[] {
+  const lead = formation === "flexible" && board.length >= 4 && focalPartner(board);
+  return lead
+    ? [lead, "James", lead === "Jasmine" ? "Luca" : "Jasmine", "Elena"]
+    : rotation;
+}
+
+export function salonAgenda(
+  board: Turn[],
+  name: Perspective,
+  remaining: number,
+  formation?: Formation,
+) {
   const answered = new Set(board.map((t) => t.post.salon?.response?.turn));
+  const order = roundOrder(board, formation);
   const peers = Array.from(
     { length: remaining },
-    (_, i) => rotation[(board.length + 1 + i) % rotation.length]!,
+    (_, i) => order[(board.length + 1 + i) % order.length]!,
   );
   return {
     canInvite: [...new Set(peers.filter((peer) => peer !== name))],
@@ -221,6 +246,7 @@ export function validPostLinks(
   readings: Reading[],
   mode: SessionMode,
   remaining: number,
+  formation?: Formation,
 ) {
   const reading = readings.find((r) => r.window === post.cite);
   const parent = post.reply && board.find((t) => t.turn === post.reply);
@@ -237,7 +263,7 @@ export function validPostLinks(
   if (mode !== "salon") return !post.salon;
   const s = post.salon;
   if (!s || (!board.length && !s.question) || remaining < 0) return false;
-  const agenda = salonAgenda(board, name, remaining);
+  const agenda = salonAgenda(board, name, remaining, formation);
   return (
     (!s.invite || agenda.canInvite.includes(s.invite)) &&
     (!s.response || agenda.invitationsToYou.includes(s.response.turn)) &&
@@ -265,12 +291,38 @@ export function verifyChain(events: unknown, head: string) {
   return previous === head;
 }
 export function snapshotOf(raw: unknown, id: string): Snapshot {
+  return validateSnapshot(raw, id, "model");
+}
+
+// A study snapshot is never a response accepted by the Studio client.
+export function teamSnapshotOf(
+  raw: unknown,
+  id: string,
+  generation: "model" | "scripted",
+  formation: Formation,
+): Snapshot {
+  if (formation !== "fixed" && formation !== "flexible") throw new Error("Unknown arm");
+  return validateSnapshot(raw, id, generation, formation);
+}
+function validateSnapshot(
+  raw: unknown,
+  id: string,
+  generation: "model" | "scripted",
+  formation?: Formation,
+): Snapshot {
   const s = checked<Snapshot>(raw, snapshotSchema);
   const journal = JSON.parse(s.journal);
   if (
     s.id !== id ||
     (s.artifact === null ? null : sha256(s.artifact)) !== s.artifactHash ||
-    (s.phase === "complete" && (s.board.length !== s.brief.turns || !s.artifact)) ||
+    (s.phase === "complete" &&
+      (s.board.length !== s.brief.turns || (generation === "model" && !s.artifact))) ||
+    (generation === "scripted" &&
+      (s.model !== "scripted-control" ||
+        s.charged !== 0 ||
+        s.reported !== 0 ||
+        s.artifact !== null)) ||
+    (formation && (s.brief.mode !== "salon" || s.brief.turns !== 8)) ||
     s.reported > s.charged ||
     s.secondsLeft > s.brief.seconds ||
     s.board.length > s.attempts ||
@@ -279,7 +331,7 @@ export function snapshotOf(raw: unknown, id: string): Snapshot {
     s.board.some(
       (t, i) =>
         t.turn !== i + 1 ||
-        t.name !== rotation[i % rotation.length] ||
+        t.name !== roundOrder(s.board.slice(0, i), formation)[i % rotation.length] ||
         (i < 2 && t.post.cite === "long") ||
         !validPostLinks(
           t.post,
@@ -288,6 +340,7 @@ export function snapshotOf(raw: unknown, id: string): Snapshot {
           s.readings,
           s.brief.mode,
           s.brief.turns - t.turn,
+          formation,
         ),
     ) ||
     !Array.isArray(journal) ||
@@ -298,9 +351,10 @@ export function snapshotOf(raw: unknown, id: string): Snapshot {
     journal.some((e) => e.task_id !== id) ||
     sha256Json(journal[0]?.data.brief) !== sha256Json(s.brief) ||
     journal[0]?.data.model !== s.model ||
-    journal[0]?.data.generation !== "model" ||
+    journal[0]?.data.generation !== generation ||
+    journal[0]?.data.formation !== formation ||
     journal
-      .filter((e) => e.generation === "model")
+      .filter((e) => e.generation === generation && e.kind !== "episode.opened")
       .some((e, i) => {
         const turn = s.board[i];
         const reading = s.readings.find((r) => r.window === turn?.post.cite);
@@ -322,7 +376,9 @@ export function snapshotOf(raw: unknown, id: string): Snapshot {
         journal.at(-1).data.artifactHash !== s.artifactHash
       : !["running", "paused"].includes(s.phase)) ||
     sha256Json(
-      journal.filter((e) => e.generation === "model").map((e) => e.data.entry),
+      journal
+        .filter((e) => e.generation === generation && e.kind !== "episode.opened")
+        .map((e) => e.data.entry),
     ) !== sha256Json(s.board) ||
     sha256Json(
       journal.filter((e) => e.kind === "run.recorded").map((e) => e.data.reading),
