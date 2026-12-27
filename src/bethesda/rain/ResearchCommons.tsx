@@ -15,6 +15,7 @@ import type { Sheet } from "./worksheet";
 import { Plate, Bench, Readings } from "./Instruments";
 import type { Snapshot, Turn } from "./studioProtocol";
 
+const CreativeExhibition = lazy(() => import("./CreativeExhibition"));
 const UrbanStudio = lazy(() => import("./UrbanStudio"));
 
 type View =
@@ -322,7 +323,13 @@ export function ResearchCommons(props: Props) {
             </button>
           ),
         )}
-        <small>{view === "Urban Studio" ? "Scripted designs" : sourceOf(s)}</small>
+        <small>
+          {view === "Urban Studio"
+            ? "Scripted designs"
+            : view === "Gallery" && !s
+              ? "External art + scripted companion"
+              : sourceOf(s)}
+        </small>
       </nav>
       {!s && urbanVisited && (
         <div hidden={view !== "Urban Studio"}>
@@ -501,6 +508,11 @@ export function ResearchCommons(props: Props) {
               ))}
             </section>
           </>
+        )}
+        {view === "Gallery" && !s && (
+          <Suspense fallback={<p role="status">Opening the exhibition…</p>}>
+            <CreativeExhibition />
+          </Suspense>
         )}
         {view === "Gallery" && (
           <div className="os-columns">

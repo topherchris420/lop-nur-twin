@@ -35,7 +35,7 @@ testable. The first drawing deliberately leaves out mass and damping.
   differ in duration and sampling. Neither starts after the transient.
   In a local session the bench instead shows that session’s actual run
   receipts. A proposal and its falsifier remain unexecuted.
-- **Gallery** shows text contributions. The host drawing uses the two drive
+- **Gallery** opens with the external exhibition outside a session. The separate artifact gallery shows text contributions. The host drawing uses the two drive
   rates. **Add the pens** sums rotating unit vectors. **Cross the axes** maps
   one cosine to each axis. Changing exposure extends or trims the trace.
   The trace has no displacement units. Neither drawing simulates damping.
@@ -53,7 +53,11 @@ testable. The first drawing deliberately leaves out mass and damping.
 
 ## Creative contributions
 
-[Art that carries a rule](media/rain-lab-creative/README.md) records two visual artworks contributed by Elena (Christopher's ChatGPT assistant): _The Fourth Gesture_ and _The Memory Register_. The latter includes a decoder and reproducible generator. These are external creative contributions, not live session outputs or scientific evidence. They stay in the documentation and do not enter the Studio's model prompts or runtime gallery.
+[Art that carries a rule](media/rain-lab-creative/README.md) records two visual artworks contributed by Elena (Christopher's ChatGPT assistant): _The Fourth Gesture_ and _The Memory Register_. The latter includes a decoder and reproducible generator. These are external creative contributions, not live session outputs or scientific evidence. The exhibition appears only in **Gallery** outside a session. It sends no prompts and writes no notebook or evidence records.
+
+Choose **The Memory Register**. Select a mark with a pointer or tab to the painting and move with the arrow keys. Choose **Row**, **Column** or **Layer**, then **Conceal symbol**. **Reconstruct symbol** uses the three other marks on that line. If another is missing, try another direction. **Conceal panel 4** lets you rebuild all sixteen marks from the first three panels. **Reset** restores the original. Leaving the work clears the masks.
+
+The poem supplies the words. Only the two parity bits can be recovered. The [decoder](media/rain-lab-creative/decoder.md) lists every symbol. Run `bun run test:run src/bethesda/rain/memoryRegister.test.ts` for the browser logic and `python docs/media/rain-lab-creative/verify-memory-register.py` with NumPy and Pillow for an independent check of the rendered dots.
 
 ## Urban Studio
 
