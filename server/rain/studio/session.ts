@@ -5,7 +5,9 @@ import {
   postSchema,
   salonPostSchema,
   validPostLinks,
+  roundOrder,
   version,
+  type Formation,
   type Brief,
   type Turn,
   type Post,
@@ -15,6 +17,7 @@ import {
 } from "../../../src/bethesda/rain/studioProtocol.js";
 import {
   holderOf,
+  agentIdOf,
   rosterErrors,
   rosterSha256,
 } from "../../../src/rain/collaboration/roster.js";
@@ -49,6 +52,7 @@ export function validatePost(raw: unknown, c: Context) {
       c.readings,
       c.brief.mode,
       c.remaining ?? c.brief.turns - c.turn,
+      c.formation,
     )
   )
     throw new Error("Invalid reference");
@@ -103,6 +107,8 @@ export type Grant = {
   subject: Case;
   driver: Driver;
   authorization: string;
+  /** Set by the v3 study only. Never part of the HTTP brief. */
+  formation?: Formation;
 };
 /** No loop in the interactive host. One request advances at most one seat. */
 export class Session {
@@ -132,6 +138,10 @@ export class Session {
     if (
       !authorization ||
       rosterErrors().length ||
+      (input.formation !== undefined &&
+        (brief.mode !== "salon" ||
+          brief.turns !== 8 ||
+          !["fixed", "flexible"].includes(input.formation))) ||
       !Number.isSafeInteger(index) ||
       index < 0 ||
       !isDeepStrictEqual(subject, generateCase(subject.split, index, subject.seed))
@@ -158,6 +168,7 @@ export class Session {
         B: subject.omega_b,
         roster: rosterSha256(),
         generation: driver.generation,
+        ...(input.formation && { formation: input.formation }),
       },
     );
     this.writer = new SessionArtifactWriter({
@@ -264,13 +275,17 @@ export class Session {
       }
       this.expire();
       if (abort.signal.aborted) return;
+      const { formation } = this.grant;
       const role = index % 4,
         responsibility = schedule[role]!,
-        seat = holderOf(responsibility);
-      if (seat.holder === "host") throw new Error("Invalid seat");
+        name = formation
+          ? roundOrder(this.board, formation)[role]
+          : holderOf(responsibility).holder;
+      if (!name || name === "host") throw new Error("Invalid seat");
       const c: Context = structuredClone({
-        name: seat.holder,
+        name,
         responsibility,
+        ...(formation && { formation }),
         turn: index + 1,
         ...(brief.mode === "salon" && { remaining: brief.turns - this.attempts - 1 }),
         brief,
@@ -294,7 +309,7 @@ export class Session {
       this.attempts++;
       this.log.append("host", "message.design", "host", {
         attempt: this.attempts,
-        seat: seat.agent_id,
+        seat: agentIdOf(name),
         reservation,
         promptSha256: sha256Json(messages),
       });
@@ -319,7 +334,7 @@ export class Session {
       const entry = { turn: c.turn, name: c.name, post };
       this.board.push(entry);
       this.log.append(
-        seat.agent_id,
+        agentIdOf(name),
         post.move === "revise" ? "message.revision" : kinds[role]!,
         driver.generation,
         {

@@ -107,7 +107,20 @@ export function approvedInventory(scope: Scope, approval: string) {
     throw new Error("Review live scope first");
   const seed = (prefix: string, i: number) =>
     parseInt(sha256(prefix + ":" + i).slice(0, 8), 16);
-  const previous = [
+  const previous = priorInventory();
+  return checkInventory(
+    previous,
+    Array.from({ length: plan.pairs }, (_, i) =>
+      generateCase("held_out", i, seed(protocol + ":live", i)),
+    ),
+  );
+}
+
+// Draws already available to the host. No reserved v2 live cases.
+export function priorInventory() {
+  const seed = (prefix: string, i: number) =>
+    parseInt(sha256(prefix + ":" + i).slice(0, 8), 16);
+  return [
     ...priorCases(),
     { system: ASSUMPTION_PROTOCOL.exploratory_episode.oscillator },
     ...heldOutSystems().map(({ oscillator }, i) => ({
@@ -116,10 +129,4 @@ export function approvedInventory(scope: Scope, approval: string) {
     })),
     ...calibrationCases().map((row) => row.subject),
   ];
-  return checkInventory(
-    previous,
-    Array.from({ length: plan.pairs }, (_, i) =>
-      generateCase("held_out", i, seed(protocol + ":live", i)),
-    ),
-  );
 }
