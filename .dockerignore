@@ -46,6 +46,9 @@ docs/*
 !docs/media/
 docs/media/*
 !docs/media/fly-film/
+# Vite imports these two archived paintings for the Research Commons Gallery.
+!docs/media/rain-lab-creative/the-fourth-gesture.webp
+!docs/media/rain-lab-creative/the-memory-register.webp
 *.md
 !README.md
 
