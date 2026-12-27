@@ -14,20 +14,37 @@ import { WindowWorksheet, Curves } from "./WindowWorksheet";
 import type { Sheet } from "./worksheet";
 import { Plate, Bench, Readings } from "./Instruments";
 import type { Snapshot, Turn } from "./studioProtocol";
+import type { Institution } from "./institution";
 
 const CreativeExhibition = lazy(() => import("./CreativeExhibition"));
 const UrbanStudio = lazy(() => import("./UrbanStudio"));
+const Observatory = lazy(() => import("./Observatory"));
+const StudioWorks = lazy(() => import("./ObservatoryRecord"));
 
 type View =
-  "Board" | "Notebooks" | "Workbench" | "Gallery" | "Archive" | "Replay" | "Urban Studio";
+  | "Board"
+  | "Observatory"
+  | "Notebooks"
+  | "Workbench"
+  | "Gallery"
+  | "Archive"
+  | "Replay"
+  | "Urban Studio";
 const seats: Perspective[] = ["James", "Luca", "Jasmine", "Elena"];
 const sections: View[] = ["Board", "Notebooks", "Workbench", "Gallery", "Archive"];
-type Shelf = { notes: Note[]; sessions: Snapshot[]; sheets: Sheet[] };
+type Shelf = {
+  notes: Note[];
+  sessions: Snapshot[];
+  sheets: Sheet[];
+  observatory?: Institution;
+};
 type Props = {
+  initial?: "Board" | "Observatory";
   session?: Snapshot;
   shelf: Shelf;
   file: (s: Sheet) => void;
   add: (n: Note) => void;
+  record?: (s: Institution) => void;
   setup?: (question?: string) => void;
 };
 function Contribution({
@@ -255,11 +272,19 @@ function Archive({ session: s, shelf, setup }: Props) {
             ))}
           </>
         )}
+        {!s && !!shelf.observatory?.events.length && (
+          <RecordDetail
+            label={
+              "Observatory · " + shelf.observatory.events.length + " demonstration events"
+            }
+            value={shelf.observatory}
+          />
+        )}
         <h4>Private copy</h4>
         <p>
-          Notes, worksheets and sessions stay in this open studio. To keep a copy, select
-          and copy the JSON before closing. It may contain private text. No session key is
-          included.
+          Notes, worksheets, the Observatory journal and sessions stay in this open
+          studio. To keep a copy, select and copy the JSON before closing. It may contain
+          private text. No session key is included.
         </p>
         <details>
           <summary>View local notebook JSON</summary>
@@ -269,7 +294,12 @@ function Archive({ session: s, shelf, setup }: Props) {
             onFocus={(e) => e.target.select()}
             value={JSON.stringify(
               {
-                schema: "rain-commons-notebook/v1",
+                schema: shelf.observatory?.events.length
+                  ? "rain-commons-notebook/v2"
+                  : "rain-commons-notebook/v1",
+                ...(shelf.observatory?.events.length && {
+                  observatory: shelf.observatory,
+                }),
                 companionSource: evidence.sha256,
                 notes: shelf.notes,
                 worksheets: shelf.sheets,
@@ -290,10 +320,15 @@ function Archive({ session: s, shelf, setup }: Props) {
 
 export function ResearchCommons(props: Props) {
   const { session: s, setup, shelf, add, file } = props;
+  const journal = !s && props.record ? shelf.observatory : undefined;
+  const [arriveAt, trace] = useState<number | null>(null);
   const [urbanVisited, visitUrban] = useState(false);
-  const [view, change] = useState<View>("Board"),
+  const [view, change] = useState<View>(
+      journal && props.initial ? props.initial : "Board",
+    ),
     [seat, choose] = useState<Perspective>("James"),
     [draft, write] = useState(""),
+    [noteRef, cite] = useState(0),
     [worksheet, showSheet] = useState(false),
     [index, chooseSystem] = useState(1);
   function openSheet() {
@@ -304,31 +339,46 @@ export function ResearchCommons(props: Props) {
     art = board.filter((t) => t.post.artifact),
     proposals = board.filter((t) => t.post.salon?.experiment);
   const source = s ? s.id : "Demonstration B";
+  const cited = journal?.events[noteRef - 1];
   function open(v: View) {
+    trace(null);
     if (v === "Urban Studio") visitUrban(true);
     change(v);
     document.querySelector(".os[open]")?.scrollTo(0, 0);
   }
+  function inspect(n: number) {
+    open("Observatory");
+    trace(n);
+  }
+  const tabs: View[] = s
+    ? sections
+    : [
+        "Board",
+        ...(journal ? ["Observatory" as const] : []),
+        ...sections.slice(1),
+        "Replay",
+        "Urban Studio",
+      ];
   return (
     <>
       <nav aria-label="Research commons" className="rc-nav">
-        {(s ? sections : [...sections, "Replay" as const, "Urban Studio" as const]).map(
-          (v) => (
-            <button
-              key={v}
-              aria-current={view === v ? "page" : undefined}
-              onClick={() => open(v)}
-            >
-              {v}
-            </button>
-          ),
-        )}
+        {tabs.map((v) => (
+          <button
+            key={v}
+            aria-current={view === v ? "page" : undefined}
+            onClick={() => open(v)}
+          >
+            {v}
+          </button>
+        ))}
         <small>
-          {view === "Urban Studio"
-            ? "Scripted designs"
-            : view === "Gallery" && !s
-              ? "External art + scripted companion"
-              : sourceOf(s)}
+          {view === "Observatory"
+            ? "Offline demonstration"
+            : view === "Urban Studio"
+              ? "Scripted designs"
+              : view === "Gallery" && !s
+                ? "External art + scripted companion"
+                : sourceOf(s)}
         </small>
       </nav>
       {!s && urbanVisited && (
@@ -339,6 +389,16 @@ export function ResearchCommons(props: Props) {
         </div>
       )}
       <div className="rc-page" key={view}>
+        {view === "Observatory" && journal && props.record && (
+          <Suspense fallback={<p role="status">Opening the Observatory…</p>}>
+            <Observatory
+              state={journal}
+              record={props.record}
+              initial={arriveAt}
+              open={open}
+            />
+          </Suspense>
+        )}
         {view === "Board" && (
           <div className={s ? "os-columns" : "os-columns rc-board"}>
             <section>
@@ -377,6 +437,15 @@ export function ResearchCommons(props: Props) {
               ))}
             </section>
             <aside>
+              {journal && (
+                <button className="rc-observe" onClick={() => open("Observatory")}>
+                  <span>Offline demonstration</span>
+                  <b>
+                    Visit the Observatory <span aria-hidden="true">↗</span>
+                  </b>
+                  Form a working group, test an idea and review a new rule.
+                </button>
+              )}
               {s ? <OpenQuestions s={s} /> : <Plate />}
               <button className="rc-link" onClick={() => open("Workbench")}>
                 {s ? "Inspect the measurements" : "Compare twelve systems"} →
@@ -414,12 +483,31 @@ export function ResearchCommons(props: Props) {
               {!board.some((t) => t.name === seat) && (
                 <p>{seat} has no accepted turns yet.</p>
               )}
+              {journal && !!journal.events.length && (
+                <Suspense fallback={<p>Opening notebook…</p>}>
+                  <StudioWorks state={journal} seat={seat} inspect={inspect} />
+                </Suspense>
+              )}
             </section>
             <aside className="rc-paper">
               <h4>
                 Human notes <small>Filed with {seat}</small>
               </h4>
               <p>Visible here until you close the studio. Never sent to the model.</p>
+              {!!journal?.events.length && (
+                <label>
+                  Research record
+                  <select value={noteRef} onChange={(e) => cite(+e.target.value)}>
+                    <option value={0}>Demonstration B</option>
+                    {journal.events.map(({ seq, data }) => (
+                      <option key={seq} value={seq}>
+                        #{seq} · Group {data.round} · {data.author} · {data.type}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {cited && <p>{cited.data.text}</p>}
               <label>
                 Observation or question
                 <textarea
@@ -433,7 +521,12 @@ export function ResearchCommons(props: Props) {
                 className="os-primary"
                 disabled={!draft.trim() || shelf.notes.length >= 64}
                 onClick={() => {
-                  add({ seat, source, text: draft.trim() });
+                  add({
+                    seat,
+                    source: cited ? "Observatory" : source,
+                    text: draft.trim(),
+                    ...(cited && { citation: { seq: cited.seq, sha256: cited.sha256 } }),
+                  });
                   write("");
                 }}
               >
@@ -450,6 +543,16 @@ export function ResearchCommons(props: Props) {
                       Human · {n.source === source ? "This record" : n.source}
                     </small>
                     <p>{n.text}</p>
+                    {n.citation &&
+                      journal?.events[n.citation.seq - 1]?.sha256 ===
+                        n.citation.sha256 && (
+                        <button
+                          className="rc-link"
+                          onClick={() => inspect(n.citation!.seq)}
+                        >
+                          Trace event #{n.citation.seq} →
+                        </button>
+                      )}
                   </div>
                 ))}
             </aside>
@@ -512,6 +615,11 @@ export function ResearchCommons(props: Props) {
         {view === "Gallery" && !s && (
           <Suspense fallback={<p role="status">Opening the exhibition…</p>}>
             <CreativeExhibition />
+          </Suspense>
+        )}
+        {view === "Gallery" && journal && !!journal.events.length && (
+          <Suspense fallback={<p>Hanging the salon works…</p>}>
+            <StudioWorks state={journal} inspect={inspect} />
           </Suspense>
         )}
         {view === "Gallery" && (

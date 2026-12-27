@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { MODEL_ID } from "../../rain/protocol";
 import { sha256Json } from "../../rain/sha256";
 import type { Sheet } from "./worksheet";
+import { institution, type Institution } from "./institution";
 import { ResearchCommons } from "./ResearchCommons";
 import { intact, sourceOf, type Note } from "./commons";
 import {
@@ -73,7 +74,13 @@ async function call(action: string, args: object) {
   return (await response.json()) as unknown;
 }
 type Memory = {
-  shelf: { notes: Note[]; sessions: Snapshot[]; sheets: Sheet[] };
+  shelf: {
+    notes: Note[];
+    sessions: Snapshot[];
+    sheets: Sheet[];
+    observatory: Institution;
+  };
+  record: (s: Institution) => void;
   file: (s: Sheet) => void;
   add: (note: Note) => void;
 };
@@ -444,14 +451,22 @@ function Live({
     </>
   );
 }
-export default function OpenStudio({ close }: { close: () => void }) {
+export default function OpenStudio({
+  close,
+  demonstration = false,
+}: {
+  close: () => void;
+  demonstration?: boolean;
+}) {
   const dialog = useRef<HTMLDialogElement>(null),
     [seed, prepare] = useState<Brief | null>(null);
   const [notes, note] = useState<Note[]>([]),
     [sessions, save] = useState<Snapshot[]>([]);
   const [sheets, file] = useState<Sheet[]>([]);
+  const [observatory, record] = useState(() => institution(new Date().toISOString()));
   const memory: Memory = {
-    shelf: { notes, sessions, sheets },
+    shelf: { notes, sessions, sheets, observatory },
+    record,
     file: (sheet) =>
       file((old) =>
         old.some((x) => x.scope.index === sheet.scope.index) ? old : [...old, sheet],
@@ -511,7 +526,7 @@ export default function OpenStudio({ close }: { close: () => void }) {
         </svg>
         <h2 id="os-title">R.A.I.N. Open Studio</h2>
         <small>Research commons</small>
-        {!seed && intact && (
+        {!demonstration && !seed && intact && (
           <button className="os-primary" onClick={() => setup()}>
             New session
           </button>
@@ -533,11 +548,15 @@ export default function OpenStudio({ close }: { close: () => void }) {
           }}
         />
       ) : (
-        <ResearchCommons {...memory} setup={setup} />
+        <ResearchCommons
+          {...memory}
+          setup={demonstration ? undefined : setup}
+          initial={demonstration ? "Observatory" : "Board"}
+        />
       )}
       <footer>
-        Local only · Notes, worksheets and session copies clear when you close the studio.
-        Research roles describe software behavior.
+        Local only · Notes, worksheets, observatory and session copies clear when you
+        close the studio. Research roles describe software behavior.
       </footer>
     </dialog>
   );

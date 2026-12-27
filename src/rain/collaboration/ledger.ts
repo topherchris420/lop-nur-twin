@@ -13,7 +13,8 @@
  *   open and the claim stays `contested`;
  * - a revision supersedes a claim with an explicit parent; nothing is deleted.
  */
-import { checkEventChain, seal } from "../interop/contract.js";
+import { checkEventChain } from "../interop/contract.js";
+import { journalEntry, type Generation } from "../../lib/agentEvent.js";
 
 export const MESSAGE_KINDS = [
   "episode.opened",
@@ -30,21 +31,10 @@ export const MESSAGE_KINDS = [
   "episode.closed",
 ] as const;
 export type MessageKind = (typeof MESSAGE_KINDS)[number];
-export type Generation = "model" | "scripted" | "person" | "host";
-
-export interface CollabEvent {
-  schema: "agent-event/v1";
-  system: "rain-lab";
-  seq: number;
-  at: string;
-  actor: string;
-  kind: MessageKind;
-  task_id: string | null;
-  generation: Generation;
-  data: Record<string, unknown>;
-  prev: string | null;
-  sha256: string;
-}
+export type { Generation };
+export type CollabEvent = ReturnType<
+  typeof journalEntry<MessageKind, Record<string, unknown>>
+>;
 
 export class CollabJournal {
   readonly events: CollabEvent[] = [];
@@ -61,18 +51,15 @@ export class CollabJournal {
     generation: Generation,
     data: Record<string, unknown>,
   ): CollabEvent {
-    const event = seal({
-      schema: "agent-event/v1" as const,
-      system: "rain-lab" as const,
-      seq: this.events.length + 1,
-      at: this.clock(),
+    const event = journalEntry(
+      this.events.at(-1),
+      this.clock(),
+      this.episodeId,
       actor,
       kind,
-      task_id: this.episodeId,
       generation,
       data,
-      prev: this.events.at(-1)?.sha256 ?? null,
-    });
+    );
     this.events.push(event);
     return event;
   }

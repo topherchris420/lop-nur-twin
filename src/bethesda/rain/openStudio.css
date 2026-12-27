@@ -427,6 +427,11 @@
   display: block;
   margin: 20px 0 8px;
 }
+.rc-paper select {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+}
 .os textarea,
 .os-setup :is(textarea, input, select) {
   width: 100%;
@@ -766,5 +771,51 @@
   }
   .os .rc-sheet .rc-choose[aria-label="Worksheet system"] button {
     padding-inline: 2px;
+  }
+}
+
+.os button.rc-observe {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  background: #133d42;
+  color: #fcfaf3;
+  border: 0;
+  text-align: left;
+  gap: 6px;
+}
+.os .rc-observe > span {
+  font: bold 12px var(--type);
+  color: #f8be75;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.os .rc-observe b {
+  font:
+    normal 26px Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+.rc-observe b span {
+  float: right;
+}
+.os .rc-nav {
+  column-gap: clamp(12px, 1.65vw, 22px);
+}
+@media (max-width: 520px) {
+  .os .rc-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 3px;
+  }
+  .os .rc-nav button {
+    font-size: 12px;
+    min-height: 36px;
+  }
+}
+@media (max-width: 380px) {
+  .os .rc-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
