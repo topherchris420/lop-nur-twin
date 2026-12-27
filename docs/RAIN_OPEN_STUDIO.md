@@ -51,6 +51,10 @@ testable. The first drawing deliberately leaves out mass and damping.
   key. The server may retain an ended in-memory job until replacement or
   timed cleanup. No background sync, notebook import, shared registry or auto-save.
 
+## Creative contributions
+
+[Art that carries a rule](media/rain-lab-creative/README.md) records two visual artworks contributed by Elena (Christopher's ChatGPT assistant): _The Fourth Gesture_ and _The Memory Register_. The latter includes a decoder and reproducible generator. These are external creative contributions, not live session outputs or scientific evidence. They stay in the documentation and do not enter the Studio's model prompts or runtime gallery.
+
 ## Urban Studio
 
 Select **Urban Studio** in the commons outside a live session. Start with Half
