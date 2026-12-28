@@ -117,6 +117,16 @@ On the evening of 18 November 2026 the observer recorded Eva asleep on the warm 
 
 </details>
 
+### R.A.I.N. Research Exchange
+
+**If the picture stays the same, what happens to the music?**
+
+Open **Worlds → R.A.I.N. Lab → Research Panel → R.A.I.N. Open Studio → Exchange**.
+Compare the note record in a Vanta print with the words behind a DNA Music
+score. Inspect the original passages, challenge a reading or bring your own
+question to another project. [Share an open question](docs/RAIN_EXCHANGE.md)
+with a reader offline. Experiments require separate human authorization.
+
 ### R.A.I.N. Observatory
 
 **Would you change the lab’s method after seeing a drawing?**
