@@ -126,10 +126,19 @@ describe("offline evidence challenge", () => {
         settings: suite.settings,
       });
       expect(run(...verify, second).status).toBe(0);
-      const details = join(second, "details.json");
-      writeFileSync(details, "{}");
-      expect(run(...verify, second).status).toBe(2);
-      expect(readFileSync(details, "utf8")).toBe("{}");
+      for (const name of [
+        "details.json",
+        "screened.csv",
+        "screening.json",
+        "index.html",
+      ]) {
+        const target = join(second, name);
+        const original = readFileSync(target);
+        writeFileSync(target, "{}");
+        expect(run(...verify, second).status).toBe(2);
+        expect(readFileSync(target, "utf8")).toBe("{}");
+        writeFileSync(target, original);
+      }
     } finally {
       rmSync(temp, { recursive: true, force: true });
     }

@@ -16,7 +16,7 @@ export function digest(bytes: string | Uint8Array): string {
 }
 
 type Decision = EvidenceClassification | "abstain";
-interface Answer {
+export interface Answer {
   decision: Decision;
   citation: string;
 }
@@ -128,8 +128,8 @@ export function answerSheet(
   return [header, ...lines, ""].join("\n");
 }
 
-function parse(suite: Suite, input: string) {
-  const valid = new Set(suite.tasks.cases.map((q) => q.id));
+export function parseAnswers(tasks: Suite["tasks"], input: string) {
+  const valid = new Set(tasks.cases.map((q) => q.id));
   const decisions = new Set<string>([...EVIDENCE_CLASSIFICATIONS, "abstain"]);
   const answers = new Map<string, Answer | null>();
   const rows = input.split(/\r?\n/);
@@ -169,7 +169,7 @@ function outcome(expected: Answer, got: Answer | null) {
 }
 
 export function score(suite: Suite, input: string) {
-  const answers = parse(suite, input);
+  const answers = parseAnswers(suite.tasks, input);
   const metrics = {
     cases: suite.trials.length,
     correct: 0,

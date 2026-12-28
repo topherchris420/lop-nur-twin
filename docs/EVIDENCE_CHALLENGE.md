@@ -83,8 +83,33 @@ bun run evidence:challenge --answers evidence-reviews/tasks/answers.csv \
 ```
 
 Replay rebuilds every task, recomputes the score and compares the answer
-file, diagnostics and receipt byte for byte. It writes nothing. Any mismatch
+file, diagnostics, receipt, screened answers, filter log and interactive
+report byte for byte. It writes nothing. Any mismatch
 returns 2. A reproduced failing score still returns 1.
+
+## Inspect and test a citation filter
+
+Open the private `index.html` in a browser. The condition table compares
+the submission with always abstaining and applying the citation filter.
+Choose **Changed by filter**, then **Too early** to inspect dates, records
+and classifications. The page contains the key. Keep it away from the runner.
+
+The [filter](../scripts/challenge/screen.ts) checks only the supplied question
+and selection. It requires a unique matching citation, exact subject, claim,
+classification and valid cutoff. It changes unsupported selections into
+abstentions, never invents a substitute and leaves omitted answers missing.
+An abstention with a citation is invalid and becomes missing. This can
+increase unnecessary abstentions. The original receipt and exit code always
+refer to the unfiltered file.
+
+The private `screening.json` explains each decision. Score the separate
+`screened.csv` under a new build ID for a second, independently replayable
+receipt.
+
+```sh
+bun run evidence:challenge --answers evidence-reviews/build-17/screened.csv \
+  --subject build-17-filtered --out evidence-reviews/build-17-filtered
+```
 
 This is a public reproducible suite. Its answer key is available and the
 cases can be memorized. Use a separately held-out set for procurement or

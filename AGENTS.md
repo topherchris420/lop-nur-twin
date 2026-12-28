@@ -1917,8 +1917,11 @@ exists to keep: **a number in a document is the number in its record.**
 ## Offline evidence challenge
 
 The file-only bench in `scripts/challenge/` derives its questions from the
-validated evidence ledger. Keep the date rule in `recordKnowability` and
-`isRecordKnowableAt`. Count each withheld subject and claim once even if it
+validated evidence ledger. Keep the date rule shared via `recordKnowability`,
+`availableBy` and `isRecordKnowableAt`. The citation filter sees only the
+exported task and proposed answer. It cannot use the reference answer,
+infer a replacement citation or change the original receipt and exit code.
+Count each withheld subject and claim once even if it
 had several citations. The public case export must never include the answer
 key. Both built-in controls are scripted. Keep them distinct from submitted
 answers and retain every missing case in the denominator. See

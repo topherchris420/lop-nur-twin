@@ -3,6 +3,7 @@ import { lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "nod
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { answerSheet, buildSuite, digest, score } from "./challenge/bench.js";
+import { explore } from "./challenge/report.js";
 
 const usage = [
   "evidence:challenge --export --out NEW_DIR",
@@ -71,7 +72,8 @@ function run() {
       throw new Error("Expected a regular answers file up to 1 MiB");
     raw = readFileSync(answers);
   }
-  const report = score(suite, new TextDecoder("utf-8", { fatal: true }).decode(raw));
+  const input = new TextDecoder("utf-8", { fatal: true }).decode(raw);
+  const report = score(suite, input);
   const { metrics } = report;
   const details = JSON.stringify(report, null, 2) + "\n";
   const receipt = {
@@ -84,10 +86,14 @@ function run() {
     settings: suite.settings,
     metrics,
   };
+  const view = explore(suite, input, report, receipt);
   const files = [
     ["input.csv", raw],
     ["details.json", Buffer.from(details)],
     ["receipt.json", Buffer.from(JSON.stringify(receipt, null, 2) + "\n")],
+    ["screened.csv", Buffer.from(view.csv)],
+    ["screening.json", Buffer.from(JSON.stringify(view.screening, null, 2) + "\n")],
+    ["index.html", Buffer.from(view.html)],
   ] as const;
   if (values.verify) {
     if (!lstatSync(out).isDirectory()) throw new Error("Expected a score directory");
@@ -101,10 +107,13 @@ function run() {
       )
         throw new Error(name + " differs from recomputed evidence");
     }
-    console.log("Replay matched answers, diagnostics and receipt.");
+    console.log(
+      "Replay matched answers, diagnostics, receipt, citation filter and report.",
+    );
   } else {
     createOutput();
     for (const [name, bytes] of files) write(name, bytes);
+    console.log("Private case explorer: " + join(out, "index.html"));
   }
   console.log(
     subject +
