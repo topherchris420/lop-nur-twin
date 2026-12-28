@@ -1,0 +1,152 @@
+figure.curiosity-artifact {
+  display: grid;
+  justify-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: #fcfaf3;
+  color: #222823;
+  border: 1px solid #bdbbad;
+  border-left: 3px solid #145c59;
+  overflow-wrap: anywhere;
+}
+.curiosity-artifact figcaption {
+  color: #145c59;
+  font:
+    600 12px/1.5 "Courier New",
+    monospace;
+}
+.curiosity-artifact strong {
+  font:
+    600 1.2rem/1.3 Georgia,
+    serif;
+}
+.curiosity-artifact pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    1rem/1.5 Georgia,
+    serif;
+  max-width: 100%;
+}
+.curiosity-artifact svg {
+  width: min(100%, 22rem);
+  justify-self: center;
+}
+.curiosity-artifact polyline {
+  fill: none;
+  stroke: #145c59;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 0.72;
+}
+.curiosity-artifact text {
+  font:
+    bold 4.4px "Courier New",
+    monospace;
+  fill: #222823;
+  stroke: #fcfaf3;
+  stroke-width: 1.3;
+  paint-order: stroke;
+}
+.curiosity-artifact ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 0.3rem;
+  font:
+    13px/1.5 "Courier New",
+    monospace;
+}
+.curiosity-artifact ol li {
+  padding: 0.2rem 0.4rem;
+  background: #e6efea;
+}
+.curiosity-artifact details {
+  max-width: 100%;
+}
+.curiosity-artifact summary {
+  cursor: pointer;
+  color: #145c59;
+  text-decoration: underline;
+}
+.curiosity-artifact details pre {
+  font:
+    13px/1.5 "Courier New",
+    monospace;
+}
+
+.curiosity-artifact-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+  color: #25413c;
+  font-size: 14px;
+}
+.os .cq .curiosity-artifact-editor input[type="hidden"] {
+  display: none;
+}
+.curiosity-artifact-editor fieldset {
+  min-width: 0;
+}
+.curiosity-artifact-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.curiosity-artifact-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.os .cq .curiosity-artifact-tools button {
+  padding: 7px 10px;
+}
+.curiosity-artifact-plot {
+  width: min(100%, 220px);
+  justify-self: center;
+  aspect-ratio: 1;
+  position: relative;
+  margin: 5px 0;
+}
+.os .cq button.curiosity-artifact-pad,
+.os .cq button.curiosity-artifact-pad:hover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: #fcfaf3;
+  background-image:
+    linear-gradient(90deg, #d2e0d8 1px, transparent 1px),
+    linear-gradient(#d2e0d8 1px, transparent 1px);
+  background-size: 10% 10%;
+  border: 1px solid #54746b;
+  cursor: crosshair;
+}
+.curiosity-artifact-plot svg {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: #145c59;
+}
+.curiosity-artifact-plot polyline {
+  stroke: #145c59;
+  stroke-width: 0.8;
+  fill: none;
+}
+.curiosity-artifact-plot circle {
+  fill: #a63620;
+}
+.curiosity-artifact-plot text {
+  font:
+    bold 5px "Courier New",
+    monospace;
+  stroke: #fcfaf3;
+  stroke-width: 1.5;
+  paint-order: stroke;
+}

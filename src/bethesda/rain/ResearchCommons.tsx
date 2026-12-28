@@ -17,6 +17,7 @@ import type { Snapshot, Turn } from "./studioProtocol";
 import type { Institution } from "./institution";
 import type { Room } from "./Palimpsest";
 
+const Curiosity = lazy(() => import("./Curiosity"));
 const Palimpsest = lazy(() => import("./Palimpsest"));
 const ResearchGraph = lazy(() => import("./ResearchGraph"));
 const CreativeExhibition = lazy(() => import("./CreativeExhibition"));
@@ -27,6 +28,7 @@ const StudioWorks = lazy(() => import("./ObservatoryRecord"));
 type View =
   | "Board"
   | "Observatory"
+  | "Curiosity"
   | "Notebooks"
   | "Workbench"
   | "Gallery"
@@ -361,6 +363,7 @@ export function ResearchCommons(props: Props) {
     : [
         "Board",
         ...(journal ? ["Observatory" as const] : []),
+        "Curiosity",
         ...sections.slice(1),
         "Replay",
         "Urban Studio",
@@ -379,17 +382,19 @@ export function ResearchCommons(props: Props) {
           </button>
         ))}
         <small>
-          {view === "Observatory"
-            ? "Offline demonstration"
-            : view === "Palimpsest"
-              ? "Interactive study"
-              : view === "Urban Studio"
-                ? "Scripted designs"
-                : view === "Gallery" && !s
-                  ? "External art + scripted companion"
-                  : !s && view === "Workbench" && instrument === "graph"
-                    ? "Synthetic research graph"
-                    : sourceOf(s)}
+          {view === "Curiosity"
+            ? "Offline · No model"
+            : view === "Observatory"
+              ? "Offline demonstration"
+              : view === "Palimpsest"
+                ? "Interactive study"
+                : view === "Urban Studio"
+                  ? "Scripted designs"
+                  : view === "Gallery" && !s
+                    ? "External art + scripted companion"
+                    : !s && view === "Workbench" && instrument === "graph"
+                      ? "Synthetic research graph"
+                      : sourceOf(s)}
         </small>
       </nav>
       {!s && room && (
@@ -407,6 +412,11 @@ export function ResearchCommons(props: Props) {
         </div>
       )}
       <div className="rc-page" key={view}>
+        {!s && view === "Curiosity" && (
+          <Suspense fallback={<p role="status">Opening the notebook…</p>}>
+            <Curiosity />
+          </Suspense>
+        )}
         {view === "Observatory" && journal && props.record && (
           <Suspense fallback={<p role="status">Opening the Observatory…</p>}>
             <Observatory
@@ -484,6 +494,15 @@ export function ResearchCommons(props: Props) {
               ))}
             </section>
             <aside>
+              {!s && (
+                <button className="rc-observe" onClick={() => open("Curiosity")}>
+                  <span>Experimental · Offline</span>
+                  <b>
+                    Curiosity Protocol <span aria-hidden="true">↗</span>
+                  </b>
+                  Start with a research question. Choose the method as you go.
+                </button>
+              )}
               {journal && (
                 <button className="rc-observe" onClick={() => open("Observatory")}>
                   <span>Offline demonstration</span>

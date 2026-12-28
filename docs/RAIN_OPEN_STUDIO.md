@@ -2,6 +2,13 @@
 
 Open **Worlds → R.A.I.N. Lab → Research Panel → R.A.I.N. Open Studio**.
 
+## Curiosity Protocol
+
+Outside a live session, choose **Curiosity** for a [human notebook, scripted
+walkthrough and paired scoring check](RAIN_CURIOSITY.md). Start with an
+objective. Methods are optional and proposed by participants. The private
+pilot has its own schedule and no enabled model connection.
+
 ## The research commons
 
 Start at **The first ten seconds**. Four host-written role cards interpret
