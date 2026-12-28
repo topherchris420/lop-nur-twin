@@ -292,7 +292,9 @@ function killActor(
   victim.deathDir.copy(event.direction).setY(0);
   if (victim.deathDir.lengthSq() < 1e-6) victim.deathDir.set(0, 0, -1);
   victim.deathDir.normalize();
+  victim.deathPoint.copy(event.point);
   victim.deathHeadshot = event.region === "head";
+  victim.deathKind = event.kind;
   victim.velocity.multiplyScalar(0.45).addScaledVector(victim.deathDir, 1.6);
   victim.velocity.y = 0;
 

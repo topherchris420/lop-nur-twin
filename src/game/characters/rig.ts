@@ -1,12 +1,11 @@
 import * as THREE from "three";
-import type { HitRegion } from "../core/types";
 
 /**
  * The one skeleton every character system agrees on.
  *
- * `soldier.ts` skins geometry to it, `animation.ts` rotates it, `hitboxes.ts`
- * hangs colliders off it and `ragdoll.ts` simulates a particle per bone. All
- * four index bones through the `B` table below, so the bone order is a hard
+ * `soldier.ts` skins geometry to it, `animation.ts` rotates it while the soldier
+ * lives and `ragdoll.ts` drives it with a rigid body per limb afterwards. All
+ * three index bones through the `B` table below, so the bone order is a hard
  * contract inside this directory.
  *
  * Two conventions make everything downstream simple:
@@ -304,17 +303,6 @@ export const CHAIN_TO_CLAVICLE_R: readonly number[] = [
   B.spine3,
   B.clavicleR,
 ];
-
-/** Which bone a damage region should push on when a ragdoll takes its impulse. */
-export const REGION_BONE: Readonly<Record<HitRegion, number>> = {
-  head: B.head,
-  neck: B.neck,
-  chest: B.spine3,
-  stomach: B.spine1,
-  arm: B.foreArmR,
-  leg: B.thighR,
-  foot: B.footR,
-};
 
 /* ------------------------------------------------------------------ */
 /* Construction                                                        */

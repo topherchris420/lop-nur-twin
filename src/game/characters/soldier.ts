@@ -2000,7 +2000,8 @@ function buildGeometry(team: Team, variant: SoldierVariant): CachedBuild {
 /**
  * A generous fixed bound in model space, so skinned soldiers can be frustum
  * culled without recomputing a sphere from the posed vertices every frame.
- * Covers a raised rifle, a prone body and the death topple about the feet.
+ * Covers a raised rifle, a prone body and a dead one, whose group the ragdoll
+ * moves along with its hips.
  */
 const BOUND = new THREE.Sphere(new THREE.Vector3(0, 0.85, 0), 1.45);
 
