@@ -1923,6 +1923,10 @@ had several citations. The public case export must never include the answer
 key. Both built-in controls are scripted. Keep them distinct from submitted
 answers and retain every missing case in the denominator. See
 `docs/EVIDENCE_CHALLENGE.md` and run `bun run test:fast scripts/challenge`.
+Keep the optional Python record selector separate from grading and outside
+the build. Give it only the exported questions and a trusted, digest-checked
+local GGUF. Test it without weights using
+`python -B -m unittest discover -s scripts/challenge -p test_run_local.py`.
 
 ## Verifying changes
 

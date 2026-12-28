@@ -90,3 +90,42 @@ This is a public reproducible suite. Its answer key is available and the
 cases can be memorized. Use a separately held-out set for procurement or
 generalization claims. For regression tests run
 `bun run test:fast scripts/challenge`.
+
+## Optional local model run
+
+The [CPU adapter](../scripts/challenge/run_local.py) tests **record selection**
+with a local Qwen2.5 Instruct GGUF. This is a closed choice. The model selects
+the first record (A), the second (B) or abstention (C). The adapter copies
+the selected record’s supplied classification and source ID. This does not
+test free-form citation generation. An invalid response counts as missing.
+
+Use an isolated Python 3.11+ environment with `llama-cpp-python==0.3.19`
+installed for your CPU. It is an optional operator dependency. The normal
+build, grader, core tests and scripted controls need no Python model runtime.
+Supply a trusted local model and its SHA-256 from an independent source.
+The adapter accepts a local file path and performs no download. Model
+loading uses native code, so only load reviewed artifacts. Keep weights
+outside this checkout.
+
+Export the cases first. Set `MODEL` to the GGUF path and `MODEL_SHA256`
+to the expected hex digest. Give the adapter a clean directory containing
+only its code, model and exported cases when evaluating a new system.
+
+```sh
+python -I scripts/challenge/run_local.py \
+  --cases evidence-reviews/tasks/cases.json --model "$MODEL" \
+  --model-sha256 "$MODEL_SHA256" --out evidence-reviews/local
+bun run evidence:challenge --answers evidence-reviews/local/answers.csv \
+  --subject local-01 --out evidence-reviews/score
+```
+
+The adapter resets the context for each question and requests one constrained
+token with greedy decoding. Its `run.json` records input, script, model, prompt
+and answer hashes, the runtime version, settings and raw choices. It has no
+access to grader code through its interface. Score only complete runs with
+both output files. Compare the model against an always-abstain baseline and
+inspect the available, withheld and too-early subsets separately. Numerical
+backends can differ, so retain the original choices and runtime information.
+
+Run the adapter’s contract tests without weights or a model library with
+`python -B -m unittest discover -s scripts/challenge -p test_run_local.py`.
