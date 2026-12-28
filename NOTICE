@@ -214,3 +214,42 @@ https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
 https://github.com/topherchris420/cognisync-terrain-weaver
 https://github.com/william-wei-zhu/opencities/blob/main/DATA-LICENSE.md
+
+Recast Navigation
+-----------------
+
+`src/game/ai/crowd.ts` is an altered version, in TypeScript, of parts of
+DetourCrowd from Recast Navigation
+(https://github.com/recastnavigation/recastnavigation, revision
+9f4ce64458dfae86e1239c525ddc219c4e9e06f1): `DetourObstacleAvoidance.cpp`,
+`DetourLocalBoundary.cpp`, and the separation and collision loops of
+`DetourCrowd.cpp`. The file's header says what was changed. Its licence:
+
+  Copyright (c) 2009 Mikko Mononen memon@inside.org
+
+  This software is provided 'as-is', without any express or implied
+  warranty.  In no event will the authors be held liable for any damages
+  arising from the use of this software.
+
+  Permission is granted to anyone to use this software for any purpose,
+  including commercial applications, and to alter it and redistribute it
+  freely, subject to the following restrictions:
+
+  1. The origin of this software must not be misrepresented; you must not
+  claim that you wrote the original software. If you use this software
+  in a product, an acknowledgment in the product documentation would be
+  appreciated but is not required.
+  2. Altered source versions must be plainly marked as such, and must not be
+  misrepresented as being the original software.
+  3. This notice may not be removed or altered from any source distribution.
+
+Jolt Physics
+------------
+
+`src/game/characters/ragdoll.ts` follows the design of the human ragdoll in Jolt
+Physics (https://github.com/jrouwe/JoltPhysics, revision
+af0cc1dcc088964f4e9b73abafd5eae708d35995): its division of the body into parts,
+its swing-twist joint limits, the order joints are solved in, and its rule for
+putting a body to sleep. The solver is this project's own and no Jolt library is
+included. Jolt Physics is Copyright 2021 Jorrit Rouwe, under the MIT License,
+whose text is given above under Vers3Dynamics Cymatics.

@@ -30,6 +30,9 @@ import type { Collider, CollisionWorld } from "../physics/collisionWorld";
  * Determinism: the only randomness is the exposure observer scatter, which
  * runs through `mulberry32`.
  *
+ * The grid decides the route. Clearing walls and other people along it is
+ * `crowd.ts`, which reads the collision boxes and not these cells.
+ *
  * Known limitation (reported, not worked around): the grid is single-layer.
  * Floor height is the analytic terrain height, and geometry shorter than
  * `HUMAN_METRICS.stepHeight` is ignored rather than treated as a platform, so
@@ -382,7 +385,7 @@ const PHASE_ORDER: readonly BuildPhase[] = [
 ];
 
 /** Exact XZ projection of an oriented box: a centrally symmetric hexagon. */
-interface ProjectedBox {
+export interface ProjectedBox {
   cx: number;
   cz: number;
   minY: number;
@@ -410,7 +413,7 @@ interface ProjectedBox {
  * rasterise thousands of colliders — and, unlike an AABB footprint, it does not
  * over-block the corners of the compound's 44°-rotated buildings.
  */
-function projectBox(c: Collider): ProjectedBox {
+export function projectBox(c: Collider): ProjectedBox {
   const gx = [
     c.axisX.x * c.halfExtents.x,
     c.axisY.x * c.halfExtents.y,
