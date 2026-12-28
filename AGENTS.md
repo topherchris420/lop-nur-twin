@@ -1928,6 +1928,23 @@ exists to keep: **a number in a document is the number in its record.**
   its record, not that the record is right, the experiment sound or the claim
   true. Word it that way everywhere.
 
+## Offline evidence challenge
+
+The file-only bench in `scripts/challenge/` derives its questions from the
+validated evidence ledger. Keep the date rule shared via `recordKnowability`,
+`availableBy` and `isRecordKnowableAt`. The citation filter sees only the
+exported task and proposed answer. It cannot use the reference answer,
+infer a replacement citation or change the original receipt and exit code.
+Count each withheld subject and claim once even if it
+had several citations. The public case export must never include the answer
+key. Both built-in controls are scripted. Keep them distinct from submitted
+answers and retain every missing case in the denominator. See
+`docs/EVIDENCE_CHALLENGE.md` and run `bun run test:fast scripts/challenge`.
+Keep the optional Python record selector separate from grading and outside
+the build. Give it only the exported questions and a trusted, digest-checked
+local GGUF. Test it without weights using
+`python -B -m unittest discover -s scripts/challenge -p test_run_local.py`.
+
 ## Verifying changes
 
 ```sh

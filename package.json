@@ -31,6 +31,7 @@
     "dev": "node scripts/copy-noeterra-wasm.mjs && node scripts/run-ts.mjs scripts/generate-manifest.ts && vite",
     "engagement": "node tools/engagement.mjs",
     "evaluate": "node tools/experiment.mjs --evaluate",
+    "evidence:challenge": "node scripts/run-ts.mjs scripts/evidence-challenge.ts",
     "experiment": "node tools/experiment.mjs",
     "experiment:shuffle-options": "node tools/experiment.mjs tools/experiments/shuffle-options.json",
     "front-door": "node tools/front-door.mjs dist",

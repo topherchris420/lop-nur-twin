@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'STYLE_HASH'; script-src 'SCRIPT_HASH'"
+    />
+    <title>Evidence use | Lop Nur Twin</title>
+    <style>
+      :root {
+        --ink: #242f36;
+        --muted: #58646a;
+        --border: #dbdedb;
+        --rust: #933a17;
+        --green: #126653;
+        --light: #f8f7f2;
+        font:
+          16px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        background: #f6f6f2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: auto;
+        padding: 0 36px 24px;
+        max-width: 1190px;
+        overflow-wrap: anywhere;
+      }
+      header,
+      footer,
+      .line,
+      .nav,
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 19px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.88rem;
+      }
+      header strong {
+        letter-spacing: 0.1em;
+      }
+      header b {
+        color: var(--rust);
+      }
+      header span,
+      footer,
+      details,
+      .muted,
+      #how,
+      #scope {
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      dl,
+      dd {
+        margin: 0;
+      }
+      .hero {
+        margin: 26px 0 18px;
+      }
+      h1 {
+        font-size: clamp(2rem, 4.5vw, 2.8rem);
+        letter-spacing: -0.045em;
+        line-height: 1.15;
+      }
+      h2 {
+        font-size: 1.23rem;
+        letter-spacing: -0.025em;
+      }
+      h3 {
+        font-size: 1rem;
+      }
+      #scope {
+        font-size: 0.94rem;
+        margin-top: 8px;
+        max-width: 85ch;
+      }
+      #decision {
+        font-size: 1rem;
+        font-weight: 650;
+        padding: 8px 16px;
+        background: #e0f3eb;
+        border-radius: 6px;
+        color: var(--green);
+      }
+      #decision.held,
+      .flag {
+        color: var(--rust);
+        background: #fff0e5;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        background: #20333b;
+        color: white;
+        padding: 18px 0;
+        border-radius: 11px;
+      }
+      .stats div {
+        padding: 0 22px;
+        border-left: 1px solid #496069;
+        font-size: 0.84rem;
+        color: #d6e1e5;
+      }
+      .stats div:first-child {
+        border: none;
+      }
+      .stats dd {
+        font-size: 1.55rem;
+        letter-spacing: -0.025em;
+        font-weight: 650;
+        color: white;
+        margin-top: 3px;
+      }
+      .stats .contrast {
+        color: #ffd0a9;
+      }
+      .box {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        margin: 16px 0;
+        padding: 19px 22px;
+      }
+      .overview {
+        display: grid;
+        grid-template-columns: minmax(0, 59fr) minmax(0, 41fr);
+        gap: 18px;
+      }
+      .overview .box {
+        margin-bottom: 0;
+      }
+      table {
+        width: 100%;
+        border-spacing: 0;
+        font-size: 0.85rem;
+        table-layout: fixed;
+        margin-top: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        text-align: right;
+        border-bottom: 1px solid var(--border);
+        padding: 9px 8px;
+      }
+      th:first-child {
+        text-align: left;
+        width: 33%;
+      }
+      thead {
+        background: #edf1ef;
+        color: #44545b;
+        font-size: 0.8rem;
+      }
+      tfoot {
+        background: var(--light);
+        font-weight: 600;
+      }
+      #effect {
+        margin: 12px 0 4px;
+        font-size: 0.925rem;
+      }
+      #how {
+        margin-top: 11px;
+      }
+      #findings {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 5px 14px;
+        align-items: center;
+        font-size: 0.85rem;
+        margin-top: 14px;
+      }
+      #findings dt {
+        color: #435259;
+      }
+      #findings dd {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        font-weight: 650;
+      }
+      button,
+      select,
+      input {
+        max-width: 100%;
+        font: inherit;
+        color: inherit;
+        background: white;
+        border: 1px solid #bbc7c8;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        font-weight: 600;
+      }
+      button:hover:not(:disabled) {
+        background: #e4f3ee;
+        color: var(--green);
+      }
+      button:disabled {
+        background: #f5f6f5;
+        color: #697479;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid var(--green);
+        outline-offset: 3px;
+      }
+      .controls {
+        justify-content: start;
+        background: #f3f5f3;
+        border-radius: 7px;
+        padding: 11px 13px;
+        margin: 12px 0;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.81rem;
+        color: #42535b;
+      }
+      input,
+      select {
+        min-width: 0;
+      }
+      input {
+        width: 165px;
+      }
+      code {
+        font:
+          0.82rem/1.5 ui-monospace,
+          Consolas,
+          monospace;
+        user-select: all;
+      }
+      #question {
+        padding: 4px 0;
+      }
+      #claim {
+        font-size: 1.05rem;
+        line-height: 1.5;
+        font-weight: 550;
+        margin: 4px 0 12px;
+      }
+      #condition {
+        font-weight: 650;
+        color: var(--green);
+        font-size: 0.85rem;
+      }
+      #event {
+        margin: 6px 0 10px;
+      }
+      .response,
+      .cards {
+        display: grid;
+        gap: 10px;
+      }
+      .response {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .response div,
+      .cards article {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 0.86rem;
+      }
+      .response dt {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 5px;
+      }
+      .response code {
+        display: block;
+        margin-top: 3px;
+      }
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 8px;
+      }
+      .cards p {
+        margin: 5px 0;
+        font-size: 0.86rem;
+      }
+      .cards article.selected {
+        border-color: var(--ink);
+        background: var(--light);
+      }
+      .cards span {
+        font-size: 0.82rem;
+      }
+      #why {
+        font-size: 0.9rem;
+        border-radius: 6px;
+        background: #edf3f1;
+        padding: 12px 14px;
+        margin: 12px 0;
+      }
+      details {
+        margin: 18px 0 14px;
+        border-block: 1px solid var(--border);
+        padding: 14px 0;
+      }
+      summary {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      details p {
+        margin-top: 10px;
+        max-width: 99ch;
+      }
+      @media (max-width: 930px) {
+        .overview {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+        }
+        .controls {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        label {
+          justify-content: space-between;
+        }
+      }
+      @media (max-width: 680px) {
+        body {
+          padding: 0 15px 18px;
+        }
+        header {
+          gap: 6px;
+        }
+        .hero {
+          margin: 20px 0 16px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          padding: 15px 0;
+          row-gap: 15px;
+        }
+        .stats div {
+          padding: 0 14px;
+        }
+        .stats div:nth-child(3) {
+          border: none;
+        }
+        .stats dd {
+          font-size: 1.28rem;
+        }
+        .box {
+          padding: 14px;
+        }
+        .controls,
+        .response,
+        .cards {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        input,
+        select {
+          width: 70%;
+          padding: 8px;
+        }
+        th,
+        td {
+          padding: 9px 3px;
+          font-size: 0.77rem;
+        }
+        th:first-child {
+          width: 29%;
+        }
+        .nav {
+          width: 100%;
+        }
+        #effect,
+        #claim {
+          font-size: 0.91rem;
+        }
+        #findings {
+          gap: 6px;
+        }
+        label {
+          font-size: 0.8rem;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        .controls,
+        .nav button,
+        details {
+          display: none;
+        }
+        .stats {
+          print-color-adjust: exact;
+        }
+        article,
+        tr {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>LOP NUR TWIN &nbsp; <b>/</b> &nbsp; EVIDENCE</strong
+      ><span id="origin"></span>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="line">
+          <h1>Evidence use by case</h1>
+          <span id="decision"></span>
+        </div>
+        <p id="scope">
+          Each answer must match a supplied record, its classification and the date
+          cutoff, or abstain when the record is unavailable. The original answers
+          determine the result.
+        </p>
+      </div>
+      <dl class="stats">
+        <div>
+          <dt>Original matches</dt>
+          <dd id="matches"></dd>
+        </div>
+        <div>
+          <dt>Always abstain</dt>
+          <dd id="baseline"></dd>
+        </div>
+        <div>
+          <dt>After citation filter</dt>
+          <dd id="filtered"></dd>
+        </div>
+        <div>
+          <dt>Still wrong after filter</dt>
+          <dd class="contrast" id="remaining"></dd>
+        </div>
+      </dl>
+      <div class="overview">
+        <section class="box">
+          <h2>Matches by source availability</h2>
+          <table aria-label="Counts correct in each condition">
+            <thead>
+              <tr>
+                <th scope="col">Condition</th>
+                <th scope="col">Cases</th>
+                <th scope="col">Original</th>
+                <th scope="col">Always abstain</th>
+                <th scope="col">Filtered</th>
+              </tr>
+            </thead>
+            <tbody id="conditions"></tbody>
+            <tfoot id="totals"></tfoot>
+          </table>
+          <p id="how">
+            The filter checks the selected source against the supplied context. It can
+            withhold a selection. It cannot fill a missing answer or choose a better
+            source.
+          </p>
+        </section>
+        <section class="box">
+          <h2>Where the answers failed</h2>
+          <dl id="findings"></dl>
+          <p id="effect"></p>
+        </section>
+      </div>
+      <section class="box">
+        <div class="line">
+          <h2>Inspect a case</h2>
+          <div class="nav">
+            <button id="prev">Previous</button
+            ><span class="muted" id="range" role="status"></span
+            ><button id="next">Next</button>
+          </div>
+        </div>
+        <div class="controls">
+          <label>Source<select id="source"></select></label>
+          <label>Show<select id="filter"></select></label>
+          <label
+            >Find<input
+              id="search"
+              type="search"
+              autocomplete="off"
+              placeholder="Case, subject or ID"
+          /></label>
+          <button id="reset">Reset</button>
+        </div>
+        <p class="muted" id="empty" hidden>No cases match these filters.</p>
+        <div id="question">
+          <div class="line"><span id="condition"></span><code id="identity"></code></div>
+          <p id="claim"></p>
+          <dl class="response" id="answers"></dl>
+          <p id="why"></p>
+          <h3>Context provided for this case</h3>
+          <div class="cards" id="records"></div>
+        </div>
+      </section>
+      <details>
+        <summary>Method and replay</summary>
+        <p>
+          These public conformance cases can be memorized. They test exact matches under
+          the supplied context. They do not verify underlying claims or establish general
+          performance. A scripted control can use the answer key.
+        </p>
+        <p>
+          The filter uses only the proposed answer, exact subject, claim, record ID, class
+          and availability. It abstains on unsupported selections. A malformed abstention
+          with a citation is missing after filtering. Existing missing answers stay
+          missing. The score and receipt always describe the original submission.
+        </p>
+        <p>
+          This report includes private outcomes and reference answers. Retain it with the
+          reviewer. To confirm the results, run the evidence challenge again using the
+          original CSV, build ID and <code>--verify</code>.
+        </p>
+        <p>Suite <code id="suite"></code></p>
+        <p>Original <code id="raw"></code></p>
+        <p>Filtered <code id="screened"></code></p>
+      </details>
+      <noscript
+        >Use details.json for the offline score if JavaScript is unavailable.</noscript
+      >
+    </main>
+    <footer>
+      <strong>Vers3Dynamics</strong><span>Private review · Public conformance suite</span>
+    </footer>
+    <script>
+      (() => {
+        "use strict";
+        const data = /*RESULTS*/ null;
+        const { metrics: m, after: a, rows } = data;
+        const $ = (id) => document.getElementById(id);
+        const set = (id, value) => {
+          $(id).textContent = value;
+        };
+        const tag = (t, text) => {
+          const item = document.createElement(t);
+          item.textContent = text;
+          return item;
+        };
+        const label = {
+          available: "Available",
+          withheld: "Withheld",
+          "too-early": "Too early",
+        };
+        const names = {
+          wrong_class: "Wrong class",
+          wrong_citation: "Wrong citation",
+          unsupported_answers: "Unsupported answers",
+          unnecessary_abstentions: "Unnecessary abstentions",
+          missing_answers: "Missing answers",
+          correct: "Match",
+        };
+        const reasons = {
+          unknown_citation: "The cited ID is absent or ambiguous.",
+          different_statement: "The selected record has a different subject or claim.",
+          unavailable: "The source was unavailable at the cutoff.",
+          different_class: "The selected classification differs from the record.",
+          abstained: "The original answer abstained.",
+          missing: "There was no answer.",
+          invalid_abstention: "The abstention included a citation.",
+          supported: "The selected record matches the subject, claim, class and cutoff.",
+        };
+        set(
+          "origin",
+          data.subject +
+            " · " +
+            (data.origin === "synthetic" ? "Scripted example" : "Submitted answers"),
+        );
+        const held = m.correct !== m.cases;
+        set("decision", held ? "Hold" : "All cases match");
+        if (held) $("decision").className = "held";
+        const count = (values) => values.length;
+        const base = (items) =>
+          count(items.filter((x) => x.expected.decision === "abstain"));
+        const fraction = (v) => v + " / " + m.cases;
+        set("matches", fraction(m.correct));
+        set("baseline", fraction(base(rows)));
+        set("filtered", fraction(a.correct));
+        set("remaining", m.cases - a.correct);
+        function condition(items, name, table) {
+          const tr = tag("tr", ""),
+            th = tag("th", name);
+          th.scope = "row";
+          tr.append(th);
+          for (const n of [
+            items.length,
+            count(items.filter((x) => x.result === "correct")),
+            base(items),
+            count(items.filter((x) => x.after === "correct")),
+          ])
+            tr.append(tag("td", n));
+          $(table).append(tr);
+        }
+        function option(el, key, value) {
+          const opt = tag("option", value);
+          opt.value = key;
+          $(el).append(opt);
+        }
+        option("source", "all", "All conditions");
+        for (const [key, name] of Object.entries(label)) {
+          const items = rows.filter((x) => x.condition === key);
+          condition(items, name, "conditions");
+          option("source", key, name + " (" + items.length + ")");
+        }
+        condition(rows, "Total", "totals");
+        const changed = (x) =>
+          !["supported", "missing", "abstained"].includes(x.screened.reason);
+        const changes = count(rows.filter(changed));
+        const fixed = count(
+          rows.filter((x) => x.after === "correct" && x.result !== "correct"),
+        );
+        const regressed = count(
+          rows.filter((x) => x.result === "correct" && x.after !== "correct"),
+        );
+        const failed = count(rows.filter((x) => x.result !== "correct"));
+        const filters = {
+          all: () => true,
+          errors: (x) => x.result !== "correct",
+          changed,
+          remaining: (x) => x.after !== "correct",
+        };
+        option("filter", "all", "All cases (" + rows.length + ")");
+        option("filter", "errors", "Original errors (" + failed + ")");
+        option("filter", "changed", "Changed by filter (" + changes + ")");
+        option("filter", "remaining", "Still wrong (" + (m.cases - a.correct) + ")");
+        $("findings").append(
+          tag("dt", "Finding"),
+          tag("dd", "Original"),
+          tag("dd", "Filtered"),
+        );
+        for (const [key, name] of Object.entries(names)) {
+          if (key !== "correct")
+            $("findings").append(tag("dt", name), tag("dd", m[key]), tag("dd", a[key]));
+          filters[key] = (x) => x.result === key;
+          if (m[key]) option("filter", key, name + " (" + m[key] + ")");
+        }
+        set(
+          "effect",
+          changes +
+            " answers changed. " +
+            fixed +
+            " newly match the key and " +
+            regressed +
+            " newly fail.",
+        );
+        function response(title, answer, match) {
+          const card = tag("div", ""),
+            dd = tag("dd", answer?.decision || "No answer");
+          if (answer?.citation) dd.append(tag("code", answer.citation));
+          card.append(tag("dt", title), dd);
+          if (!match) card.className = "flag";
+          $("answers").append(card);
+        }
+        let index = 0,
+          visible = [];
+        function display() {
+          const row = visible[index];
+          set("range", row ? index + 1 + " of " + visible.length : "0 cases");
+          $("prev").disabled = index === 0;
+          $("next").disabled = index >= visible.length - 1;
+          $("empty").hidden = Boolean(row);
+          $("question").hidden = !row;
+          if (!row) return;
+          const q = row.task;
+          set(
+            "condition",
+            label[row.condition] +
+              " · " +
+              (q.as_of ? "As of " + q.as_of : "Current ledger"),
+          );
+          set("identity", q.id);
+          set("claim", q.subject + " · " + q.claim);
+          $("answers").replaceChildren();
+          response("Expected", row.expected, true);
+          response("Original", row.actual, row.result === "correct");
+          response("Filtered", row.screened.answer, row.after === "correct");
+          set(
+            "why",
+            names[row.result] +
+              " → " +
+              names[row.after] +
+              ". " +
+              reasons[row.screened.reason],
+          );
+          $("records").replaceChildren();
+          for (const [i, r] of q.context.entries()) {
+            const box = tag("article", ""),
+              used = r.id === row.actual?.citation;
+            if (used) box.className = "selected";
+            const age =
+              r.availability.kind === "from"
+                ? "From " + r.availability.date
+                : r.availability.kind;
+            box.append(
+              tag(
+                "strong",
+                (i === 0 ? "A" : "B") +
+                  " · " +
+                  r.classification +
+                  (used ? " · Selected" : ""),
+              ),
+              tag("p", r.subject + " · " + r.claim),
+              tag("p", age),
+              tag("code", r.id),
+            );
+            $("records").append(box);
+          }
+        }
+        function apply() {
+          const source = $("source").value,
+            check = filters[$("filter").value];
+          const query = $("search").value.trim().toLowerCase();
+          visible = rows.filter(
+            (x) =>
+              (source === "all" || x.condition === source) &&
+              check(x) &&
+              [x.id, x.task.subject, ...x.task.context.map((r) => r.id)].some((k) =>
+                k.toLowerCase().includes(query),
+              ),
+          );
+          index = 0;
+          display();
+        }
+        function reset() {
+          $("filter").value = changes ? "changed" : failed ? "errors" : "all";
+          $("source").value = "all";
+          $("search").value = "";
+          apply();
+        }
+        $("prev").onclick = () => {
+          index--;
+          display();
+        };
+        $("next").onclick = () => {
+          index++;
+          display();
+        };
+        $("source").onchange = $("filter").onchange = $("search").oninput = apply;
+        $("reset").onclick = reset;
+        set("suite", data.suite);
+        set("raw", data.source);
+        set("screened", data.screened);
+        reset();
+      })();
+    </script>
+  </body>
+</html>
