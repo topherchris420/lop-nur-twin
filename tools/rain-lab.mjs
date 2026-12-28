@@ -425,8 +425,9 @@ try {
   // review, and it must not grant authority or touch the runtime.
   {
     await a.click("R.A.I.N. Open Studio · Research commons");
-    await a.waitFor(() => document.body.innerText.includes("R.A.I.N. Open Studio"));
+    await a.page.waitForSelector('dialog[open] nav[aria-label="Research commons"]');
     await a.click("Workbench");
+    await a.page.waitForSelector('[aria-label="Workbench instruments"]');
     await a.click("Verification workbench");
     await a.waitFor(() =>
       document.body.innerText.includes("Freeze plan before measuring"),
