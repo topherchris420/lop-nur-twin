@@ -472,6 +472,57 @@ try {
     );
     await a.click("Workbench");
     await a.page.waitForSelector('[aria-label="Workbench instruments"]');
+    await a.click("Research graph");
+    await a.page.waitForSelector('[aria-label="Observatory view"]');
+    await a.click("Open questions");
+    await a.page.waitForSelector(".oq-review input", { visible: true });
+    check(
+      "the Observatory offers four independent perspectives, with no draft before review",
+      await a.page.evaluate(
+        () =>
+          document.querySelectorAll(".oq-seats button").length === 4 &&
+          !document.querySelector(".oq-review .rg-run") &&
+          document.querySelector(".oq-review button").disabled,
+      ),
+    );
+    await a.axe("Observatory questions");
+    await a.page.evaluate(() => document.querySelectorAll(".oq-seats button")[1].click());
+    await a.page.waitForSelector('[aria-label="Jasmine proposal"]');
+    await a.page.select(".oq-review select", "Keep for notebook");
+    await a.page.focus(".oq-review input");
+    await a.page.keyboard.sendCharacter("Compare the cited versions.");
+    await a.page.waitForSelector(".oq-review button:enabled");
+    await a.click("Record review");
+    await a.page.waitForSelector(".oq-review .rg-run");
+    await a.click("Download review");
+    const file = JSON.parse(await a.saved("rain-review-"));
+    check(
+      "reviewing one question preserves both citations and cannot authorize an experiment",
+      file.authorizes_execution === false &&
+        file.scientificEvidence === false &&
+        file.history.length === 1 &&
+        file.history[0].seat === "Jasmine" &&
+        file.sources.some((s) => s.key === "bound") &&
+        file.sources.some((s) => s.key === "spike") &&
+        file.slate.proposals[1].cites.includes("proposition"),
+    );
+    await a.page.evaluate(() => document.querySelector(".oq-review .rg-run").click());
+    await a.page.waitForSelector(".cq textarea");
+    check(
+      "the reviewed question only prepares an editable offline notebook",
+      (await a.page.evaluate(
+        (question) =>
+          document.querySelector(".cq textarea").value === question &&
+          document.querySelector(".cq select").value === "prop",
+        file.slate.proposals[1].question,
+      )) &&
+        (await a.text()).includes("Authorize offline notebook") &&
+        a.log.rainRequests
+          .slice(beforeExchange)
+          .every((r) => r.method === "GET" && !r.hasBody),
+    );
+    await a.click("Workbench");
+    await a.page.waitForSelector('[aria-label="Workbench instruments"]');
     await a.click("Verification workbench");
     await a.waitFor(() =>
       document.body.innerText.includes("Freeze plan before measuring"),

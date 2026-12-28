@@ -117,6 +117,17 @@ On the evening of 18 November 2026 the observer recorded Eva asleep on the warm 
 
 </details>
 
+### R.A.I.N. Research Observatory
+
+**Can an error estimate stand if a step it relies on fails?**
+
+Open **Worlds → R.A.I.N. Lab → Research Panel → R.A.I.N. Open Studio → Board → Review open questions**.
+Choose **Error percentages** and ask Jasmine which records would explain the
+published figures. Compare her question with James’s, Luca’s and Elena’s, then
+inspect the passages behind each one. The [question desk](docs/RAIN_RESEARCH_GRAPH.md#open-questions)
+uses offline rules. You decide what enters a notebook draft. Experiments
+require separate human approval.
+
 ### R.A.I.N. Research Exchange
 
 **If the picture stays the same, what happens to the music?**

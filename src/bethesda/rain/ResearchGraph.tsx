@@ -19,6 +19,7 @@ import {
   type Direction,
 } from "./researchTraversal";
 import { entry, links, records, sample } from "./observatoryNetwork";
+import type { QuestionDesk } from "./QuestionDesk";
 import "./researchGraph.css";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -575,16 +576,26 @@ function Benchmarks() {
 
 const EvidencePilot = lazy(() => import("./EvidencePilotView"));
 
-export default function ResearchGraph() {
-  const [view, show] = useState("sample");
+const Questions = lazy(() => import("./QuestionDesk"));
+
+export default function ResearchGraph({
+  desk,
+  startWithQuestions,
+}: { desk?: QuestionDesk; startWithQuestions?: boolean } = {}) {
+  const [view, show] = useState(startWithQuestions && desk ? "questions" : "sample");
   const pilot = view === "pilot";
+  const questions = view === "questions";
   return (
     <section className="rg" aria-label="Research Observatory">
       <div className="rg-head">
         <div>
           <div className="rg-kicker">
             R.A.I.N. &nbsp; / &nbsp;{" "}
-            {pilot ? "Evidence pilot" : "Synthetic research graphs"}
+            {questions
+              ? "Questions under review"
+              : pilot
+                ? "Evidence pilot"
+                : "Synthetic research graphs"}
           </div>
           <h3>
             Research <em>Observatory</em>
@@ -600,6 +611,11 @@ export default function ResearchGraph() {
           <button aria-pressed={pilot} onClick={() => show("pilot")}>
             Evidence pilot
           </button>
+          {desk && (
+            <button aria-pressed={questions} onClick={() => show("questions")}>
+              Open questions
+            </button>
+          )}
         </div>
       </div>
       <div hidden={view !== "sample"}>
@@ -617,9 +633,20 @@ export default function ResearchGraph() {
           <EvidencePilot />
         </Suspense>
       )}
+      {questions && desk && (
+        <Suspense fallback={<p role="status">Tracing contradictions…</p>}>
+          <Questions {...desk} />
+        </Suspense>
+      )}
       <div className="rg-foot">
-        {pilot ? "Curated source passages" : "Fictional records"} · Read-only
-        demonstration · No model or live study
+        {questions ? (
+          "Curated evidence · Questions only · No live study"
+        ) : (
+          <>
+            {pilot ? "Curated source passages" : "Fictional records"} · Read-only
+            demonstration · No model or live study
+          </>
+        )}
       </div>
     </section>
   );

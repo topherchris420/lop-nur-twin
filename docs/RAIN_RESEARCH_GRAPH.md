@@ -2,6 +2,25 @@
 
 Open **Worlds → R.A.I.N. Lab → Research Panel → R.A.I.N. Open Studio → Workbench → Research graph** outside a live session. **Trace links** and **Benchmark** use fictional records. **Evidence pilot** opens a separate, read-only graph of manuscript passages. No model or network service is needed. Nothing enters a journal, changes an authorization or seeds a study.
 
+## Open questions
+
+Choose **Board → Review open questions** in Open Studio or **Workbench → Research graph → Open questions**. The scripted collaboration in [Observatory](RAIN_OBSERVATORY.md) also links here.
+
+1. Select **Error percentages**. Open **Read both sides and trace the claim**. Follow the figures back through Proposition 12 to step (39), then read the counterexample. The open issue is which conclusions still have support.
+2. Compare the four questions. James asks about independent support, Jasmine looks for the original records, Luca follows later uses and Elena looks for a dated correction. **Inspect citations** shows the passages behind each proposal. The public page uses [offline rules](../src/bethesda/rain/questionRules.ts) and makes no model requests.
+3. Choose **Keep for notebook**, **Defer** or **Decline**. Give a reason and select **Record review** before changing perspectives. The latest recorded decision for that question controls whether **Prepare notebook draft** is available. This opens an editable Curiosity draft. It cannot start a session, approve an experiment or run a measurement. Experiments still require separate human approval.
+4. **Download review** before closing Open Studio or starting a new session. The file contains the current set of four responses, passages, source locations, hashes and decision history, including your notes. Check them before sharing. A review has no authority to execute anything or change a finding.
+
+### How a contradiction qualifies
+
+The [selection logic](../src/bethesda/rain/observatoryQuestions.ts) starts with explicit `contradicts` links in the evidence pilot. It checks the disputed record and follows dependency paths to claims marked **Under review**. Both traversal engines must agree. Withdrawn endpoints and paths through withdrawn records are excluded. The current reading has two qualifying contradictions affecting three claims, with four perspectives per claim. The withdrawn threshold remains visible under **Excluded contradictions**. Challenges, negative results and limitations keep their original status. The desk does not search the rest of the corpus for new contradictions.
+
+### Optional local questions
+
+The [operator helper](../server/rain/studio/observatoryQuestions.ts) exposes `collectQuestions(edgeId, claimId, grant, transport, approve, signal)` to local code. There is no public endpoint. An operator supplies a trusted loopback transport, a bounded grant for four zero-cost local requests and a human confirmation callback. Show the exact request, budget and destination, then confirm its digest separately for each perspective. A refusal or invalid reply stops collection. Each perspective sees the same source records and its own role, and can abstain with a cited reason. See the [mock transport tests](../server/rain/studio/observatoryQuestions.test.ts).
+
+Save the returned object as JSON and select **Open local model file**. Only a question set matching the current graph, claim, required citations, schema and digest is accepted (32 KiB maximum). Authorship and interpretation remain unverified. A downloaded review cannot be imported as a question set. No imported text grants approval.
+
 ## Evidence pilot
 
 Start with **What missed tolerance?** Select **Reconstruction rules** to see the two-hop path through the independent reconstruction. Lower the limit to one hop. The target becomes unresolved. Restore the limit and inspect **12 findings retained** from the miss. That link qualifies a claim and cannot carry a dependency path.

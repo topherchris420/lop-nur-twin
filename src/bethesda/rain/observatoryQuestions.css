@@ -1,0 +1,159 @@
+.oq fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.oq-tools,
+.oq-line {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.oq label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  min-width: 0;
+  color: var(--frost);
+}
+.oq-tools label,
+.oq-line label:last-of-type {
+  flex: 1 1 230px;
+}
+.os .oq :is(select, input) {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  font-size: 16px;
+  color: var(--frost);
+  background: #14293d;
+}
+.os .oq button {
+  min-height: 44px;
+}
+.os .oq button:disabled {
+  color: var(--mist);
+  border-color: var(--rule);
+  cursor: default;
+}
+.oq-case,
+.oq-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+.oq-case > div {
+  border-left: 2px solid var(--ice);
+  padding: 4px 16px;
+}
+.oq-case > div:first-child {
+  border-color: var(--coral);
+}
+.oq-case > div:first-child .rg-kicker {
+  color: var(--coral);
+}
+.os .oq h4,
+.oq-case b {
+  display: block;
+  font:
+    normal clamp(20px, 2.3vw, 26px)/1.25 Georgia,
+    serif;
+  color: var(--frost);
+  margin: 8px 0;
+}
+.oq h4 em {
+  color: var(--coral);
+}
+.os .oq-case p {
+  margin: 8px 0 0;
+}
+.oq-sources section {
+  padding: 12px;
+  background: #122437;
+  margin: 10px 0;
+}
+.oq-spread {
+  grid-template-columns: minmax(144px, 1fr) minmax(0, 4fr);
+  gap: 0;
+  border: 1px solid var(--rule);
+  background: #091624;
+}
+.oq-seats {
+  display: flex;
+  flex-direction: column;
+}
+.os .oq-seats button {
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  text-align: left;
+  padding: 18px;
+}
+.oq-seats b {
+  font:
+    normal 22px Georgia,
+    serif;
+}
+.oq-seats span {
+  display: block;
+  margin-top: 4px;
+  color: var(--mist);
+  font-size: 13px;
+}
+.os .oq-seats button[aria-pressed="true"] {
+  background: #1b3944;
+  box-shadow: inset 3px 0 var(--ice);
+  color: var(--ice);
+}
+.oq-card {
+  padding: clamp(16px, 2.6vw, 32px);
+  background: #13283a;
+  min-width: 0;
+}
+.os .oq-card h4 {
+  font-size: clamp(23px, 2.8vw, 33px);
+  letter-spacing: -0.02em;
+  margin: 14px 0;
+}
+.oq-card .ep-excerpt blockquote {
+  background: #0d1b2a;
+}
+.oq-review {
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+}
+.oq-review [role="status"] p {
+  color: var(--ice);
+}
+.os .oq .oq-warning {
+  color: var(--amber);
+}
+.oq ol {
+  list-style: decimal;
+  padding-left: 24px;
+}
+@media (max-width: 740px) {
+  .oq-spread,
+  .oq-case {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .oq-seats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .os .oq-seats button {
+    padding: 10px 12px;
+  }
+  .oq-seats b {
+    font-size: 18px;
+  }
+  .oq-line label,
+  .oq-line button,
+  .oq-tools button {
+    width: 100%;
+  }
+}

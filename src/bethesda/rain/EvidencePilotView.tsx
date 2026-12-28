@@ -11,7 +11,7 @@ import {
 import type { Direction } from "./researchTraversal";
 import "./evidencePilot.css";
 
-function Excerpt({ id }: { id: Citation }) {
+export function Excerpt({ id }: { id: Citation }) {
   const p = passage(id);
   return (
     <section className="ep-excerpt">

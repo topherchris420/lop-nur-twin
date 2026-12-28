@@ -697,8 +697,10 @@ export default function Observatory({
   record,
   initial,
   open,
+  openQuestions,
 }: {
   state: Institution;
+  openQuestions?: () => void;
   record: (state: Institution) => void;
   initial: number | null;
   open: Open;
@@ -789,6 +791,11 @@ export default function Observatory({
           ))}
         </nav>
       </div>
+      {openQuestions && (
+        <button onClick={openQuestions}>
+          Research Observatory · Review open questions
+        </button>
+      )}
       {error && (
         <p role="alert" className="os-error">
           {error}
