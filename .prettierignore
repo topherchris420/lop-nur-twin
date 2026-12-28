@@ -2,6 +2,7 @@
 dist
 dist-ssr
 node_modules
+evidence-reviews
 coverage
 .vite
 # Private generated research state and independent scratch checkouts.

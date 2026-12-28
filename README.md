@@ -266,6 +266,8 @@ The notebook explores simulated errors. The proposed hardware study separates ca
 
 ## 05. What the evidence covers
 
+**Can your agent tell when to abstain?** [Run the offline evidence challenge](docs/EVIDENCE_CHALLENGE.md). Give it the same claim with a matching record, with the record removed, or before the record was public. Score a local answer file and trace each unsupported answer to its case.
+
 **A replay can reproduce a mistake exactly.** To check a claim about the airfield, follow it back to the imagery or report. To compare a digital fly with an animal, specify which behavior you’re measuring and under what conditions. [How we evaluate a claim](docs/EVALUATION_PHILOSOPHY.md)
 
 <details>

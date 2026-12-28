@@ -1914,6 +1914,16 @@ exists to keep: **a number in a document is the number in its record.**
   its record, not that the record is right, the experiment sound or the claim
   true. Word it that way everywhere.
 
+## Offline evidence challenge
+
+The file-only bench in `scripts/challenge/` derives its questions from the
+validated evidence ledger. Keep the date rule in `recordKnowability` and
+`isRecordKnowableAt`. Count each withheld subject and claim once even if it
+had several citations. The public case export must never include the answer
+key. Both built-in controls are scripted. Keep them distinct from submitted
+answers and retain every missing case in the denominator. See
+`docs/EVIDENCE_CHALLENGE.md` and run `bun run test:fast scripts/challenge`.
+
 ## Verifying changes
 
 ```sh
