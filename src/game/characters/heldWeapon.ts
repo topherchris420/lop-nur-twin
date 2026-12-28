@@ -138,7 +138,9 @@ function buildGeometry(weaponClass: WeaponClass): THREE.BufferGeometry {
   parts.push(box(0.032, 0.1, 0.045, 0, -0.055, 0.03));
 
   if (p.hasStock) {
-    parts.push(box(0.03, 0.04, p.length * 0.2, 0, 0.022, back - p.length * 0.1));
+    // Runs into the receiver: a gap there is hidden in the shoulder, and plain
+    // to see once the rifle has been dropped.
+    parts.push(box(0.03, 0.04, p.length * 0.28, 0, 0.022, back - p.length * 0.14));
     parts.push(box(0.036, 0.075, 0.03, 0, 0.012, back));
   }
   if (p.hasOptic) {

@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { mulberry32 } from "@/lib/noise";
 import { GROUND_ZONES, type GroundZone } from "@/lib/layout";
+import { ObstacleAvoidance } from "./crowd";
 import { buildNavGrid, type NavGrid } from "./navmesh";
 import { Path, PathFinder, findPathImmediate, lineWalkable } from "./pathfinding";
 import {
@@ -48,9 +49,10 @@ import { mirageOffset } from "../world/mirage";
  * All three scale with `actor.skill`.
  *
  * Navigation is a path over the nav grid (`navmesh.ts`, `pathfinding.ts`),
- * followed by steering with whisker avoidance. It was steering alone, on the
- * reasoning that the compound is open ground between large convex buildings.
- * A measurement said otherwise: of the ten-second stretches in which a bot
+ * walked with DetourCrowd's local steering (`crowd.ts`), which keeps a bot off
+ * walls and out of everybody else. It was steering alone, on the reasoning
+ * that the compound is open ground between large convex buildings. A
+ * measurement said otherwise: of the ten-second stretches in which a bot
  * wanted to be somewhere else, three in four ended within 3 m of where they
  * began, a bot sprinting into the wall between it and its goal, and four of
  * six enemies spent two minutes 100 m from a player who never moved. Steering
@@ -209,10 +211,14 @@ function navFor(world: CollisionWorld): Nav {
 }
 /** A goal nearer than this, with a clear walkable line to it, needs no path. */
 const DIRECT_WITHIN_M = 6;
+/** The same for a slide, which is a committed line and over quickly. */
+const SLIDE_DIRECT_WITHIN_M = 20;
 /** A path is kept until its goal has moved this far. */
 const REPATH_GOAL_M = 2.5;
 /** Seconds before the same bot may ask for another path. */
 const REPATH_INTERVAL_S = 0.6;
+/** Seconds without a way forward before a bot goes somewhere else. */
+const BLOCKED_SECONDS = 1;
 /** A waypoint counts as reached inside this distance. */
 const WAYPOINT_REACHED_M = 1.1;
 
@@ -293,6 +299,10 @@ interface Bot {
   rand: () => number;
   /** Destination the bot is steering toward. */
   goal: THREE.Vector3;
+  /** The velocity it would move at if nobody were in the way; zero to stand. */
+  wanted: THREE.Vector3;
+  /** Seconds it has wanted to move and not been able to. */
+  blockedFor: number;
   /** The route to `goal` over the nav grid, and which point of it is next. */
   path: Path;
   pathIndex: number;
@@ -496,6 +506,8 @@ export interface BotManagerOptions {
 
 export class BotManager {
   private readonly bots: Bot[] = [];
+  private readonly byId = new Map<EntityId, Bot>();
+  private readonly avoidance = new ObstacleAvoidance();
   private readonly world: CollisionWorld;
   private readonly rand: () => number;
   private nextId = 1;
@@ -704,6 +716,8 @@ export class BotManager {
         state: "patrol",
         rand: mulberry32((options.seed ^ (id * 2654435761)) >>> 0),
         goal: spawnZone,
+        wanted: new THREE.Vector3(),
+        blockedFor: 0,
         path: new Path(),
         pathIndex: 0,
         pathGoal: new THREE.Vector3(Infinity, 0, Infinity),
@@ -739,6 +753,7 @@ export class BotManager {
         targetStillS: 0,
         holding: false,
       });
+      this.byId.set(id, this.bots[this.bots.length - 1]!);
     }
   }
 
@@ -1351,7 +1366,7 @@ export class BotManager {
     bot.actor.stance = "crouch";
     bot.actor.state = "slide";
     // Forward impulse
-    _desired.copy(destination).sub(bot.actor.position).setY(0).normalize();
+    _desired.copy(this.waypoint(bot)).sub(bot.actor.position).setY(0).normalize();
     bot.actor.velocity.x += _desired.x * 3.5;
     bot.actor.velocity.z += _desired.z * 3.5;
     queueSound({ id: "slide", position: bot.actor.position.clone(), gain: 0.65 });
@@ -1567,12 +1582,11 @@ export class BotManager {
   private waypoint(bot: Bot): THREE.Vector3 {
     const nav = this.nav;
     const actor = bot.actor;
-    // A slide is a committed straight line; it is over before a path would matter.
-    if (bot.state === "slide") return bot.goal;
-
     const dx = bot.goal.x - actor.position.x;
     const dz = bot.goal.z - actor.position.z;
-    if (dx * dx + dz * dz < DIRECT_WITHIN_M * DIRECT_WITHIN_M) {
+    // A slide goes straight at its cover from further off, as long as it can.
+    const direct = bot.state === "slide" ? SLIDE_DIRECT_WITHIN_M : DIRECT_WITHIN_M;
+    if (dx * dx + dz * dz < direct * direct) {
       const from = nav.grid.worldToCell(actor.position.x, actor.position.z);
       const to = nav.grid.worldToCell(bot.goal.x, bot.goal.z);
       if (from >= 0 && to >= 0 && lineWalkable(nav.grid, from, to)) return bot.goal;
@@ -1611,6 +1625,31 @@ export class BotManager {
     return bot.path.at(Math.min(bot.pathIndex, bot.path.count - 1)) ?? bot.goal;
   }
 
+  /** Gather who and what is near enough to walk into. See `crowd.ts`. */
+  private lookAround(actor: Actor): void {
+    this.avoidance.reset(actor.position, HUMAN_METRICS.radius);
+    for (const other of game.actors) {
+      if (other.id === actor.id || !other.alive) continue;
+      const above = Math.abs(other.position.y - actor.position.y);
+      if (above > HUMAN_METRICS.colliderHeight.stand) continue;
+      const bot = this.byId.get(other.id);
+      this.avoidance.addAgent(
+        other.position,
+        HUMAN_METRICS.radius,
+        other.velocity,
+        bot ? bot.wanted : other.velocity,
+        // The player steps aside for nobody, and neither does a bot that is
+        // standing its ground.
+        bot !== undefined && bot.wanted.lengthSq() > 0,
+      );
+    }
+    this.avoidance.addWalls(
+      this.world,
+      actor.position.y,
+      HUMAN_METRICS.colliderHeight[actor.stance],
+    );
+  }
+
   private move(bot: Bot, dt: number): void {
     const actor = bot.actor;
     // How far there is to go decides the pace; where to steer is the next waypoint.
@@ -1618,14 +1657,12 @@ export class BotManager {
       bot.goal.x - actor.position.x,
       bot.goal.z - actor.position.z,
     );
-    const waypoint = this.waypoint(bot);
-    // On a route the grid found, as opposed to steering straight at the goal.
-    const onPath = waypoint !== bot.goal;
-    _desired.copy(waypoint).sub(actor.position);
+    _desired.copy(this.waypoint(bot)).sub(actor.position);
     _desired.y = 0;
     const distance = toGoal > 0.8 ? Math.max(_desired.length(), 1e-3) : toGoal;
 
     let speed = 0;
+    const wanted = bot.wanted.set(0, 0, 0);
     if (distance > 0.8) {
       _desired.multiplyScalar(1 / distance);
       const engaging = bot.state === "engage" || bot.state === "suppress";
@@ -1644,58 +1681,20 @@ export class BotManager {
         speed = 4.2;
       }
 
-      // Whisker avoidance: probe ahead and to both sides at chest height and
-      // steer away from whatever is closest.
-      _probe.set(actor.position.x, actor.position.y + 0.9, actor.position.z);
-      _steer.copy(_desired);
-      _right.crossVectors(_desired, UP).normalize();
-      const feelers: [THREE.Vector3, number][] = [
-        [_desired, 3.2],
-        [_aim.copy(_desired).addScaledVector(_right, 0.6).normalize(), 2.4],
-        [_lead.copy(_desired).addScaledVector(_right, -0.6).normalize(), 2.4],
-      ];
-      for (const [direction, reach] of feelers) {
-        const hit = this.world.raycast(_probe, direction, reach, MASK_SIGHT, actor.id);
-        if (!hit) continue;
-        const weight = (1 - hit.distance / reach) * 2.2;
-        let pushX = hit.normal.x * weight;
-        let pushZ = hit.normal.z * weight;
-        if (onPath) {
-          // The path already clears what the grid knows about, so a whisker
-          // only has to slide the bot past what it grazes. Keep the push's
-          // sideways part and drop the part that points back the way it came:
-          // near a crate beside its route the two used to cancel, and the bot
-          // stood there jittering for as long as the route passed it.
-          const back = pushX * _desired.x + pushZ * _desired.z;
-          if (back < 0) {
-            pushX -= _desired.x * back;
-            pushZ -= _desired.z * back;
-          }
-        }
-        _steer.x += pushX;
-        _steer.z += pushZ;
-      }
-      // Separate from nearby teammates so squads do not stack.
-      for (const other of game.actors) {
-        if (other.id === actor.id || !other.alive || areHostile(actor, other)) continue;
-        const dx = actor.position.x - other.position.x;
-        const dz = actor.position.z - other.position.z;
-        const d2 = dx * dx + dz * dz;
-        if (d2 < 4 && d2 > 1e-4) {
-          const d = Math.sqrt(d2);
-          _steer.x += (dx / d) * (1 - d / 2) * 1.6;
-          _steer.z += (dz / d) * (1 - d / 2) * 1.6;
-        }
-      }
-      _steer.y = 0;
-      if (_steer.lengthSq() > 1e-6) _steer.normalize();
+      wanted.set(_desired.x * speed, 0, _desired.z * speed);
+      this.lookAround(actor);
+      this.avoidance.separation(wanted, speed);
+      this.avoidance.sample(actor.velocity, wanted, speed, _steer);
 
-      actor.velocity.x += (_steer.x * speed - actor.velocity.x) * Math.min(1, dt * 9);
-      actor.velocity.z += (_steer.z * speed - actor.velocity.z) * Math.min(1, dt * 9);
+      actor.velocity.x += (_steer.x - actor.velocity.x) * Math.min(1, dt * 9);
+      actor.velocity.z += (_steer.z - actor.velocity.z) * Math.min(1, dt * 9);
     } else {
+      this.lookAround(actor);
       actor.velocity.x *= Math.exp(-9 * dt);
       actor.velocity.z *= Math.exp(-9 * dt);
     }
+    this.avoidance.brake(actor.velocity);
+    if (this.avoidance.overlap(dt, _steer)) actor.velocity.add(_steer);
 
     actor.velocity.y -= 18.2 * dt;
     const result = this.world.moveCapsule(
@@ -1714,13 +1713,17 @@ export class BotManager {
     actor.groundSurface = result.groundSurface;
     actor.speed = Math.hypot(actor.velocity.x, actor.velocity.z);
 
+    // Steering stops short of what it cannot get round, so a bot with no way
+    // through stands there. Give it somewhere else to go.
+    const stuck = wanted.lengthSq() > 0 && actor.speed < 0.3;
+    bot.blockedFor = stuck ? bot.blockedFor + dt : 0;
     if (
-      result.hitWall &&
-      actor.speed < 0.6 &&
+      bot.blockedFor > BLOCKED_SECONDS &&
       bot.state !== "engage" &&
       bot.state !== "cover_peek"
     ) {
-      if (bot.rand() < 0.05) this.pickPatrolGoal(bot);
+      bot.blockedFor = 0;
+      this.pickPatrolGoal(bot);
     }
 
     actor.state = !result.grounded

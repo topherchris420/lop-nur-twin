@@ -4,6 +4,7 @@ import {
   PLAYER_ENTITY_ID,
   type CharacterState,
   type DamageEvent,
+  type DamageKind,
   type EntityId,
   type ImpactRequest,
   type KillEvent,
@@ -171,12 +172,15 @@ export interface Actor {
   /** Suppression 0..1 — raised by near misses, decays over time. */
   suppression: number;
   /**
-   * Travel direction of the round that killed this actor, and whether it took
-   * the head. Written once by `killActor`, read by the death animation so a
-   * body falls away from whoever shot it instead of always folding forward.
+   * The round that killed this actor: the direction it travelled, where it
+   * landed, whether it took the head and what kind of damage it was. Written
+   * once by `killActor`, read by the ragdoll (`characters/ragdoll.ts`) so a
+   * body falls away from whoever shot it and a hit limb takes the blow.
    */
   deathDir: THREE.Vector3;
+  deathPoint: THREE.Vector3;
   deathHeadshot: boolean;
+  deathKind: DamageKind;
 }
 
 export function createActor(
@@ -218,7 +222,9 @@ export function createActor(
     lastFireTime: -99,
     suppression: 0,
     deathDir: new THREE.Vector3(0, 0, -1),
+    deathPoint: new THREE.Vector3(),
     deathHeadshot: false,
+    deathKind: "bullet",
   };
 }
 

@@ -288,14 +288,21 @@ and the twin can never drift apart.
   collide-and-slide, and an analytic heightfield raycast that calls the same
   `terrainHeight` the terrain mesh is displaced by.
 - `player/`, `weapons/`, `characters/`, `ai/`, `fx/`, `render/`, `hud/`.
-- `ai/` — bots walk routes over a nav grid (`navmesh.ts`, `pathfinding.ts`)
-  and steer at the next waypoint; steering straight at a goal is the fallback
-  for a goal the grid does not cover. The grid is built once per collision
-  world, in one piece, and searched at most once a frame: both by count, never
-  by the clock, so a stepped match is the same match on every run. Keep it
-  that way. `bun run engagement` checks that routes are found and that a bot
-  which sets off gets somewhere; CI does not run it, so run it after any change
-  to `ai/`.
+- `ai/` — bots walk routes over a nav grid (`navmesh.ts`, `pathfinding.ts`) and
+  steer at the next waypoint; steering straight at a goal is the fallback for a
+  goal the grid does not cover. `crowd.ts` is that steering: a port of
+  DetourCrowd's obstacle avoidance from Recast Navigation (zlib, in `NOTICE`),
+  with walls read off the collision boxes. Move a bot by setting the velocity
+  it wants and letting `crowd.ts` choose the one it gets. The grid is built
+  once per collision world, in one piece, and searched at most once a frame:
+  both by count, never by the clock, so a stepped match is the same match on
+  every run. Keep it that way. `bun run engagement` checks that routes are
+  found, that a bot which sets off gets somewhere and that none runs into a
+  wall or another bot; CI does not run it, so run it after any change to `ai/`.
+  It plays one match, and an idle player meets no enemy in about a third of
+  them, so a failed contact or hit check is not yet a regression: play the same
+  few seeds before and after. The seed is the second argument:
+  `bun run engagement http://localhost:5173 6`.
 - `pilot/` — who sits in the player's seat: the human, the TypeSafe Jev model,
   a seeded random baseline or a recorded trace. See "The player seat" below.
 - Unfinished match-mode subsystems live in `experiments/game-modes/`, outside
@@ -303,7 +310,7 @@ and the twin can never drift apart.
   exclusions: every file under `src/` is strict-checked. See
   `experiments/README.md` for what is parked there and how to finish one.
 
-Two subsystems have contracts worth knowing before you touch them:
+These subsystems have contracts worth knowing before you touch them:
 
 - **`characters/` legs are placed, not rotated.** `animation.ts` computes an
   explicit foot trajectory and `ik.ts` solves the hip and knee to reach it.
@@ -316,6 +323,13 @@ Two subsystems have contracts worth knowing before you touch them:
   is what makes the solve closed-form; do not add a rest rotation. The model
   faces `-z`, so a positive X rotation swings a bone _forward_ — getting that
   backwards is what made every knee bend the wrong way for weeks.
+- **A dead soldier belongs to `characters/ragdoll.ts`.** `CharacterManager.pose`
+  hands the bones over at death and takes them back at respawn, for both the
+  frame loop and `poseOnly`. The ragdoll reads the actor and the collision world
+  and writes only bones: where the capsule is, when it respawns and who won must
+  not depend on how a body fell. Joint limits are in the rig's own axes (a
+  hanging limb swings forward for `+x`, the spine for `-x`), and a limit is
+  widened to admit the pose at death, or the first step snaps it into shape.
 - **First-person hands are solved against the weapon, not posed.**
   `weapons/arms.ts` sculpts each glove as one signed distance field
   (`weapons/sdf.ts`) and closes every finger joint until it meets the
@@ -1955,7 +1969,7 @@ the audio too:
 
 ```sh
 bun run smoke                 # 22 checks; exits non-zero on failure
-bun run engagement            # 15 checks that the match actually plays
+bun run engagement            # 17 checks that the match actually plays
 bun run gait                  # 15 checks on the walk cycle
 bun run audio                 # renders each sound offline and measures it
 bun run jev                   # the player seat, places included; no API calls

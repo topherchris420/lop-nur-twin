@@ -24,7 +24,9 @@
 import puppeteer from "puppeteer";
 
 const origin = process.argv[2] ?? "http://localhost:5173";
-const url = `${origin}/play?autoplay=1&quality=1`;
+// Which match to play; without one, the game's own first match.
+const seed = process.argv[3];
+const url = `${origin}/play?autoplay=1&quality=1${seed ? `&seed=${seed}` : ""}`;
 
 const browser = await puppeteer.launch({
   headless: "shell",
@@ -63,6 +65,13 @@ const report = await page.evaluate(() => {
      */
     travelWindows: 0,
     stalledWindows: 0,
+    /**
+     * Seconds bots spent on the move, touching a wall while they were, and
+     * overlapping somebody else on the same floor.
+     */
+    movingSeconds: 0,
+    wallSeconds: 0,
+    overlapSeconds: 0,
     maxSuppression: 0,
     playerHealthMin: player.health,
     weaponIds: [
@@ -100,6 +109,21 @@ const report = await page.evaluate(() => {
     ]),
   );
 
+  // Whether a sweep touched a wall is known only to the sweep.
+  const living = new Map(bots.bots.map((b) => [b.actor.position, b.actor]));
+  const sweep = game.world.moveCapsule;
+  game.world.moveCapsule = function (position, velocity, ...rest) {
+    const actor = living.get(position);
+    const moving = actor?.alive && Math.hypot(velocity.x, velocity.z) > 1;
+    const result = sweep.call(this, position, velocity, ...rest);
+    if (moving) {
+      stats.movingSeconds += STEP;
+      if (result.hitWall) stats.wallSeconds += STEP;
+    }
+    return result;
+  };
+  const RADIUS = 0.34;
+
   for (let i = 0; i < SECONDS / STEP; i += 1) {
     game.time += STEP;
     bots.setFocus(player.position);
@@ -119,6 +143,19 @@ const report = await page.evaluate(() => {
     }
     if (nearest < stats.closestApproach) stats.closestApproach = nearest;
     if (nearest < 60) stats.contactSeconds += STEP;
+
+    const standing = game.actors.filter((a) => a.alive);
+    for (let a = 0; a < standing.length; a += 1) {
+      for (let b = a + 1; b < standing.length; b += 1) {
+        const p = standing[a].position;
+        const q = standing[b].position;
+        if (Math.abs(p.y - q.y) > 1.5) continue;
+        // A centimetre of slack: two bodies shoulder to shoulder are touching.
+        if (Math.hypot(p.x - q.x, p.z - q.z) < 2 * RADIUS - 0.01) {
+          stats.overlapSeconds += STEP;
+        }
+      }
+    }
 
     for (const b of bots.bots) {
       const at = b.actor.position;
@@ -157,6 +194,7 @@ const report = await page.evaluate(() => {
     }
   }
 
+  game.world.moveCapsule = sweep;
   stats.botsKilled = deathsSeen;
   stats.nav = { ...bots.navStats };
   stats.playerDeaths = player.deaths;
@@ -255,6 +293,9 @@ const report = await page.evaluate(() => {
     subject.state = "dead";
     subject.deathDir.set(0, 0, 1);
     subject.deathHeadshot = false;
+    subject.deathKind = "bullet";
+    subject.deathPoint.copy(subject.position);
+    subject.deathPoint.y += 1.25;
     for (let i = 0; i < 120; i += 1) characters.poseOnly(subject.id, 1 / 60);
     const fallen = highest();
 
@@ -308,6 +349,19 @@ check(
   "a bot that sets off gets somewhere",
   report.stalledWindows <= Math.max(1, report.travelWindows * 0.25),
   `${report.stalledWindows} of ${report.travelWindows} ten-second journeys ended within 3 m of their start`,
+);
+// Before the steering in `ai/crowd.ts`, bots spent 0.9% of their time on the
+// move against a wall, over 22 one-minute matches, and walked into each other 68
+// times.
+check(
+  "bots do not run into walls",
+  report.wallSeconds < report.movingSeconds * 0.003,
+  `touching one for ${report.wallSeconds.toFixed(2)} s of ${report.movingSeconds.toFixed(0)} s on the move`,
+);
+check(
+  "bots do not run into each other",
+  report.overlapSeconds < 0.25,
+  `${report.overlapSeconds.toFixed(2)} s of overlap`,
 );
 check(
   "bots shoot the player",
