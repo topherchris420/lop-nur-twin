@@ -96,7 +96,7 @@ describe("revised papers over the imported corpus", () => {
     for (const f of revisions.files) {
       expect((f.text.match(/\$\$/g) ?? []).length % 2, f.path).toBe(0);
       // Private-use and replacement characters, spacing accents left beside their letter.
-      expect(/[\uE000-\uF8FF\uFFFD\uFE00-\uFE0F\u02C6\u02DC]/.test(f.text), f.path).toBe(
+      expect(/[\uFE00-\uFE0F\uE000-\uF8FF\uFFFD\u02C6\u02DC]/.test(f.text), f.path).toBe(
         false,
       );
       const lines = f.text.split("\n");
