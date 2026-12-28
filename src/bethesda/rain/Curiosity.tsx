@@ -222,7 +222,10 @@ const draft: Brief = {
   objective: "How should a reconstruction miss change the claim we would test next?",
   reading: "miss",
 };
-type Seed = Pick<Brief, "objective" | "reading"> & { digest: string };
+export type Seed = Pick<Brief, "objective" | "reading"> & { digest: string } & (
+    | { origin?: "Exchange" }
+    | { origin: "Observatory"; seat: Perspective; imported: boolean }
+  );
 function Setup({ start, seed }: { start: (s: CuriositySession) => void; seed?: Seed }) {
   const [brief, edit] = useState(
       seed
@@ -281,8 +284,19 @@ function Setup({ start, seed }: { start: (s: CuriositySession) => void; seed?: S
             <h4>{demo ? "Follow a disagreement" : "Start with a question"}</h4>
             {!demo && seed && (
               <p className="cq-muted">
-                Draft from Exchange question {seed.digest.slice(0, 12)}. Review this
-                editable draft. The original notes stay in Exchange.
+                {seed.origin === "Observatory" ? (
+                  <>
+                    Draft from Research Observatory · {seed.seat} ·{" "}
+                    {seed.imported ? "unverified import" : "offline rules"} ·{" "}
+                    {seed.digest.slice(0, 12)}. Review the question and reading.
+                    Experiment approval remains separate.
+                  </>
+                ) : (
+                  <>
+                    Draft from Exchange question {seed.digest.slice(0, 12)}. Review this
+                    editable draft. The original notes stay in Exchange.
+                  </>
+                )}
               </p>
             )}
             {demo ? (

@@ -15,6 +15,8 @@ import type { Sheet } from "./worksheet";
 import { Plate, Bench, Readings } from "./Instruments";
 import type { Snapshot, Turn } from "./studioProtocol";
 import type { Institution } from "./institution";
+import type { QuestionLog } from "./QuestionDesk";
+import type { Seed } from "./Curiosity";
 import type { Room } from "./Palimpsest";
 
 const ResearchExchange = lazy(() => import("./ResearchExchange"));
@@ -335,11 +337,18 @@ export function ResearchCommons(props: Props) {
   const [arriveAt, trace] = useState<number | null>(null);
   const [room, changeRoom] = useState<Room | null>(null);
   const [exchangeVisited, visitExchange] = useState(false);
-  const [notebookSeed, prepareNotebook] = useState<{
-    objective: string;
-    reading: string | null;
-    digest: string;
-  }>();
+  const [notebookSeed, prepareNotebook] = useState<Seed>();
+  const [questions, setQuestions] = useState<QuestionLog>({ books: [], seat: "James" });
+  const [startWithQuestions, showQuestions] = useState(false);
+  function openQuestions() {
+    showQuestions(true);
+    selectInstrument("graph");
+    open("Workbench");
+  }
+  function draftNotebook(seed: Seed) {
+    prepareNotebook(seed);
+    open("Curiosity");
+  }
   const [urbanVisited, visitUrban] = useState(false);
   const [view, change] = useState<View>(
       journal && props.initial ? props.initial : "Board",
@@ -414,7 +423,7 @@ export function ResearchCommons(props: Props) {
                       : view === "Gallery" && !s
                         ? "External art + scripted companion"
                         : !s && view === "Workbench" && instrument === "graph"
-                          ? "Synthetic research graph"
+                          ? "Research Observatory · Offline"
                           : sourceOf(s)}
         </small>
       </nav>
@@ -428,12 +437,7 @@ export function ResearchCommons(props: Props) {
       {!s && exchangeVisited && (
         <div hidden={view !== "Exchange"}>
           <Suspense fallback={<p role="status">Opening the Exchange…</p>}>
-            <ResearchExchange
-              openNotebook={(seed) => {
-                prepareNotebook(seed);
-                open("Curiosity");
-              }}
-            />
+            <ResearchExchange openNotebook={draftNotebook} />
           </Suspense>
         </div>
       )}
@@ -460,6 +464,7 @@ export function ResearchCommons(props: Props) {
             <Observatory
               state={journal}
               record={props.record}
+              openQuestions={openQuestions}
               initial={arriveAt}
               open={open}
             />
@@ -532,6 +537,15 @@ export function ResearchCommons(props: Props) {
               ))}
             </section>
             <aside>
+              {!s && (
+                <button className="rc-observe" onClick={openQuestions}>
+                  <span>Research Observatory · Offline</span>
+                  <b>
+                    Review open questions <span aria-hidden="true">↗</span>
+                  </b>
+                  See what each perspective asks when a contradiction affects a claim.
+                </button>
+              )}
               {!s && (
                 <button className="rc-observe" onClick={() => open("Exchange")}>
                   <span>Open questions · Offline</span>
@@ -735,7 +749,14 @@ export function ResearchCommons(props: Props) {
                   </Suspense>
                 ) : instrument === "graph" ? (
                   <Suspense fallback={<p role="status">Opening the research graph…</p>}>
-                    <ResearchGraph />
+                    <ResearchGraph
+                      startWithQuestions={startWithQuestions}
+                      desk={{
+                        log: questions,
+                        update: setQuestions,
+                        openNotebook: draftNotebook,
+                      }}
+                    />
                   </Suspense>
                 ) : instrument === "sheet" ? (
                   <WindowWorksheet
