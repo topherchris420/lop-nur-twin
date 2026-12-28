@@ -26,6 +26,7 @@
  *    is a rank expressed numerically, not a statistical estimate.
  */
 
+import { availableBy } from "./evidenceAvailability.js";
 import {
   ALL_SEGMENTS,
   APRONS,
@@ -961,10 +962,7 @@ export function recordKnowability(record: EvidenceRecord): RecordKnowability {
 
 /** Whether a record's claim could have been made from public sources on `date`. */
 export function isRecordKnowableAt(record: EvidenceRecord, date: string): boolean {
-  const knowability = recordKnowability(record);
-  if (knowability.kind === "model-internal") return true;
-  if (knowability.kind === "undated") return false;
-  return knowability.date <= date;
+  return availableBy(recordKnowability(record), date);
 }
 
 /**
