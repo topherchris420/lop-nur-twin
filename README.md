@@ -358,7 +358,7 @@ The proposed fix rejected every delayed estimate. That left no readings to score
 <details>
 <summary>How the R.A.I.N. team reviews an experiment</summary>
 
-The delayed-pulse study ran without a language model. In the separate [collaboration protocol](docs/RAIN_COLLABORATION.md), James proposes a hypothesis, Luca designs the test, Jasmine challenges its assumptions and Elena checks the evidence. [James desktop interface](docs/interop/agent-interop-v1/README.md)
+The delayed-pulse study ran without a language model. In the separate [collaboration protocol](docs/RAIN_COLLABORATION.md), James proposes a hypothesis, Luca designs the test, Jasmine challenges its assumptions and Elena checks the evidence. [James desktop interface](docs/interop/agent-interop-v1/README.md) · [NOCA audit desk (experimental, development builds)](docs/interop/noca-audit-v1/README.md)
 
 </details>
 

@@ -18,6 +18,7 @@ import type { Institution } from "./institution";
 import type { Room } from "./Palimpsest";
 
 const Curiosity = lazy(() => import("./Curiosity"));
+const NocaAudit = lazy(() => import("./NocaAudit"));
 const Palimpsest = lazy(() => import("./Palimpsest"));
 const ResearchGraph = lazy(() => import("./ResearchGraph"));
 const CreativeExhibition = lazy(() => import("./CreativeExhibition"));
@@ -29,6 +30,7 @@ type View =
   | "Board"
   | "Observatory"
   | "Curiosity"
+  | "NOCA Audit"
   | "Notebooks"
   | "Workbench"
   | "Gallery"
@@ -364,6 +366,7 @@ export function ResearchCommons(props: Props) {
         "Board",
         ...(journal ? ["Observatory" as const] : []),
         "Curiosity",
+        "NOCA Audit",
         ...sections.slice(1),
         "Replay",
         "Urban Studio",
@@ -382,19 +385,21 @@ export function ResearchCommons(props: Props) {
           </button>
         ))}
         <small>
-          {view === "Curiosity"
-            ? "Offline · No model"
-            : view === "Observatory"
-              ? "Offline demonstration"
-              : view === "Palimpsest"
-                ? "Interactive study"
-                : view === "Urban Studio"
-                  ? "Scripted designs"
-                  : view === "Gallery" && !s
-                    ? "External art + scripted companion"
-                    : !s && view === "Workbench" && instrument === "graph"
-                      ? "Synthetic research graph"
-                      : sourceOf(s)}
+          {view === "NOCA Audit"
+            ? "External receipt · Offline"
+            : view === "Curiosity"
+              ? "Offline · No model"
+              : view === "Observatory"
+                ? "Offline demonstration"
+                : view === "Palimpsest"
+                  ? "Interactive study"
+                  : view === "Urban Studio"
+                    ? "Scripted designs"
+                    : view === "Gallery" && !s
+                      ? "External art + scripted companion"
+                      : !s && view === "Workbench" && instrument === "graph"
+                        ? "Synthetic research graph"
+                        : sourceOf(s)}
         </small>
       </nav>
       {!s && room && (
@@ -412,6 +417,11 @@ export function ResearchCommons(props: Props) {
         </div>
       )}
       <div className="rc-page" key={view}>
+        {!s && view === "NOCA Audit" && (
+          <Suspense fallback={<p role="status">Opening the audit desk…</p>}>
+            <NocaAudit />
+          </Suspense>
+        )}
         {!s && view === "Curiosity" && (
           <Suspense fallback={<p role="status">Opening the notebook…</p>}>
             <Curiosity />
