@@ -96,14 +96,18 @@ function preview(name, port, env) {
       "--port",
       String(port),
       "--strictPort",
+      // Each scenario needs its own runtime and strict loopback port in the same root.
+      "--bypass-lock",
     ],
     { stdio: logTo(`preview-${name}`), env },
   );
   children.push(child);
   return { origin: `http://127.0.0.1:${port}`, child };
 }
-async function listening(url) {
+async function listening(url, child) {
   for (let i = 0; i < 200; i++) {
+    if (child.exitCode !== null || child.signalCode !== null)
+      throw new Error(`Server exited before startup at ${url}. See logs in ${OUT}`);
     try {
       if ((await fetch(url)).ok) return true;
     } catch {
@@ -348,12 +352,12 @@ async function ask(s, question) {
 let browser;
 try {
   await mkdir(OUT, { recursive: true });
-  const { origin } = preview(
+  const { origin, child } = preview(
     "offline",
     OFFLINE.port,
     previewEnv({ RAIN_RUNTIME: "off" }),
   );
-  await listening(origin);
+  await listening(origin, child);
   {
     const s = await status(origin);
     if (s.configured !== false || s.failure !== null)
@@ -1219,7 +1223,7 @@ try {
   // --- LIVE, against the research runtime in the site's own server ------------------------
   {
     const live = preview("live", LIVE.port, previewEnv());
-    await listening(live.origin);
+    await listening(live.origin, live.child);
     const s = await status(live.origin);
     check(
       "LIVE: with nothing configured the runtime is on, offline engine, no decisions, no remote engine",
@@ -1493,7 +1497,7 @@ try {
       { stdio: logTo("stand-in-model"), env: unconfigured() },
     );
     children.push(standIn);
-    await listening(`http://127.0.0.1:${MODEL.standIn}/v1/models`);
+    await listening(`http://127.0.0.1:${MODEL.standIn}/v1/models`, standIn);
     const model = preview(
       "model",
       MODEL.port,
@@ -1509,7 +1513,7 @@ try {
           : {}),
       }),
     );
-    await listening(model.origin);
+    await listening(model.origin, model.child);
     const s = await status(model.origin);
     check(
       "LIVE model: the runtime holds model meetings on the stand-in",

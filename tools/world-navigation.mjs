@@ -139,12 +139,16 @@ try {
         "--port",
         "4194",
         "--strictPort",
+        // The navigation suite owns a separate offline server alongside CI's preview.
+        "--bypass-lock",
       ],
       { env: { ...process.env, RAIN_RUNTIME: "off" }, stdio: ["ignore", fd, fd] },
     );
   }
   let ready = false;
   for (let attempt = 0; attempt < 100; attempt++) {
+    if (server && (server.exitCode !== null || server.signalCode !== null))
+      throw new Error(`Navigation server exited before startup. See ${out}/server.log`);
     try {
       if ((await fetch(origin)).ok) {
         ready = true;

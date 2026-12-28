@@ -407,6 +407,7 @@ uniform highp sampler3D probesSH[ NUM_LIGHT_PROBE_GRIDS ];
 uniform vec3 probesMin[ NUM_LIGHT_PROBE_GRIDS ];
 uniform vec3 probesMax[ NUM_LIGHT_PROBE_GRIDS ];
 uniform vec3 probesResolution[ NUM_LIGHT_PROBE_GRIDS ];
+uniform float probesIntensity[ NUM_LIGHT_PROBE_GRIDS ];
 ${PROBE_GLSL}
 
 // What the last lit surface received, for '?giview=1'.
@@ -429,12 +430,12 @@ const STOCK_GRID_LOOP = `		int probeGrid = - 1;
 		#pragma unroll_loop_end
 		#pragma unroll_loop_start
 		for ( int i = 0; i < NUM_LIGHT_PROBE_GRIDS; i ++ ) {
-			if ( probeGrid == UNROLLED_LOOP_INDEX ) irradiance += getLightProbeGridIrradiance( probesSH[ i ], probesMin[ i ], probesMax[ i ], probesResolution[ i ], probeWorldPos, probeWorldNormal );
+			if ( probeGrid == UNROLLED_LOOP_INDEX ) irradiance += getLightProbeGridIrradiance( probesSH[ i ], probesMin[ i ], probesMax[ i ], probesResolution[ i ], probeWorldPos, probeWorldNormal ) * probesIntensity[ i ];
 		}
 		#pragma unroll_loop_end
 `;
 
-const STOCK_IBL_DIFFUSE = `			iblIrradiance += getIBLIrradiance( geometryNormal );
+const STOCK_IBL_DIFFUSE = `			irradiance += getIBLIrradiance( geometryNormal );
 		#endif
 	#endif
 `;
@@ -461,15 +462,14 @@ const GI_DIFFUSE = `${STOCK_IBL_DIFFUSE}
 		GiSample giNear = giFetch( probesSH[ 1 ], probesMin[ 1 ], probesMax[ 1 ], probesResolution[ 1 ], giP + giN * giCellNear * 0.5 );
 		float giWeight = 1.0 - ( 1.0 - giFar.weight ) * ( 1.0 - giNear.weight );
 		if ( giWeight > 0.0 ) {
-			vec3 giLight = giRadiance( giFar, giN );
-			giLight = giFar.weight > 0.0 ? mix( giLight, giRadiance( giNear, giN ), giNear.weight ) : giRadiance( giNear, giN );
-			// The ambient and hemisphere terms are in the probes' sky already.
-			irradiance *= 1.0 - giWeight;
-			iblIrradiance = mix( iblIrradiance, giLight * PI, giWeight );
+			vec3 giLight = giRadiance( giFar, giN ) * probesIntensity[ 0 ];
+			giLight = giFar.weight > 0.0 ? mix( giLight, giRadiance( giNear, giN ) * probesIntensity[ 1 ], giNear.weight ) : giRadiance( giNear, giN ) * probesIntensity[ 1 ];
+			// r188 accumulates sky and ambient light together. Fade that sum only once.
+			irradiance = mix( irradiance, giLight * PI, giWeight );
 			#if defined( USE_ENVMAP ) && defined( ENVMAP_TYPE_PMREM ) && defined( RE_IndirectSpecular )
 				vec3 giMirrorView = reflect( - geometryViewDir, geometryNormal );
 				vec3 giMirror = transformNormalByInverseViewMatrix( giMirrorView, viewMatrix );
-				vec3 giSeen = giFar.weight > 0.0 ? mix( giRadiance( giFar, giMirror ), giRadiance( giNear, giMirror ), giNear.weight ) : giRadiance( giNear, giMirror );
+				vec3 giSeen = giFar.weight > 0.0 ? mix( giRadiance( giFar, giMirror ) * probesIntensity[ 0 ], giRadiance( giNear, giMirror ) * probesIntensity[ 1 ], giNear.weight ) : giRadiance( giNear, giMirror ) * probesIntensity[ 1 ];
 				vec3 giAssumed = getIBLIrradiance( giMirrorView ) * RECIPROCAL_PI;
 				vec3 giLuma = vec3( 0.2126, 0.7152, 0.0722 );
 				float giRatio = dot( giSeen, giLuma ) / max( dot( giAssumed, giLuma ), 1e-4 );
@@ -477,7 +477,7 @@ const GI_DIFFUSE = `${STOCK_IBL_DIFFUSE}
 			#endif
 		}
 		// With what the sky still supplies past the grids' edge.
-		giReceived = iblIrradiance + irradiance;
+		giReceived = irradiance;
 	}
 	#endif
 `;
