@@ -313,6 +313,15 @@ describe("shader patches against the installed three", () => {
     expect(lights_fragment_maps).toContain("giFetch( probesSH[ 1 ]");
     expect(lights_fragment_maps).toContain("radiance += iblRadiance * giOpen;");
     expect(lightprobes_pars_fragment).toContain("giRadiance");
+    expect(lightprobes_pars_fragment).toContain("uniform float probesIntensity");
+    expect(lights_fragment_maps).toContain("giN ) * probesIntensity[ 0 ]");
+    expect(lights_fragment_maps).toContain("giMirror ) * probesIntensity[ 1 ]");
+    expect(lights_fragment_maps).toContain(
+      "irradiance = mix( irradiance, giLight * PI, giWeight );",
+    );
+    expect(lights_fragment_maps).not.toContain("iblIrradiance");
+    expect(lights_fragment_maps).not.toContain("irradiance *=");
+    expect(lights_fragment_maps).toContain("giReceived = irradiance;");
     for (const chunk of [lights_fragment_begin, lights_fragment_maps]) {
       expect(unresolvedIncludes(chunk)).toEqual([]);
     }
