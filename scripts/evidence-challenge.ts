@@ -1,9 +1,10 @@
 /** Run from the repository root with npm run evidence:challenge -- --help. */
-import { lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { lstatSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { answerSheet, buildSuite, digest, score } from "./challenge/bench.js";
 import { explore } from "./challenge/report.js";
+import { MAX_ANSWERS_BYTES, readChallengeFile } from "./challenge/read.js";
 
 const usage = [
   "evidence:challenge --export --out NEW_DIR",
@@ -67,10 +68,11 @@ function run() {
     raw = Buffer.from(answerSheet(suite, demo));
   } else {
     if (!answers) throw new Error(usage);
-    const info = statSync(answers);
-    if (!info.isFile() || info.size > 1024 * 1024)
+    try {
+      raw = readChallengeFile(answers, MAX_ANSWERS_BYTES, false);
+    } catch {
       throw new Error("Expected a regular answers file up to 1 MiB");
-    raw = readFileSync(answers);
+    }
   }
   const input = new TextDecoder("utf-8", { fatal: true }).decode(raw);
   const report = score(suite, input);
@@ -96,17 +98,26 @@ function run() {
     ["index.html", Buffer.from(view.html)],
   ] as const;
   if (values.verify) {
-    if (!lstatSync(out).isDirectory()) throw new Error("Expected a score directory");
+    const directory = lstatSync(out);
+    if (!directory.isDirectory()) throw new Error("Expected a score directory");
     for (const [name, bytes] of files) {
       const path = join(out, name);
-      const info = lstatSync(path);
-      if (
-        !info.isFile() ||
-        info.size !== bytes.length ||
-        !readFileSync(path).equals(bytes)
-      )
+      let actual: Buffer;
+      try {
+        actual = readChallengeFile(path, bytes.length, true);
+      } catch {
+        throw new Error(name + " differs from recomputed evidence");
+      }
+      if (!actual.equals(bytes))
         throw new Error(name + " differs from recomputed evidence");
     }
+    const after = lstatSync(out);
+    if (
+      !after.isDirectory() ||
+      after.dev !== directory.dev ||
+      after.ino !== directory.ino
+    )
+      throw new Error("Score directory changed during replay");
     console.log(
       "Replay matched answers, diagnostics, receipt, citation filter and report.",
     );
