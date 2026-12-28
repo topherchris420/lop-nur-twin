@@ -5,7 +5,7 @@ import {
   inspectReceipt,
   MAX_RECEIPT_BYTES,
   type NocaReceipt,
-} from "../../rain/noca/receipt";
+} from "./nocaReceipt";
 
 const labels = {
   model_requests: "Model request events",

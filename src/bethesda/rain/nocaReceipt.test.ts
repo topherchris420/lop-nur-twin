@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { inspectReceipt, MAX_RECEIPT_BYTES } from "./receipt";
-import { sha256Json } from "../sha256";
+import { inspectReceipt, MAX_RECEIPT_BYTES } from "./nocaReceipt";
+import { sha256Json } from "../../rain/sha256";
 import golden from "../../../docs/interop/noca-audit-v1/fixtures/synthetic-summary.json" with { type: "json" };
 
 const raw = readFileSync(
@@ -54,4 +54,14 @@ describe("NOCA count-only receipt", () => {
     expect(inspectReceipt(reseal(empty)).event_count).toBe(0);
     expect(() => inspectReceipt(reseal({ ...empty, first_seq: 1 }))).toThrow();
   });
+});
+
+it("the local receipt contract has only the pure digest dependency", () => {
+  const source = readFileSync(new URL("./nocaReceipt.ts", import.meta.url), "utf8");
+  expect([...source.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1])).toEqual([
+    "../../rain/sha256",
+  ]);
+  expect(source).not.toMatch(
+    /import\s*\(|fetch\s*\(|WebSocket|XMLHttpRequest|localStorage|sessionStorage|indexedDB|sendBeacon|process\.|eval\s*\(|new Function|node:|server\//,
+  );
 });

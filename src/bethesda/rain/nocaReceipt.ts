@@ -1,4 +1,4 @@
-import { sha256Json } from "../sha256";
+import { sha256Json } from "../../rain/sha256";
 
 export const MAX_RECEIPT_BYTES = 16 * 1024;
 export const PARSER_REFERENCE = "0807956d52a0da2664259973ceb5d1e9122dd00f";
