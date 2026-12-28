@@ -194,9 +194,7 @@ function report(
       )
     : ["- not evaluated"];
   const others = CIVILIZATION_METRICS.filter((x) => x.id !== metric)
-    .map(
-      (x) => `| ${x.id} | ${fmt(m[`delta_${x.id}`] as number | null, 3)} | ${x.unit} |`,
-    )
+    .map((x) => `| ${x.id} | ${fmt(m[`delta_${x.id}`], 3)} | ${x.unit} |`)
     .join("\n");
   return `# ${plan.experiment_id}: ${record.result.status.toUpperCase()} (${record.result.verdict.replaceAll("_", " ")})
 

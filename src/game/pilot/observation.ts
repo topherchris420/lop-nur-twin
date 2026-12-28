@@ -352,7 +352,7 @@ export function legalActionsFor(
  */
 export function isLegalFrame(frame: ControlFrame, legal: LegalActions): boolean {
   return AXES.every((axis) =>
-    (legal[axis] as readonly string[]).includes(frame[axis] as string),
+    (legal[axis] as readonly string[]).includes(frame[axis]),
   );
 }
 

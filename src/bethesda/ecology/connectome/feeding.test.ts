@@ -101,6 +101,6 @@ describe("the feeding hybrid", () => {
       a.decide(input(k * 0.05, "fruit-1", 0));
       b.decide(input(k * 0.05, "fruit-1", 0));
     }
-    expect(canonicalHash(a.state as never)).toBe(canonicalHash(b.state as never));
+    expect(canonicalHash(a.state)).toBe(canonicalHash(b.state));
   });
 });
