@@ -17,7 +17,7 @@
 # ---------------------------------------------------------------- build stage
 ARG BUN_VERSION=1.3.11
 FROM oven/bun:${BUN_VERSION}-alpine AS bun
-FROM node:26.13-alpine AS build
+FROM node:26.14-alpine AS build
 
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 
