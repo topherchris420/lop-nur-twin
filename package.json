@@ -139,7 +139,7 @@
     "react-dom": "^19.3.1",
     "simplex-noise": "^4.0.3",
     "tailwind-merge": "^3.7.1",
-    "three": "^0.187.0",
+    "three": "^0.188.0",
     "zustand": "^5.0.16"
   },
   "optionalDependencies": {
@@ -150,9 +150,9 @@
     "@tailwindcss/vite": "^4.3.4",
     "@tanstack/router-plugin": "^1.168.48",
     "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.2.1",
     "@vitest/coverage-v8": "^5.1.1",
     "axe-core": "^4.14.1",
