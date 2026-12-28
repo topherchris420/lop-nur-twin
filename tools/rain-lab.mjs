@@ -46,6 +46,9 @@ import { setTimeout as delay } from "node:timers/promises";
 
 const require = createRequire(import.meta.url),
   axeSource = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
+const revisions = JSON.parse(
+  await readFile(new URL("../src/rain/data/revisions.json", import.meta.url)),
+);
 const demoMeeting = JSON.parse(
   await readFile(
     new URL("../src/bethesda/rain/fixtures/demo-meeting.json", import.meta.url),
@@ -1195,8 +1198,12 @@ try {
           c.rain().filter((p) => p === "/api/rain/meeting").length === 1,
       );
       check(
-        "LIVE: the DEMO question gives the DEMO meeting, word for word, by id",
-        t.includes(demoMeeting.meeting_id),
+        "LIVE: the DEMO question, asked of the revised papers, gives a meeting of its own",
+        identity.corpus.sha256 === revisions.currentFingerprintSha256 &&
+          demoMeeting.audit.corpus_sha256 === revisions.importedFingerprintSha256 &&
+          /rain-offline-[0-9a-f]{20}/.test(t) &&
+          !t.includes(demoMeeting.meeting_id),
+        /rain-offline-[0-9a-f]{20}/.exec(t)?.[0] ?? "no meeting id on the page",
       );
     }
     const { sha: liveSha, prefix: livePrefix } = await authorize(c);

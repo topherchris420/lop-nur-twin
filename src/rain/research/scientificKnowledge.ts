@@ -1,7 +1,7 @@
 /** Reconstructible scientific context over native receipts. Never writes or evaluates. */
 import { sha256Json } from "../sha256.js";
 import { corpusContext, corpusSourceManifest } from "./knowledge.js";
-import pinnedCorpus from "../data/corpus.json" with { type: "json" };
+import { corpusEntries } from "../currentCorpus.js";
 import type { DiscoveryEntry } from "../autonomy/store.js";
 import type { ResearchAssessment } from "../experiments/research.js";
 import { verifyNumericalPlan, type NumericalPlan } from "../scientific/compiler.js";
@@ -57,9 +57,9 @@ export function buildScientificKnowledge(
       corpusContext("", 1, [s.id]).map((source) => ({
         ...source,
         excerpt:
-          pinnedCorpus.files.find((f) => f.sha256 === source.sha256)?.text ??
-          source.excerpt,
+          corpusEntries().find((f) => f.sha256 === source.sha256)?.text ?? source.excerpt,
         reading_scope:
+          (s.revision ? s.revision.label + " " : "") +
           "Pinned author-supplied manuscript; deterministic scan for explicitly stated assumptions and delimited equations. Content is not independently validated.",
       })),
     );

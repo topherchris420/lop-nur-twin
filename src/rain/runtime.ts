@@ -34,13 +34,8 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import {
-  corpusFingerprint,
-  discoverCorpus,
-  hashCorpusDocuments,
-  type CorpusDocument,
-} from "./corpus.js";
-import corpusData from "./data/corpus.json" with { type: "json" };
+import { corpusFingerprint, hashCorpusDocuments, type CorpusDocument } from "./corpus.js";
+import { corpusDocuments } from "./currentCorpus.js";
 import { Refused } from "./errors.js";
 import {
   canonicalJson,
@@ -234,10 +229,6 @@ export function labRevision(env: Env, cwd: string): Revision {
     return { repository: LAB_REPOSITORY, commit: null, dirty: null };
   }
 }
-
-/** The bundled corpus, as the runtime's discovery rules see it. */
-export const corpusDocuments = (): CorpusDocument[] =>
-  discoverCorpus(corpusData.files.map((f) => ({ path: f.path, text: f.text })));
 
 const bounded = (
   value: string | undefined,

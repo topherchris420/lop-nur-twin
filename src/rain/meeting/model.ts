@@ -508,7 +508,7 @@ export async function holdMeeting(
     topic,
     model: settings.model,
     recursiveDepth: settings.recursiveIntellect ? 1 : 0,
-    libraryPath: "src/rain/data/corpus.json",
+    libraryPath: "src/rain/data",
     logPath: "this session artifact (no separate transcript file)",
     loadedPapers: papers,
     corpusFiles: corpusHashes,

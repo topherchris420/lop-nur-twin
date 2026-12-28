@@ -7,7 +7,7 @@
  * case-folded text occurs in one corpus document; a quote shorter than three
  * words never verifies; a five-word prefix of a longer quote does not match.
  *
- * The runtime's corpus is bundled data (`data/corpus.json`): the same rules
+ * The runtime's corpus is bundled data (`currentCorpus.ts`): the same rules
  * are applied to its entries, and the importer that produced it applied them
  * to the source checkout's `papers/` directory, so the two cannot disagree
  * about what a paper is.

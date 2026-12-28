@@ -63,6 +63,11 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Changed
 
+- R.A.I.N. reads revised versions of four papers: Location Is a Dynamic Variable,
+  Integrated Plasma Confinement, Dynamic Resonance Rooting and Recursive Resonance
+  Stabilization, the last labelled a working candidate and not a published revision.
+  The papers as first imported stay in the repository, and the DEMO and earlier
+  citations are still checked against them. See `docs/RAIN_MIGRATION.md`.
 - On a phone the twin's panels start folded. Open, they covered about half the
   airfield. **Show panels** brings them back, and **Worlds** stays in the toolbar
   while they are folded. A link that carries a date still opens the timeline.

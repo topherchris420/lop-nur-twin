@@ -12,6 +12,7 @@ import demoProposal from "../src/bethesda/rain/fixtures/demo-proposal.json" with
 import { validateMeeting } from "../src/bethesda/rain/validation.ts";
 import { validateExperiment } from "../src/bethesda/rain/experiments.ts";
 import rainCorpus from "../src/rain/data/corpus.json" with { type: "json" };
+import rainRevisions from "../src/rain/data/revisions.json" with { type: "json" };
 import rainPerspectives from "../src/rain/data/perspectives.json" with { type: "json" };
 import rainSource from "../src/rain/data/source.json" with { type: "json" };
 import {
@@ -19,6 +20,7 @@ import {
   hashCorpusDocuments,
   isCorpusPath,
 } from "../src/rain/corpus.ts";
+import { corpusDocuments } from "../src/rain/currentCorpus.ts";
 import { OFFLINE_ENGINE, REPOSITORY } from "../src/rain/protocol.ts";
 import mathIndex from "../src/rain/mathematics/data/openai-math.json" with { type: "json" };
 import { indexErrors } from "../src/rain/mathematics/substrateIndex.ts";
@@ -178,6 +180,31 @@ for (const file of rainCorpus.files)
 const rainFingerprint = corpusFingerprint(hashCorpusDocuments(rainCorpus.files));
 if (rainFingerprint !== rainSource.corpus.fingerprintSha256)
   fail("R.A.I.N. corpus fingerprint differs from its import manifest");
+// The papers revised since the import, kept beside it: each reading copy hashes to
+// its record, each names the PDF it was read from, and the two fingerprints are
+// the import's and that of the corpus the runtime reads. The import itself is
+// what the DEMO below was recorded over, so no revision may change it.
+if (
+  rainRevisions.schema !== "rain-corpus-revisions/v1" ||
+  Number.isNaN(Date.parse(rainRevisions.recordedAt)) ||
+  rainRevisions.importedFingerprintSha256 !== rainFingerprint
+)
+  fail("R.A.I.N. corpus revisions do not name the imported corpus");
+for (const file of rainRevisions.files)
+  if (
+    sha256(file.text) !== file.sha256 ||
+    Buffer.byteLength(file.text, "utf8") !== file.bytes ||
+    !isCorpusPath(file.path) ||
+    !file.status ||
+    !file.label ||
+    !/^[0-9a-f]{64}$/.test(file.pdf.sha256)
+  )
+    fail("R.A.I.N. corpus revision differs from its hash or is unlabelled: " + file.path);
+if (
+  corpusFingerprint(hashCorpusDocuments(corpusDocuments())) !==
+  rainRevisions.currentFingerprintSha256
+)
+  fail("R.A.I.N. current corpus fingerprint differs from its revision record");
 if (
   rainPerspectives.souls.map((s) => s.name).join() !== "James,Jasmine,Luca,Elena" ||
   rainPerspectives.souls.some((s) => sha256(s.text) !== s.sha256) ||
@@ -340,5 +367,5 @@ console.log(
   `[validate:bethesda] digital fly: FlyBody ${flybodySource.commit.slice(0, 12)} (${flySkeleton.bodies.length} bodies, ${flybodySource.lods.map((l) => `${l.name} ${l.triangles}`).join(", ")} triangles) and VFB reference (${vfb.terms.length} terms, retrieved ${vfb.retrievedAt}) and grooming ethograms (${grooming.conditions.dusted.flies} + ${grooming.conditions.undusted.flies} flies, retrieved ${grooming.retrievedAt}) verified; experiment source digest ${FLY_SOURCE.sha256.slice(0, 12)} current`,
 );
 console.log(
-  `[validate:bethesda] ${raw.features.length} real OSM features, ${streetscapeFeatures} streetscape features and 4225 real DTM samples; bounds, license and checksums verified; R.A.I.N. corpus ${rainCorpus.files.length} papers ${rainFingerprint.slice(0, 12)} verified; demo recording ${demoSource.meetingId} at ${demoSource.rain.repository} ${demoSource.rain.commit.slice(0, 12)} verified; mathematical substrate ${mathIndex.repository} ${mathIndex.commit.slice(0, 12)} (${mathIndex.counts.families} families, index ${mathIndex.content_sha256.slice(0, 12)}) verified`,
+  `[validate:bethesda] ${raw.features.length} real OSM features, ${streetscapeFeatures} streetscape features and 4225 real DTM samples; bounds, license and checksums verified; R.A.I.N. corpus ${rainCorpus.files.length} papers ${rainFingerprint.slice(0, 12)} verified, ${rainRevisions.files.length} revised since (${rainRevisions.currentFingerprintSha256.slice(0, 12)}); demo recording ${demoSource.meetingId} at ${demoSource.rain.repository} ${demoSource.rain.commit.slice(0, 12)} verified; mathematical substrate ${mathIndex.repository} ${mathIndex.commit.slice(0, 12)} (${mathIndex.counts.families} families, index ${mathIndex.content_sha256.slice(0, 12)}) verified`,
 );

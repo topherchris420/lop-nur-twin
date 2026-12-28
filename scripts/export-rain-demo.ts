@@ -29,7 +29,9 @@ import { fileURLToPath } from "node:url";
 import { corpusFingerprint, hashCorpusDocuments } from "../src/rain/corpus.ts";
 import { buildOfflineMeeting } from "../src/rain/meeting/offline.ts";
 import { offlineMeetingRecord } from "../src/rain/meeting/record.ts";
-import { corpusDocuments, labRevision } from "../src/rain/runtime.ts";
+import { corpusDocumentsAt } from "../src/rain/currentCorpus.ts";
+import source from "../src/rain/data/source.json" with { type: "json" };
+import { labRevision } from "../src/rain/runtime.ts";
 import { formatAs } from "./prettier.ts";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -59,7 +61,10 @@ if (revision.commit === null || revision.dirty !== false) {
   process.exit(1);
 }
 
-const documents = corpusDocuments();
+// The DEMO is one meeting over the imported papers. Revising a paper does not
+// change what was said, so it is recorded over the corpus it was held over.
+const documents = corpusDocumentsAt(source.corpus.fingerprintSha256);
+if (!documents) throw new Error("the imported corpus is not the one its manifest names");
 const rows = hashCorpusDocuments(documents);
 const meeting = buildOfflineMeeting(QUESTION, documents);
 const record = offlineMeetingRecord(
