@@ -105,6 +105,49 @@ operator configures over HTTP and starts no process of its own.
 `tools/rain-admit.mjs` the Python admission helper, and
 `tools/rain-conformance.mjs` runs in-process and never skips.
 
+## Revised papers since the import
+
+On 2026-12-28 revisions of four papers were recorded from PDFs supplied for them.
+The import did not change: `corpus.json`, `source.json` and the DEMO recorded over
+them are byte for byte what they were. The revisions are in
+`src/rain/data/revisions.json`, and `src/rain/currentCorpus.ts` lays them over the
+import for new meetings and research.
+
+| Imported entry                                                                                                          | Revised document                                                                                         | Status recorded                                                             |
+| :---------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------- |
+| `Location is a Dynamic Variable.md` `295a4101ffea…`                                                                     | “Manuscript synthesis, 28 December 2026”, 12-page PDF `807f7f8c5357…`, reading copy `c879fade4559…`      | author-supplied revision                                                    |
+| `Integrated Plasma Confinement.md` `903638bf4750…`                                                                      | “Review draft, revision 5, December 27, 2026”, 30-page PDF `7c016f987411…`, reading copy `6813ead05d6a…` | review draft; a critical synthesis of the disclosure, which names no author |
+| `Dynamic Resonance Rooting.md` `f34bf5c23db8…`                                                                          | “Revision date: December 23, 2026”, 15-page PDF `8ac342aec214…`, reading copy `6f08d4dcab46…`            | author-supplied revision                                                    |
+| `Recursive Resonance Stabilization.md` `53a377fc6377…` (now `Recursive Resonance Stabilization (working candidate).md`) | “REVISED MANUSCRIPT — PUBLICATION CANDIDATE”, 32-page PDF `337fad138a3f…`, reading copy `bf068d67e68c…`  | **working candidate, not a published revision**                             |
+
+| Corpus                                                              | Fingerprint                                                        |
+| :------------------------------------------------------------------ | :----------------------------------------------------------------- |
+| As imported on 2026-11-27 (DEMO, evidence pilot, literature review) | `054dbede81142484221121055c5fb9dfd2a5a5d23591d7a3d95f63c5a293417a` |
+| In use since the revisions                                          | `4f7e4c918e2c428051084b2cbd893a26e87888841e57bf69285f0f0e5bc2751a` |
+
+The other thirteen papers are the import's. `Dynamic Resonance Rooting (Friction
+Mechanism).md` is a different paper and was not revised. A fifth PDF,
+“Field-Modulated Spatial Localization as a Dynamical Variable” (`0d99dfc1b6a4…`),
+matches no entry by title or content, so it replaced nothing and was not added;
+`revisions.json` records it under `unmatched`.
+
+**These are reading copies, not source text.** The text layer of each PDF was read
+by glyph position, and displayed equations and tables were transcribed from the
+rendered pages. Figures are not reproduced, only their captions. Each record states
+its method and limits and names its PDF by SHA-256; the PDFs are not committed. None
+of the PDFs states a licence for its text, and `LICENSE.md` covers only the imported papers. A
+citation of a revision names that PDF, not a `james_library` commit.
+
+**Older records keep their corpus.** A meeting names the fingerprint it was held
+over, and `corpusDocumentsAt` returns those documents. A `P-…` source id names exact
+bytes, so an id approved before a revision still resolves to the version it named.
+A later re-import that changes a replaced entry makes `currentCorpus.ts` refuse the
+revision until it is recorded again:
+
+```sh
+node scripts/run-ts.mjs scripts/import-rain-revisions.ts --from <directory>
+```
+
 ## Verifying the migration
 
 ```sh

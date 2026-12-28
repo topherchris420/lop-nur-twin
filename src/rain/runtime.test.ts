@@ -2,6 +2,8 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { corpusDocumentsAt } from "./currentCorpus.js";
+import revisions from "./data/revisions.json" with { type: "json" };
 import source from "./data/source.json" with { type: "json" };
 import { Refused } from "./errors.js";
 import pinnedMath from "./mathematics/data/openai-math.json" with { type: "json" };
@@ -125,7 +127,7 @@ const demo = JSON.parse(
     join(ROOT, "src", "bethesda", "rain", "fixtures", "demo-meeting.json"),
     "utf8",
   ),
-) as { question: string; meeting_id: string };
+) as { question: string; meeting_id: string; audit: { corpus_sha256: string } };
 
 describe("runtime configuration", () => {
   it("is off when told, and misconfigured by the setting's name otherwise", async () => {
@@ -299,7 +301,7 @@ describe("local runtime", () => {
     expect(typeof identity.rain.dirty).toBe("boolean");
     expect(identity.corpus).toEqual({
       files: source.corpus.files,
-      sha256: source.corpus.fingerprintSha256,
+      sha256: revisions.currentFingerprintSha256,
     });
     expect(identity.meeting_engine).toBe(OFFLINE_ENGINE);
     expect(identity.meeting_generation).toBe("scripted");
@@ -321,12 +323,20 @@ describe("local runtime", () => {
     });
   });
 
-  it("holds the offline meeting in-process: the DEMO question is the DEMO meeting", async () => {
+  it("holds the offline meeting in-process, over the corpus its identity states", async () => {
     const runtime = await RainRuntime.create(options({}));
     const record = runtime.meeting(demo.question, REQUEST);
     expect(record.kind).toBe("meeting");
     if (record.kind !== "meeting") throw new Error("unreachable");
-    expect(record.meeting_id).toBe(demo.meeting_id);
+    expect(record.audit.corpus_sha256).toBe(runtime.identity().corpus.sha256);
+    expect(record.audit.checked).toBeGreaterThan(0);
+    expect(record.audit.verified).toBe(record.audit.checked);
+    // The DEMO was held over the papers as imported; the same question over the
+    // revised ones is another meeting, and the DEMO's corpus is still here.
+    expect(demo.audit.corpus_sha256).toBe(source.corpus.fingerprintSha256);
+    expect(record.audit.corpus_sha256).not.toBe(demo.audit.corpus_sha256);
+    expect(record.meeting_id).not.toBe(demo.meeting_id);
+    expect(corpusDocumentsAt(demo.audit.corpus_sha256)).toHaveLength(17);
     expect(record.request_id).toBe(REQUEST);
     expect(record.engine).toBe(OFFLINE_ENGINE);
     expect(record.generation).toBe("scripted");

@@ -1195,8 +1195,10 @@ try {
           c.rain().filter((p) => p === "/api/rain/meeting").length === 1,
       );
       check(
-        "LIVE: the DEMO question gives the DEMO meeting, word for word, by id",
-        t.includes(demoMeeting.meeting_id),
+        "LIVE: the DEMO question, asked of the revised papers, gives a meeting of its own",
+        t.includes(identity.corpus.sha256.slice(0, 16)) &&
+          identity.corpus.sha256 !== demoMeeting.audit.corpus_sha256 &&
+          !t.includes(demoMeeting.meeting_id),
       );
     }
     const { sha: liveSha, prefix: livePrefix } = await authorize(c);

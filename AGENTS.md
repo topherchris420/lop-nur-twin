@@ -1497,6 +1497,15 @@ world state; recorded observations become evidence.**
   time in `source.json`; `validate-bethesda.ts` checks every hash. The same
   discovery rules (`corpus.ts`) decide what counts as a paper on import and at
   run time.
+- **A revised paper goes beside the import, never into it.**
+  `scripts/import-rain-revisions.ts` writes `data/revisions.json`: each revised
+  paper with the PDF it was read from (SHA-256), the entry it replaces, its
+  draft status and the limits of its reading copy. `currentCorpus.ts` lays those
+  over `corpus.json`, and new meetings and research read the result. Anything
+  recorded earlier is checked with `corpusDocumentsAt(<its fingerprint>)`; the
+  DEMO, the evidence pilot and the literature review stay on the import. Never
+  cite a revision at a `james_library` commit, and keep a draft's label where it
+  is cited.
 - **Secrets reach the runtime by value.** Only `api/rain/_config.ts` and
   `vite.config.ts` read `RAIN_LLM_API_KEY`, `RAIN_REGISTRY_SECRET` (and, for
   Jev, `TYPESAFE_API_KEY`); nothing under `src/rain/` names a credential or

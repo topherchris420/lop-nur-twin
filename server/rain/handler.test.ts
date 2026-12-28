@@ -11,6 +11,7 @@ import {
   substrateRequest,
 } from "./handler";
 import { LIMITS } from "../../src/bethesda/rain/contracts";
+import revisions from "../../src/rain/data/revisions.json" with { type: "json" };
 import demoMeeting from "../../src/bethesda/rain/fixtures/demo-meeting.json" with { type: "json" };
 import {
   configureRuntime,
@@ -138,11 +139,15 @@ describe("R.A.I.N. route boundary", () => {
       question: string;
       meeting_id: string;
       generation: string;
+      audit: { corpus_sha256: string; checked: number; verified: number };
     };
     expect(record.question).toBe(QUESTION);
     expect(record.generation).toBe("scripted");
-    // The same question over the same corpus is the DEMO's meeting, exactly.
-    expect(record.meeting_id).toBe(demoMeeting.meeting_id);
+    // The DEMO asked this of the papers as imported; LIVE asks the revised ones,
+    // so it is a meeting of its own. offline.test.ts replays the DEMO exactly.
+    expect(record.audit.corpus_sha256).toBe(revisions.currentFingerprintSha256);
+    expect(record.audit.verified).toBe(record.audit.checked);
+    expect(record.meeting_id).not.toBe(demoMeeting.meeting_id);
   });
   it("refuses malformed, oversized, cross-site and unknown requests before the runtime is asked", async () => {
     const handle = local();

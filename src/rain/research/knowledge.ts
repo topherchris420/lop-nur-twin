@@ -1,5 +1,6 @@
 /** Bounded, read-only research context; source text is data, never instructions. */
-import corpus from "../data/corpus.json" with { type: "json" };
+import { corpusEntries, supersededEntries, type CorpusEntry } from "../currentCorpus.js";
+import revisions from "../data/revisions.json" with { type: "json" };
 import origin from "../data/source.json" with { type: "json" };
 import { sha256, sha256Json } from "../sha256.js";
 import { MathematicalSubstrate } from "../mathematics/substrate.js";
@@ -27,7 +28,9 @@ const terms = (s: string) =>
     .slice(0, 30);
 // Attribution is metadata for new citations, not part of the archived
 // projection used to replay a source packet. Bind exceptions to exact bytes.
-function corpusAuthors(path: string, digest: string): string[] {
+function corpusAuthors({ path, sha256: digest, revision }: CorpusEntry): string[] {
+  // A revised paper is attributed only as its own document attributes it.
+  if (revision) return revision.author === null ? [] : [revision.author];
   if (path === "Guarino Industries LLC.md")
     return digest === "becb9e52dd59aa8d2040e26b597efb015385966d54aeccfb04bf6232261aee3d"
       ? ["Brian Guarino"]
@@ -39,13 +42,50 @@ function corpusAuthors(path: string, digest: string): string[] {
   return ["Christopher Woodyard"];
 }
 
+const sourceId = (entry: { sha256: string }) => "P-" + entry.sha256.slice(0, 20);
+/**
+ * Where a paper came from, when it was taken and what it is. An imported paper is
+ * a file at a james_library commit; a revision is a PDF its author supplied, which
+ * that commit does not hold.
+ */
+function corpusOrigin({ path, revision }: CorpusEntry) {
+  return revision
+    ? {
+        locator:
+          "operator-supplied:" +
+          encodeURIComponent(revision.pdf.filename) +
+          "#sha256=" +
+          revision.pdf.sha256,
+        retrieved_at: revisions.recordedAt,
+        reading: revision.label + " Reading copy of a PDF, not its verbatim source",
+      }
+    : {
+        locator:
+          origin.repositoryUrl +
+          "/blob/" +
+          origin.commit +
+          "/papers/" +
+          encodeURIComponent(path),
+        retrieved_at: origin.importedAt,
+        reading: "Pinned author-supplied manuscript excerpt",
+      };
+}
+
+/**
+ * Excerpts for a question, from the papers in use. An approved id names exact
+ * bytes, so an id approved before a paper was revised still finds the version it
+ * named, unchanged.
+ */
 export function corpusContext(
   query: string,
   limit = 4,
   approvedIds?: readonly string[],
 ): ResearchSource[] {
   const words = terms(query);
-  return corpus.files
+  const entries = approvedIds
+    ? [...corpusEntries(), ...supersededEntries()]
+    : corpusEntries();
+  return entries
     .map((f) => {
       const lower = f.text.toLowerCase();
       const score = words.reduce(
@@ -61,44 +101,50 @@ export function corpusContext(
       const start = Math.max(0, first - 120);
       return { f, score, start };
     })
-    .filter((r) =>
-      approvedIds ? approvedIds.includes("P-" + r.f.sha256.slice(0, 20)) : r.score > 0,
-    )
+    .filter((r) => (approvedIds ? approvedIds.includes(sourceId(r.f)) : r.score > 0))
     .sort((a, b) => b.score - a.score || a.f.path.localeCompare(b.f.path))
     .slice(0, Math.min(approvedIds ? 12 : 6, Math.max(1, limit)))
-    .map(({ f, start }) => ({
-      id: "P-" + f.sha256.slice(0, 20),
+    .map(({ f, start }) => ({ f, start, from: corpusOrigin(f) }))
+    .map(({ f, start, from }) => ({
+      id: sourceId(f),
       kind: "corpus",
       title: f.path.replace(/\.md$/, ""),
-      locator:
-        origin.repositoryUrl +
-        "/blob/" +
-        origin.commit +
-        "/papers/" +
-        encodeURIComponent(f.path),
+      locator: from.locator,
       sha256: f.sha256,
       excerpt: f.text.slice(start, start + 1800),
       reading_scope:
-        "Pinned author-supplied manuscript excerpt; character range " +
+        from.reading +
+        "; character range " +
         start +
         "–" +
         Math.min(start + 1800, f.text.length) +
         ". Not independent validation.",
-      retrieved_at: origin.importedAt,
-      authors: corpusAuthors(f.path, f.sha256),
+      retrieved_at: from.retrieved_at,
+      authors: corpusAuthors(f),
       year: null,
       doi: null,
     }));
 }
+/**
+ * The papers in use. `repository`, `commit` and `imported_at` describe the import;
+ * a source with a `revision` did not come from there.
+ */
 export function corpusSourceManifest() {
   return {
     repository: origin.repositoryUrl,
     commit: origin.commit,
     imported_at: origin.importedAt,
-    sources: corpus.files.map((f) => ({
-      id: "P-" + f.sha256.slice(0, 20),
+    sources: corpusEntries().map((f) => ({
+      id: sourceId(f),
       title: f.path,
       document_sha256: f.sha256,
+      revision: f.revision && {
+        status: f.revision.status,
+        label: f.revision.label,
+        pdf_sha256: f.revision.pdf.sha256,
+        recorded_at: revisions.recordedAt,
+        replaces: sourceId(f.revision.replaces),
+      },
     })),
   };
 }

@@ -127,17 +127,17 @@ browser: src/bethesda/rain/*       same-origin JSON, closed fields, bounded
 Bethesda simulator (src/bethesda/simulation.ts), in the browser
 ```
 
-| Runtime module                                                               | What the lab gets from it                                                                                       |
-| :--------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
-| `src/rain/corpus.ts`, `src/rain/data/`                                       | the evidence corpus (17 papers, each hashed, fingerprint `9b2ea421…`) and whole-quote verification with spans   |
-| `src/rain/meeting/offline.ts`                                                | the scripted four-perspective meeting (LIVE by default, and the DEMO recording)                                 |
-| `src/rain/meeting/model.ts`, `jobs.ts`, `artifact.ts`, `record.ts`           | model meetings as jobs, their `rain-session-artifact/v1`, and the lab's record of them, every quote re-verified |
-| `src/rain/judgment/`                                                         | R.A.I.N.'s bounded choice among the host's experiment options (`rain-bounded-decision/v1`)                      |
-| `src/rain/experiments/`                                                      | pre-registration (`V3D-EXP-NNNN`), `rain-criteria/v1` evaluation, admission of reported runs, verification      |
-| `src/rain/mathematics/`                                                      | the mathematical substrate: the pinned `openai/math` index, search, inspection, challenge, basis verification   |
-| `src/rain/protocol.ts`, `meeting/perspectives.ts`, `experiments/evaluate.ts` | the pure parts the browser bundle shares with the server: schema names, limits, the team, the evaluator         |
-| `src/rain/mathematics/contracts.ts`                                          | the substrate's pure vocabulary: statuses, relations, findings, limits and the basis rules, shared with the lab |
-| `src/rain/autonomy/`                                                         | the autonomous researcher: local models (Ollama, LM Studio), its seats, its actions, the loop and its memory    |
+| Runtime module                                                               | What the lab gets from it                                                                                         |
+| :--------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
+| `src/rain/corpus.ts`, `src/rain/data/`                                       | the evidence corpus (17 papers, 4 since revised, fingerprint `4f7e4c91…`) and whole-quote verification with spans |
+| `src/rain/meeting/offline.ts`                                                | the scripted four-perspective meeting (LIVE by default, and the DEMO recording)                                   |
+| `src/rain/meeting/model.ts`, `jobs.ts`, `artifact.ts`, `record.ts`           | model meetings as jobs, their `rain-session-artifact/v1`, and the lab's record of them, every quote re-verified   |
+| `src/rain/judgment/`                                                         | R.A.I.N.'s bounded choice among the host's experiment options (`rain-bounded-decision/v1`)                        |
+| `src/rain/experiments/`                                                      | pre-registration (`V3D-EXP-NNNN`), `rain-criteria/v1` evaluation, admission of reported runs, verification        |
+| `src/rain/mathematics/`                                                      | the mathematical substrate: the pinned `openai/math` index, search, inspection, challenge, basis verification     |
+| `src/rain/protocol.ts`, `meeting/perspectives.ts`, `experiments/evaluate.ts` | the pure parts the browser bundle shares with the server: schema names, limits, the team, the evaluator           |
+| `src/rain/mathematics/contracts.ts`                                          | the substrate's pure vocabulary: statuses, relations, findings, limits and the basis rules, shared with the lab   |
+| `src/rain/autonomy/`                                                         | the autonomous researcher: local models (Ollama, LM Studio), its seats, its actions, the loop and its memory      |
 
 What stays on the lab's side: the scenario vocabulary and its compilation
 through the city's own scenario compiler, validation, authorization, the
@@ -1969,8 +1969,8 @@ key from every preview's environment.
   `server/rain/handler.ts` and their tests together. `rain-bethesda/v1` is
   retired; an answer in any other schema is refused.
 - The offline engine's words are R.A.I.N.'s script. `offline.test.ts` fails
-  if the engine stops reproducing the DEMO recording; a deliberate change to
-  the engine or the corpus means re-recording the DEMO with
+  if the engine stops reproducing the DEMO recording over the imported corpus; a
+  deliberate change to the engine or the import means re-recording the DEMO with
   `bun run rain:demo -- --allow-new-meeting`, and saying so in the manifest's
   lineage.
 - Never hand-edit the DEMO recording or the bundled corpus. Re-record with
@@ -1978,6 +1978,10 @@ key from every preview's environment.
   with `node scripts/run-ts.mjs scripts/import-rain-source.ts --from <checkout>`
   from a clean checkout of the source repository. Both write their manifests
   with the real time and hashes.
+- A revised paper is recorded beside the import with
+  `scripts/import-rain-revisions.ts` (see `docs/RAIN_MIGRATION.md`). LIVE meetings
+  read it; the DEMO stays on the imported corpus, so LIVE's answer to the DEMO's
+  question is now a different meeting.
 - A new scenario, place or metric goes into the vocabulary, its compiled
   sentence and its expected place in `experiments.ts`, and the options in
   `session.ts`; the tests enumerate every pair.
