@@ -9,6 +9,7 @@ import {
   type CollisionWorld,
 } from "../physics/collisionWorld";
 import { CharacterAnimator } from "./animation";
+import { Ragdoll } from "./ragdoll";
 import { buildSoldier, type SoldierModel } from "./soldier";
 import { buildHeldWeapon, type HeldWeaponModel } from "./heldWeapon";
 import { B } from "./rig";
@@ -39,6 +40,8 @@ interface Visual {
   /** The weapon id the held model was built for, so swaps rebuild it. */
   weaponId: string;
   animator: CharacterAnimator;
+  /** Has the body from the moment of death until the actor respawns. */
+  ragdoll: Ragdoll;
 }
 
 interface Bound {
@@ -54,6 +57,7 @@ const _quat = new THREE.Quaternion();
 const _euler = new THREE.Euler();
 const _cameraFlat = new THREE.Vector3();
 const _shimmer = new THREE.Vector3();
+const _unshifted = new THREE.Vector3();
 
 export class CharacterManager {
   readonly group = new THREE.Group();
@@ -118,7 +122,42 @@ export class CharacterManager {
     // plane, so a soldier on a slope stands on it instead of through it.
     animator.groundAt = this.sampleGround;
     animator.reset(actor);
-    return { model, weapon, weaponId: actor.weaponId, animator };
+    const ragdoll = new Ragdoll(this.world);
+    return { model, weapon, weaponId: actor.weaponId, animator, ragdoll };
+  }
+
+  /**
+   * Pose one body for this frame: the animator's while it lives, the ragdoll's
+   * once it does not. `offset` is how far from the simulation it is drawn.
+   */
+  private pose(
+    visual: Visual,
+    actor: Actor,
+    dt: number,
+    detail: boolean,
+    offset: THREE.Vector3,
+  ): void {
+    const { model, animator, ragdoll } = visual;
+    if (actor.alive) {
+      ragdoll.stop();
+      model.group.position.copy(actor.position).add(offset);
+      animator.update(model.bones, model.group, actor, dt, detail);
+      // From the group down: the ragdoll starts from these matrices, and the
+      // group's own is a frame old until the scene is next drawn.
+      model.group.updateMatrixWorld(true);
+      ragdoll.track(model.bones, offset, dt);
+      return;
+    }
+    // Killed before it was ever drawn: fall from where it stood.
+    if (!ragdoll.active && !ragdoll.tracked) {
+      model.group.position.copy(actor.position).add(offset);
+      model.group.updateMatrixWorld(true);
+      ragdoll.track(model.bones, offset, dt);
+    }
+    if (!ragdoll.active) ragdoll.begin(actor, model.bones, visual.weapon.mesh);
+    ragdoll.step(dt, detail);
+    ragdoll.pose(model.bones, model.group, offset);
+    model.group.updateMatrixWorld(true);
   }
 
   remove(actorId: number): void {
@@ -175,31 +214,17 @@ export class CharacterManager {
         visual.weaponId = actor.weaponId;
         visual.model.bones[B.weapon]!.add(visual.weapon.mesh);
       }
-      // A dead actor drops the weapon from view rather than clipping it
-      // through the ground as the body folds.
-      visual.weapon.mesh.visible = actor.alive;
-
       // Drawn where the heat shimmer shows it, not where it is: the hitboxes
       // above stay on the simulation. See world/mirage.ts.
-      visual.model.group.position
-        .copy(actor.position)
-        .add(
-          mirageOffset(camera.position, actor.position, actor.id, game.time, _shimmer),
-        );
+      mirageOffset(camera.position, actor.position, actor.id, game.time, _shimmer);
       // Per-foot ground sampling and the off-hand IK only read at close range,
       // and the ground sampler is the most expensive thing in the pose.
-      visual.animator.update(
-        visual.model.bones,
-        visual.model.group,
-        actor,
-        step,
-        distance < 45,
-      );
-      visual.model.bones[B.root]!.updateMatrixWorld(true);
+      this.pose(visual, actor, step, distance < 45, _shimmer);
 
       // Shadows are the most expensive thing a character does; only the ones
-      // close enough for their shadow to be legible cast at all.
-      const cast = distance < 60 && actor.alive;
+      // close enough for their shadow to be legible cast at all. The dead cast
+      // one too: a body with no shadow floats.
+      const cast = distance < 60;
       if (visual.model.mesh.castShadow !== cast) visual.model.mesh.castShadow = cast;
       visual.model.group.visible = distance < 420;
     }
@@ -248,9 +273,7 @@ export class CharacterManager {
     const visual = this.bound.get(actorId)?.visual;
     if (!visual) return;
     const actor = this.bound.get(actorId)!.actor;
-    visual.model.group.position.copy(actor.position);
-    visual.animator.update(visual.model.bones, visual.model.group, actor, dt, detail);
-    visual.model.group.updateMatrixWorld(true);
+    this.pose(visual, actor, dt, detail, _unshifted);
   }
 
   /** Total triangles across live characters, for the statistics readout. */

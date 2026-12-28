@@ -9,6 +9,14 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Added
 
+- Ragdolls in Blacksite. A soldier who is killed falls as a jointed body, from
+  the pose and speed he died with, and lies on whatever he lands on. His rifle
+  drops beside him. It replaces one canned topple. The design follows Jolt
+  Physics.
+- Bots in Blacksite steer round buildings and round each other, with the crowd
+  avoidance of Recast Navigation ported to TypeScript. Over 22 one-minute
+  matches hard wall hits went from 158 to none, and bots walking into each other
+  from 68 to none. The same seed plays a different match than it did before.
 - An arrival. A first visit to the twin opens on the airfield, with the camera
   coming down over the apron and the instruments folded away: what the place is,
   a guide, and doors to Blacksite, Bethesda, Noeterra and ECHO. The view can be
