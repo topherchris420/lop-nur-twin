@@ -21,6 +21,7 @@ const Curiosity = lazy(() => import("./Curiosity"));
 const NocaAudit = lazy(() => import("./NocaAudit"));
 const Palimpsest = lazy(() => import("./Palimpsest"));
 const ResearchGraph = lazy(() => import("./ResearchGraph"));
+const VerificationWorkbench = lazy(() => import("./VerificationWorkbench"));
 const CreativeExhibition = lazy(() => import("./CreativeExhibition"));
 const UrbanStudio = lazy(() => import("./UrbanStudio"));
 const Observatory = lazy(() => import("./Observatory"));
@@ -338,7 +339,9 @@ export function ResearchCommons(props: Props) {
     [seat, choose] = useState<Perspective>("James"),
     [draft, write] = useState(""),
     [noteRef, cite] = useState(0),
-    [instrument, selectInstrument] = useState<"survey" | "sheet" | "graph">("survey"),
+    [instrument, selectInstrument] = useState<
+      "survey" | "sheet" | "graph" | "verification"
+    >("survey"),
     [index, chooseSystem] = useState(1);
   function openSheet() {
     selectInstrument("sheet");
@@ -667,6 +670,12 @@ export function ResearchCommons(props: Props) {
                     Ten-second worksheet
                   </button>
                   <button
+                    aria-pressed={instrument === "verification"}
+                    onClick={() => selectInstrument("verification")}
+                  >
+                    Verification workbench
+                  </button>
+                  <button
                     aria-pressed={instrument === "graph"}
                     onClick={() => selectInstrument("graph")}
                   >
@@ -684,7 +693,13 @@ export function ResearchCommons(props: Props) {
                   · Host-written, offline parity and graph instruments. No model or live
                   study.
                 </p>
-                {instrument === "graph" ? (
+                {instrument === "verification" ? (
+                  <Suspense
+                    fallback={<p role="status">Opening verification workbench…</p>}
+                  >
+                    <VerificationWorkbench />
+                  </Suspense>
+                ) : instrument === "graph" ? (
                   <Suspense fallback={<p role="status">Opening the research graph…</p>}>
                     <ResearchGraph />
                   </Suspense>

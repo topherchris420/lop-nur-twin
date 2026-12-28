@@ -345,6 +345,8 @@ Use `bun run test:fast` for the fast unit tests or `bun run test:run` for the fu
 
 [Version pin](package.json) · [Validation](docs/VALIDATION.md) · [Recreate the screenshots](docs/media/readme/GALLERY.md#retaking-the-screenshots)
 
+[Verification workbench](docs/RAIN_VERIFICATION_WORKBENCH.md) · Record a matched engineering comparison and retain review snapshots before asking for human approval.
+
 </details>
 
 To [self-host from this checkout](docs/DEPLOYMENT.md#self-hosting), run `docker compose up -d --build`. See the [full setup guide](docs/GETTING_STARTED.md) for optional features or check [GitHub Releases](https://github.com/topherchris420/lop-nur-twin/releases) for packaged downloads.

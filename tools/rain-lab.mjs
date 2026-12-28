@@ -421,6 +421,70 @@ try {
         )?.disabled === true,
     ),
   );
+  // The engineering desk must never convert a prettier metric into a passing
+  // review, and it must not grant authority or touch the runtime.
+  {
+    await a.click("R.A.I.N. Open Studio · Research commons");
+    await a.page.waitForSelector('dialog[open] nav[aria-label="Research commons"]');
+    await a.click("Workbench");
+    await a.page.waitForSelector('[aria-label="Workbench instruments"]');
+    await a.click("Verification workbench");
+    await a.waitFor(() =>
+      document.body.innerText.includes("Freeze plan before measuring"),
+    );
+    const requestStart = a.log.rainRequests.length;
+    await a.click("Freeze plan before measuring");
+    await a.waitFor(() => document.body.innerText.includes("Complete every field"));
+    await a.click("Open synthetic example");
+    await a.waitFor(() =>
+      document.body.innerText.includes("Blocked: a reported check or measurement failed"),
+    );
+    check(
+      "verification desk keeps the improved synthetic metric blocked",
+      (await a.text()).includes("Baseline median 105 ms; candidate median 86 ms"),
+    );
+    await a.click("Record review snapshot (0/8)");
+    await a.waitFor(() =>
+      document.body.innerText.includes("Record review snapshot (1/8)"),
+    );
+    await a.page.select(
+      'select[aria-label="Failure and boundary paths outcome"]',
+      "pass",
+    );
+    await a.waitFor(() =>
+      document.body.innerText.includes(
+        "Incomplete: evidence or review requirements remain",
+      ),
+    );
+    const report = await a.page.evaluate(() => {
+      const el = [...document.querySelectorAll("textarea")].find(
+        (t) => t.readOnly && t.value.includes("rain-engineering-review/v1"),
+      );
+      return JSON.parse(el.value);
+    });
+    check(
+      "verification desk retains failed snapshot and never grants authority",
+      report.snapshots.length === 1 &&
+        report.snapshots[0].checklist.find((row) => row.id === "failure").status ===
+          "fail" &&
+        report.current.disposition === "incomplete" &&
+        report.current.grantsAuthority === false &&
+        report.current.scientificEvidence === false,
+    );
+    await a.axe("verification workbench");
+    await a.click("Clear / start new review");
+    await a.waitFor(() =>
+      document.body.innerText.includes("Freeze plan before measuring"),
+    );
+    check(
+      "verification desk clears and never sends a write request",
+      !(await a.text()).includes("Synthetic example · invented measurements") &&
+        a.log.rainRequests
+          .slice(requestStart)
+          .every((r) => r.method === "GET" && !r.hasBody),
+    );
+    await a.page.locator('[aria-label="Close studio"]').click();
+  }
   await a.click("Replay the recorded meeting (DEMO)");
   await a.waitFor(() => document.body.innerText.includes("PRERECORDED · DEMO"));
   const staged = await resonance(a);
