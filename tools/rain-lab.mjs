@@ -430,6 +430,46 @@ try {
   {
     await a.click("R.A.I.N. Open Studio · Research commons");
     await a.page.waitForSelector('dialog[open] nav[aria-label="Research commons"]');
+    const beforeExchange = a.log.rainRequests.length;
+    await a.click("Exchange");
+    await a.page.waitForSelector(".rx-main", { visible: true });
+    await a.page.select(".rx aside select", "Mannahatta");
+    await a.waitFor(() =>
+      document.querySelector(".rx-intro")?.innerText.includes("site visit"),
+    );
+    await a.page.evaluate(() =>
+      document.querySelector(".rx-main > .rx-source summary").click(),
+    );
+    check(
+      "Exchange retains the adverse flood comparison",
+      (await a.text()).includes("NOT SUPPORTED."),
+    );
+    await a.axe("Research Exchange");
+    await a.click("Share");
+    await a.click("Download question");
+    const exchangeFile = JSON.parse(await a.saved("rain-question-"));
+    check(
+      "the question cites both projects without granting authority",
+      exchangeFile.authorizes_execution === false &&
+        exchangeFile.scientificEvidence === false &&
+        exchangeFile.passages.some((r) => r.project === "Mannahatta") &&
+        exchangeFile.passages.some((r) => r.project === "DRR"),
+    );
+    await a.click("Prepare notebook draft");
+    await a.page.waitForSelector(".cq textarea");
+    const draft = await a.page.evaluate(() => [
+      document.querySelector(".cq textarea").value,
+      document.querySelector(".cq select").value,
+    ]);
+    check(
+      "Exchange opens only an editable offline brief with the selected reading",
+      draft[0] === exchangeFile.discussion.topic.question &&
+        draft[1] === "gates" &&
+        (await a.text()).includes("Authorize offline notebook") &&
+        a.log.rainRequests
+          .slice(beforeExchange)
+          .every((r) => r.method === "GET" && !r.hasBody),
+    );
     await a.click("Workbench");
     await a.page.waitForSelector('[aria-label="Workbench instruments"]');
     await a.click("Verification workbench");

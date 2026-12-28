@@ -222,8 +222,13 @@ const draft: Brief = {
   objective: "How should a reconstruction miss change the claim we would test next?",
   reading: "miss",
 };
-function Setup({ start }: { start: (s: CuriositySession) => void }) {
-  const [brief, edit] = useState(draft),
+type Seed = Pick<Brief, "objective" | "reading"> & { digest: string };
+function Setup({ start, seed }: { start: (s: CuriositySession) => void; seed?: Seed }) {
+  const [brief, edit] = useState(
+      seed
+        ? { ...draft, id: seed.digest, objective: seed.objective, reading: seed.reading }
+        : draft,
+    ),
     [mode, select] = useState("Notebook");
   const demo = mode === "Walkthrough";
   const current = demo ? exercise : brief;
@@ -274,6 +279,12 @@ function Setup({ start }: { start: (s: CuriositySession) => void }) {
                 : "Human entries · Evidence optional"}
             </small>
             <h4>{demo ? "Follow a disagreement" : "Start with a question"}</h4>
+            {!demo && seed && (
+              <p className="cq-muted">
+                Draft from Exchange question {seed.digest.slice(0, 12)}. Review this
+                editable draft. The original notes stay in Exchange.
+              </p>
+            )}
             {demo ? (
               <>
                 <p>{exercise.objective}</p>
@@ -662,7 +673,7 @@ function Desk({ session, reset }: { session: CuriositySession; reset: () => void
   );
 }
 
-export default function Curiosity() {
+export default function Curiosity({ seed }: { seed?: Seed }) {
   const [session, set] = useState<CuriositySession | null>(null);
   useEffect(() => () => session?.stop(), [session]);
   return (
@@ -671,7 +682,7 @@ export default function Curiosity() {
       {session ? (
         <Desk session={session} reset={() => set(null)} />
       ) : (
-        <Setup start={set} />
+        <Setup start={set} seed={seed} />
       )}
     </div>
   );

@@ -17,6 +17,7 @@ import type { Snapshot, Turn } from "./studioProtocol";
 import type { Institution } from "./institution";
 import type { Room } from "./Palimpsest";
 
+const ResearchExchange = lazy(() => import("./ResearchExchange"));
 const Curiosity = lazy(() => import("./Curiosity"));
 const NocaAudit = lazy(() => import("./NocaAudit"));
 const Palimpsest = lazy(() => import("./Palimpsest"));
@@ -30,6 +31,7 @@ const StudioWorks = lazy(() => import("./ObservatoryRecord"));
 type View =
   | "Board"
   | "Observatory"
+  | "Exchange"
   | "Curiosity"
   | "NOCA Audit"
   | "Notebooks"
@@ -332,6 +334,12 @@ export function ResearchCommons(props: Props) {
   const journal = !s && props.record ? shelf.observatory : undefined;
   const [arriveAt, trace] = useState<number | null>(null);
   const [room, changeRoom] = useState<Room | null>(null);
+  const [exchangeVisited, visitExchange] = useState(false);
+  const [notebookSeed, prepareNotebook] = useState<{
+    objective: string;
+    reading: string | null;
+    digest: string;
+  }>();
   const [urbanVisited, visitUrban] = useState(false);
   const [view, change] = useState<View>(
       journal && props.initial ? props.initial : "Board",
@@ -355,6 +363,8 @@ export function ResearchCommons(props: Props) {
   function open(v: View) {
     trace(null);
     if (v === "Palimpsest" && room === null) changeRoom("Instrument");
+    if (v === "Exchange") visitExchange(true);
+    if (v !== "Curiosity") prepareNotebook(undefined);
     if (v === "Urban Studio") visitUrban(true);
     change(v);
     document.querySelector(".os[open]")?.scrollTo(0, 0);
@@ -368,6 +378,7 @@ export function ResearchCommons(props: Props) {
     : [
         "Board",
         ...(journal ? ["Observatory" as const] : []),
+        "Exchange",
         "Curiosity",
         "NOCA Audit",
         ...sections.slice(1),
@@ -388,27 +399,41 @@ export function ResearchCommons(props: Props) {
           </button>
         ))}
         <small>
-          {view === "NOCA Audit"
-            ? "External receipt · Offline"
-            : view === "Curiosity"
-              ? "Offline · No model"
-              : view === "Observatory"
-                ? "Offline demonstration"
-                : view === "Palimpsest"
-                  ? "Interactive study"
-                  : view === "Urban Studio"
-                    ? "Scripted designs"
-                    : view === "Gallery" && !s
-                      ? "External art + scripted companion"
-                      : !s && view === "Workbench" && instrument === "graph"
-                        ? "Synthetic research graph"
-                        : sourceOf(s)}
+          {view === "Exchange"
+            ? "Offline · Questions only"
+            : view === "NOCA Audit"
+              ? "External receipt · Offline"
+              : view === "Curiosity"
+                ? "Offline · No model"
+                : view === "Observatory"
+                  ? "Offline demonstration"
+                  : view === "Palimpsest"
+                    ? "Interactive study"
+                    : view === "Urban Studio"
+                      ? "Scripted designs"
+                      : view === "Gallery" && !s
+                        ? "External art + scripted companion"
+                        : !s && view === "Workbench" && instrument === "graph"
+                          ? "Synthetic research graph"
+                          : sourceOf(s)}
         </small>
       </nav>
       {!s && room && (
         <div hidden={view !== "Palimpsest"}>
           <Suspense fallback={<p role="status">Opening The Palimpsest…</p>}>
             <Palimpsest active={view === "Palimpsest"} room={room} change={changeRoom} />
+          </Suspense>
+        </div>
+      )}
+      {!s && exchangeVisited && (
+        <div hidden={view !== "Exchange"}>
+          <Suspense fallback={<p role="status">Opening the Exchange…</p>}>
+            <ResearchExchange
+              openNotebook={(seed) => {
+                prepareNotebook(seed);
+                open("Curiosity");
+              }}
+            />
           </Suspense>
         </div>
       )}
@@ -427,7 +452,7 @@ export function ResearchCommons(props: Props) {
         )}
         {!s && view === "Curiosity" && (
           <Suspense fallback={<p role="status">Opening the notebook…</p>}>
-            <Curiosity />
+            <Curiosity seed={notebookSeed} />
           </Suspense>
         )}
         {view === "Observatory" && journal && props.record && (
@@ -507,6 +532,15 @@ export function ResearchCommons(props: Props) {
               ))}
             </section>
             <aside>
+              {!s && (
+                <button className="rc-observe" onClick={() => open("Exchange")}>
+                  <span>Open questions · Offline</span>
+                  <b>
+                    Research Exchange <span aria-hidden="true">↗</span>
+                  </b>
+                  Compare project sources and share a question before designing a study.
+                </button>
+              )}
               {!s && (
                 <button className="rc-observe" onClick={() => open("Curiosity")}>
                   <span>Experimental · Offline</span>
