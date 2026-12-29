@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://lop-nur-twin.vercel.app/?tour=1"><strong>Open the twin</strong></a> ·
   <a href="#02-explore-the-worlds">Worlds</a> ·
+  <a href="https://lop-nur-twin.vercel.app/research-intelligence/">Research observatory</a> ·
   <a href="https://lop-nur-twin.vercel.app/film/sleeve/">What the Sleeve Heard</a> ·
   <a href="#07-run-locally">Run&nbsp;locally</a>
 </p>
