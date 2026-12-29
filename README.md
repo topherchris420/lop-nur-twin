@@ -118,6 +118,30 @@ On the evening of 18 November 2026 the observer recorded Eva asleep on the warm 
 
 </details>
 
+### R.A.I.N. Lab
+
+**A laboratory for questions that do not belong to one discipline.**
+
+Inspired by the research cultures of Bell Labs and Xerox PARC, R.A.I.N.
+(Recursive Architecture of Intelligent Nexus) is Vers3Dynamics’ experimental
+digital research laboratory, housed within the world of Lop Nur Twin.
+
+A question in mathematics might become a musical composition. A painting might
+reveal an assumption in an experiment. An unsuccessful measurement might become
+the beginning of an entirely different investigation.
+
+James, Jasmine, Luca and Elena bring complementary research perspectives to a
+shared record of discoveries, disagreements and failures. Visitors can open the
+research commons, inspect recorded evidence and follow model-free
+demonstrations. Separately authorized model-driven sessions extend that
+process within explicit research bounds. Ideas can be proposed; evidence
+determines what holds, and people retain authority over experiments.
+
+[**Visit the lab showcase**](https://rainlabteam.vercel.app/) ·
+[Try the Commons Observatory](docs/RAIN_OBSERVATORY.md#try-one-visit) ·
+[Research program](docs/RAIN_RESEARCH_PROGRAM.md) ·
+[The creative archive](docs/media/rain-lab-creative/README.md)
+
 ### R.A.I.N. Research Observatory
 
 **Can an error estimate stand if a step it relies on fails?**
