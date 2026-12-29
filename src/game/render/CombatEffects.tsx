@@ -27,7 +27,12 @@ import { HeatHazeEffect } from "./heatHaze";
 import { mirageState } from "../world/mirage";
 import { game } from "../core/gameState";
 import { useGameStore } from "../core/gameStore";
+import { B } from "../characters/rig";
+import { rigState } from "../pilot/rigState";
 import { AerialPerspectiveEffect } from "./aerialPerspective";
+import { BODYCAM_DISTORTION, bodycamLens, rollingShutterSkew } from "./bodycamLens";
+import { BodycamLensEffect } from "./bodycamLensEffect";
+import { FaceMosaicEffect } from "./faceMosaic";
 import { EyeAdaptationPass } from "./eyeAdaptation";
 import { groundAmbientOcclusion } from "./groundedAO";
 import { CameraJitter, JitteredRenderPass, TemporalAAPass } from "./temporalAA";
@@ -56,6 +61,10 @@ import {
  *     -> Vignette               natural optical corner falloff
  *     -> SMAA                   edges of the weapon, which temporal AA cannot follow
  *     -> LensArtifacts          light chromatic aberration + film grain
+ *
+ * Through the body camera (`?bodycam=0` for the clean lens), FaceMosaic runs on
+ * the world before the weapon, BodycamLens takes LensArtifacts' place, and
+ * `BODYCAM` below lays its grade over `LOOK`.
  *
  * The grade is a confident one on purpose. Scene-linear sunlit sand is ~0.42
  * and its shade ~0.08: exposure puts the sand near 0.5 display and the shade
@@ -135,6 +144,64 @@ const LOOK = {
   },
 } as const;
 
+/**
+ * What a body camera changes. A small sensor behind a plastic lens: it holds
+ * fewer stops than an eye, so the sky clips and shade goes black; its iris is
+ * strong but late, so stepping out of a hangar whites the picture out before it
+ * settles; its colour is thin and a little cold. No anamorphic streaks: those
+ * belong to cinema glass.
+ */
+const BODYCAM = {
+  day: {
+    exposure: 0.56,
+    adaptation: { key: 0.39, strength: 0.68, range: [-1.5, 1.35], rates: [1.5, 0.8] },
+    slope: 1.26,
+    power: 1.24,
+    saturation: 0.8,
+    logContrast: 1.2,
+    shadowTint: new THREE.Color(0.95, 1.0, 1.03),
+    highlightTint: new THREE.Color(0.99, 1.01, 0.99),
+    bloomIntensity: 0.8,
+    bloomThreshold: 1.5,
+    streakIntensity: 0,
+    sunFlareIntensity: 0.2,
+    dirtIntensity: 0.22,
+    grain: 0.06,
+    aberration: 0.0045,
+    vignette: 0.3,
+    motionBlurIntensity: 0.55,
+  },
+  night: {
+    exposure: 1.0,
+    adaptation: { key: 0.029, strength: 0.5, range: [-1.6, 0.8], rates: [1.5, 0.8] },
+    offset: 0.03,
+    power: 1.16,
+    saturation: 0.5,
+    logContrast: 1.1,
+    streakIntensity: 0,
+    grain: 0.13,
+    aberration: 0.0045,
+    vignette: 0.5,
+  },
+} as const;
+
+/** The parts of the body camera's lens that are the same day and night. */
+const BODYCAM_LENS = {
+  distortion: BODYCAM_DISTORTION,
+  sharpen: 0.45,
+  softness: 1.4,
+  chroma: 0.6,
+  vignette: 0.5,
+} as const;
+/** The same pass as a clean lens, behind the menus. */
+const FLAT_LENS = {
+  distortion: 0,
+  sharpen: 0,
+  softness: 0,
+  chroma: 0,
+  vignette: 0,
+} as const;
+
 /** `?ao=0` / `?ao=1` overrides the occlusion pass, for A/B capture. */
 function aoOverride(): boolean | null {
   const raw = readEnumParam("ao", ["0", "1"] as const);
@@ -173,6 +240,9 @@ export function getCombatScreenEffect(): CombatScreenEffect | null {
 
 const _scratchVec3 = new THREE.Vector3();
 const _prevEuler = new THREE.Euler(0, 0, 0, "YXZ");
+const _head = new THREE.Vector3();
+/** From the head bone, at the top of the neck, to the middle of the helmet. */
+const HEAD_CENTRE = new THREE.Vector3(0, 0.12, -0.01);
 
 export function CombatEffects() {
   const night = useTwinStore((s) => s.night);
@@ -186,7 +256,17 @@ export function CombatEffects() {
   const blur = useGameStore((s) => s.motionBlur);
   const reduced = useTwinStore((s) => s.reducedMotion);
   const filmGrain = useGameStore((s) => s.filmGrain);
-  const look = night ? LOOK.night : LOOK.day;
+  // Which passes are mounted follows the setting alone, so starting a match
+  // links no shader; whether they show follows the screen.
+  const bodyCamera = useGameStore((s) => s.bodyCamera) && stage === 0;
+  const mounted = useGameStore(
+    (s) => s.screen !== "menu" && !(s.screen === "loadout" && s.loadoutOrigin === "menu"),
+  );
+  const recording = bodyCamera && mounted;
+  const look = useMemo(() => {
+    const time = night ? "night" : "day";
+    return recording ? { ...LOOK[time], ...BODYCAM[time] } : LOOK[time];
+  }, [night, recording]);
 
   const camera = useThree((s) => s.camera);
 
@@ -232,6 +312,8 @@ export function CombatEffects() {
   const opticalFlare = useMemo(() => new OpticalLensDirtAndFlareEffect(), []);
   const motionBlur = useMemo(() => new CameraMotionBlurEffect(), []);
   const lens = useMemo(() => new LensArtifactsEffect(), []);
+  const bodycam = useMemo(() => new BodycamLensEffect(adaptation.output), [adaptation]);
+  const mosaic = useMemo(() => new FaceMosaicEffect(), []);
   const viewmodelPass = useMemo(() => new ViewmodelCompositePass(), []);
   const streaks = useMemo(
     () =>
@@ -279,6 +361,16 @@ export function CombatEffects() {
   useEffect(() => () => opticalFlare.dispose(), [opticalFlare]);
   useEffect(() => () => motionBlur.dispose(), [motionBlur]);
   useEffect(() => () => lens.dispose(), [lens]);
+  useEffect(() => () => bodycam.dispose(), [bodycam]);
+  useEffect(() => () => mosaic.dispose(), [mosaic]);
+  // The rig draws the world wider, and the HUD opens the crosshair, for the
+  // lens that is on screen. Nothing else sets this.
+  useLayoutEffect(() => {
+    bodycamLens.distortion = recording && !minimal ? BODYCAM_DISTORTION : 0;
+    return () => {
+      bodycamLens.distortion = 0;
+    };
+  }, [recording, minimal]);
   useEffect(() => () => streaks.dispose(), [streaks]);
   useEffect(() => {
     setViewmodelPassMounted(true);
@@ -327,7 +419,15 @@ export function CombatEffects() {
     lens.grainIntensity = filmGrain ? look.grain : 0;
     lens.aberration = look.aberration;
     lens.blurStrength = look.radialBlur;
+    bodycam.set({
+      ...(recording ? BODYCAM_LENS : FLAT_LENS),
+      aberration: recording ? look.aberration : 0,
+      noise: filmGrain ? look.grain : 0,
+      skew: 0,
+    });
   }, [
+    bodycam,
+    recording,
     adaptation,
     agx,
     aerial,
@@ -410,6 +510,27 @@ export function CombatEffects() {
       (playerSpeed / 8.0) * (game.player.state === "slide" ? 0.035 : 0.018),
     );
 
+    // A turn also leans what the sensor reads row by row.
+    bodycam.set({
+      skew:
+        recording && inMatch && !reduced
+          ? rollingShutterSkew(dYaw / dt, rigState.horizontalFovDeg)
+          : 0,
+    });
+
+    // The faces in view, where they are drawn rather than where they are.
+    mosaic.begin();
+    if (recording) {
+      camera.updateMatrixWorld();
+      for (const actor of game.actors) {
+        const head = game.characters?.bonesOf(actor.id)?.[B.head];
+        if (!head) continue;
+        _head.copy(HEAD_CENTRE).applyMatrix4(head.matrixWorld);
+        mosaic.add(_head, camera as THREE.PerspectiveCamera);
+      }
+    }
+    mosaic.commit();
+
     motionBlur.setVelocity(rotVelX, rotVelY);
     motionBlur.setRollVelocity(rollVel);
     motionBlur.setForwardVelocity(forwardVel);
@@ -458,6 +579,9 @@ export function CombatEffects() {
   // because the depth it reads is the world's, not the rifle's. It displaces
   // the already fogged image, so fog and colour always agree.
   if (upTo >= 2) passes.push(<primitive key="haze" object={haze} />);
+  // Over the finished world and under the weapon: it reads the world's depth,
+  // and a rifle raised across a face must stay a rifle.
+  if (bodyCamera) passes.push(<primitive key="mosaic" object={mosaic} />);
   // After occlusion, before bloom, so the rifle shares the world's glare
   // and AgX without being darkened by the ambient-occlusion pass.
   passes.push(<primitive key="viewmodel" object={viewmodelPass} />);
@@ -487,7 +611,15 @@ export function CombatEffects() {
     );
   }
   if (upTo >= 5) passes.push(<SMAA key="smaa" />);
-  if (upTo >= 6) passes.push(<primitive key="lens" object={lens} />);
+  if (upTo >= 6) {
+    passes.push(
+      bodyCamera ? (
+        <primitive key="bodycam" object={bodycam} />
+      ) : (
+        <primitive key="lens" object={lens} />
+      ),
+    );
+  }
 
   return (
     <EffectComposer

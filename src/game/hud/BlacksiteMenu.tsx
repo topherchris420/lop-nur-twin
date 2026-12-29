@@ -78,6 +78,8 @@ function DisplayOptions() {
   const blur = useGameStore((s) => s.motionBlur);
   const toggleBlur = useGameStore((s) => s.toggleMotionBlur);
   const toggleGrain = useGameStore((s) => s.toggleFilmGrain);
+  const bodyCamera = useGameStore((s) => s.bodyCamera);
+  const toggleBodyCamera = useGameStore((s) => s.toggleBodyCamera);
   const volume = useGameStore((s) => s.masterVolume);
   const setVolume = useGameStore((s) => s.setMasterVolume);
   const fov = useGameStore((s) => s.fov);
@@ -113,6 +115,9 @@ function DisplayOptions() {
       )}
       {quality === 3 && (
         <div className="bs-levels">
+          <button type="button" aria-pressed={bodyCamera} onClick={toggleBodyCamera}>
+            Body camera · {bodyCamera ? "On" : "Off"}
+          </button>
           <button type="button" aria-pressed={grain} onClick={toggleGrain}>
             Film grain · {grain ? "On" : "Off"}
           </button>
@@ -238,6 +243,11 @@ function InputOptions() {
         />
       )}
       <Toggle label="Invert look" value={store.invertY} onChange={store.toggleInvertY} />
+      <Toggle
+        label="On-screen instruments"
+        value={store.instruments}
+        onChange={store.toggleInstruments}
+      />
       <Toggle
         label="Show statistics"
         value={store.showFps}

@@ -102,6 +102,8 @@ Every result, with its class and record, is in the
   [autonomy](RAIN_SCIENTIFIC_AUTONOMY.md), [the mathematics portfolio](MATH_PORTFOLIO.md),
   the [compiler comparison and research attempts](rea-research/evaluations/README.md)
   and the [Bethesda discovery validation](benchmarks/rain-discovery-validation/README.md).
+- **Blacksite picture:** [how it is lit](BLACKSITE_RENDERING.md) and
+  [the body-camera systems designed for Unreal Engine 5](BLACKSITE_UNREAL_BODYCAM.md).
 - **Blacksite decisions:** [model seats](JEV_BLACKSITE.md) and the dated archives
   in `benchmarks/2026-09-*` and `benchmarks/2026-10-05`.
 

@@ -489,7 +489,9 @@ tested. It is gone. What remains follows one rule each way:
 | Remembered enemies | the player's memory                  | last-seen positions, 6 s                                     |
 
 The asymmetries that remain are stated rather than hidden: a person hears
-footsteps and sees pixels; a brain gets exact bearings and the places list.
+footsteps and sees pixels; a brain gets exact bearings and the places list. A
+person who plays with `?hud=0` gives up the radar, compass and score by choice, so
+a comparison with a brain is run with the instruments on.
 
 ## The debrief
 

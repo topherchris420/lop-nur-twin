@@ -30,6 +30,7 @@ import { SunReach } from "./sunReach";
 import { ViewmodelStage } from "./viewmodelStage";
 import { isCoarsePointer } from "@/lib/touchInput";
 import { sunState } from "@/lib/sunState";
+import { BodycamSway, bodycamLens, widenFovForLens } from "../render/bodycamLens";
 import { getPostExposure } from "../render/screenEffects";
 import { bindViewmodelStage, viewmodelPassActive } from "../render/viewmodelPass";
 import { pilot } from "../pilot/pilot";
@@ -266,6 +267,8 @@ export function PlayerRig({
   const viewmodelRoot = stage.root;
   /** 0..1 death-camera blend; eased so respawning stands you back up. */
   const death = useRef(0);
+  /** The body camera's roll on its mount, and the heading it last saw. */
+  const sway = useRef({ mount: new BodycamSway(), yaw: 0 });
   /** Eased horizontal field of view, in degrees. See `core/types.ts`. */
   const horizontalFov = useRef(fovSetting);
   /** The spawn this rig last restocked for; see `game.playerSpawnEpoch`. */
@@ -615,10 +618,27 @@ export function PlayerRig({
 
     const eyeHeight = THREE.MathUtils.lerp(controller.eyeHeight(), 0.34, fell);
     const view = controller.view;
+    // Roll about the line of sight only: what is under the crosshair stays there.
+    const mount = sway.current;
+    let turned = player.yaw - mount.yaw;
+    turned -= Math.round(turned / (Math.PI * 2)) * Math.PI * 2;
+    mount.yaw = player.yaw;
+    const swaying =
+      playing && bodycamLens.distortion > 0 && !useTwinStore.getState().reducedMotion;
+    const mountRoll = swaying
+      ? mount.mount.update(
+          dt,
+          turned / Math.max(dt, 1e-3),
+          player.grounded ? controller.speed : 0,
+          view.bobPhase,
+          active.ads,
+        )
+      : 0;
+    if (!swaying) mount.mount.reset();
     _euler.set(
       player.pitch + view.pitch + fell * 0.5,
       player.yaw,
-      view.roll + fell * 1.05,
+      view.roll + mountRoll + fell * 1.05,
     );
     camera.quaternion.setFromEuler(_euler);
     camera.getWorldDirection(_forward);
@@ -641,7 +661,12 @@ export function PlayerRig({
         (controller.isTacStance ? active.ads * 0.45 : active.ads);
     const perspective = camera as THREE.PerspectiveCamera;
     horizontalFov.current += (targetFov - horizontalFov.current) * Math.min(1, dt * 16);
-    perspective.fov = horizontalToVerticalFov(horizontalFov.current, perspective.aspect);
+    const flatFov = horizontalToVerticalFov(horizontalFov.current, perspective.aspect);
+    perspective.fov = widenFovForLens(
+      flatFov,
+      perspective.aspect,
+      bodycamLens.distortion,
+    );
     perspective.updateProjectionMatrix();
 
     /* ------------------------------------------------- tactical laser */
@@ -687,6 +712,7 @@ export function PlayerRig({
       dt,
     );
     stage.setAds(active.ads);
+    stage.setLens(bodycamLens.distortion);
 
     // Sun and aspect have to be current before the composer (priority 1)
     // samples the weapon. The late useFrame below only presents when there
@@ -724,7 +750,8 @@ export function PlayerRig({
     game.cameraForward.copy(_forward);
     game.cameraRight.copy(_right);
     game.cameraUp.copy(_up);
-    game.cameraFov = perspective.fov;
+    // The field the player set, not the wider one a body camera is drawn from.
+    game.cameraFov = flatFov;
     game.adsProgress = active.ads;
     player.aimDir.copy(_forward);
     eyePosition(player, player.muzzle);

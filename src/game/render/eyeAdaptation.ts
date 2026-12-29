@@ -75,7 +75,12 @@ export interface EyeAdaptationSettings {
   strength: number;
   /** Stops below and above the authored exposure. */
   range: readonly [number, number];
+  /** How fast exposure falls and rises, per second. An eye's, unless given. */
+  rates?: readonly [number, number];
 }
+
+/** An eye meets light in a moment and opens up in the dark over seconds. */
+const EYE_RATES = [3.2, 1.1] as const;
 
 export class EyeAdaptationPass extends Pass {
   private readonly meter: THREE.ShaderMaterial;
@@ -123,7 +128,7 @@ export class EyeAdaptationPass extends Pass {
       uKey: { value: 0.3 },
       uStrength: { value: 0.5 },
       uRange: { value: new THREE.Vector2(-1, 1) },
-      uRates: { value: new THREE.Vector2(3.2, 1.1) },
+      uRates: { value: new THREE.Vector2(...EYE_RATES) },
       uDelta: { value: 0 },
       uReset: { value: 1 },
     });
@@ -136,6 +141,7 @@ export class EyeAdaptationPass extends Pass {
     u.uKey!.value = settings.key;
     u.uStrength!.value = settings.strength;
     (u.uRange!.value as THREE.Vector2).set(...settings.range);
+    (u.uRates!.value as THREE.Vector2).set(...(settings.rates ?? EYE_RATES));
     this.reset = true;
   }
 

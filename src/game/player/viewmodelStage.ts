@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { horizontalToVerticalFov } from "../core/types";
 import { EyeProbes, illuminationActive } from "../gi/eyeProbes";
+import { widenFovForLens } from "../render/bodycamLens";
 
 /**
  * The viewmodel stage: a private scene, camera and lighting rig for the
@@ -53,6 +54,7 @@ export class ViewmodelStage {
   private readonly shoulder: THREE.DirectionalLight;
   private readonly options: ViewmodelStageOptions;
   private adsBlend = 0;
+  private lensDistortion = 0;
 
   // A long lens, well under the world's 80, which is what shipping shooters
   // do. Perspective is what makes a viewmodel read as a toy: under a wide
@@ -258,10 +260,21 @@ export class ViewmodelStage {
     this.applyFov();
   }
 
+  /** The body camera bends the weapon with the world, so it is drawn as wide. */
+  setLens(distortion: number): void {
+    if (this.lensDistortion === distortion) return;
+    this.lensDistortion = distortion;
+    this.applyFov();
+  }
+
   private applyFov(): void {
     const horizontal =
       this.options.fov + (this.options.adsFov - this.options.fov) * this.adsBlend;
-    const target = horizontalToVerticalFov(horizontal, this.camera.aspect);
+    const target = widenFovForLens(
+      horizontalToVerticalFov(horizontal, this.camera.aspect),
+      this.camera.aspect,
+      this.lensDistortion,
+    );
     if (Math.abs(this.camera.fov - target) > 1e-3) this.camera.fov = target;
     this.camera.updateProjectionMatrix();
   }

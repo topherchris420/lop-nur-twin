@@ -9,6 +9,15 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Added
 
+- Blacksite is seen through a body camera on the top quality tier: a wide barrel
+  lens, a noisy sensor that whites out on leaving the dark, a mount that rolls with
+  each step, and pixelated faces. It changes the picture only; rounds and brains are
+  untouched. **Body camera** in the display options or `?bodycam=0` turns it off,
+  and `?hud=0` hides the on-screen instruments.
+- A guide to building the same look in Unreal Engine 5, with free aim, stress-driven
+  reloads, physical hit reactions and acoustics, in
+  `docs/BLACKSITE_UNREAL_BODYCAM.md`. It is a design, not a project: nothing in it
+  has been compiled by Unreal.
 - Ragdolls in Blacksite. A soldier who is killed falls as a jointed body, from
   the pose and speed he died with, and lies on whatever he lands on. His rifle
   drops beside him. It replaces one canned topple. The design follows Jolt
