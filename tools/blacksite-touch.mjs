@@ -247,7 +247,9 @@ async function desktop() {
 }
 
 try {
-  await Promise.all([play("iPhone 13"), play("iPhone SE landscape"), desktop()]);
+  // Three matches loading at once starve each other on a small machine.
+  await Promise.all([play("iPhone 13"), play("iPhone SE landscape")]);
+  await desktop();
 } finally {
   await browser.close();
 }
