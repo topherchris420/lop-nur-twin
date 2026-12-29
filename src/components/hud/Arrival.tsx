@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { resolveWorld } from "@/components/WorldSwitcher";
 import { SleeveFilmLink } from "@/components/SleeveFilmLink";
+import { STRUCTURE_TABLE_ID } from "@/lib/pageSections";
 import { ARRIVAL_WORLD_IDS, getWorld, type World } from "@/lib/worlds";
 
 /**
@@ -68,7 +69,9 @@ export function Arrival({
         </div>
         <p className="arrival-basis">
           A reconstruction, not operational data.{" "}
-          <Link to="/analysis">No 3D? Read the evidence as a table</Link>
+          <Link to="/analysis" hash={STRUCTURE_TABLE_ID}>
+            No 3D? Read the evidence as a table
+          </Link>
         </p>
       </div>
       <nav className="arrival-worlds" aria-label="Other worlds">

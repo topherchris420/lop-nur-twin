@@ -1,4 +1,10 @@
 /**
+ * The heading of the structures table on `/analysis`. A link that promises the
+ * table opens at it: the page's own top is ten screens above.
+ */
+export const STRUCTURE_TABLE_ID = "table-heading";
+
+/**
  * Which section of a long page is being read: the last one whose heading has
  * passed the reading line. The final sections of a page can be too short for
  * their headings ever to reach that line, so at the end of the page it is the

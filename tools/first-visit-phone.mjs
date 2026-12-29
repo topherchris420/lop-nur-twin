@@ -120,8 +120,79 @@ try {
         /Drawn as an outline\./,
       );
       await tapGuide("Next");
+      assert.match(
+        await page.$eval(guide, (x) => x.innerText),
+        /back to today/i,
+        "The guide says where Finish leads before it goes there",
+      );
       await tapGuide("Finish");
       await page.waitForSelector(guide, { hidden: true });
+      // The lesson is over: the airfield is whole again, with nothing to undo.
+      // Read once the page has answered the tap, however slowly it draws.
+      const panelSays = (text) =>
+        page.waitForFunction(
+          (wanted) =>
+            document.querySelector(".telemetry-panel")?.innerText.includes(wanted),
+          { timeout: 20_000 },
+          text,
+        );
+      await panelSays("Current model");
+
+      // A date set on purpose has a way back on screen, panels folded or not.
+      await page.goto(new URL(`/?snapshot=${date}&tour=0`, origin).href, {
+        waitUntil: "domcontentloaded",
+      });
+      await page.waitForSelector("#hud-panels-toggle", { timeout: 60_000 });
+      const wayBack = (scope) =>
+        page.evaluateHandle(
+          (selector) =>
+            [...document.querySelectorAll(`${selector} button`)].find(
+              (button) => button.textContent.trim() === "Back to the present",
+            ) ?? null,
+          scope,
+        );
+      const inTimeline = (await wayBack(".timeline-panel")).asElement();
+      assert(inTimeline, `${device}: the open timeline has no way back`);
+      if ((await page.$eval("#hud-panels-toggle", (x) => x.ariaExpanded)) === "true")
+        await page.tap("#hud-panels-toggle");
+      await panelSays(`As of ${date}`);
+      const back = (await wayBack(".telemetry-panel")).asElement();
+      assert(back, `${device}: the folded panels have no way back`);
+      const box = await back.boundingBox();
+      assert(box.height >= 40, `${device}: the way back is ${box.height}px tall`);
+      await back.tap();
+      await panelSays("Current model");
+      assert.equal(
+        (await wayBack(".telemetry-panel")).asElement(),
+        null,
+        `${device}: the way back stays after it is used`,
+      );
+      assert.equal(
+        await page.evaluate(() => document.activeElement?.id),
+        "hud-panels-toggle",
+        "Focus stays with the panel when its button goes",
+      );
+
+      // A link that promises the table opens at it, not ten screens above.
+      await page.goto(new URL("/?tour=1", origin).href, {
+        waitUntil: "domcontentloaded",
+      });
+      const table = await page.waitForSelector(
+        `${guide} a[href="/analysis#table-heading"]`,
+        {
+          timeout: 60_000,
+        },
+      );
+      await table.tap();
+      await page.waitForFunction(
+        () => {
+          const top = document
+            .getElementById("table-heading")
+            ?.getBoundingClientRect().top;
+          return location.pathname === "/analysis" && top >= 0 && top < innerHeight / 2;
+        },
+        { timeout: 30_000 },
+      );
       assert.deepEqual(errors, []);
       console.log(
         `PASS ${device}: four touch steps, ${Math.round(clearance)}px dossier clearance, ${date} outline`,
