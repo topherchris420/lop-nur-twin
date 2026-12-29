@@ -1,0 +1,68 @@
+{
+  "schema": "rain-blood-verification-study/v1",
+  "scope": "synthetic finite cases and separate abstract state model only",
+  "reference": {
+    "commit": "53adfe1b6915a3bbd38c4d1272edeea23a6ada63",
+    "path": "src/bethesda/rain/verification.ts",
+    "git_blob": "893e22591cb34005cd3eaffdd1b7c2373e0b1821",
+    "sha256": "a8604b515e80ab2cb93b88eea3f43fc2547ec018bf30b1430fa3d825710bf642",
+    "node_version": "24.24.0"
+  },
+  "blood": {
+    "version": "0.0.26",
+    "compiler_id": "9278c48e",
+    "archive_sha256": "48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6",
+    "engine": "vm",
+    "native_status": "not executed; Clang unavailable"
+  },
+  "reference_fixtures": {
+    "cases": 24576,
+    "counts": {
+      "blocked": 17772,
+      "incomplete": 6802,
+      "reported-ready-for-human-review": 2
+    }
+  },
+  "python_model": {
+    "fixed": {
+      "verdict": "proved-model-only",
+      "states": 257,
+      "edges": 2312
+    },
+    "mutant": {
+      "verdict": "violated",
+      "witness": [
+        "edit 0",
+        "edit 1",
+        "edit 2",
+        "edit 3",
+        "edit 4",
+        "edit 5",
+        "edit 7",
+        "assess"
+      ],
+      "missing_bit": 6,
+      "ready_bits": 191
+    },
+    "bounded": {
+      "verdict": "bounded",
+      "cap": 10
+    }
+  },
+  "fresh_replay": {
+    "fixture_bytes_match": true,
+    "expected_results_bytes_match": true,
+    "verified_dependency_files": 18,
+    "static_check": {
+      "exit": 0,
+      "stdout": "ok: check"
+    },
+    "vm_tests": {
+      "exit": 0,
+      "stdout": "ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0"
+    }
+  },
+  "grants_authority": false,
+  "production_integration": false,
+  "performance_claim": false
+}

@@ -1,0 +1,8 @@
+{
+  "cases": 24576,
+  "counts": {
+    "blocked": 17772,
+    "incomplete": 6802,
+    "reported-ready-for-human-review": 2
+  }
+}
