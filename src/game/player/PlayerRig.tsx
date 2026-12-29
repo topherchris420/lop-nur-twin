@@ -306,6 +306,7 @@ export function PlayerRig({
         sensitivity,
         adsSensitivity,
         invertY,
+        touch: isCoarsePointer(),
         onLockChange: (locked) => {
           // Releasing the pointer pauses a human's match. A brain plays without
           // the pointer, so losing it then is not a reason to stop.
@@ -348,9 +349,11 @@ export function PlayerRig({
   useEffect(() => {
     pilot.requestHumanLock = () => input.requestLock();
     pilot.resetHumanInput = () => input.reset();
+    pilot.humanInput = input;
     return () => {
       pilot.requestHumanLock = null;
       pilot.resetHumanInput = null;
+      pilot.humanInput = null;
       rigState.ready = false;
     };
   }, [input]);

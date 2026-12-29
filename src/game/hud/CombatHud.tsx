@@ -7,6 +7,7 @@ import { COMBAT, hostileTo } from "../core/combat";
 import { bodycamLens, lensCentreScale } from "../render/bodycamLens";
 import { damageArcRotation } from "./damageDirection";
 import { STRUCTURES, RUNWAYS, TAXIWAYS, APRONS } from "@/lib/layout";
+import { isCoarsePointer } from "@/lib/touchInput";
 
 /**
  * The in-match HUD.
@@ -776,10 +777,8 @@ function paintKillConfirm(ctx: CanvasRenderingContext2D, w: number, h: number): 
 /* 8. Ammo & Weapon Readout                                           */
 /* ------------------------------------------------------------------ */
 
-function paintAmmo(ctx: CanvasRenderingContext2D, w: number, h: number): void {
+function paintAmmo(ctx: CanvasRenderingContext2D, right: number, bottom: number): void {
   const hud = game.hud;
-  const right = w - 46;
-  const bottom = h - 46;
   const low = hud.ammo <= Math.max(1, Math.ceil(hud.magSize * 0.25));
   const empty = hud.ammo === 0;
   const pulse = empty
@@ -1044,6 +1043,7 @@ function paintInstruments(
   w: number,
   h: number,
   style: "dot" | "cross" | "chevron",
+  touch: boolean,
 ): void {
   paintCrosshair(ctx, w, h, style);
   // Fit the existing map and score on narrow screens without overlap.
@@ -1055,7 +1055,15 @@ function paintInstruments(
   paintCompass(ctx, w);
   paintScore(ctx, w);
   paintObjectives(ctx, w);
-  paintAmmo(ctx, w, h);
+  if (touch) {
+    // A phone's bottom corners belong to the thumbs: the count goes up under the
+    // pause button.
+    ctx.save();
+    ctx.translate(w - 16, 112);
+    ctx.scale(0.62, 0.62);
+    paintAmmo(ctx, 0, 0);
+    ctx.restore();
+  } else paintAmmo(ctx, w - 46, h - 46);
   paintKillConfirm(ctx, w, h);
 }
 
@@ -1075,13 +1083,14 @@ export function CombatHud() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const painted: Painted = { width: 0, height: 0, dpr: 0 };
+    const touch = isCoarsePointer();
     let raf = 0;
     const draw = (): void => {
       raf = requestAnimationFrame(draw);
       const ctx = setupCanvas(canvas, painted);
       const { width: w, height: h } = painted;
       paintHealth(ctx, w, h);
-      if (instrumentsRef.current) paintInstruments(ctx, w, h, styleRef.current);
+      if (instrumentsRef.current) paintInstruments(ctx, w, h, styleRef.current, touch);
       paintDamageDirs(ctx, w, h);
       paintEliminated(ctx, w, h);
       if (fpsRef.current) paintStats(ctx, w);

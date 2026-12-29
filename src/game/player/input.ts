@@ -9,6 +9,10 @@ import { clearInputEdges, createInputState, type InputState } from "../core/game
  * and are also cleared per step — this is the only correct way to read a
  * pointer-locked mouse, because the browser can deliver several movement
  * events per animation frame.
+ *
+ * A touch screen has neither a keyboard nor a pointer to lock. Its on-screen
+ * controls (`hud/TouchPad.tsx`) call the `touch*` methods, which write the same
+ * state, so the simulation cannot tell which was used.
  */
 
 export interface InputBindings {
@@ -63,7 +67,12 @@ export interface InputOptions {
   sensitivity: number;
   adsSensitivity: number;
   invertY: boolean;
-  /** Called when the pointer lock state changes. */
+  /** Played by touch: the pointer is never locked. */
+  touch?: boolean;
+  /**
+   * Called when the pointer lock state changes. By touch there is no lock to
+   * lose, so leaving the page is reported as losing it.
+   */
   onLockChange?: (locked: boolean) => void;
   /** Called on Escape while locked. */
   onPause?: () => void;
@@ -71,9 +80,27 @@ export interface InputOptions {
 
 const LOOK_SCALE = 0.0022;
 
+/** Radians per CSS pixel dragged: a thumb's reach is a third of a mouse's. */
+export const TOUCH_LOOK_SCALE = 0.0055;
+/** Stick deflection past which the player sprints. */
+export const TOUCH_SPRINT_AT = 0.9;
+
+/** What a tapped button does, and the edge it presses. */
+const TOUCH_PRESSES = {
+  reload: "reloadPressed",
+  jump: "jumpPressed",
+  crouch: "crouchPressed",
+  swap: "swapPressed",
+} as const satisfies Record<string, keyof InputState>;
+export type TouchPress = keyof typeof TOUCH_PRESSES;
+
+const unit = (value: number): number => Math.max(-1, Math.min(1, value));
+
 export class InputManager {
   readonly state: InputState = createInputState();
   private readonly held = new Set<string>();
+  /** Where the thumb holds the on-screen stick. */
+  private readonly stick = { x: 0, y: 0 };
   private element: HTMLElement | null = null;
   private locked = false;
   private options: InputOptions;
@@ -110,6 +137,7 @@ export class InputManager {
     window.addEventListener("blur", this.onBlur);
     document.addEventListener("pointerlockchange", this.onPointerLockChange);
     document.addEventListener("contextmenu", this.onContextMenu);
+    document.addEventListener("visibilitychange", this.onVisibilityChange);
   }
 
   detach(): void {
@@ -122,10 +150,13 @@ export class InputManager {
     window.removeEventListener("blur", this.onBlur);
     document.removeEventListener("pointerlockchange", this.onPointerLockChange);
     document.removeEventListener("contextmenu", this.onContextMenu);
+    document.removeEventListener("visibilitychange", this.onVisibilityChange);
     this.element = null;
   }
 
   requestLock(): void {
+    // Where a touch browser grants it, losing it again would pause the match.
+    if (this.options.touch) return;
     // Modern browsers return a promise here and reject it when the call did
     // not follow a user gesture. Left unhandled that surfaces as an uncaught
     // rejection in the console on every automated capture.
@@ -135,6 +166,31 @@ export class InputManager {
 
   releaseLock(): void {
     if (document.pointerLockElement) document.exitPointerLock();
+  }
+
+  /** The on-screen stick: right and forward positive, 1 at its edge. */
+  touchMove(x: number, y: number): void {
+    this.stick.x = unit(x);
+    this.stick.y = unit(y);
+    this.syncMovement();
+  }
+
+  /** A look drag, in CSS pixels. */
+  touchLook(dx: number, dy: number): void {
+    this.look(dx, dy, TOUCH_LOOK_SCALE);
+  }
+
+  touchFire(held: boolean): void {
+    if (held && !this.state.fire) this.state.firePressed = true;
+    this.state.fire = held;
+  }
+
+  touchAim(aiming: boolean): void {
+    this.state.ads = aiming;
+  }
+
+  touchPress(action: TouchPress): void {
+    this.state[TOUCH_PRESSES[action]] = true;
   }
 
   /**
@@ -171,8 +227,16 @@ export class InputManager {
     this.clearHeld();
   };
 
+  private onVisibilityChange = (): void => {
+    if (!this.options.touch || !document.hidden) return;
+    this.clearHeld();
+    this.options.onLockChange?.(false);
+  };
+
   private clearHeld(): void {
     this.held.clear();
+    this.stick.x = 0;
+    this.stick.y = 0;
     const s = this.state;
     s.moveX = 0;
     s.moveY = 0;
@@ -190,11 +254,12 @@ export class InputManager {
     const s = this.state;
     const b = this.bindings;
     const down = (list: string[]): boolean => list.some((code) => this.held.has(code));
-    s.moveY = (down(b.forward) ? 1 : 0) - (down(b.back) ? 1 : 0);
-    s.moveX = (down(b.right) ? 1 : 0) - (down(b.left) ? 1 : 0);
+    const { x, y } = this.stick;
+    s.moveY = unit((down(b.forward) ? 1 : 0) - (down(b.back) ? 1 : 0) + y);
+    s.moveX = unit((down(b.right) ? 1 : 0) - (down(b.left) ? 1 : 0) + x);
     s.jump = down(b.jump);
     s.crouch = down(b.crouch);
-    s.sprint = down(b.sprint);
+    s.sprint = down(b.sprint) || Math.hypot(x, y) >= TOUCH_SPRINT_AT;
     s.leanLeft = down(b.leanLeft);
     s.leanRight = down(b.leanRight);
     s.scoreboard = down(b.scoreboard);
@@ -258,21 +323,28 @@ export class InputManager {
   };
 
   private onMouseUp = (event: MouseEvent): void => {
+    // A tap is followed by a mouse release of its own, which must not let go of
+    // a trigger another thumb is holding.
+    if (this.options.touch) return;
     if (event.button === 0) this.state.fire = false;
     else if (event.button === 2) this.state.ads = false;
   };
 
   private onMouseMove = (event: MouseEvent): void => {
     if (!this.locked) return;
+    this.look(event.movementX, event.movementY, LOOK_SCALE);
+  };
+
+  private look(dx: number, dy: number, radiansPerPixel: number): void {
     // ADS lowers sensitivity so a scoped shot is controllable; the blend keeps
     // it continuous rather than snapping when the aim starts.
     const scale =
-      LOOK_SCALE *
+      radiansPerPixel *
       this.options.sensitivity *
       (1 + (this.options.adsSensitivity - 1) * this.adsBlend);
-    this.state.lookYaw -= event.movementX * scale;
-    this.state.lookPitch -= event.movementY * scale * (this.options.invertY ? -1 : 1);
-  };
+    this.state.lookYaw -= dx * scale;
+    this.state.lookPitch -= dy * scale * (this.options.invertY ? -1 : 1);
+  }
 
   private onWheel = (event: WheelEvent): void => {
     if (!this.locked) return;

@@ -384,7 +384,8 @@
   min-height: 40px;
 }
 .bs-keys dt {
-  width: 70px;
+  flex: none;
+  width: 84px;
   color: var(--signal);
   font-size: 13px;
 }
@@ -678,5 +679,126 @@
   }
   .bs-break h2 {
     margin-bottom: 14px;
+  }
+}
+
+/* The on-screen controls of a touch screen (`TouchPad.tsx`). Above the painted
+   instruments, below every menu. */
+.bs-touch,
+.bs-touch-surface {
+  position: absolute;
+  inset: 0;
+}
+.bs-touch {
+  --edge: 16px;
+  --floor: max(44px, calc(env(safe-area-inset-bottom) + 34px));
+  z-index: 25;
+  color: #f4eee5;
+  font: 600 10px/1 var(--mono, ui-monospace, monospace);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.bs-touch,
+.bs-touch * {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.bs-stick,
+.bs-touch button {
+  border: 1px solid #f4eee566;
+  border-radius: 50%;
+  background: #070b1073;
+}
+/* Rests where a thumb falls, and comes to the thumb when it lands elsewhere. */
+.bs-stick {
+  position: absolute;
+  left: calc(var(--edge) + 56px);
+  top: calc(100% - var(--floor) - 56px);
+  width: 112px;
+  height: 112px;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.bs-stick i {
+  width: 54px;
+  height: 54px;
+  border: 1px solid #ffac60cc;
+  border-radius: 50%;
+  background: #ffac6040;
+}
+.bs-stick span {
+  position: absolute;
+  bottom: 7px;
+  opacity: 0.8;
+}
+.bs-touch-hint {
+  position: absolute;
+  right: var(--edge);
+  top: 40%;
+  padding: 7px 10px;
+  background: #070b1099;
+  pointer-events: none;
+}
+.bs-touch button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 56px;
+  height: 56px;
+}
+.bs-touch button:active,
+.bs-touch button[aria-pressed="true"] {
+  background: #ffac60;
+  color: #070b10;
+}
+.bs-touch svg {
+  width: 18px;
+  height: 18px;
+}
+.bs-touch .bs-touch-pause {
+  position: absolute;
+  top: 12px;
+  right: var(--edge);
+  width: 44px;
+  height: 44px;
+}
+.bs-touch-actions {
+  position: absolute;
+  right: var(--edge);
+  bottom: var(--floor);
+  display: grid;
+  grid-template-columns: 56px 80px;
+  gap: 10px;
+  place-items: center;
+}
+.bs-touch [data-action="fire"] {
+  width: 80px;
+  height: 80px;
+  border-color: #ffac60;
+  background: #ffac6059;
+  font-size: 13px;
+}
+:has(> .bs-touch) > .bs-killfeed {
+  top: 148px;
+  right: 16px;
+}
+:has(> .bs-touch) > [data-place-notes] {
+  inset: 112px auto auto 16px;
+  max-width: 52vw;
+}
+@media (orientation: landscape) {
+  .bs-touch-actions {
+    grid-template-columns: 56px 56px 80px;
+  }
+  .bs-touch-hint {
+    right: calc(var(--edge) + 232px);
+    top: 62%;
   }
 }

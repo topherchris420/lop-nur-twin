@@ -7,6 +7,7 @@ import { WEAPON_LIST, getWeapon } from "../weapons/arsenal";
 import { CombatHud } from "./CombatHud";
 import { PlacesHud } from "./PlacesHud";
 import { JevHud } from "./JevHud";
+import { TouchPad } from "./TouchPad";
 import { PilotHost } from "../pilot/PilotHost";
 import { pilot } from "../pilot/pilot";
 import { DEATH_CLASS_TEXT } from "../pilot/debrief";
@@ -500,7 +501,7 @@ function Killfeed() {
   const killfeed = useGameStore((s) => s.killfeed);
   if (killfeed.length === 0) return null;
   return (
-    <div className="pointer-events-none absolute right-6 top-24 z-20 flex flex-col items-end gap-1">
+    <div className="bs-killfeed pointer-events-none absolute right-6 top-24 z-20 flex flex-col items-end gap-1">
       {killfeed.map((entry) => (
         <div
           key={entry.id}
@@ -545,6 +546,7 @@ export function GameHud({ ready }: { ready: boolean }) {
       {IN_MATCH.includes(screen) && <Scoreboard />}
       {screen === "playing" && <JevHud />}
       {screen === "playing" && <PlacesHud />}
+      <TouchPad />
 
       {screen === "menu" && <BlacksiteMenu ready={ready} />}
       {screen === "loadout" && <LoadoutScreen />}
