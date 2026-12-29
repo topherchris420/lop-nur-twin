@@ -1,5 +1,6 @@
 import { SCRIPT_POLICY_DESCRIPTIONS } from "../pilot/policies";
 import { useEffect, useRef, useState } from "react";
+import { isCoarsePointer } from "@/lib/touchInput";
 import { cn } from "@/lib/utils";
 import { game } from "../core/gameState";
 import { useGameStore, type BrainKind } from "../core/gameStore";
@@ -414,6 +415,7 @@ export function PlayerControlSelector() {
   const setNavigation = useGameStore((s) => s.setJevNav);
   const policy = useGameStore((s) => s.brainPolicy);
   const setPolicy = useGameStore((s) => s.setBrainPolicy);
+  const hands = isCoarsePointer() ? "Touch" : "Keyboard and mouse";
   const seatRules = useGameStore((s) => s.seatRules);
   const setSeatRules = useGameStore((s) => s.setSeatRules);
   const [service, setService] = useState<JevServiceStatus | null>(null);
@@ -566,8 +568,8 @@ export function PlayerControlSelector() {
           "Even footing: the seat takes and deals damage, and is aimed at, exactly as a bot is. "}
         {brain === "human" &&
           (profile === "elite"
-            ? "Keyboard and mouse with Elite Operator: target friction, gentle aimed tracking help and learned recoil help. It never fires for you and the mouse always overrides it."
-            : "Keyboard and mouse. The default.")}
+            ? `${hands} with Elite Operator: target friction, gentle aimed tracking help and learned recoil help. It never fires for you and your own aim always overrides it.`
+            : `${hands}. The default.`)}
         {brain === "jev" &&
           (control === "precision"
             ? `Jev chooses ${navigation === "places" ? "where to go among the places it is shown" : "how to move"}, which visible enemy to engage and where on it; deterministic local controllers execute the aim, the trigger discipline${navigation === "places" ? " and the walk" : ""} at frame rate. Blacksite still decides every hit. Press H to take control.`

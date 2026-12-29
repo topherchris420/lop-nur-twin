@@ -25,7 +25,12 @@ coerced — see the "hostile parameters" section of
 pinch-zoom and two-finger pan. First-person mode shows on-screen controls: a
 left thumb-stick to walk (push it to the edge to sprint) and the right half of
 the screen to look around. On a phone the panels start folded, so the airfield
-has the screen; **Show panels** opens the readout, map and timeline.
+has the screen; **Show panels** opens the readout, map and timeline. Blacksite
+has its own on-screen controls, listed in the
+[Blacksite guide](BLACKSITE.md#controls).
+
+Whenever the airfield is shown at a past date, **Back to the present** is on
+screen: in the timeline, and beside the date when the panels are folded.
 
 The top-left HUD shows live grid easting/northing, altitude and heading. It is
 updated imperatively with a `requestAnimationFrame` loop writing into DOM refs,

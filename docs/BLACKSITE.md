@@ -75,7 +75,7 @@ These rules exist because a measurement said the ground did not matter. The
 story, and the numbers, are in
 [`docs/JEV_BLACKSITE.md`](JEV_BLACKSITE.md#the-marksman-exploit).
 
-**Controls**
+### Controls
 
 | Input               | Action                                                                    |
 | :------------------ | :------------------------------------------------------------------------ |
@@ -86,6 +86,24 @@ story, and the numbers, are in
 | `Q` / `E`           | Lean left / right (moves the camera; rounds leave from the un-leaned eye) |
 | `Tab` · `Esc`       | Scoreboard · pause and release the mouse                                  |
 | `H`                 | Take control back from whichever brain holds the seat                     |
+
+On a phone or tablet the same match is played with thumbs, upright or sideways:
+
+| Touch                     | Action                                                      |
+| :------------------------ | :---------------------------------------------------------- |
+| Left half                 | A stick appears under the thumb; push to its edge to sprint |
+| Right half                | Drag to look                                                |
+| **Fire**                  | Hold to shoot, and drag it to follow a target               |
+| **Aim**                   | Tap to aim, tap again to stop                               |
+| **Reload** · **Swap**     | Reload · swap weapon                                        |
+| **Jump** · **Crouch**     | Jump or climb · crouch, or slide while sprinting            |
+| Pause button, upper right | Pause; leaving the page pauses too                          |
+
+The buttons (`src/game/hud/TouchPad.tsx`) write the same `InputState` as the
+keyboard and mouse, through the same input manager, so sensitivity, inverted look
+and everything after it are shared. Going prone, leaning, inspecting and the fire
+mode have no button. `bun run verify:touch` plays a match with real touches on two
+phone shapes, without the Pointer Lock API, which iOS does not have.
 
 `/play?autoplay=1` skips the menus. `?quality=0..3` pins a quality tier,
 `?at=<x>,<z>` and `?look=<deg>` place and aim the opening spawn, and
@@ -108,7 +126,7 @@ weapons, collision and damage cannot tell who is playing.
 
 | `?brain=` | Who controls the player                                                                                    |
 | :-------- | :--------------------------------------------------------------------------------------------------------- |
-| `human`   | Keyboard and mouse. The default, and what any other value means.                                           |
+| `human`   | Keyboard and mouse, or touch. The default, and what any other value means.                                 |
 | `jev`     | The TypeSafe Jev model, through the server-side `/api/jev/decision` endpoint. Labelled LIVE JEV.           |
 | `glide`   | Fastino's Glide, asked Jev's question through `/api/glide/decision`. Labelled LIVE GLIDE.                  |
 | `llm`     | A configured language model, asked the same question content through `/api/llm/decision`. LIVE LLM.        |
