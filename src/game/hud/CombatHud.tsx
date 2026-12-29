@@ -4,6 +4,7 @@ import { game } from "../core/gameState";
 import { MODE_RULES } from "../modes/match";
 import { useGameStore } from "../core/gameStore";
 import { COMBAT, hostileTo } from "../core/combat";
+import { bodycamLens, lensCentreScale } from "../render/bodycamLens";
 import { damageArcRotation } from "./damageDirection";
 import { STRUCTURES, RUNWAYS, TAXIWAYS, APRONS } from "@/lib/layout";
 
@@ -261,7 +262,11 @@ function paintCrosshair(
   if (alpha <= 0.01) return;
 
   const halfAngle = (hud.spreadDeg * Math.PI) / 180;
-  const focal = h / 2 / Math.tan((game.cameraFov * Math.PI) / 180 / 2);
+  // Through the body camera the middle of the picture is magnified, and the
+  // crosshair has to open as wide as the cone it stands for.
+  const focal =
+    (h / 2 / Math.tan((game.cameraFov * Math.PI) / 180 / 2)) *
+    lensCentreScale(w / h, bodycamLens.distortion);
   const gap = Math.max(3.5, Math.min(120, Math.tan(halfAngle) * focal));
 
   ctx.save();
@@ -1033,14 +1038,38 @@ function paintStats(ctx: CanvasRenderingContext2D, w: number): void {
 /* Main CombatHud Canvas Component                                    */
 /* ------------------------------------------------------------------ */
 
+/** What a player reads, as against what they feel: `?hud=0` leaves it out. */
+function paintInstruments(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  style: "dot" | "cross" | "chevron",
+): void {
+  paintCrosshair(ctx, w, h, style);
+  // Fit the existing map and score on narrow screens without overlap.
+  ctx.save();
+  const scale = Math.min(1, w / 880, h / 575);
+  ctx.scale(scale, scale);
+  paintRadarMinimap(ctx);
+  ctx.restore();
+  paintCompass(ctx, w);
+  paintScore(ctx, w);
+  paintObjectives(ctx, w);
+  paintAmmo(ctx, w, h);
+  paintKillConfirm(ctx, w, h);
+}
+
 export function CombatHud() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const crosshairStyle = useGameStore((s) => s.crosshairStyle);
   const showFps = useGameStore((s) => s.showFps);
+  const instruments = useGameStore((s) => s.instruments);
   const styleRef = useRef(crosshairStyle);
   const fpsRef = useRef(showFps);
+  const instrumentsRef = useRef(instruments);
   styleRef.current = crosshairStyle;
   fpsRef.current = showFps;
+  instrumentsRef.current = instruments;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -1052,19 +1081,8 @@ export function CombatHud() {
       const ctx = setupCanvas(canvas, painted);
       const { width: w, height: h } = painted;
       paintHealth(ctx, w, h);
-      paintCrosshair(ctx, w, h, styleRef.current);
+      if (instrumentsRef.current) paintInstruments(ctx, w, h, styleRef.current);
       paintDamageDirs(ctx, w, h);
-      // Fit the existing map and score on narrow screens without overlap.
-      ctx.save();
-      const scale = Math.min(1, w / 880, h / 575);
-      ctx.scale(scale, scale);
-      paintRadarMinimap(ctx);
-      ctx.restore();
-      paintCompass(ctx, w);
-      paintScore(ctx, w);
-      paintObjectives(ctx, w);
-      paintAmmo(ctx, w, h);
-      paintKillConfirm(ctx, w, h);
       paintEliminated(ctx, w, h);
       if (fpsRef.current) paintStats(ctx, w);
     };

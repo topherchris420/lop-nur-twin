@@ -159,6 +159,18 @@ interface GameStoreState {
   toggleFilmGrain: () => void;
   motionBlur: boolean;
   toggleMotionBlur: () => void;
+  /**
+   * `?bodycam=0|1`: whether a match on the top tier is seen through a body
+   * camera (`render/bodycamLens.ts`) or a clean cinema lens. The picture only.
+   */
+  bodyCamera: boolean;
+  toggleBodyCamera: () => void;
+  /**
+   * `?hud=0|1`: the instruments painted over a match. Off leaves only what the
+   * body feels: damage, its direction, and dying.
+   */
+  instruments: boolean;
+  toggleInstruments: () => void;
   crosshairStyle: "dot" | "cross" | "chevron";
   setCrosshairStyle: (style: "dot" | "cross" | "chevron") => void;
   botCount: number;
@@ -359,6 +371,10 @@ export const useGameStore = create<GameStoreState>()((set) => ({
   toggleFilmGrain: () => set((s) => ({ filmGrain: !s.filmGrain })),
   motionBlur: true,
   toggleMotionBlur: () => set((s) => ({ motionBlur: !s.motionBlur })),
+  bodyCamera: readEnumParam<"0" | "1">("bodycam", ["0", "1"]) !== "0",
+  toggleBodyCamera: () => set((s) => ({ bodyCamera: !s.bodyCamera })),
+  instruments: readEnumParam<"0" | "1">("hud", ["0", "1"]) !== "0",
+  toggleInstruments: () => set((s) => ({ instruments: !s.instruments })),
   crosshairStyle: "cross",
   setCrosshairStyle: (crosshairStyle) => set({ crosshairStyle }),
   botCount: 11,

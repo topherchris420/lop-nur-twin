@@ -362,6 +362,12 @@ These subsystems have contracts worth knowing before you touch them:
   the camera is a mistake that looks plausible until it is measured: 90 taken
   as vertical is 121° horizontal at 16:9, which is a fisheye, and under it
   aiming down the sights barely narrows anything.
+- **The body camera is a picture, not a view.** `render/bodycamLens.ts` bends the
+  finished frame, and only the two render cameras are widened to feed it.
+  `game.cameraFov` and `rigState.horizontalFovDeg` stay the player's own field,
+  because aim, perception and the HUD are computed from them. HUD marks away from
+  the centre must go through the lens or they will miss what they mark. Look
+  changes are gated with `?bodycam=0` as well as without.
 
 The light on the two top tiers is traced, and has rules of its own.
 `docs/BLACKSITE_RENDERING.md` explains the system.

@@ -91,6 +91,14 @@ story, and the numbers, are in
 `?at=<x>,<z>` and `?look=<deg>` place and aim the opening spawn, and
 `?mode=tdm|ffa|domination|hardpoint|gunfight` picks the ruleset.
 
+On the top quality tier a match is seen through a body camera, with faces
+pixelated; `?bodycam=0` or **Body camera** in the display options turns it off.
+`?hud=0`, or **On-screen instruments** in the controls options, hides the
+crosshair, map, compass, score and ammunition, and leaves damage and its
+direction. [How Blacksite is lit](BLACKSITE_RENDERING.md#the-body-camera) explains
+the picture, and [a design for Unreal Engine 5](BLACKSITE_UNREAL_BODYCAM.md) takes
+the idea further.
+
 ## Player control: one seat, many minds
 
 The player does not have to be a person. **Player control** on the main and

@@ -72,19 +72,47 @@ end.
 - Occlusion, aerial perspective, bloom, streaks, AgX and the grade follow the
   order listed at the top of `CombatEffects.tsx`.
 
+### The body camera
+
+On the top tier a match is seen through a camera clipped to a chest rig, not a
+cinema lens. **Body camera** in the display options, or `?bodycam=0`, gives the
+clean picture back. It changes the picture and nothing else: where rounds go,
+what a brain is told and `game.cameraFov` are the same either way.
+
+- **Lens** (`render/bodycamLens.ts`, `render/bodycamLensEffect.ts`). A barrel
+  bends the finished frame about its centre, so the point under the crosshair
+  does not move. The bend crops the sides, so the world and the weapon are drawn
+  wider by exactly as much as puts the player's own field of view back on the
+  left and right edges. Corner maps to corner, so there is no black border.
+- **Sensor.** Lateral colour at the rim, a recorder's sharpening, colour coarser
+  than light, noise that grows in shade and at night, and a shutter that reads
+  from top to bottom, so uprights lean in a fast turn.
+- **Iris.** The same eye adaptation with a wider range and a slower response:
+  walking out of a hangar is white for a second, and shade stays dark.
+- **Mount.** The picture rolls a little with each step and into each turn. Never
+  the aim, and not under reduced motion.
+- **Faces** (`render/faceMosaic.ts`). The eight nearest heads are covered with
+  six blocks from crown to chin at any range. Depth-tested, and drawn before the
+  weapon, so the rifle is never pixelated.
+
+The same systems designed for Unreal Engine 5, with free aim, stress, ragdolls
+and acoustics, are in [BLACKSITE_UNREAL_BODYCAM.md](BLACKSITE_UNREAL_BODYCAM.md).
+
 The output is an ordinary sRGB canvas. The rendering is HDR; the signal to the
 monitor is not.
 
 ## Looking at one part
 
-| Parameter   | Shows                                            |
-| ----------- | ------------------------------------------------ |
-| `?gi=0`     | the sky-map light the game had before the probes |
-| `?giview=1` | the indirect light alone, with no albedo or sun  |
-| `?taa=0`    | one sample a pixel, smoothed by SMAA only        |
-| `?adapt=0`  | the authored exposure, unadapted                 |
-| `?ao=0`     | no ambient occlusion                             |
-| `?stage=n`  | the first n passes of the stack; no TAA or eye   |
+| Parameter    | Shows                                                   |
+| ------------ | ------------------------------------------------------- |
+| `?gi=0`      | the sky-map light the game had before the probes        |
+| `?giview=1`  | the indirect light alone, with no albedo or sun         |
+| `?taa=0`     | one sample a pixel, smoothed by SMAA only               |
+| `?adapt=0`   | the authored exposure, unadapted                        |
+| `?ao=0`      | no ambient occlusion                                    |
+| `?bodycam=0` | the clean lens, grade and exposure, no mosaic           |
+| `?hud=0`     | the picture without crosshair, map, score or ammunition |
+| `?stage=n`   | the first n passes of the stack; no TAA or eye          |
 
 Add `quality=3` to hold the top tier; without it the page drops a tier when
 frames run long.
