@@ -439,6 +439,8 @@ In this art film, each word of _Salt in the Seams_ has a stitch on a red thread.
 
 The first burst comes from the shadow of a hangar. Fifteen seconds and two reloads later, the player is out on the apron beneath the tower. One continuous take from a fictional Blacksite bot match, captured in the game with scripted controls.
 
+**Try it with stereo headphones.** Listen for the brass bouncing to your right during the first reload. The film’s binaural mix places each sound separately, following the camera as the player turns.
+
 [**Watch Tower Yard**](https://lop-nur-twin.vercel.app/film/tower-yard/) · 0:15 · Captions and visual transcript · [Play Blacksite](https://lop-nur-twin.vercel.app/play) · [Download the MP4](https://github.com/topherchris420/lop-nur-twin/raw/refs/heads/main/public/film/tower-yard/tower-yard.mp4)
 
 <a id="blacksite-by-day-and-night"></a>
