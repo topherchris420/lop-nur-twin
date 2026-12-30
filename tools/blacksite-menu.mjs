@@ -101,12 +101,21 @@ try {
     );
   }
   console.log("PASS menu, focus restoration and accessibility");
+  assert.equal(await p.$(".bs-screening video"), null);
+  await p.click(".bs-film");
+  await p.waitForSelector(".bs-screening[open] video[controls][playsinline]");
+  await checkLayout();
+  await p.keyboard.press("Escape");
+  await p.waitForSelector(".bs-screening video", { hidden: true });
+  assert.equal(await p.evaluate(() => document.activeElement.matches(".bs-film")), true);
+  console.log("PASS Tower Yard opens on request and returns focus to the lobby");
   const pose = () => p.evaluate(() => globalThis.__combat.r3f.camera.position.toArray());
   const player = () =>
     p.evaluate(() => globalThis.__combat.game.player.position.toArray());
   const start = await player();
   const mark = await pose();
   await p.click(tool("Preview airfield"));
+  assert.equal(await p.$(".bs-film"), null);
   await p.click(tool("Next view"));
   await frame();
   assert.notDeepEqual(await pose(), mark);
@@ -207,6 +216,7 @@ try {
   });
   await p.reload({ waitUntil: "domcontentloaded" });
   await p.waitForSelector('main [role="alert"] a[href="/analysis"]');
+  assert.ok(await p.$('main [role="alert"] a[href="/film/tower-yard/"]'));
   assert.equal(await p.$(".bs-deploy"), null);
   assert.deepEqual(errors, []);
   console.log("PASS WebGL fallback, no browser errors");

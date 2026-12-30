@@ -81,6 +81,41 @@
   font-size: 13px;
   font-weight: 600;
 }
+.bs-header {
+  position: relative;
+}
+.bs-menu .bs-film {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  gap: 13px;
+  padding: 4px 15px 4px 4px;
+  background: #070b0fea;
+  border: 1px solid var(--rule);
+  text-align: left;
+  font-weight: 650;
+}
+.bs-film:hover {
+  border-color: var(--signal);
+}
+.bs-film .bs-small {
+  color: var(--signal);
+  font-size: 10px;
+  margin-bottom: 3px;
+}
+.bs-film-frame {
+  display: grid;
+  place-items: center;
+}
+.bs-film-frame > * {
+  grid-area: 1 / 1;
+}
+.bs-film-frame img {
+  opacity: 0.68;
+}
+.bs-film-frame svg {
+  filter: drop-shadow(0 1px 4px #000);
+}
 .bs-header nav a:hover {
   color: var(--signal);
 }
@@ -344,6 +379,29 @@
   width: 100%;
   margin-top: 22px;
 }
+.bs-dialog.bs-screening {
+  width: min(1000px, calc(100vw - 28px));
+  padding: 0;
+}
+.bs-screening header,
+.bs-screening p {
+  margin: 0;
+  padding: 8px 16px;
+}
+.bs-screening video {
+  width: 100%;
+  max-height: 70dvh;
+  aspect-ratio: 16 / 9;
+  background: black;
+}
+.bs-screening p {
+  color: #d3d8d9;
+}
+.bs-screening a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .bs-dialog .bs-levels {
   display: flex;
   gap: 4px;
@@ -463,6 +521,11 @@
   .bs-header {
     gap: 8px;
     flex-wrap: wrap;
+  }
+  .bs-menu .bs-film {
+    left: 0;
+    right: auto;
+    top: calc(100% + 24px);
   }
   .bs-header nav {
     gap: 12px;
