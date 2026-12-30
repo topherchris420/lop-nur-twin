@@ -96,6 +96,7 @@ import {
   type Capabilities,
   type Negotiated,
 } from "./capabilities";
+import type { InputManager } from "../player/input";
 import { rigState } from "./rigState";
 import { controlLabel, type ControlLabel } from "./controlLabel";
 
@@ -357,6 +358,8 @@ class Pilot {
   requestHumanLock: (() => void) | null = null;
   /** Set by the rig: drop anything the human's input manager still holds. */
   resetHumanInput: (() => void) | null = null;
+  /** Set by the rig: the human's input manager, for the on-screen touch controls. */
+  humanInput: InputManager | null = null;
 
   private brain: BrainKind = "human";
   private options: BrainOptions = {

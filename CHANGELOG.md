@@ -9,6 +9,13 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Added
 
+- Blacksite can be played on a phone or tablet, upright or sideways: a stick on
+  the left, looking on the right, buttons to fire, aim, reload, jump, crouch and
+  swap, and a pause button that is always there. A phone could start a match
+  before and then do nothing in it, not even leave. Keyboard and mouse play is
+  unchanged.
+- **Back to the present**, on screen whenever the airfield is shown at a past
+  date, in the timeline or beside the date when the panels are folded.
 - Blacksite is seen through a body camera on the top quality tier: a wide barrel
   lens, a noisy sensor that whites out on leaving the dark, a mount that rolls with
   each step, and pixelated faces. It changes the picture only; rounds and brains are
@@ -80,6 +87,13 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Changed
 
+- Finishing the first-visit guide returns the airfield to today, and the guide
+  says so first. On a phone it used to end on a field of outlines with the
+  timeline that explains them folded away.
+- Links that offer the evidence as a table open at the structures table, which is
+  ten screens down `/analysis` on a desktop and fourteen on a phone.
+- On `/live`, "committing a checkpoint, clock paused" is now "Saving. The fly's
+  clock is paused for a moment.", and it no longer covers the wind on a phone.
 - R.A.I.N. reads revised versions of four papers: Location Is a Dynamic Variable,
   Integrated Plasma Confinement, Dynamic Resonance Rooting and Recursive Resonance
   Stabilization, the last labelled a working candidate and not a published revision.

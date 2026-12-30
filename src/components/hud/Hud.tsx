@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { BackToPresent } from "@/components/hud/BackToPresent";
 import { useTwinStore } from "@/lib/store";
 import { localToProjected } from "@/lib/geospatial";
 import { telemetry } from "@/lib/telemetry";
@@ -41,9 +42,15 @@ export function Hud() {
         {compact ? "Show panels" : "Hide panels"} <Arrow size={14} aria-hidden="true" />
       </button>
       {compact ? (
-        <p className="mt-1 px-1 text-[10px]">
-          {date ? "As of " + date : "Current model"}
-        </p>
+        <>
+          <p className="mt-1 px-1 text-[10px]">
+            {date ? "As of " + date : "Current model"}
+          </p>
+          <BackToPresent
+            returnFocusTo="hud-panels-toggle"
+            className="mt-1 min-h-7 w-full pointer-coarse:min-h-11"
+          />
+        </>
       ) : (
         <Readout />
       )}

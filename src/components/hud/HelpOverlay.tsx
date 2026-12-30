@@ -10,6 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { EVIDENCE_CLASSIFICATIONS, EVIDENCE_CLASSIFICATION_META } from "@/lib/evidence";
+import { STRUCTURE_TABLE_ID } from "@/lib/pageSections";
 import { useTwinStore } from "@/lib/store";
 
 const SHORTCUTS: Array<[string, string]> = [
@@ -176,7 +177,11 @@ export function HelpOverlay() {
               structure&rsquo;s claim says what is established, what is inferred, what is
               unknown and when it became knowable. Everything here also works without 3D
               in the{" "}
-              <Link to="/analysis" className="text-foreground underline">
+              <Link
+                to="/analysis"
+                hash={STRUCTURE_TABLE_ID}
+                className="text-foreground underline"
+              >
                 analysis table
               </Link>
               .

@@ -53,6 +53,7 @@ import { useArriveAt } from "@/lib/useArriveAt";
 import { eventModelEntry, modelEntryCells } from "@/lib/modelHistory";
 import { SpatialQueryPanel } from "@/components/evidence/SpatialQueryPanel";
 import { ClaimInspector } from "@/components/evidence/ClaimInspector";
+import { STRUCTURE_TABLE_ID } from "@/lib/pageSections";
 import { inspectClaim, isClaimSubject } from "@/lib/claims";
 import { ClaimList } from "@/components/evidence/ClaimList";
 import { MeasureBetween } from "@/components/evidence/MeasureBetween";
@@ -197,7 +198,7 @@ const SECTIONS: readonly PageSection[] = [
   { id: "plan-heading", label: "Site plan" },
   { id: "legend-heading", label: "Legend" },
   { id: "spatial-query-heading", label: "Spatial query" },
-  { id: "table-heading", label: "Structures", count: STRUCTURES.length },
+  { id: STRUCTURE_TABLE_ID, label: "Structures", count: STRUCTURES.length },
   { id: "claims-heading", label: "Other claims" },
   { id: "measure-heading", label: "Measure" },
   { id: "temporal-heading", label: "Timeline", count: TEMPORAL_LEDGER.length },
@@ -590,8 +591,8 @@ function AnalysisView() {
           identity={spatialIdentity}
         />
 
-        <section aria-labelledby="table-heading" className="mt-10">
-          <h2 id="table-heading" className="text-lg font-semibold">
+        <section aria-labelledby={STRUCTURE_TABLE_ID} className="mt-10">
+          <h2 id={STRUCTURE_TABLE_ID} className="text-lg font-semibold">
             Modeled structures
           </h2>
 

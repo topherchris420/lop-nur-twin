@@ -1977,6 +1977,7 @@ the audio too:
 bun run smoke                 # 22 checks; exits non-zero on failure
 bun run engagement            # 17 checks that the match actually plays
 bun run gait                  # 15 checks on the walk cycle
+bun run verify:touch          # a match played by touch on two phone shapes
 bun run audio                 # renders each sound offline and measures it
 bun run jev                   # the player seat, places included; no API calls
 bun run glide                 # the Glide seat against an in-browser fake; no API calls

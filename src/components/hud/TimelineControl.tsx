@@ -8,6 +8,7 @@ import {
   deriveSnapshot,
   snapshotPubliclyEstablishedCount,
 } from "@/lib/temporal";
+import { BackToPresent } from "@/components/hud/BackToPresent";
 import { useTwinStore } from "@/lib/store";
 
 /** The slider's last position is "now"; every other position is a ledger date. */
@@ -159,19 +160,28 @@ export function TimelineControl() {
           >
             Compare with
           </label>
-          <select
-            id="comparison-date"
-            value={comparisonDate ?? ""}
-            onChange={(event) => setComparisonDate(event.target.value || null)}
-            className="border-border bg-secondary/60 focus-visible:ring-ring mt-1 w-full rounded border px-1 py-0.5 text-[10px] focus-visible:ring-2 focus-visible:outline-none"
-          >
-            <option value="">none</option>
-            {TEMPORAL_SNAPSHOT_DATES.map((date) => (
-              <option key={date} value={date}>
-                {date}
-              </option>
-            ))}
-          </select>
+          <div className="mt-1 flex items-center gap-2">
+            <select
+              id="comparison-date"
+              value={comparisonDate ?? ""}
+              onChange={(event) => setComparisonDate(event.target.value || null)}
+              className="border-border bg-secondary/60 focus-visible:ring-ring min-w-0 flex-1 rounded border px-1 py-0.5 text-[10px] focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <option value="">none</option>
+              {TEMPORAL_SNAPSHOT_DATES.map((date) => (
+                <option key={date} value={date}>
+                  {date}
+                </option>
+              ))}
+            </select>
+            {/* No taller than the menu beside it: on a small phone one more line
+                puts this panel over the switch that folds it. A finger gets the
+                room around the button instead. */}
+            <BackToPresent
+              returnFocusTo="timeline-position"
+              className="relative after:absolute after:inset-x-0 after:-inset-y-3"
+            />
+          </div>
           {comparison === null ? null : (
             <p className="text-muted-foreground mt-1 text-[9px] leading-relaxed">
               {comparison.empty

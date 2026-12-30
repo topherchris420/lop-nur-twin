@@ -8,6 +8,7 @@ import {
   CircleDot,
   Eye,
   Flag,
+  Hand,
   Keyboard,
   Moon,
   Scan,
@@ -18,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { useTwinStore, type QualityTier } from "@/lib/store";
+import { isCoarsePointer } from "@/lib/touchInput";
 import { game } from "../core/gameState";
 import { useGameStore } from "../core/gameStore";
 import { MODE_RULES } from "../modes/match";
@@ -41,6 +43,28 @@ const PANELS = {
   input: "Control settings",
 };
 type Panel = keyof typeof PANELS;
+
+/** The controls a visitor has: a phone is told about its thumbs, not its keys. */
+const controlsTitle = () => (isCoarsePointer() ? "Touch controls" : PANELS.keys);
+const panelTitle = (panel: Panel) => (panel === "keys" ? controlsTitle() : PANELS[panel]);
+const KEYS = [
+  ["W A S D", "Move"],
+  ["Mouse", "Look around"],
+  ["Shift", "Sprint"],
+  ["Space", "Jump or climb"],
+  ["Ctrl", "Crouch"],
+  ["Tab", "Scoreboard"],
+  ["H", "Take control when watching"],
+  ["Esc", "Pause"],
+] as const;
+const TOUCHES = [
+  ["Left side", "Drag to move. Push to the edge to sprint"],
+  ["Right side", "Drag to look around"],
+  ["Fire", "Hold to shoot. Drag to follow a target"],
+  ["Aim", "Tap to aim, tap again to stop"],
+  ["Jump", "Jump or climb"],
+  ["Crouch", "Crouch, or slide while sprinting"],
+] as const;
 
 export function enterPlay() {
   const state = useGameStore.getState();
@@ -275,7 +299,7 @@ function Settings({ panel, onDismiss }: { panel: Panel; onDismiss: () => void })
       }}
     >
       <header>
-        <h2 id="bs-panel">{PANELS[panel]}</h2>
+        <h2 id="bs-panel">{panelTitle(panel)}</h2>
         <button type="button" aria-label="Close settings" onClick={onDismiss}>
           <X size={19} />
         </button>
@@ -288,16 +312,7 @@ function Settings({ panel, onDismiss }: { panel: Panel; onDismiss: () => void })
         <DisplayOptions />
       ) : (
         <dl className="bs-keys">
-          {[
-            ["W A S D", "Move"],
-            ["Mouse", "Look around"],
-            ["Shift", "Sprint"],
-            ["Space", "Jump or climb"],
-            ["Ctrl", "Crouch"],
-            ["Tab", "Scoreboard"],
-            ["H", "Take control when watching"],
-            ["Esc", "Pause"],
-          ].map(([key, action]) => (
+          {(isCoarsePointer() ? TOUCHES : KEYS).map(([key, action]) => (
             <div key={key}>
               <dt>
                 <kbd>{key}</kbd>
@@ -362,11 +377,11 @@ export function BlacksiteMenu({ ready }: { ready: boolean }) {
           </button>
           <button
             type="button"
-            aria-label="Keyboard controls"
-            title="Keyboard controls"
+            aria-label={controlsTitle()}
+            title={controlsTitle()}
             onClick={() => setPanel("keys")}
           >
-            <Keyboard size={19} />
+            {isCoarsePointer() ? <Hand size={19} /> : <Keyboard size={19} />}
           </button>
           <button
             type="button"
@@ -540,7 +555,7 @@ export function PauseMenu() {
               aria-haspopup="dialog"
               onClick={() => setPanel(id)}
             >
-              {PANELS[id]}{" "}
+              {panelTitle(id)}{" "}
               <span>
                 {id === "player" && player}
                 <ChevronRight size={16} />

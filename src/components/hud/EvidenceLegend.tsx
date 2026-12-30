@@ -6,6 +6,7 @@ import { EvidenceModeControl } from "@/components/evidence/EvidenceModeControl";
 import { PRIMARY_CRS, evidenceClassificationCounts } from "@/lib/evidence";
 import { describeLens, lensTally } from "@/lib/evidenceLens";
 import { EVIDENCE_MODE_META } from "@/lib/evidenceMode";
+import { STRUCTURE_TABLE_ID } from "@/lib/pageSections";
 import { SITE_PROFILE } from "@/lib/siteData";
 import { isCoarsePointer } from "@/lib/touchInput";
 import { useTwinStore } from "@/lib/store";
@@ -182,6 +183,7 @@ export function EvidenceLegend() {
           </button>
           <Link
             to="/analysis"
+            hash={STRUCTURE_TABLE_ID}
             className="border-border hover:bg-accent focus-visible:ring-ring inline-flex items-center gap-1 rounded border px-2 py-1 text-[10px] focus-visible:ring-2 focus-visible:outline-none"
           >
             <Table2 className="size-3" aria-hidden="true" />

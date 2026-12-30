@@ -32,6 +32,7 @@ import { BookmarkPanel } from "@/components/evidence/BookmarkPanel";
 import { flyToPoint } from "@/lib/flyTo";
 import type { Bookmark } from "@/lib/bookmarks";
 import { EvidenceLegendList } from "@/components/evidence/EvidenceUi";
+import { STRUCTURE_TABLE_ID } from "@/lib/pageSections";
 import { EXTERNAL_LINK_PROPS, safeExternalHref } from "@/lib/safeUrl";
 import { useTwinStore } from "@/lib/store";
 import { captureTwinView } from "@/lib/shareView";
@@ -195,7 +196,9 @@ export function ResearchPanel() {
             public sources
           </p>
           <Button asChild variant="outline" size="sm" className="mt-2 w-full">
-            <Link to="/analysis">Open the accessible analysis table</Link>
+            <Link to="/analysis" hash={STRUCTURE_TABLE_ID}>
+              Open the accessible analysis table
+            </Link>
           </Button>
         </section>
 

@@ -81,6 +81,10 @@ Rules it keeps:
   done by hand. On desktops the side column keeps the dossier's width free, so a
   record opened from the guide does not cover it. On phones the map, pan-stick and telemetry step aside while it is
   open, so the guide and the timeline fit together.
+- **Leaves nothing to undo.** The timeline step rewinds the airfield, so the last
+  step says that **Finish** brings it back to today, and it does. A visitor who
+  leaves early keeps the date they were on, with **Back to the present** beside it
+  whether the panels are open or folded.
 - **Offered once.** It opens after the first frame on an undirected first visit.
   It stays closed for a shared link (`?structure=`, `?at=`, `?snapshot=`, `?lens=`
   and the other view parameters), for an automated browser and after the visitor

@@ -185,13 +185,13 @@ export default function LiveFly() {
           </nav>
           <StatusPill status={view.status} />
           {o?.checkpointing ? (
-            <span className="hud-panel px-2 py-1 font-mono text-[10px] tracking-widest uppercase">
-              committing a checkpoint, clock paused
+            <span className="hud-panel max-w-[calc(100vw-9rem)] px-2 py-1 text-xs">
+              Saving. The fly&apos;s clock is paused for a moment.
             </span>
           ) : null}
           {modelFailed ? (
             // A substitute picture is labelled as one, like everything else here.
-            <span className="hud-panel text-muted-foreground px-2 py-1 font-mono text-[10px] tracking-widest uppercase">
+            <span className="hud-panel text-muted-foreground max-w-[calc(100vw-9rem)] px-2 py-1 font-mono text-[10px] tracking-widest uppercase">
               flat map: the clay model could not be drawn
             </span>
           ) : null}

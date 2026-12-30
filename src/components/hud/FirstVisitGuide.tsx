@@ -17,6 +17,7 @@ import { EVIDENCE_CLASSIFICATION_META } from "@/lib/evidence";
 import { effectiveClassification } from "@/lib/evidenceMode";
 import { flyToStructure } from "@/lib/flyTo";
 import { getStructure } from "@/lib/layout";
+import { STRUCTURE_TABLE_ID } from "@/lib/pageSections";
 import {
   GUIDE_STORAGE_KEY,
   GUIDE_SUBJECT_ID,
@@ -138,6 +139,9 @@ export function FirstVisitGuide() {
   const nextStep = steps[steps.indexOf(step) + 1];
   const close = (outcome: "finished" | "dismissed") => {
     writeGuideOutcome(GUIDE_STORAGE_KEY, outcome);
+    // The guide rewound the airfield to make a point. Finished, it hands it back
+    // whole: on a phone the timeline that explains the outlines folds away with it.
+    if (outcome === "finished") setSnapshotDate(null);
     setArrival(false);
     setOpen(false);
   };
@@ -271,24 +275,24 @@ export function FirstVisitGuide() {
             </span>
           </li>
           <li>
-            <Link to="/analysis" className="text-primary underline underline-offset-2">
+            <Link
+              to="/analysis"
+              hash={STRUCTURE_TABLE_ID}
+              className="text-primary underline underline-offset-2"
+            >
               Read every claim as a table
             </Link>
             , with or without 3D.
           </li>
+          {snapshotDate !== null && <li>Finish brings the airfield back to today.</li>}
         </ul>
       );
       primary = <Button onClick={() => close("finished")}>Finish</Button>;
-      secondary =
-        snapshotDate !== null ? (
-          <Button variant="outline" onClick={() => setSnapshotDate(null)}>
-            Back to the present
-          </Button>
-        ) : (
-          <ShareButton variant="outline" size="default">
-            Share this view
-          </ShareButton>
-        );
+      secondary = (
+        <ShareButton variant="outline" size="default">
+          Share this view
+        </ShareButton>
+      );
       break;
   }
 
@@ -316,6 +320,7 @@ export function FirstVisitGuide() {
           {step === "welcome" && (
             <Link
               to="/analysis"
+              hash={STRUCTURE_TABLE_ID}
               className="text-muted-foreground hover:text-foreground text-xs underline underline-offset-2 sm:ml-auto"
             >
               No 3D? Read the evidence as a table
