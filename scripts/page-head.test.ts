@@ -104,6 +104,7 @@ describe("the written pages", () => {
       "docs/media/fly-film/watch.html",
       "film/tour/index.html",
       "public/film/sleeve/index.html",
+      "public/film/tower-yard/index.html",
     ];
     FILM_PAGES.forEach((film, i) => {
       const source = read(sources[i]!);
@@ -114,17 +115,18 @@ describe("the written pages", () => {
     });
   });
 
-  it("ships the sleeve film, caption track and poster at the player’s addresses", () => {
-    const film = FILM_PAGES.find(({ path }) => path === "/film/sleeve/")!;
+  it.each([
+    ["/film/sleeve/", "what-the-sleeve-heard.mp4"],
+    ["/film/tower-yard/", "tower-yard.mp4"],
+  ])("ships the film, caption track and poster for %s", (address, file) => {
+    const film = FILM_PAGES.find(({ path }) => path === address)!;
     const dir = `public${film.path}`;
     const player = read(`${dir}index.html`);
     expect(film.image).toBe(`${film.path}poster.jpg`);
     expect(jpegSize(`public${film.image}`)).toEqual([film.width, film.height]);
     expect(player).toMatch(/<video\b[^>]*\sposter="\.\/poster\.jpg"/);
-    expect(player).toMatch(
-      /<(?:video|source)\b[^>]*\ssrc="\.\/what-the-sleeve-heard\.mp4"/,
-    );
-    expect(statSync(`${dir}what-the-sleeve-heard.mp4`).size).toBeGreaterThan(0);
+    expect(/<(?:video|source)\b[^>]*\ssrc="([^"]+)"/.exec(player)?.[1]).toBe(`./${file}`);
+    expect(statSync(`${dir}${file}`).size).toBeGreaterThan(0);
     expect(player).toMatch(/<track\b[^>]*\ssrc="\.\/captions\.vtt"/);
     expect(read(`${dir}captions.vtt`)).toMatch(/^WEBVTT\s/);
   });

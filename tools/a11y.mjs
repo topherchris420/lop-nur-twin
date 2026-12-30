@@ -104,9 +104,12 @@ const ROUTES = [
       await checkCaptions(page);
     },
   },
-  {
-    path: "/film/sleeve/",
-    label: "What the Sleeve Heard, native player and captions",
+  ...[
+    ["/film/sleeve/", "What the Sleeve Heard"],
+    ["/film/tower-yard/", "Tower Yard"],
+  ].map(([path, title]) => ({
+    path,
+    label: `${title}, native player and captions`,
     gate: true,
     settle: 200,
     prepare: async (page) => {
@@ -115,7 +118,7 @@ const ROUTES = [
       );
       await checkCaptions(page);
     },
-  },
+  })),
   { path: "/analysis", label: "Accessible analysis table", gate: true, settle: 1500 },
   // `/compare` is gated for the same reason `/analysis` is: it renders no
   // canvas, so every axe finding on it is a real finding about real markup

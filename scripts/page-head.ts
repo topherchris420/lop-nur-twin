@@ -125,6 +125,13 @@ export const FILM_PAGES = [
     width: 1280,
     height: 720,
   },
+  {
+    path: "/film/tower-yard/",
+    image: "/film/tower-yard/poster.jpg",
+    alt: "Blacksite gameplay from the player's chest camera below the striped control tower.",
+    width: 1280,
+    height: 720,
+  },
 ] as const;
 
 /** A film page as built, with a card made of its own words. */

@@ -72,6 +72,12 @@ function Play() {
               </Link>{" "}
               holds the model the game is built on.
             </p>
+            <a
+              className="inline-block py-3 text-[#ffac60] underline"
+              href="/film/tower-yard/"
+            >
+              Watch Tower Yard · 15 seconds of Blacksite gameplay
+            </a>
           </div>
         </div>
       )}

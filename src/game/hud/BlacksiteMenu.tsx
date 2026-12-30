@@ -11,6 +11,7 @@ import {
   Hand,
   Keyboard,
   Moon,
+  Play,
   Scan,
   SlidersHorizontal,
   Sun,
@@ -281,6 +282,72 @@ function InputOptions() {
   );
 }
 
+function TowerYard() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        className="bs-film"
+        aria-haspopup="dialog"
+        onClick={() => {
+          dialog.current?.showModal();
+          setOpen(true);
+        }}
+      >
+        <span className="bs-film-frame">
+          <img src="/film/tower-yard/preview.jpg" alt="" width="96" height="54" />
+          <Play size={22} fill="currentColor" aria-hidden="true" />
+        </span>
+        <span>
+          <span className="bs-small">Gameplay · 0:15</span>
+          Watch Tower Yard
+        </span>
+      </button>
+      <dialog
+        ref={dialog}
+        className="bs-dialog bs-screening"
+        aria-labelledby="bs-film-title"
+        onClose={() => setOpen(false)}
+      >
+        <header>
+          <h2 id="bs-film-title">Tower Yard</h2>
+          <button
+            type="button"
+            aria-label="Close film"
+            onClick={() => dialog.current?.close()}
+          >
+            <X size={19} />
+          </button>
+        </header>
+        {/* Load the recording only on request. Closing it also stops the sound. */}
+        {open && (
+          <video
+            aria-labelledby="bs-film-title"
+            controls
+            playsInline
+            autoPlay
+            poster="/film/tower-yard/poster.jpg"
+            src="/film/tower-yard/tower-yard.mp4"
+          >
+            <track
+              kind="captions"
+              label="English"
+              srcLang="en"
+              src="/film/tower-yard/captions.vtt"
+            />
+          </video>
+        )}
+        <p>
+          One take from a scripted bot match.{" "}
+          <a href="/film/tower-yard/">Visual transcript and download</a>
+        </p>
+      </dialog>
+    </>
+  );
+}
+
 function Settings({ panel, onDismiss }: { panel: Panel; onDismiss: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   // Close while attached so the browser can return focus to the opener.
@@ -407,6 +474,7 @@ export function BlacksiteMenu({ ready }: { ready: boolean }) {
             )}
           </button>
         </div>
+        {!preview && <TowerYard />}
       </header>
       <section className="bs-setup" aria-label="Match setup">
         <div className="bs-brand">

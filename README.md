@@ -94,7 +94,7 @@ Choose **Worlds** in the [twin’s toolbar](https://lop-nur-twin.vercel.app/). [
 
 <a id="blacksite"></a>
 
-**See what the player knew.** [Play Blacksite](https://lop-nur-twin.vercel.app/play), a fictional match on the airfield, or [review a recorded decision](https://lop-nur-twin.vercel.app/evaluation) alongside the information available to the player. [Day and night views](#blacksite-by-day-and-night)
+**See what the player knew.** [Watch Tower Yard](#tower-yard) from the player’s chest camera, [play Blacksite](https://lop-nur-twin.vercel.app/play) on the reconstructed airfield, or [review a recorded decision](https://lop-nur-twin.vercel.app/evaluation) alongside the information available to the player. [Day and night views](#blacksite-by-day-and-night)
 
 <details>
 <summary>Find the hidden entrance to Bethesda and meet the lab</summary>
@@ -432,6 +432,14 @@ In this art film, each word of _Salt in the Seams_ has a stitch on a red thread.
 - **Lop Nur** · [Orbit the airfield](docs/media/readme/lop-nur-orbit.gif) or [rewind the evidence timeline](docs/media/readme/evidence-timeline.gif).
 - **Noeterra** · Watch fifty simulated years in the [Mediterranean](docs/media/readme/noeterra.gif) or the [Tarim Basin](docs/media/readme/noeterra-tarim.gif).
 - **Eva and ECHO** · [Watch ECHO walk, groom, fly and land](docs/media/readme/live-fly.gif) at about 15× speed. Visit Eva’s garden in the illustrated short [A Life Three Millimeters Long](https://lop-nur-twin.vercel.app/film/).
+
+### Tower Yard
+
+<a href="https://lop-nur-twin.vercel.app/film/tower-yard/"><img src="public/film/tower-yard/poster.jpg" width="800" alt="Watch Tower Yard. A Blacksite player looks up at the striped control tower between two hangars."></a>
+
+The first burst comes from the shadow of a hangar. Fifteen seconds and two reloads later, the player is out on the apron beneath the tower. One continuous take from a fictional Blacksite bot match, captured in the game with scripted controls.
+
+[**Watch Tower Yard**](https://lop-nur-twin.vercel.app/film/tower-yard/) · 0:15 · Captions and visual transcript · [Play Blacksite](https://lop-nur-twin.vercel.app/play) · [Download the MP4](https://github.com/topherchris420/lop-nur-twin/raw/refs/heads/main/public/film/tower-yard/tower-yard.mp4)
 
 <a id="blacksite-by-day-and-night"></a>
 

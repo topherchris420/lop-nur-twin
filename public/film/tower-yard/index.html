@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tower Yard · Blacksite · Lop Nur Twin</title>
+    <meta
+      name="description"
+      content="Cross the apron in one continuous 15-second shot from a player’s chest camera. A captioned gameplay film from a fictional Blacksite match in Lop Nur Twin."
+    />
+    <meta name="theme-color" content="#090e12" />
+    <style>
+      :root {
+        color-scheme: dark;
+        background: #090e12;
+        color: #faf7ef;
+        font:
+          100%/1.55 system-ui,
+          sans-serif;
+        --signal: #ffac60;
+      }
+      body {
+        width: min(90%, 80rem, max(45rem, (100svh - 16rem) * 16 / 9));
+        margin: 0 auto;
+        padding: clamp(1rem, 4vh, 3rem) 0 3rem;
+      }
+      header,
+      footer,
+      .title {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+      }
+      header,
+      time {
+        font:
+          700 0.8rem/1.4 ui-monospace,
+          monospace;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--signal);
+      }
+      header {
+        border-bottom: 1px solid #faf7ef40;
+        padding-bottom: 1rem;
+      }
+      a,
+      summary {
+        color: var(--signal);
+        text-underline-offset: 0.25em;
+      }
+      a:hover,
+      summary:hover {
+        color: white;
+      }
+      :focus-visible {
+        outline: 3px solid white;
+        outline-offset: 4px;
+      }
+      header a {
+        padding: 0.85rem 1rem;
+        background: var(--signal);
+        color: #090e12;
+        text-decoration: none;
+      }
+      header a:hover {
+        background: #ffc185;
+        color: #090e12;
+      }
+      .title {
+        margin: 1.25rem 0;
+        align-items: baseline;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.4rem, 5vw, 4rem);
+        line-height: 1;
+        letter-spacing: -0.055em;
+      }
+      video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        background: black;
+      }
+      p {
+        color: #d3d8d9;
+        max-width: 72ch;
+      }
+      summary {
+        cursor: pointer;
+        width: fit-content;
+        padding: 0.5rem 0;
+      }
+      footer {
+        margin-top: 1.25rem;
+        border-top: 1px solid #faf7ef40;
+        padding-top: 1rem;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span>Vers3Dynamics / Blacksite</span>
+      <a href="/play">Play Blacksite <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <div class="title">
+        <h1>Tower Yard</h1>
+        <time datetime="PT15S">0:15 · One take</time>
+      </div>
+      <video
+        aria-label="Tower Yard gameplay"
+        controls
+        playsinline
+        preload="none"
+        poster="./poster.jpg"
+        src="./tower-yard.mp4"
+      >
+        <track kind="captions" src="./captions.vtt" srclang="en" label="English" />
+      </video>
+      <p>
+        One chest camera follows a player from the hangar to the control tower. Recorded
+        in Blacksite with scripted controls and staged starting positions in a fictional
+        bot match.
+      </p>
+      <details>
+        <summary>Visual transcript</summary>
+        <p>
+          Footsteps and gunfire echo between hangars. From the shadow of a wall, the
+          player raises a rifle and fires three bursts. Brass flies to the right as rounds
+          strike the concrete.
+        </p>
+        <p>
+          The player changes magazines and steps into the sun. Other players cross the
+          apron. The camera swings left and back as the rifle fires three more bursts.
+        </p>
+        <p>
+          During a second reload, the view rises to a red and white control tower. Boots
+          and wind replace the gunfire. The Blacksite title and play address appear over
+          the moving image.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <a href="/">Explore Lop Nur Twin</a>
+      <a href="./tower-yard.mp4" download="Blacksite-Tower-Yard.mp4"
+        >Download MP4 (9.4 MB)</a
+      >
+    </footer>
+  </body>
+</html>
