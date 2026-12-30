@@ -301,7 +301,7 @@ function TowerYard() {
           <Play size={22} fill="currentColor" aria-hidden="true" />
         </span>
         <span>
-          <span className="bs-small">Gameplay · 0:15</span>
+          <span className="bs-small">Binaural · 0:15</span>
           Watch Tower Yard
         </span>
       </button>
@@ -340,7 +340,7 @@ function TowerYard() {
           </video>
         )}
         <p>
-          One take from a scripted bot match.{" "}
+          One take from a scripted bot match. Stereo headphones recommended.{" "}
           <a href="/film/tower-yard/">Visual transcript and download</a>
         </p>
       </dialog>
