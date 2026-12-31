@@ -1,4 +1,4 @@
-import { Vector3 } from "three";
+import { InstancedMesh, Matrix4, Vector3 } from "three";
 import { beforeAll, describe, expect, it } from "vitest";
 import { COMPOUND_ROT, getGroundZone } from "@/lib/layout";
 import { terrainHeight } from "@/lib/terrain";
@@ -96,6 +96,39 @@ describe.each([
       expect(path.count).toBeGreaterThan(2);
     }
   });
+});
+
+/** Every prop and exactly where it stands, to a centimetre, as one short string. */
+function fingerprint(options: Parameters<typeof buildGroundClutter>[0]): string {
+  const clutter = buildGroundClutter(options);
+  const props: string[] = [];
+  const matrix = new Matrix4();
+  clutter.group.traverse((o) => {
+    if (!(o instanceof InstancedMesh)) return;
+    for (let i = 0; i < o.count; i += 1) {
+      o.getMatrixAt(i, matrix);
+      const placed = matrix.elements.map((e) => Math.round(e * 100));
+      props.push([o.name, ...placed].join(" "));
+    }
+  });
+  clutter.dispose();
+  let hash = 2166136261;
+  for (const c of props.sort().join("\n"))
+    hash = Math.imul(hash ^ c.charCodeAt(0), 16777619) >>> 0;
+  return `${props.length}:${hash.toString(16)}`;
+}
+
+// Taken from the commit before Tower Yard was laid out (75bfdab). Its props stand
+// where they did when the brain results in docs/benchmarks were recorded. If this
+// fails, the benchmark battlefield has moved: put it back rather than repin it.
+it.each([
+  [0.34, "2029:1c1bf338"],
+  [0.58, "3361:685c9ea3"],
+  [0.82, "4849:42ac2edd"],
+  [1, "5817:752c8cd5"],
+])("leaves the measured battlefield as it was at density %d", (density, before) => {
+  expect(fingerprint({ density, towerYard: false })).toBe(before);
+  expect(fingerprint({ density })).not.toBe(before);
 });
 
 it("keeps the empty clutter option empty", () => {

@@ -1392,6 +1392,12 @@ export interface ClutterOptions {
    * props that remain are where they always were.
    */
   keepOut?: (x: number, z: number) => boolean;
+  /**
+   * Lay out Tower Yard's two approaches; on unless told otherwise. Off, the
+   * yard keeps the scatter it had before, which is what a benchmark match is
+   * fought on.
+   */
+  towerYard?: boolean;
 }
 
 /** Base roughness and metalness for each finish; paint is a dielectric. */
@@ -1744,7 +1750,8 @@ export function buildGroundClutter(options: ClutterOptions = {}): ClutterResult 
     push(prop, x, z, rand() * Math.PI * 2);
   }
 
-  if (density > 0) placeTowerYardCover(slots, clearOfBuildings);
+  if (density > 0 && (options.towerYard ?? true))
+    placeTowerYardCover(slots, clearOfBuildings);
 
   const { keepOut } = options;
   if (keepOut) {

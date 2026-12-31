@@ -29,8 +29,9 @@ Blacksite adds cover in **Tower Yard**. Three staggered pairs of earth-filled
 barriers and concrete dividers lead in from the hangar. Cable reels and
 crates mark a second route along the east side. Crouch behind the taller
 props or stand to see over them. The road and the crossing through the
-middle stay open. These props appear only in the game and use the same
-collision bake as other ground clutter.
+middle stay open. These props appear only in the game, in matches a person
+plays (see [the convoy and the desert](#the-convoy-and-the-desert)), and use the
+same collision bake as other ground clutter.
 
 What lights it and what happens to each frame is in
 [How Blacksite is lit](BLACKSITE_RENDERING.md).
@@ -103,10 +104,12 @@ twin. (`world/desertLayout.ts`)
 
 **These are a person's rules.** A match whose seat is held by a brain when it
 starts is fought on the _benchmark_ battlefield: no convoy, no blast damage, no
-rock, no camera shake. Every recorded result was measured there, and one new
-truck to hide behind would make a new run incomparable with an old one. The
-choice is made when the match is set up and lasts for its whole length.
-`?battlefield=live` or `?battlefield=benchmark` pins it. (`core/battlefield.ts`)
+rock, no Tower Yard cover, no camera shake. The cover there stands where it did
+when the runs in `docs/benchmarks/` were recorded in September and October 2026.
+The bots have changed since: their steering was rewritten in December, so an old
+run and a new one share the ground, not the opposition. The choice is made when
+the match is set up and lasts for its whole length. `?battlefield=live` or
+`?battlefield=benchmark` pins it. (`core/battlefield.ts`)
 
 ### Controls
 
