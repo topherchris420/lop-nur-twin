@@ -83,3 +83,51 @@
     font-size: 24px;
   }
 }
+.os .tone-intro {
+  background: var(--wash);
+  padding: 16px;
+  border-left: 3px solid var(--red);
+}
+.os .tone-intro strong {
+  font:
+    normal 24px/1.25 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.os .tone-seats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 6px;
+}
+.os .tone-seats button[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+}
+.os .tone-lines {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  max-width: 565px;
+}
+.os .tone-lines div {
+  display: grid;
+  grid-template-columns: 1em repeat(7, 1fr) 1.75fr;
+  gap: 4px;
+  align-items: center;
+  text-align: center;
+}
+.os .tone-lines span {
+  color: white;
+  font: bold 13px/2.6 var(--type);
+  background: #466142;
+}
+.os .tone-lines span[data-tone="A"] {
+  background: var(--blue);
+}
+.os .tone-lines span[data-tone="B"] {
+  background: var(--red);
+}
+.os .tone-lines figcaption {
+  font-size: 14px;
+  padding-top: 4px;
+}
