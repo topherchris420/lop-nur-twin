@@ -1,7 +1,12 @@
 import * as THREE from "three";
 import { mulberry32 } from "@/lib/noise";
 import { sunState } from "@/lib/sunState";
-import { SURFACE_PROFILES, type ImpactRequest, type SurfaceType } from "../core/types";
+import {
+  MASK_SIGHT,
+  SURFACE_PROFILES,
+  type ImpactRequest,
+  type SurfaceType,
+} from "../core/types";
 import { battlefield } from "../core/battlefield";
 import { eyePosition, game } from "../core/gameState";
 import type { CollisionWorld } from "../physics/collisionWorld";
@@ -1089,6 +1094,10 @@ export class FxManager {
       seconds: number;
       lift: number;
       easeIn?: number;
+      /** Haze alone: at ankle size a folded puff reads as popcorn. */
+      haze?: boolean;
+      /** How much of the sun reaches it, 1 in the open. */
+      sun?: number;
     },
   ): void {
     const { rand } = this;
@@ -1106,8 +1115,8 @@ export class FxManager {
     p.lifetime = look.seconds * (1 + rand() * 0.75);
     p.size0 = look.from;
     p.size1 = look.to * (1 + rand() * 0.55);
-    p.color0.copy(LAKEBED_DUST);
-    p.color1.copy(LAKEBED_DUST);
+    p.color0.copy(LAKEBED_DUST).multiplyScalar(look.sun ?? 1);
+    p.color1.copy(p.color0);
     p.alpha0 = look.alpha;
     p.alpha1 = 0;
     p.gravity = -0.02 * look.lift;
@@ -1115,7 +1124,7 @@ export class FxManager {
     p.rotation = rand() * 6.28;
     p.rotationRate = (rand() - 0.5) * 0.5;
     // Billows thin enough to see through, and a soft haze to hold them together.
-    p.sprite = rand() < 0.7 ? SPRITE.soot : SPRITE.dust;
+    p.sprite = !look.haze && rand() < 0.7 ? SPRITE.soot : SPRITE.dust;
     p.turbulence = 0.2;
     p.lit = 1;
     p.wind = 0.7;
@@ -1141,12 +1150,18 @@ export class FxManager {
       if (run < STRIDE_M || this.rand() > this.quality.particleScale) continue;
       const bare = pavementDistance(actor.position.x, actor.position.z) > 0;
       const { x, z } = actor.velocity;
+      // Puffs are lit by the open sky's sun. Behind a hangar there is none.
+      _tmpA.copy(actor.position).setY(actor.position.y + 0.5);
+      _tmpB.copy(this.lighting.sunDirection).multiplyScalar(90).add(_tmpA);
       this.raiseDust(actor.position, x * 0.25, z * 0.25, {
-        alpha: bare ? 0.32 : 0.1,
-        from: 0.22,
-        to: bare ? 1.3 : 0.7,
-        seconds: bare ? 1.5 : 0.8,
+        sun: world.hasLineOfSight(_tmpA, _tmpB, MASK_SIGHT) ? 1 : 0.35,
+        alpha: bare ? 0.34 : 0.12,
+        from: 0.4,
+        to: bare ? 1.7 : 1,
+        seconds: bare ? 1.4 : 0.8,
         lift: 0.35,
+        easeIn: 0.18,
+        haze: true,
       });
     }
 
@@ -1172,6 +1187,7 @@ export class FxManager {
         seconds: 2,
         lift: 0.12,
         easeIn: 0.3,
+        haze: true,
       });
     }
   }
