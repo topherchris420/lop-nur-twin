@@ -140,6 +140,15 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Fixed
 
+- Going back to the Blacksite lobby sets up a new match. Deploying after a
+  finished match used to drop you into that same match, over, with no time on
+  its clock and no way for it to end; leaving one and deploying again resumed it
+  half played, with its wrecked trucks still on the apron.
+- A R.A.I.N. meeting cancelled while a reply was still arriving is recorded as
+  interrupted. It was recorded as completed, closing line and all. A reply that
+  stalls partway is now retried like one that never starts.
+- The decision endpoints report a model that stalls partway through its answer as
+  a timeout, not as malformed JSON.
 - Faint smoke and dust in Blacksite no longer turn white where many puffs overlap
   on the quality tiers below the top one.
 - `/live`'s map, zoom and turn buttons work while it has no fly to show. The
