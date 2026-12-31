@@ -174,7 +174,8 @@ describe("independent first readings", () => {
     for (const changed of [
       valid.replace("Elena", "James"),
       valid.replace("a string.", "revised."),
-      valid.replace("{", '{"se\\u0061t":"James",'),
+      // Insert a second top-level key into an otherwise valid JSON object.
+      '{"se\\u0061t":"James",' + valid.slice(1),
       sealSeat(begin({ ...brief(), id: "new" }).packet("Elena"), answer()),
       " ".repeat(65537),
       "{",

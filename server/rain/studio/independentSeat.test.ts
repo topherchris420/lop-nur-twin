@@ -227,7 +227,8 @@ describe("independent sessions using an injected synthetic transport", () => {
     }
     for (const json of [
       "private diagnostic",
-      fixture.json.replace("{", '{"conclusion":"duplicate",'),
+      // Insert a second top-level key into an otherwise valid JSON object.
+      '{"conclusion":"duplicate",' + fixture.json.slice(1),
       ...[
         { seat: "James" },
         { model: "new" },

@@ -67,7 +67,8 @@ describe("independent research handoffs", () => {
   it("preserves approved references without allowing imported authority", () => {
     const text = JSON.stringify(context);
     for (const invalid of [
-      text.replace("{", '{"context":"other",'),
+      // Insert a second top-level key into an otherwise valid JSON object.
+      '{"context":"other",' + text.slice(1),
       JSON.stringify({ ...context, run: true }),
       JSON.stringify({ ...context, context: "approved" }),
       JSON.stringify({ ...context, decision: context.decision.slice(1) }),
