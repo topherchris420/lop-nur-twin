@@ -3,6 +3,8 @@ import { BlacksiteMenu, enterPlay, PauseMenu } from "./BlacksiteMenu";
 import { cn } from "@/lib/utils";
 import { useGameStore, type GameScreen } from "../core/gameStore";
 import { game } from "../core/gameState";
+import type { Team } from "../core/types";
+import { MODE_RULES } from "../modes/match";
 import { WEAPON_LIST, getWeapon } from "../weapons/arsenal";
 import { CombatHud } from "./CombatHud";
 import { PlacesHud } from "./PlacesHud";
@@ -19,6 +21,15 @@ import { DEATH_CLASS_TEXT } from "../pilot/debrief";
  */
 
 const TEAM_COLOR = { blue: "text-[#4da3ff]", red: "text-[#ff5a4d]" } as const;
+const SCORE_LABELS = {
+  blue: "Your team · Blue",
+  red: "Opponents · Red",
+  ffa: "Free-for-all",
+};
+
+function useFreeForAll() {
+  return useGameStore((s) => MODE_RULES[s.mode].freeForAll);
+}
 
 /* ------------------------------------------------------------------ */
 /* Chrome                                                              */
@@ -68,8 +79,10 @@ function TacticalButton({
 /* ------------------------------------------------------------------ */
 
 function Scoreboard() {
+  const freeForAll = useFreeForAll();
+  const sides: (Team | "ffa")[] = freeForAll ? ["ffa"] : ["blue", "red"];
   const containerRef = useRef<HTMLDivElement>(null);
-  const tbodyBlueRef = useRef<HTMLTableSectionElement>(null);
+  const primaryRef = useRef<HTMLTableSectionElement>(null);
   const tbodyRedRef = useRef<HTMLTableSectionElement>(null);
   const timeRef = useRef<HTMLDivElement>(null);
 
@@ -77,13 +90,7 @@ function Scoreboard() {
     let handle: number;
     function tick() {
       handle = requestAnimationFrame(tick);
-      if (
-        !containerRef.current ||
-        !tbodyBlueRef.current ||
-        !tbodyRedRef.current ||
-        !timeRef.current
-      )
-        return;
+      if (!containerRef.current || !primaryRef.current || !timeRef.current) return;
 
       if (!game.input.scoreboard) {
         containerRef.current.style.display = "none";
@@ -95,13 +102,6 @@ function Scoreboard() {
       const mins = Math.floor(t / 60);
       const secs = Math.floor(t % 60);
       timeRef.current.textContent = `${mins}:${secs.toString().padStart(2, "0")}`;
-
-      const blueActors = game.actors
-        .filter((a) => a.team === "blue")
-        .sort((a, b) => b.score - a.score);
-      const redActors = game.actors
-        .filter((a) => a.team === "red")
-        .sort((a, b) => b.score - a.score);
 
       // Built from elements and text, never from an HTML string: names are
       // constants today, but a scoreboard is exactly where a name someone
@@ -131,12 +131,20 @@ function Scoreboard() {
         tbody.replaceChildren(...rows);
       };
 
-      renderRows(blueActors, tbodyBlueRef.current);
-      renderRows(redActors, tbodyRedRef.current);
+      if (freeForAll) {
+        // The match ranks individual kills. A bot's assigned team is irrelevant.
+        const ranked = [...game.actors].sort((a, b) => b.kills - a.kills);
+        renderRows(ranked, primaryRef.current);
+      } else if (tbodyRedRef.current) {
+        const ranked = (team: Team) =>
+          game.actors.filter((a) => a.team === team).sort((a, b) => b.score - a.score);
+        renderRows(ranked("blue"), primaryRef.current);
+        renderRows(ranked("red"), tbodyRedRef.current);
+      }
     }
     handle = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(handle);
-  }, []);
+  }, [freeForAll]);
 
   return (
     <div
@@ -153,12 +161,17 @@ function Scoreboard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-10">
-          <div>
-            <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.3em] text-[#4da3ff]">
-              Blue Team
-            </div>
-            <table className="w-full border-collapse">
+        <div className={cn("grid gap-4", !freeForAll && "md:grid-cols-2 md:gap-10")}>
+          {sides.map((side) => (
+            <table key={side} className="w-full border-collapse">
+              <caption
+                className={cn(
+                  "mb-3 text-left text-[11px] font-bold uppercase tracking-[0.3em]",
+                  side === "ffa" ? "text-white" : TEAM_COLOR[side],
+                )}
+              >
+                {SCORE_LABELS[side]}
+              </caption>
               <thead>
                 <tr className="border-b border-white/10 text-[10px] uppercase tracking-[0.2em] text-slate-500">
                   <th className="px-3 py-2 text-left font-normal">Operator</th>
@@ -167,25 +180,9 @@ function Scoreboard() {
                   <th className="px-3 py-2 text-right font-normal">Score</th>
                 </tr>
               </thead>
-              <tbody ref={tbodyBlueRef}></tbody>
+              <tbody ref={side === "red" ? tbodyRedRef : primaryRef}></tbody>
             </table>
-          </div>
-          <div>
-            <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.3em] text-[#ff5a4d]">
-              Red Team
-            </div>
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="border-b border-white/10 text-[10px] uppercase tracking-[0.2em] text-slate-500">
-                  <th className="px-3 py-2 text-left font-normal">Operator</th>
-                  <th className="px-3 py-2 text-right font-normal">K</th>
-                  <th className="px-3 py-2 text-right font-normal">D</th>
-                  <th className="px-3 py-2 text-right font-normal">Score</th>
-                </tr>
-              </thead>
-              <tbody ref={tbodyRedRef}></tbody>
-            </table>
-          </div>
+          ))}
         </div>
       </div>
     </div>
@@ -400,6 +397,7 @@ function Debrief() {
 }
 
 function ResultsScreen() {
+  const freeForAll = useFreeForAll();
   const setScreen = useGameStore((s) => s.setScreen);
   const rerollMatchSeed = useGameStore((s) => s.rerollMatchSeed);
   const replayMatchSeed = useGameStore((s) => s.replayMatchSeed);
@@ -427,14 +425,14 @@ function ResultsScreen() {
         <div className="mt-8 flex items-center justify-center gap-10 font-mono">
           <div>
             <div className="text-[10px] uppercase tracking-[0.3em] text-[#4da3ff]">
-              Blue
+              {freeForAll ? "You" : "Blue"}
             </div>
             <div className="text-5xl font-bold text-white">{hud.scoreBlue}</div>
           </div>
           <div className="text-2xl text-slate-600">—</div>
           <div>
             <div className="text-[10px] uppercase tracking-[0.3em] text-[#ff5a4d]">
-              Red
+              {freeForAll ? "Rival" : "Red"}
             </div>
             <div className="text-5xl font-bold text-white">{hud.scoreRed}</div>
           </div>
@@ -498,6 +496,7 @@ function ResultsScreen() {
 /* ------------------------------------------------------------------ */
 
 function Killfeed() {
+  const freeForAll = useFreeForAll();
   const killfeed = useGameStore((s) => s.killfeed);
   if (killfeed.length === 0) return null;
   return (
@@ -507,11 +506,15 @@ function Killfeed() {
           key={entry.id}
           className="flex items-center gap-2 bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] backdrop-blur-sm"
         >
-          <span className={TEAM_COLOR[entry.attackerTeam]}>{entry.attacker}</span>
+          <span className={freeForAll ? "text-white" : TEAM_COLOR[entry.attackerTeam]}>
+            {entry.attacker}
+          </span>
           {entry.penetrated && <span className="text-slate-500">▚</span>}
           <span className="text-slate-400">›</span>
           {entry.headshot && <span className="text-[#ffb648]">◉</span>}
-          <span className={TEAM_COLOR[entry.victimTeam]}>{entry.victim}</span>
+          <span className={freeForAll ? "text-white" : TEAM_COLOR[entry.victimTeam]}>
+            {entry.victim}
+          </span>
         </div>
       ))}
     </div>

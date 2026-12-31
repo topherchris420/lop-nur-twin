@@ -23,6 +23,13 @@ The one thing they share is geometry. `/play` mounts the twin's `Terrain`,
 of the rendered scene graph, so the map and the twin cannot drift apart. That is
 also why a change to `layout.ts` moves the fight with it.
 
+Blacksite adds cover in **Tower Yard**. Three staggered pairs of earth-filled
+barriers and concrete dividers lead in from the hangar. Cable reels and
+crates mark a second route along the east side. Crouch behind the taller
+props or stand to see over them. The road and the crossing through the
+middle stay open. These props appear only in the game and use the same
+collision bake as other ground clutter.
+
 What lights it and what happens to each frame is in
 [How Blacksite is lit](BLACKSITE_RENDERING.md).
 
@@ -109,6 +116,14 @@ phone shapes, without the Pointer Lock API, which iOS does not have.
 `?at=<x>,<z>` and `?look=<deg>` place and aim the opening spawn, and
 `?mode=tdm|ffa|domination|hardpoint|gunfight` picks the ruleset.
 
+In the lobby or while paused, **Display & audio → Graphics preset** offers
+**Standard** (the default) and **Performance** (`?graphics=performance`).
+Performance draws the 3D view at 0.8 pixels per CSS pixel on each axis and
+keeps the HUD at its usual resolution. It skips the near and weapon shadow
+maps, light probes and, on Ultra, ambient occlusion, bloom, streaks and lens
+flare. The view can look softer and shading flatter. Switching presets keeps
+the selected quality tier, cover, match and body camera setting.
+
 On the top quality tier a match is seen through a body camera, with faces
 pixelated; `?bodycam=0` or **Body camera** in the display options turns it off.
 `?hud=0`, or **On-screen instruments** in the controls options, hides the
@@ -185,6 +200,12 @@ everyone.
 | `steps`    | The original interface: the brain walks the body itself, relative to the view.                                                                                                                                      |
 
 ### One set of senses
+
+Allies wear **two blue bands** and opponents wear **one orange band** on
+their sleeves and the front and back of their vest. The bands are part of
+the uniform, so cover hides them and they remain visible with the HUD off.
+In free-for-all, everyone else wears one orange band and the scoreboard
+ranks individuals by kills.
 
 The HUD tells a person about enemies exactly what a brain in the same seat is
 told: gunfire on the radar and compass only within the 115 m a brain hears,

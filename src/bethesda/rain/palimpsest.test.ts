@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { sha256Json } from "../../rain/sha256";
-import Palimpsest from "./Palimpsest";
+import Palimpsest from "./PalimpsestView";
 import { poem, salon } from "./salon001";
 import {
   compareClouds,
@@ -122,7 +122,7 @@ describe("The Palimpsest, synthetic patterns only", () => {
     for (const file of [
       "palimpsest.ts",
       "palimpsestPlate.ts",
-      "Palimpsest.tsx",
+      "PalimpsestView.tsx",
       "PalimpsestExperiment.tsx",
       "salon001.ts",
     ]) {

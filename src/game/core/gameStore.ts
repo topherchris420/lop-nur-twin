@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { readEnumParam, readFlag, readIntParam } from "@/lib/params";
+import { GRAPHICS_PRESETS, type GraphicsPreset } from "../render/graphics";
 import type { GameModeId, MatchPhase, Team } from "./types";
 import type { ParsedTrace } from "../pilot/recorder";
 import {
@@ -155,6 +156,8 @@ interface GameStoreState {
   setMusicVolume: (value: number) => void;
   showFps: boolean;
   toggleShowFps: () => void;
+  graphicsPreset: GraphicsPreset;
+  setGraphicsPreset: (preset: GraphicsPreset) => void;
   filmGrain: boolean;
   toggleFilmGrain: () => void;
   motionBlur: boolean;
@@ -367,6 +370,8 @@ export const useGameStore = create<GameStoreState>()((set) => ({
   setMusicVolume: (musicVolume) => set({ musicVolume }),
   showFps: false,
   toggleShowFps: () => set((s) => ({ showFps: !s.showFps })),
+  graphicsPreset: readEnumParam("graphics", GRAPHICS_PRESETS) ?? "standard",
+  setGraphicsPreset: (graphicsPreset) => set({ graphicsPreset }),
   filmGrain: true,
   toggleFilmGrain: () => set((s) => ({ filmGrain: !s.filmGrain })),
   motionBlur: true,

@@ -73,6 +73,8 @@ export interface SoldierModel {
 
 interface Kit {
   camo: CamoPalette;
+  /** Identification tape, repeated on the carrier and both sleeves. */
+  tape: { color: number; height: number; offsets: readonly number[] };
   /** Body of the combat shirt under the carrier: a solid, not the print. */
   shirt: number;
   gear: number;
@@ -108,6 +110,7 @@ const KITS: Readonly<Record<Team, Kit>> = {
   // value (light) and by the antenna, drop-leg and covered helmet.
   blue: {
     camo: [0xa89676, 0x7b6a50, 0x6f6d51, 0x473a2c, 0xcbbd9b],
+    tape: { color: 0x219aff, height: 0.036, offsets: [-0.029, 0.029] },
     shirt: 0x9c8b6c,
     gear: 0x7a6a4f,
     gearCamo: false,
@@ -135,6 +138,7 @@ const KITS: Readonly<Record<Team, Kit>> = {
   // outline as well as a different value.
   red: {
     camo: [0x3b3f36, 0x2a2d27, 0x4d5244, 0x1d1f1b, 0x5d6253],
+    tape: { color: 0xff5624, height: 0.094, offsets: [0] },
     shirt: 0x2f322c,
     gear: 0x434936,
     gearCamo: false,
@@ -1343,20 +1347,24 @@ function buildCarrier(
       rigid: true,
     });
   }
-  // Admin panel with a loop field, a name tape and a flag-sized patch.
+  // One broad strip or two narrow ones, so the pattern also reads without
+  // colour. Sew it into the same opaque, depth-tested mesh as the uniform.
   add(front(rbox(0.19, 0.095, 0.016, 0.006, 1), 0, 0.075, 0.03), gear(CHEST));
-  add(front(rbox(0.16, 0.05, 0.004, 0.002, 1), 0, 0.083, 0.04), {
-    color: kit.gear,
+  const tape: PartSpec = {
+    color: kit.tape.color,
     mat: SOLDIER_MAT.loop,
     bones: CHEST,
     rigid: true,
-  });
-  add(front(rbox(0.06, 0.04, 0.004, 0.002, 1), -0.04, 0.083, 0.043), {
-    color: kit.face === "balaclava" ? 0x3a3c36 : 0x8b7d62,
-    mat: SOLDIER_MAT.loop,
-    bones: CHEST,
-    rigid: true,
-  });
+  };
+  const strip = (width: number) => rbox(width, kit.tape.height, 0.006, 0.002, 1);
+  for (const dy of kit.tape.offsets) {
+    add(front(strip(0.178), 0, 0.075 + dy, 0.04), tape);
+    // Fit between the pack's vertical webbing or across the thinner panel.
+    add(
+      toBack(strip(kit.pack ? 0.15 : 0.18), 0, 0.04 + dy, kit.pack ? 0.144 : 0.073),
+      tape,
+    );
+  }
 
   // Radio pouch and IFAK on the cummerbund flanks.
   for (const s of [-1, 1]) {
@@ -1597,6 +1605,19 @@ function buildLegKit(kit: Kit, side: number, add: Add): void {
 function buildArmKit(kit: Kit, side: number, add: Add): void {
   const upper = side < 0 ? B.upperArmL : B.upperArmR;
   const group = armGroup(side);
+  // Wrap below the pocket. Mirror the asymmetric profile and deform with
+  // the shirt so the bands follow both a raised rifle and a falling body.
+  for (const dy of kit.tape.offsets) {
+    const y = 1.196 + dy;
+    const half = kit.tape.height / 2;
+    const wrap = band(ARM_PROFILE, y - half, y + half, 0.011, 16, 0.182, 2);
+    add(side < 0 ? mirrorX(wrap) : wrap, {
+      color: kit.tape.color,
+      mat: SOLDIER_MAT.nylon,
+      bones: armBones(side),
+      group,
+    });
+  }
   // Sleeve pocket with a loop field, lateral-front of the upper arm.
   const facing = 0.35;
   const cx = side * (0.1805 + 0.062 * Math.cos(facing));
