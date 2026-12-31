@@ -178,9 +178,11 @@ describe("Tone study checkpoints with synthetic rows only", () => {
     const json = JSON.stringify(run);
     expect(readRun(json, run.digest)).toEqual(run);
     expect(() => readRun(json, run.plan.digest)).toThrow();
-    expect(() =>
-      readRun(json.replace("{", '{"verdict":"duplicate",'), run.digest),
-    ).toThrow();
+    // Standard parsing silently keeps the final verdict. The importer must
+    // reject the duplicate even when the parsed contents match the receipt.
+    const duplicate = '{"verdict":"duplicate",' + json.slice(1);
+    expect(JSON.parse(duplicate)).toEqual(run);
+    expect(() => readRun(duplicate, run.digest)).toThrow();
     const { rows, approval } = run;
     const edited = (change: object) => [{ ...rows[0], ...change }, ...rows.slice(1)];
     for (const change of [
