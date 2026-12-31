@@ -13,6 +13,7 @@ import { GROUND_OVERLOOK } from "@/lib/layout";
 import { readFloatParam, readHeadingParam, readSitePointParam } from "@/lib/params";
 import { CollisionWorld } from "./physics/collisionWorld";
 import { GroundClutter } from "./world/GroundClutter";
+import { Convoy } from "./world/convoy/Convoy";
 import { mirageState } from "./world/mirage";
 import { Flightline } from "./world/Flightline";
 import { DistantRelief } from "./world/DistantRelief";
@@ -636,6 +637,7 @@ function CombatWorld({ onReady }: { onReady: () => void }) {
       <MenuCamera />
       <ShadowCascade />
       {world ? <Combatants world={world} /> : null}
+      {battlefield === "live" && <Convoy world={world} fx={fx} />}
       <Simulation world={world} fx={fx} />
       {post && (
         <Suspense fallback={null}>

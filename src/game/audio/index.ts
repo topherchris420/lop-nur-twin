@@ -16,6 +16,8 @@ import {
   renderWeaponRaise,
 } from "./weapons";
 import {
+  renderBurning,
+  renderEngine,
   renderExplosion,
   renderFootstep,
   renderImpact,
@@ -251,6 +253,8 @@ const RENDERERS: Partial<Record<SoundId, VoiceRenderer>> = {
   ricochet: renderRicochet,
   whizz: renderWhizz,
   explosion: renderExplosion,
+  engine: renderEngine,
+  burning: renderBurning,
   footstep: renderFootstep,
   land: renderLand,
   slide: renderSlide,

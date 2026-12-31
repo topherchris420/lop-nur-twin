@@ -1043,6 +1043,47 @@ export class FxManager {
     }
   }
 
+  /** What a truck's wheel throws up behind it. Drifts and hangs, unlike a step's. */
+  wheelDust(
+    point: THREE.Vector3,
+    vx: number,
+    vz: number,
+    surface: SurfaceType,
+    strength: number,
+  ): void {
+    const paved = surface === "concrete" || surface === "metal";
+    const rand = this.rand;
+    if (rand() > this.quality.particleScale * (paved ? 0.45 : 1)) return;
+    const p = this.p();
+    // Paved or not, what lifts off this lakebed is the lakebed.
+    // Lighter than the ground it came from: it is the fines, with sun through them.
+    const colour = _tmpColor
+      .setHex(SURFACE_PROFILES.sand.debrisColor)
+      .multiplyScalar(1.45);
+    p.position.copy(point);
+    p.position.x += (rand() - 0.5) * 0.7;
+    p.position.y += 0.5;
+    p.position.z += (rand() - 0.5) * 0.7;
+    p.velocity.set(vx + (rand() - 0.5) * 2, 0.7 + rand() * 1.3, vz + (rand() - 0.5) * 2);
+    p.lifetime = (paved ? 2 : 4) + rand() * 3;
+    p.size0 = 0.6;
+    p.size1 = (paved ? 2 : 3.6) + rand() * 2;
+    p.color0.copy(colour);
+    p.color1.copy(colour);
+    p.alpha0 = (paved ? 0.3 : 0.62) * strength;
+    p.gravity = -0.12;
+    p.drag = 1.3;
+    p.rotation = rand() * 6.28;
+    p.rotationRate = (rand() - 0.5) * 0.5;
+    p.sprite = SPRITE.soot;
+    p.turbulence = 0.12;
+    p.lit = 1;
+    p.wind = 0.7;
+    _tmpD.set(0, 1, 0);
+    this.soft(p, point, _tmpD, 0.4);
+    this.particles.spawn(p);
+  }
+
   /** Free-form access for systems that need a bespoke burst. */
   emit(sprite: SpriteId, configure: (p: SpawnParams) => void): void {
     const p = this.p();

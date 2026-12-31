@@ -325,6 +325,68 @@ export function renderExplosion(v: VoiceRender): number {
 }
 
 /* ------------------------------------------------------------------ */
+/* Vehicles and fire                                                   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * A third of a second of a tired diesel. The voices overlap, so a truck that
+ * asks for one every 0.32 s sounds continuous and still stops, moves and falls
+ * behind a wall like any other sound. Pitch carries the revs.
+ */
+export function renderEngine(v: VoiceRender): number {
+  const hz = 46 * (v.request.pitch ?? 1) * range(v.rand, 0.97, 1.03);
+  const shape = { seconds: 0.5, attack: 0.12, decay: 0.42, rand: v.rand };
+  const low = sineSweep(v.ctx, v.dest, v.when, {
+    ...shape,
+    type: "sawtooth",
+    from: hz,
+    to: hz,
+    gain: 0.26,
+  });
+  sineSweep(v.ctx, v.dest, v.when, {
+    ...shape,
+    type: "triangle",
+    from: hz * 2.02,
+    to: hz * 2.02,
+    gain: 0.2,
+  });
+  // Valve clatter and tyres on grit.
+  const grit = noiseBurst(v.ctx, v.dest, v.when, {
+    kind: "pink",
+    filter: "bandpass",
+    freq: 620,
+    q: 0.7,
+    gain: 0.11,
+    attack: 0.12,
+    decay: 0.4,
+    rand: v.rand,
+  });
+  return Math.max(low, grit);
+}
+
+/** A second of fire: a low roar with things popping in it. */
+export function renderBurning(v: VoiceRender): number {
+  const roar = noiseBurst(v.ctx, v.dest, v.when, {
+    kind: "brown",
+    filter: "lowpass",
+    freq: 420,
+    gain: 0.4,
+    attack: 0.3,
+    decay: 0.95,
+    rand: v.rand,
+  });
+  const pops = patter(v.ctx, v.dest, v.when, {
+    count: 9,
+    seconds: 1,
+    freq: 2600,
+    gain: 0.1,
+    decay: 0.018,
+    rand: v.rand,
+  });
+  return Math.max(roar, pops);
+}
+
+/* ------------------------------------------------------------------ */
 /* Movement                                                            */
 /* ------------------------------------------------------------------ */
 

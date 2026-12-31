@@ -35,7 +35,9 @@ import {
   seat,
 } from "../core/combat";
 import { TEAM_HOME_SIDE } from "../modes/spawns";
+import { battlefield } from "../core/battlefield";
 import { mirageOffset } from "../world/mirage";
+import { parkedTrucks } from "../world/convoy/truckBody";
 
 /**
  * Bot brains.
@@ -204,7 +206,12 @@ let navCache: { world: CollisionWorld; version: number; nav: Nav } | null = null
 function navFor(world: CollisionWorld): Nav {
   if (navCache?.world === world && navCache.version === world.version)
     return navCache.nav;
-  const grid = buildNavGrid(world, NAV_AREA);
+  const grid = buildNavGrid(world, {
+    ...NAV_AREA,
+    // A match's rules are settled before its world is baked, and a change of
+    // rules bakes a new one, so the cache key above covers this too.
+    reserved: battlefield.rules === "live" ? parkedTrucks(world) : [],
+  });
   const nav = { grid, finder: new PathFinder(grid, world) };
   navCache = { world, version: world.version, nav };
   return nav;
