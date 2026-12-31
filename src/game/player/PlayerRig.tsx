@@ -717,6 +717,16 @@ export function PlayerRig({
       },
       dt,
     );
+    // The last of the way into a rifle scope the eye is at the glass: the rifle
+    // goes, and the HUD draws what the scope shows, at screen resolution.
+    game.scoped =
+      active.def.weaponClass === "sniper" &&
+      playing &&
+      player.alive &&
+      !controller.isTacStance
+        ? THREE.MathUtils.smoothstep(active.ads, 0.8, 0.96)
+        : 0;
+    model.root.visible = game.scoped < 0.5;
     stage.setAds(active.ads);
     stage.setLens(bodycamLens.distortion);
 

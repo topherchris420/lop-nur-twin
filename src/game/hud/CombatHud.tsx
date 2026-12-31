@@ -216,6 +216,52 @@ function paintDamageDirs(ctx: CanvasRenderingContext2D, w: number, h: number): v
 /* 3. Crosshair & Hitmarker Confirmation                             */
 /* ------------------------------------------------------------------ */
 
+/** The picture through a rifle scope: a round field and two hairs, as etched glass. */
+function paintScope(ctx: CanvasRenderingContext2D, w: number, h: number): void {
+  const { scoped } = game;
+  if (scoped <= 0.01) return;
+  const cx = w / 2;
+  const cy = h / 2;
+  const radius = Math.min(h * 0.485, w * 0.47);
+  ctx.save();
+  ctx.globalAlpha = scoped;
+
+  // The tube: black, with the soft fall-off of an exit pupil just inside it.
+  const shade = ctx.createRadialGradient(cx, cy, radius * 0.86, cx, cy, radius);
+  shade.addColorStop(0, "rgba(0,0,0,0)");
+  shade.addColorStop(0.7, "rgba(0,0,0,0.35)");
+  shade.addColorStop(1, "rgba(0,0,0,1)");
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, w, h);
+
+  // Hairs one pixel wide on whole pixels; a wider one is only softer.
+  const px = Math.round(cx) + 0.5;
+  const py = Math.round(cy) + 0.5;
+  const line = (x0: number, y0: number, x1: number, y1: number, width: number): void => {
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+  };
+  ctx.strokeStyle = "rgba(8,8,8,0.92)";
+  line(px - radius, py, px + radius, py, 1);
+  line(px, py - radius, px, py + radius, 1);
+  // Heavy outer posts lead the eye in; hash marks give the hold-over.
+  const post = radius * 0.62;
+  for (const side of [-1, 1]) {
+    line(px + side * post, py, px + side * radius, py, 3);
+    line(px, py + side * post, px, py + side * radius, 3);
+    for (let i = 1; i <= 5; i += 1) {
+      const at = (i * post) / 6;
+      const tick = i % 2 ? 3 : 5;
+      line(px + side * at, py - tick, px + side * at, py + tick, 1);
+      if (side > 0) line(px - tick, py + at, px + tick, py + at, 1);
+    }
+  }
+  ctx.restore();
+}
+
 function paintCrosshair(
   ctx: CanvasRenderingContext2D,
   w: number,
@@ -1089,6 +1135,7 @@ export function CombatHud() {
       raf = requestAnimationFrame(draw);
       const ctx = setupCanvas(canvas, painted);
       const { width: w, height: h } = painted;
+      paintScope(ctx, w, h);
       paintHealth(ctx, w, h);
       if (instrumentsRef.current) paintInstruments(ctx, w, h, styleRef.current, touch);
       paintDamageDirs(ctx, w, h);

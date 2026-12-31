@@ -103,7 +103,15 @@ export async function prebuildTerrainAssets(tier: QualityTier): Promise<void> {
   }
 }
 
-export function Terrain() {
+interface TerrainProps {
+  /**
+   * Finish the lakebed for a camera standing on it. `/play` passes its drifted
+   * sand; the twin passes nothing and draws the surface as surveyed.
+   */
+  finish?: (material: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial;
+}
+
+export function Terrain({ finish }: TerrainProps = {}) {
   const qualityTier = useTwinStore((state) => state.qualityTier);
   const reducedMotion = useTwinStore((state) => state.reducedMotion);
   const segments = getQualityProfile(qualityTier).terrainSegments;
@@ -193,10 +201,11 @@ export function Terrain() {
       normalMap,
       normalScale: new THREE.Vector2(0.25, 0.25),
     });
-    return applyGroundDetailPreset(mat, qualityTier, "desert", {
+    applyGroundDetailPreset(mat, qualityTier, "desert", {
       compactAttribute: true,
     });
-  }, [lakebedMap, normalMap, qualityTier]);
+    return finish ? finish(mat) : mat;
+  }, [lakebedMap, normalMap, qualityTier, finish]);
 
   useEffect(() => () => material.dispose(), [material]);
 

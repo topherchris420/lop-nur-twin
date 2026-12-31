@@ -182,7 +182,7 @@ export class ConvoyHost {
   private dust(truck: Truck, dt: number, fx: FxManager | null): void {
     if (!fx || truck.speed < 1.5) return;
     const surface = this.world.groundSurfaceAt(truck.x, truck.z);
-    this.dustDebt[truck.index]! += truck.speed * dt * 1.5;
+    this.dustDebt[truck.index]! += truck.speed * dt * 2.6;
     const fxx = -Math.sin(truck.yaw);
     const fzz = -Math.cos(truck.yaw);
     while (this.dustDebt[truck.index]! >= 1) {

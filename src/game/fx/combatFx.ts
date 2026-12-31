@@ -6,6 +6,7 @@ import { battlefield } from "../core/battlefield";
 import { eyePosition, game } from "../core/gameState";
 import type { CollisionWorld } from "../physics/collisionWorld";
 import { cameraShake } from "../player/cameraShake";
+import { pavementDistance } from "../world/desertLayout";
 import { CasingRenderer, StageCasings, type StageCasing } from "./casings";
 import { DECAL, DecalRenderer, decalIndexFor } from "./decals";
 import {
@@ -58,6 +59,13 @@ const _spawn = makeSpawnParams();
 const FLASH_LIGHT = new THREE.Color(1.0, 0.56, 0.24);
 const SUN_TINT = new THREE.Color(1.0, 0.93, 0.82);
 const MOON_TINT = new THREE.Color(0.62, 0.72, 0.95);
+/**
+ * Paved or not, what lifts off this lakebed is the lakebed, and paler than the
+ * ground it came from: it is the fines, with the sun through them.
+ */
+const LAKEBED_DUST = new THREE.Color(0.62, 0.52, 0.38);
+/** Metres a runner covers between puffs: every other footfall. */
+const STRIDE_M = 1.5;
 const SKY_DAY = new THREE.Color(0.3, 0.36, 0.45);
 const SKY_NIGHT = new THREE.Color(0.012, 0.018, 0.032);
 const GROUND_DAY = new THREE.Color(0.3, 0.25, 0.18);
@@ -70,6 +78,8 @@ export interface FxQuality {
   casings: boolean;
   /** 0 turns the pooled world flash light off; anything above keeps one. */
   flashLights: number;
+  /** Sand streaming by on the wind; off for anyone who asked for less motion. */
+  drift: boolean;
 }
 
 interface PendingShot {
@@ -116,7 +126,10 @@ export class FxManager {
     decals: true,
     casings: true,
     flashLights: 4,
+    drift: true,
   };
+  /** World x and z, m/s. */
+  private readonly wind = new THREE.Vector2();
   private binding: ViewmodelBinding | null = null;
   private pendingShot: PendingShot | null = null;
   private readonly pendingEjects: PendingEject[] = [];
@@ -396,7 +409,8 @@ export class FxManager {
     const binding = this.binding!;
     const anchor = shot.anchor;
     anchor.updateWorldMatrix(true, false);
-    if (!shot.suppressed) {
+    // Through a scope the muzzle is under the picture, not in it.
+    if (!shot.suppressed && game.scoped < 0.5) {
       // Muzzle-local frame: +X right, +Y up, -Z out of the bore.
       const spec: FlashSpec = {
         origin: _tmpA.set(0, 0, 0),
@@ -975,6 +989,7 @@ export class FxManager {
 
   /** The wind smoke and dust drift on, world x and z in m/s. */
   setWind(x: number, z: number): void {
+    this.wind.set(x, z);
     this.particles.setWind(x, z);
   }
 
@@ -1052,36 +1067,113 @@ export class FxManager {
     strength: number,
   ): void {
     const paved = surface === "concrete" || surface === "metal";
-    const rand = this.rand;
-    if (rand() > this.quality.particleScale * (paved ? 0.45 : 1)) return;
+    if (this.rand() > this.quality.particleScale * (paved ? 0.45 : 1)) return;
+    this.raiseDust(point, vx, vz, {
+      alpha: (paved ? 0.17 : 0.32) * strength,
+      from: 0.9,
+      to: paved ? 2.2 : 4.2,
+      seconds: paved ? 2 : 4,
+      lift: 1,
+    });
+  }
+
+  /** One puff of the lakebed's own fines, carried off by the wind. */
+  private raiseDust(
+    point: THREE.Vector3,
+    vx: number,
+    vz: number,
+    look: {
+      alpha: number;
+      from: number;
+      to: number;
+      seconds: number;
+      lift: number;
+      easeIn?: number;
+    },
+  ): void {
+    const { rand } = this;
     const p = this.p();
-    // Paved or not, what lifts off this lakebed is the lakebed.
-    // Lighter than the ground it came from: it is the fines, with sun through them.
-    const colour = _tmpColor
-      .setHex(SURFACE_PROFILES.sand.debrisColor)
-      .multiplyScalar(1.45);
+    const spread = look.from * 1.2;
     p.position.copy(point);
-    p.position.x += (rand() - 0.5) * 0.7;
-    p.position.y += 0.5;
-    p.position.z += (rand() - 0.5) * 0.7;
-    p.velocity.set(vx + (rand() - 0.5) * 2, 0.7 + rand() * 1.3, vz + (rand() - 0.5) * 2);
-    p.lifetime = (paved ? 2 : 4) + rand() * 3;
-    p.size0 = 0.6;
-    p.size1 = (paved ? 2 : 3.6) + rand() * 2;
-    p.color0.copy(colour);
-    p.color1.copy(colour);
-    p.alpha0 = (paved ? 0.3 : 0.62) * strength;
-    p.gravity = -0.12;
+    p.position.x += (rand() - 0.5) * spread;
+    p.position.y += look.from * 0.8;
+    p.position.z += (rand() - 0.5) * spread;
+    p.velocity.set(
+      vx + (rand() - 0.5) * 2 * look.lift,
+      (0.7 + rand() * 1.3) * look.lift,
+      vz + (rand() - 0.5) * 2 * look.lift,
+    );
+    p.lifetime = look.seconds * (1 + rand() * 0.75);
+    p.size0 = look.from;
+    p.size1 = look.to * (1 + rand() * 0.55);
+    p.color0.copy(LAKEBED_DUST);
+    p.color1.copy(LAKEBED_DUST);
+    p.alpha0 = look.alpha;
+    p.alpha1 = 0;
+    p.gravity = -0.02 * look.lift;
     p.drag = 1.3;
     p.rotation = rand() * 6.28;
     p.rotationRate = (rand() - 0.5) * 0.5;
-    p.sprite = SPRITE.soot;
-    p.turbulence = 0.12;
+    // Billows thin enough to see through, and a soft haze to hold them together.
+    p.sprite = rand() < 0.7 ? SPRITE.soot : SPRITE.dust;
+    p.turbulence = 0.2;
     p.lit = 1;
     p.wind = 0.7;
+    p.easeIn = look.easeIn ?? 0;
     _tmpD.set(0, 1, 0);
     this.soft(p, point, _tmpD, 0.4);
     this.particles.spawn(p);
+  }
+
+  /** Metres each runner has covered since his last puff, by actor. */
+  private readonly strides = new Map<number, number>();
+  private driftDebt = 0;
+
+  /** Dust at the heels of anyone running, and sand going by low on the wind. */
+  private stirDust(dt: number, world: CollisionWorld): void {
+    const eye = game.cameraPosition;
+    for (const actor of game.actors) {
+      // The player's own steps are raised by his rig, in time with his feet.
+      if (actor.isPlayer || !actor.alive || !actor.grounded || actor.speed < 3) continue;
+      if (actor.position.distanceToSquared(eye) > 110 * 110) continue;
+      const run = (this.strides.get(actor.id) ?? 0) + actor.speed * dt;
+      this.strides.set(actor.id, run % STRIDE_M);
+      if (run < STRIDE_M || this.rand() > this.quality.particleScale) continue;
+      const bare = pavementDistance(actor.position.x, actor.position.z) > 0;
+      const { x, z } = actor.velocity;
+      this.raiseDust(actor.position, x * 0.25, z * 0.25, {
+        alpha: bare ? 0.32 : 0.1,
+        from: 0.22,
+        to: bare ? 1.3 : 0.7,
+        seconds: bare ? 1.5 : 0.8,
+        lift: 0.35,
+      });
+    }
+
+    if (!this.quality.drift) return;
+    this.driftDebt += dt * 7 * this.quality.particleScale;
+    while (this.driftDebt >= 1) {
+      this.driftDebt -= 1;
+      const { rand } = this;
+      // Ahead of the camera, where it is seen, and upwind of where it will be.
+      const ahead = 5 + rand() * 42;
+      const aside = (rand() - 0.5) * (12 + ahead * 1.3);
+      _tmpB.set(
+        eye.x + game.cameraForward.x * ahead + game.cameraRight.x * aside,
+        0,
+        eye.z + game.cameraForward.z * ahead + game.cameraRight.z * aside,
+      );
+      if (pavementDistance(_tmpB.x, _tmpB.z) < 0 && rand() > 0.25) continue;
+      _tmpB.y = world.groundAt(_tmpB.x, _tmpB.z);
+      this.raiseDust(_tmpB, this.wind.x * 1.3, this.wind.y * 1.3, {
+        alpha: 0.1,
+        from: 0.7,
+        to: 2.4,
+        seconds: 2,
+        lift: 0.12,
+        easeIn: 0.3,
+      });
+    }
   }
 
   /** Free-form access for systems that need a bespoke burst. */
@@ -1196,6 +1288,7 @@ export class FxManager {
     this.pendingHeatAnchor = null;
 
     this.scanShooters();
+    if (world && dt > 0) this.stirDust(dt, world);
 
     // Drain the queues the simulation filled this frame.
     for (const request of game.impactQueue) this.impact(request);

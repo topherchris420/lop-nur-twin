@@ -595,6 +595,8 @@ export interface SpawnParams {
   heat: number;
   /** Seconds until it appears, so a trail can be laid along a path at once. */
   delay: number;
+  /** Share of its life spent fading in; 0 is there at once. */
+  easeIn: number;
 }
 
 export function makeSpawnParams(): SpawnParams {
@@ -623,6 +625,7 @@ export function makeSpawnParams(): SpawnParams {
     burn: 0,
     heat: 1,
     delay: 0,
+    easeIn: 0,
   };
 }
 
@@ -652,6 +655,7 @@ export function resetSpawnParams(p: SpawnParams): SpawnParams {
   p.burn = 0;
   p.heat = 1;
   p.delay = 0;
+  p.easeIn = 0;
   return p;
 }
 
@@ -794,6 +798,7 @@ void main() {
   vLight = aLight;
 
   vColor = vec4(mix(aColor0.rgb, aColor1.rgb, t), mix(aColor0.a, aColor1.a, t));
+  if (aLight.w > 0.0) vColor.a *= smoothstep(0.0, aLight.w, t);
   vAdditive = aStyle.y;
 
   // The atlas is painted with tile row 0 at the top of the canvas, and the
@@ -1045,7 +1050,7 @@ export class ParticleSystem {
     this.light[i4] = p.lit;
     this.light[i4 + 1] = NORMAL_SPRITES.has(p.sprite) ? 1 : 0;
     this.light[i4 + 2] = Math.max(0, p.softRange);
-    this.light[i4 + 3] = 0;
+    this.light[i4 + 3] = p.easeIn;
     this.plane[i4] = p.softPlane.x;
     this.plane[i4 + 1] = p.softPlane.y;
     this.plane[i4 + 2] = p.softPlane.z;

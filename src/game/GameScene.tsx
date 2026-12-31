@@ -13,6 +13,8 @@ import { GROUND_OVERLOOK } from "@/lib/layout";
 import { readFloatParam, readHeadingParam, readSitePointParam } from "@/lib/params";
 import { CollisionWorld } from "./physics/collisionWorld";
 import { GroundClutter } from "./world/GroundClutter";
+import { Desert } from "./world/Desert";
+import { applyDuneSand } from "./world/duneSand";
 import { Convoy } from "./world/convoy/Convoy";
 import { mirageState } from "./world/mirage";
 import { Flightline } from "./world/Flightline";
@@ -94,7 +96,7 @@ function CollisionBaker({ onBaked }: BakeProps) {
       }
       // Cover-sized clutter is collidable; the dressing instances opt out with
       // `noCollide`, so nobody snags on a stone or a tuft of scrub.
-      if (object.name === "ground-clutter") {
+      if (object.name === "ground-clutter" || object.name === "desert") {
         baked += world.bakeFromObject(object, { minVolume: 0.12 });
       }
     });
@@ -536,6 +538,7 @@ function FxHost({ onReady }: { onReady: (fx: FxManager) => void }) {
   const scene = useThree((s) => s.scene);
   const qualityTier = useTwinStore((s) => s.qualityTier);
 
+  const reducedMotion = useTwinStore((s) => s.reducedMotion);
   const manager = useMemo(() => new FxManager(), []);
 
   useEffect(() => {
@@ -561,8 +564,9 @@ function FxHost({ onReady }: { onReady: (fx: FxManager) => void }) {
       decals: qualityTier >= 1,
       casings: qualityTier >= 2,
       flashLights: qualityTier >= 2 ? 4 : qualityTier >= 1 ? 2 : 0,
+      drift: !reducedMotion,
     });
-  }, [manager, qualityTier]);
+  }, [manager, qualityTier, reducedMotion]);
 
   return null;
 }
@@ -618,10 +622,11 @@ function CombatWorld({ onReady }: { onReady: () => void }) {
     <>
       <Atmosphere groundLevel />
       <CombatExposure postEnabled={post} />
-      <Terrain />
+      <Terrain finish={applyDuneSand} />
       <Pavements />
       <Structures />
       <GroundClutter />
+      <Desert />
       <Flightline />
       <DistantRelief />
       <EnvironmentLighting onReady={handleEnvironment} />
