@@ -136,7 +136,8 @@ const height = Number(arg("height", 720));
 /* ------------------------------------------------------------------ */
 
 // Look angles follow tools/frames.mjs: degrees of player yaw, so the compass
-// heading the HUD prints is 360 - look. The sun sits at azimuth 112 (ESE).
+// heading the HUD prints is 360 - look. In /play the sun sits at azimuth 286
+// (WNW, `GROUND_SUN`), so look 74 faces it and look 254 has it behind.
 const APRON = [1290, 1350];
 const DESERT = [1440, 1830];
 // About 12 m off the main assembly hangar's south-east facade (compound
@@ -169,13 +170,13 @@ const SETS = {
     },
     {
       id: "apron",
-      note: "apron: fuel tank, pavement, cover, sun behind",
-      setup: `await ld.place(${APRON}, 45, -0.12)`,
+      note: "apron: pavement, cover, sun behind",
+      setup: `await ld.place(${APRON}, 225, -0.12)`,
     },
     {
       id: "into-sun",
       note: "same spot into the sun",
-      setup: `await ld.place(${APRON}, 225, -0.05)`,
+      setup: `await ld.place(${APRON}, 60, -0.05)`,
     },
     {
       id: "hangar",
@@ -460,13 +461,13 @@ const SETS = {
     {
       id: "apron-props",
       note: "apron clutter at 3-15 m, sun behind",
-      setup: `await ld.place(${APRON}, 45, -0.12)`,
+      setup: `await ld.place(${APRON}, 225, -0.12)`,
       frames: 4,
     },
     {
       id: "apron-props-sun",
       note: "same clutter into the sun",
-      setup: `await ld.place(${APRON}, 225, -0.05)`,
+      setup: `await ld.place(${APRON}, 60, -0.05)`,
       frames: 4,
     },
     {
@@ -515,7 +516,7 @@ const SETS = {
     {
       id: "facade-sun",
       note: "a facade into the sun: silhouettes and rim",
-      setup: `await ld.place(${APRON}, 225, 0.02)`,
+      setup: `await ld.place(${APRON}, 60, 0.02)`,
       frames: 4,
     },
     {
@@ -552,7 +553,7 @@ const SETS = {
     {
       id: "into-sun",
       note: "looking toward the sun",
-      setup: `await ld.place(${APRON}, 240, 0.06)`,
+      setup: `await ld.place(${APRON}, 74, 0.06)`,
       frames: 4,
     },
     {
@@ -564,7 +565,7 @@ const SETS = {
     {
       id: "apron-light",
       note: "sunlit apron with shade and contact shadows",
-      setup: `await ld.place(${APRON}, 45, -0.12)`,
+      setup: `await ld.place(${APRON}, 225, -0.12)`,
       frames: 4,
     },
     {
@@ -792,7 +793,7 @@ function installPageHelpers() {
         const from = c.clone();
         from.y += 1.62;
         if (!world.hasLineOfSight(from, chest, 1 | 2, target.id)) continue;
-        const sunAz = (112 * Math.PI) / 180;
+        const sunAz = (286 * Math.PI) / 180;
         const toward = Math.atan2(chest.x - c.x, -(chest.z - c.z));
         const score = -range - Math.cos(toward - sunAz) * 16;
         if (score > best) {

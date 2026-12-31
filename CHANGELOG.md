@@ -9,6 +9,16 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Added
 
+- A convoy in Blacksite. Early in a match three weathered pickups drive in off the
+  desert, raise dust and stop on the apron, where they are cover. Shot up, a truck
+  smokes, then burns, then goes off with whoever is beside it, and leaves a wreck
+  that burns under a column of black smoke. Rockets and exploding trucks now hurt
+  everyone near them, by distance and by what is in between, and shake the view.
+- A desert round the Blacksite airfield: rippled sand, scrub that moves in the wind,
+  outcrops of rock to fight from and a line of telephone poles. Runners and wheels
+  raise dust, and sand streams by low on the wind.
+- Sniper rifles in Blacksite are aimed through a full scope: a round field with a
+  hairline cross, drawn at screen resolution on every quality tier.
 - Blacksite can be played on a phone or tablet, upright or sideways: a stick on
   the left, looking on the right, buttons to fire, aim, reload, jump, crouch and
   swap, and a pause button that is always there. A phone could start a match
