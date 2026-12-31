@@ -125,9 +125,13 @@ describe("Project Resonance · external paired comparison", () => {
             }),
           ),
       ).toThrow();
+    // The escaped key and literal "study" decode to the same field.
+    // Ordinary JSON parsing masks the first value. The importer must reject it.
+    const duplicate = '{"st\\u0075dy":"shadow",' + encode(d).slice(1);
+    expect(JSON.parse(duplicate)).toEqual(d);
     for (const bad of [
       encode(transitionTemplate()),
-      encode(d).replace("{", '{"st\\u0075dy":"shadow",'),
+      duplicate,
       encode(d).replace("0.5", "0.50000000000000001"),
       encode(d).replace("0.5", "5e-1"),
       " ".repeat(65537),

@@ -1,3 +1,5 @@
+import { rehearseCenter } from "./rain-center.mjs";
+
 /** Offline form rehearsal. All participants are test doubles. No external endpoints. */
 export async function rehearseStudies(custodian, peer, check) {
   // The enclosing research panel polls its discovery status every two seconds,
@@ -212,6 +214,7 @@ export async function rehearseStudies(custodian, peer, check) {
       !diff.authorizes_execution,
   );
   await back();
+  await rehearseCenter(custodian, peer, check, a, b, report, back);
   const requests = sessions.flatMap((s, i) => s.log.rainRequests.slice(start[i]));
   const unexpected = requests.filter(
     (r) => r.url !== origin + "/api/rain/discovery" || r.method !== "GET" || r.hasBody,
