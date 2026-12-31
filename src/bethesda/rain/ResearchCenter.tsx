@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { CenterToneStudy } from "./CenterToneStudy";
 import { CenterPalimpsest } from "./CenterPalimpsest";
 import { CenterResonance } from "./CenterResonance";
 import { CenterEmergence } from "./CenterEmergence";
@@ -31,6 +32,7 @@ const programs = [
   },
 ] as const;
 const benches = [
+  { title: "What the plate remembers", panel: CenterToneStudy },
   { title: "Research histories & prototypes", panel: CenterPrototypes },
   { title: "Replay diagnostics", panel: CenterDiagnostics },
 ] as const;
@@ -132,6 +134,15 @@ export default function ResearchCenter({ studies }: { studies: () => void }) {
         </>
       ) : (
         <>
+          <div className="tone-intro is-row">
+            <div>
+              <h4>Simulated plate · Four proposals</h4>
+              <strong>What the plate remembers</strong>
+            </div>
+            <button className="is-run" onClick={() => navigate(programs.length)}>
+              Open tone studies
+            </button>
+          </div>
           <div className="er-programs">
             {programs.map((p, i) => (
               <button key={p.title} onClick={() => navigate(i)} data-program={p.title}>
@@ -147,8 +158,8 @@ export default function ResearchCenter({ studies }: { studies: () => void }) {
           </div>
           <h4>Shared workbenches</h4>
           <div className="er-tools">
-            {benches.map((b, i) => (
-              <button key={b.title} onClick={() => navigate(i + programs.length)}>
+            {benches.slice(1).map((b, i) => (
+              <button key={b.title} onClick={() => navigate(i + programs.length + 1)}>
                 {b.title}
               </button>
             ))}

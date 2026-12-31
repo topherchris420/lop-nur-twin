@@ -2,6 +2,10 @@
 
 Open **Worlds → R.A.I.N. Lab → Research Panel → R.A.I.N. Open Studio → Research Center** outside a live meeting. The center works with files chosen by the operator. It keeps the active bench in memory as you visit other Studio tabs. Save exports before leaving a bench or closing Studio. Returning to the program menu discards unsaved work after confirmation.
 
+## What the plate remembers
+
+Choose **Open tone studies** to inspect [four proposals from James, Jasmine, Luca and Elena](RAIN_TONE_STUDIES.md). The lead experiment asks whether a decoder can tell apart two histories with the same counts of every one-, two- and three-tone pattern. Read the prediction, control and failure rule before freezing a plan. Primary runs, blind repeats and paired replays each require fresh human approval.
+
 ## Choose a question
 
 | Program                                   | Required input                                                                                                      | What the result tells you                                                                                                        |

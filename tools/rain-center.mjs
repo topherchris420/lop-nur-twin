@@ -235,4 +235,71 @@ export async function rehearseCenter(custodian, peer, check, a, b, report, back)
   await back();
   await peer.click("All programs");
   await peer.click("Discard and return");
+  // Only rehearse preparation. Never click an execution or replay button here.
+  await custodian.click("Open tone studies");
+  for (const seat of ["James", "Jasmine", "Luca", "Elena"]) {
+    await custodian.page.evaluate(
+      (name) =>
+        [...document.querySelectorAll(".tone-seats button")]
+          .find((el) => el.innerText === name)
+          .click(),
+      seat,
+    );
+    check(
+      "Review " + seat + " without launching a trial",
+      await custodian.page.evaluate(
+        (name) =>
+          document
+            .querySelector(".er-center")
+            .innerText.includes("Freeze " + name + "’s plan") &&
+          !document.querySelector(".er-center .is-consent"),
+        seat,
+      ),
+    );
+  }
+  await custodian.axe("Four tone proposals");
+  await custodian.click("Freeze Elena’s plan");
+  const draft = await get(custodian, "Save frozen plan", "tone-plan");
+  await a.input("Operator role label", "Synthetic.Reviewer");
+  await a.input("First 8", "invalid");
+  check(
+    "An unapproved plan cannot run",
+    !draft.authorizes_execution &&
+      draft.testCount === 32 &&
+      draft.trainingCount === 16 &&
+      (await custodian.page.$eval(
+        ".er-center .is-consent button",
+        (button) => button.disabled,
+      )),
+  );
+  await custodian.page.evaluate(() =>
+    [...document.querySelectorAll(".er-center summary")]
+      .find((el) => el.innerText.includes("Prepare the blind repeat"))
+      .click(),
+  );
+  const task = await get(custodian, "Save blind repeat task", "tone-repeat-task");
+  await peer.click("Open tone studies");
+  await peer.page.evaluate(() =>
+    [...document.querySelectorAll(".er-center summary")]
+      .find((el) => el.innerText.includes("Restore a plan"))
+      .click(),
+  );
+  await enterTest(peer, b, "saved plan", task, "Review saved plan", true);
+  check(
+    "The other device receives a disjoint repeat plan without any answer or authorization",
+    task.stage === "repeat" &&
+      task.firstSeed > draft.lastSeed &&
+      !task.authorizes_execution &&
+      !("rows" in task) &&
+      !("approval" in task) &&
+      !("verdict" in task) &&
+      !JSON.stringify(task).includes(draft.digest) &&
+      (await peer.page.$eval(".er-center", (el) =>
+        el.textContent.includes("Blind repeat · 101–148"),
+      )),
+  );
+  await peer.axe("Phone repeat plan");
+  await back();
+  await peer.click("All programs");
+  await peer.click("Discard and return");
 }
