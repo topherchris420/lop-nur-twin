@@ -17,7 +17,8 @@ export function GroundClutter() {
   const scene = useThree((s) => s.scene);
   const qualityTier = useTwinStore((s) => s.qualityTier);
 
-  // Trucks drive through a person's match, so their road is kept clear in it.
+  // Trucks drive through a person's match, so their road is kept clear in it,
+  // and Tower Yard is laid out for them. A measured match has neither.
   const battlefield = useGameStore((s) => s.battlefield);
 
   const active = useRef<ClutterResult | null>(null);
@@ -32,6 +33,7 @@ export function GroundClutter() {
       density,
       detailed: qualityTier >= 3,
       keepOut: battlefield === "live" ? convoyRoad(3.4) : undefined,
+      towerYard: battlefield === "live",
     });
     active.current = clutter;
     scene.add(clutter.group);

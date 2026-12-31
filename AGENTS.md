@@ -370,11 +370,13 @@ These subsystems have contracts worth knowing before you touch them:
   changes are gated with `?bodycam=0` as well as without.
 
 - **A match is fought under one of two sets of rules** (`core/battlefield.ts`).
-  `live` is a person's match; `benchmark` is what every recorded brain result
-  was measured on, and must stay as it was. The choice is latched when a match
-  is set up. Anything new that can change who wins (cover, damage, something
-  that blocks a route, a camera that moves the aim) goes behind it, or it makes
-  the archived runs incomparable.
+  `live` is a person's match; `benchmark` is the ground the recorded brain
+  results were measured on, and must stay as it was. The choice is latched when
+  a match is set up. Anything new that can change who wins (cover, damage,
+  something that blocks a route, a camera that moves the aim) goes behind it, or
+  brains stop being compared on the same ground. `towerYard.test.ts` pins where
+  every prop of the benchmark's ground stands; if it fails, put the ground back,
+  do not repin.
 - **A destructible is a collider somebody answers for, not an actor**
   (`core/destructible.ts`). Do not add trucks to `game.actors`: everything that
   lists actors would have to learn to skip them. Blast damage goes through

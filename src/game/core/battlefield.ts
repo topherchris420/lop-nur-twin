@@ -4,10 +4,10 @@ import { readEnumParam } from "@/lib/params";
  * Which rules a match is fought under.
  *
  *  - `live`: a person's match. A convoy drives in, blasts hurt what is near
- *    them, and there are rocks and trucks in the desert to fight from.
- *  - `benchmark`: the match as it was before any of that. Every recorded result
- *    for a Jev, Glide, LLM, random or scripted player was measured on it, and a
- *    new truck to hide behind would make a new run incomparable with an old one.
+ *    them, and there is cover in Tower Yard and rock in the desert to fight from.
+ *  - `benchmark`: the match without any of that. The recorded results for a Jev,
+ *    Glide, LLM, random or scripted player were measured with its cover where it
+ *    stands now, and a new truck to hide behind would change what is compared.
  *
  * Decided when a match is set up and latched for its whole length
  * (`gameStore.ts`): taking the controls from a brain halfway through hands over
