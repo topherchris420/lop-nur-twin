@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
-import { LAYER } from "../core/types";
+import { mulberry32 } from "@/lib/noise";
+import { LAYER, MASK_SIGHT, MASK_SOLID } from "../core/types";
 import { CollisionWorld, makeCollider } from "./collisionWorld";
 
 const RADIUS = 0.34;
@@ -95,5 +96,48 @@ describe("CollisionWorld.raycast", () => {
       world.raycast(origin, dir, 10, LAYER.character, null, new Set([7]))?.entityId,
     ).toBe(8);
     expect(world.raycast(origin, dir, 10, LAYER.character, 8, new Set([7]))).toBeNull();
+  });
+});
+
+describe("CollisionWorld.hasLineOfSight", () => {
+  it("agrees with a full raycast on every ray", () => {
+    const next = mulberry32(11);
+    const at = (span: number) => (next() - 0.5) * span;
+    // Rolling ground, so some rays are stopped by it and not by a box.
+    const world = new CollisionWorld((x, z) => Math.sin(x / 9) * Math.cos(z / 7) * 1.5);
+    const up = new THREE.Vector3(0, 1, 0);
+    for (let i = 0; i < 160; i += 1) {
+      const box = makeCollider(
+        new THREE.Vector3(at(120), 1, at(120)),
+        new THREE.Vector3(0.4 + next() * 2, 1 + next(), 0.4 + next() * 2),
+        new THREE.Quaternion().setFromAxisAngle(up, next() * Math.PI),
+        i % 5 ? LAYER.prop : LAYER.character,
+        "wood",
+        i % 5 ? null : i,
+      );
+      if (i % 5) world.addStatic(box);
+      else world.addDynamic(box);
+    }
+    let blocked = 0;
+    const rays = 4000;
+    for (let i = 0; i < rays; i += 1) {
+      const from = new THREE.Vector3(at(120), 1 + next() * 3, at(120));
+      const to = new THREE.Vector3(at(120), 1 + next() * 3, at(120));
+      const mask = i % 2 ? MASK_SIGHT : MASK_SOLID;
+      const ignore = i % 3 ? null : 5 * Math.floor(next() * 32);
+      const dir = to.clone().sub(from);
+      const distance = dir.length();
+      const hit = world.raycast(
+        from,
+        dir.multiplyScalar(1 / distance),
+        distance - 0.05,
+        mask,
+        ignore,
+      );
+      expect(world.hasLineOfSight(from, to, mask, ignore)).toBe(hit === null);
+      if (hit) blocked += 1;
+    }
+    expect(blocked).toBeGreaterThan(rays * 0.1);
+    expect(blocked).toBeLessThan(rays * 0.9);
   });
 });

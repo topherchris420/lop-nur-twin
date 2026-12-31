@@ -97,6 +97,10 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Changed
 
+- Blacksite runs more smoothly. The field notes' search for cover no longer holds up
+  a frame four times a second, the site's shadows take a third of the drawing they
+  did, and the 3D view lowers its resolution by itself when frames run long and
+  raises it again when there is room, without restarting the match.
 - Finishing the first-visit guide returns the airfield to today, and the guide
   says so first. On a phone it used to end on a field of outlines with the
   timeline that explains them folded away.

@@ -102,6 +102,15 @@ export function useRendererToneMapping({
   }, [gl, postprocessing, exposure, restoreOnUnmount]);
 }
 
+/**
+ * On the ground the site's shadow map is redrawn once in this many frames. It
+ * was half of every draw call in a match, for a box that stands still under a
+ * sun that does too. The fastest thing in it, a truck, goes half a metre
+ * between redraws at 60 fps, under two of the map's 0.29 m texels and well
+ * inside its bias, and near the player the cascade is redrawn every frame.
+ */
+const SITE_SHADOW_FRAMES = 3;
+
 export interface AtmosphereProps {
   /**
    * Tune for a camera standing on the ground rather than flying over it.
@@ -240,9 +249,11 @@ export function Atmosphere({ groundLevel = false }: AtmosphereProps = {}) {
       sun.shadow.mapSize.set(size, size);
       sun.shadow.map?.dispose();
       sun.shadow.map = null;
+      sun.shadow.needsUpdate = true;
     }
   }, [quality.shadowMapSize]);
 
+  const siteShadowAge = useRef(SITE_SHADOW_FRAMES);
   const scratchColor = useMemo(() => new THREE.Color(), []);
   const sunDir = useMemo(() => new THREE.Vector3(), []);
   const keyDir = useMemo(() => new THREE.Vector3(), []);
@@ -286,6 +297,11 @@ export function Atmosphere({ groundLevel = false }: AtmosphereProps = {}) {
 
     const sun = sunRef.current;
     if (sun) {
+      siteShadowAge.current += 1;
+      if (groundLevel && (next !== d || siteShadowAge.current >= SITE_SHADOW_FRAMES)) {
+        sun.shadow.needsUpdate = true;
+        siteShadowAge.current = 0;
+      }
       sun.position.copy(SHADOW_FOCUS).addScaledVector(keyDir, SUN_DISTANCE);
       const strength = THREE.MathUtils.clamp(Math.sin(elev), 0, 1);
       const seasonalSolar = THREE.MathUtils.clamp(
@@ -374,6 +390,7 @@ export function Atmosphere({ groundLevel = false }: AtmosphereProps = {}) {
         ref={sunRef}
         castShadow={qualityTier > 0}
         position={[600, 1100, -600]}
+        shadow-autoUpdate={!groundLevel}
         shadow-mapSize={[quality.shadowMapSize, quality.shadowMapSize]}
         shadow-camera-left={-shadowExtent}
         shadow-camera-right={shadowExtent}

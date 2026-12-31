@@ -60,11 +60,20 @@ const apronRects = APRONS.map((a) => ({
   hd: a.size[1] / 2,
 }));
 
-function distToSegmentEdge(x: number, z: number, s: PreparedSegment): number {
+/** Metres to the segment's edge, or `limit` when it is at least that far away. */
+function distToSegmentEdge(
+  x: number,
+  z: number,
+  s: PreparedSegment,
+  limit: number,
+): number {
   let t = ((x - s.ax) * s.dx + (z - s.az) * s.dz) * s.invLenSq;
   t = t < 0 ? 0 : t > 1 ? 1 : t;
   const px = s.ax + t * s.dx - x;
   const pz = s.az + t * s.dz - z;
+  // The hypotenuse is never shorter than its longer side, so most segments are
+  // ruled out without one. Every step of every ray over the ground asks this.
+  if (Math.max(Math.abs(px), Math.abs(pz)) - s.halfWidth >= limit) return limit;
   return Math.hypot(px, pz) - s.halfWidth;
 }
 
@@ -78,9 +87,10 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
  * smooth in between.
  */
 export function flattenFactor(x: number, z: number): number {
-  let minEdge = Infinity;
+  // Past the blend the answer is 1 however far away the pavement is.
+  let minEdge = FLAT_MARGIN + BLEND_DIST;
   for (const s of prepared) {
-    const d = distToSegmentEdge(x, z, s);
+    const d = distToSegmentEdge(x, z, s, minEdge);
     if (d < minEdge) minEdge = d;
     if (minEdge <= 0) return 0;
   }
@@ -94,7 +104,10 @@ export function flattenFactor(x: number, z: number): number {
     if (minEdge <= 0) return 0;
   }
   for (const p of FLATTEN_PADS) {
-    const d = Math.hypot(x - p.center[0], z - p.center[1]) - p.radius;
+    const px = x - p.center[0];
+    const pz = z - p.center[1];
+    if (Math.max(Math.abs(px), Math.abs(pz)) - p.radius >= minEdge) continue;
+    const d = Math.hypot(px, pz) - p.radius;
     if (d < minEdge) minEdge = d;
     if (minEdge <= 0) return 0;
   }
@@ -116,7 +129,9 @@ export function rawHeight(x: number, z: number): number {
 
 /** Final terrain height at a world position. */
 export function terrainHeight(x: number, z: number): number {
-  return rawHeight(x, z) * flattenFactor(x, z);
+  const flat = flattenFactor(x, z);
+  // Pavement is level, so its relief is never looked up.
+  return flat === 0 ? 0 : rawHeight(x, z) * flat;
 }
 
 /** Slow color-mottling channel used for vertex colors, in [-1, 1]. */
