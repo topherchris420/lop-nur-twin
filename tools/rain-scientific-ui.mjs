@@ -22,6 +22,8 @@ const server = spawn(
     "--port",
     "4194",
     "--strictPort",
+    // A preview of this checkout may already be open; this one has its own port.
+    "--bypass-lock",
   ],
   {
     env: {

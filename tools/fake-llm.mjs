@@ -99,7 +99,14 @@ export async function startFakeLlm({
 export async function startDevServer(port, env) {
   const child = spawn(
     process.execPath,
-    ["node_modules/vite/bin/vite.js", "--port", String(port), "--strictPort"],
+    [
+      "node_modules/vite/bin/vite.js",
+      "--port",
+      String(port),
+      "--strictPort",
+      // `bun run dev` is usually open too; this server has its own environment.
+      "--bypass-lock",
+    ],
     { env: { ...process.env, ...env }, stdio: ["ignore", "pipe", "pipe"] },
   );
   let output = "";

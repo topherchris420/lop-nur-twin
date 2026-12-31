@@ -21,6 +21,8 @@ const server = process.argv[2]
         "--port",
         "4182",
         "--strictPort",
+        // A preview of this checkout may already be open; this one has its own port.
+        "--bypass-lock",
       ],
       { stdio: "ignore" },
     );
