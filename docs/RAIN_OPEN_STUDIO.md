@@ -2,6 +2,14 @@
 
 Open **Worlds → R.A.I.N. Lab → Research Panel → R.A.I.N. Open Studio**.
 
+## Independent studies
+
+Outside a live session, open **Independent studies** to [coordinate four private
+first readings, respond to a brief, or repeat a study blind](RAIN_INDEPENDENT_STUDIES.md).
+The facilitator can also prepare a long-term program, review a challenge, and
+draft a bulletin with a separate handoff to the institutional journal.
+Each experiment requires its own human review.
+
 ## Curiosity Protocol
 
 Outside a live session, choose **Curiosity** for a [human notebook, scripted

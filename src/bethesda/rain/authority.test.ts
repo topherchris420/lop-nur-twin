@@ -211,13 +211,20 @@ describe("authority, by construction", () => {
       );
       for (const spec of imports)
         expect(spec, `${f} imports ${spec}`).toMatch(
-          /\/rain\/(curiosity\/(protocol|session|artifact|trial)|protocol|experiments\/(evaluate|jsonSchema)|judgment\/routing|judgment\/(contracts|calibration|sensitive)|meeting\/perspectives|mathematics\/contracts|sha256|text|corpus)(\.js)?$/,
+          /\/rain\/(curiosity\/(protocol|session|artifact|trial|independent)|protocol|experiments\/(evaluate|jsonSchema)|judgment\/routing|judgment\/(contracts|calibration|sensitive)|meeting\/perspectives|mathematics\/contracts|sha256|text|corpus)(\.js)?$/,
         );
     }
   });
   it("only the offline curiosity contracts and their reviewed dependencies reach the browser", () => {
     const folder = join(dir, "../../rain/curiosity");
-    for (const name of ["protocol", "session", "artifact", "trial", "comparison"]) {
+    for (const name of [
+      "protocol",
+      "session",
+      "artifact",
+      "trial",
+      "comparison",
+      "independent",
+    ]) {
       const code = readFileSync(join(folder, name + ".ts"), "utf8");
       expect(code).not.toMatch(
         /import\s*\(|fetch\s*\(|WebSocket|XMLHttpRequest|localStorage|sessionStorage|indexedDB|sendBeacon|process\.|eval\s*\(|new Function|node:|server\//,

@@ -19,6 +19,7 @@ import type { QuestionLog } from "./QuestionDesk";
 import type { Seed } from "./Curiosity";
 import type { Room } from "./Palimpsest";
 
+const IndependentStudies = lazy(() => import("./IndependentStudies"));
 const ResearchExchange = lazy(() => import("./ResearchExchange"));
 const Curiosity = lazy(() => import("./Curiosity"));
 const NocaAudit = lazy(() => import("./NocaAudit"));
@@ -35,6 +36,7 @@ type View =
   | "Observatory"
   | "Exchange"
   | "Curiosity"
+  | "Independent studies"
   | "NOCA Audit"
   | "Notebooks"
   | "Workbench"
@@ -336,6 +338,7 @@ export function ResearchCommons(props: Props) {
   const journal = !s && props.record ? shelf.observatory : undefined;
   const [arriveAt, trace] = useState<number | null>(null);
   const [room, changeRoom] = useState<Room | null>(null);
+  const [studiesVisited, visitStudies] = useState(false);
   const [exchangeVisited, visitExchange] = useState(false);
   const [notebookSeed, prepareNotebook] = useState<Seed>();
   const [questions, setQuestions] = useState<QuestionLog>({ books: [], seat: "James" });
@@ -372,6 +375,7 @@ export function ResearchCommons(props: Props) {
   function open(v: View) {
     trace(null);
     if (v === "Palimpsest" && room === null) changeRoom("Instrument");
+    if (v === "Independent studies") visitStudies(true);
     if (v === "Exchange") visitExchange(true);
     if (v !== "Curiosity") prepareNotebook(undefined);
     if (v === "Urban Studio") visitUrban(true);
@@ -389,6 +393,7 @@ export function ResearchCommons(props: Props) {
         ...(journal ? ["Observatory" as const] : []),
         "Exchange",
         "Curiosity",
+        "Independent studies",
         "NOCA Audit",
         ...sections.slice(1),
         "Replay",
@@ -408,29 +413,38 @@ export function ResearchCommons(props: Props) {
           </button>
         ))}
         <small>
-          {view === "Exchange"
-            ? "Offline · Questions only"
-            : view === "NOCA Audit"
-              ? "External receipt · Offline"
-              : view === "Curiosity"
-                ? "Offline · No model"
-                : view === "Observatory"
-                  ? "Offline demonstration"
-                  : view === "Palimpsest"
-                    ? "Interactive study"
-                    : view === "Urban Studio"
-                      ? "Scripted designs"
-                      : view === "Gallery" && !s
-                        ? "External art + scripted companion"
-                        : !s && view === "Workbench" && instrument === "graph"
-                          ? "Research Observatory · Offline"
-                          : sourceOf(s)}
+          {view === "Independent studies"
+            ? "Offline · Separate briefs"
+            : view === "Exchange"
+              ? "Offline · Questions only"
+              : view === "NOCA Audit"
+                ? "External receipt · Offline"
+                : view === "Curiosity"
+                  ? "Offline · No model"
+                  : view === "Observatory"
+                    ? "Offline demonstration"
+                    : view === "Palimpsest"
+                      ? "Interactive study"
+                      : view === "Urban Studio"
+                        ? "Scripted designs"
+                        : view === "Gallery" && !s
+                          ? "External art + scripted companion"
+                          : !s && view === "Workbench" && instrument === "graph"
+                            ? "Research Observatory · Offline"
+                            : sourceOf(s)}
         </small>
       </nav>
       {!s && room && (
         <div hidden={view !== "Palimpsest"}>
           <Suspense fallback={<p role="status">Opening The Palimpsest…</p>}>
             <Palimpsest active={view === "Palimpsest"} room={room} change={changeRoom} />
+          </Suspense>
+        </div>
+      )}
+      {!s && studiesVisited && (
+        <div hidden={view !== "Independent studies"}>
+          <Suspense fallback={<p role="status">Opening independent studies…</p>}>
+            <IndependentStudies />
           </Suspense>
         </div>
       )}
