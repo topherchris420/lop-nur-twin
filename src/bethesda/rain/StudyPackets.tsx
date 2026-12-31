@@ -42,11 +42,13 @@ export function Load({
   action,
   apply,
   limit = 65536,
+  formats = ".json,application/json",
 }: {
   title: string;
   action: string;
   apply: (text: string) => void;
   limit?: number;
+  formats?: string;
 }) {
   const [text, set] = useState(""),
     [error, fail] = useState(""),
@@ -59,7 +61,7 @@ export function Load({
       if (file.size > limit) throw new Error();
       set(new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer()));
     } catch {
-      fail("Use a UTF-8 JSON file up to " + limit / 1024 + " KiB.");
+      fail("Use a UTF-8 file up to " + limit / 1024 + " KiB.");
     } finally {
       wait(false);
     }
@@ -71,7 +73,7 @@ export function Load({
         <input
           type="file"
           disabled={busy}
-          accept=".json,application/json"
+          accept={formats}
           onChange={(e) => {
             const f = e.target.files?.[0];
             e.target.value = "";
@@ -103,7 +105,7 @@ export function Load({
             fail("");
           } catch {
             fail(
-              "Cannot accept this packet. Check its type, size, study, contents and seal. A seat can only respond once.",
+              "Cannot accept this file. Check its format, size, study, role, and any required digest.",
             );
           }
         }}

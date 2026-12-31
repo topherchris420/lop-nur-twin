@@ -142,6 +142,21 @@ determines what holds, and people retain authority over experiments.
 [Research program](docs/RAIN_RESEARCH_PROGRAM.md) ·
 [The creative archive](docs/media/rain-lab-creative/README.md)
 
+### Center for Experimental Research
+
+**When does a conversation change a right answer into a wrong one?**
+
+Open **Worlds → R.A.I.N. Lab → Research Panel → R.A.I.N. Open Studio → Research Center**.
+In Project Emergence, James, Jasmine, Luca and Elena each give a first answer.
+The team records its decision before a separate custodian reveals the key.
+The comparison keeps every correction, regression and missing answer visible.
+
+Project Palimpsest compares recorded plate patterns with a simulation.
+Project Resonance checks supplied DRR forecasts against a simple trend.
+The [Center guide](docs/RAIN_RESEARCH_CENTER.md) explains how to keep a private
+research history, build a signal detector and trace a disagreement between
+two recordings. Every experiment requires separate human approval.
+
 ### R.A.I.N. Research Observatory
 
 **Can an error estimate stand if a step it relies on fails?**

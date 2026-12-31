@@ -1,0 +1,85 @@
+.os .er-center header h3 {
+  font-size: clamp(26px, 4.3vw, 41px);
+}
+.os .er-center .er-programs,
+.os .er-center .er-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 12px;
+}
+.os .er-programs button {
+  background: var(--sheet);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  align-items: stretch;
+  padding: 18px;
+  text-align: left;
+  border-top: 3px solid var(--blue);
+}
+.os .er-programs button:nth-child(2) {
+  border-top-color: var(--red);
+}
+.os .er-programs button:nth-child(3) {
+  border-top-color: #466142;
+}
+.os .er-programs svg {
+  color: var(--blue);
+  max-height: 110px;
+  align-self: center;
+}
+.os .er-programs button:nth-child(2) svg {
+  color: var(--red);
+}
+.os .er-programs button:nth-child(3) svg {
+  color: #466142;
+}
+.os .er-programs button:enabled:hover svg {
+  color: var(--sheet);
+}
+.os .er-programs strong {
+  font:
+    normal 29px/1.1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+.os .er-programs button span:first-child {
+  font: bold 12px/1.4 var(--type);
+  text-transform: uppercase;
+}
+.os .er-programs button span:last-child {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+  margin-top: auto;
+}
+.os .er-center .er-scroll {
+  max-height: 420px;
+  overflow: auto;
+}
+.os .er-center .is-row {
+  justify-content: space-between;
+}
+.os .er-center button {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .os .er-programs button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 90px;
+    align-items: center;
+    gap: 8px;
+  }
+  .os .er-programs button span,
+  .os .er-programs button b {
+    grid-column: 1/-1;
+  }
+  .os .er-programs button svg {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .os .er-programs strong {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 24px;
+  }
+}

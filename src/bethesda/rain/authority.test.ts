@@ -211,13 +211,25 @@ describe("authority, by construction", () => {
       );
       for (const spec of imports)
         expect(spec, `${f} imports ${spec}`).toMatch(
-          /\/rain\/(curiosity\/(protocol|session|artifact|trial|independent)|protocol|experiments\/(evaluate|jsonSchema)|judgment\/routing|judgment\/(contracts|calibration|sensitive)|meeting\/perspectives|mathematics\/contracts|sha256|text|corpus)(\.js)?$/,
+          /\/rain\/(curiosity\/(protocol|session|artifact|trial|independent|lineage)|protocol|experiments\/(evaluate|jsonSchema)|judgment\/routing|judgment\/(contracts|calibration|sensitive)|meeting\/perspectives|mathematics\/contracts|sha256|text|corpus)(\.js)?$/,
         );
     }
   });
   it("independent studies have no transport, persistent storage or service imports", () => {
     for (const file of [
       "IndependentStudies.tsx",
+      "PersonalHistory.tsx",
+      "ResearchCenter.tsx",
+      "CenterDiagnostics.tsx",
+      "CenterPrototypes.tsx",
+      "CenterPalimpsest.tsx",
+      "CenterResonance.tsx",
+      "CenterEmergence.tsx",
+      "physicalComparison.ts",
+      "transitionStudy.ts",
+      "emergenceStudy.ts",
+      "prototypeBench.ts",
+      "replayDifferences.ts",
       "StudyPackets.tsx",
       "StudyReplication.tsx",
       "StudyReview.tsx",
@@ -242,6 +254,7 @@ describe("authority, by construction", () => {
       "trial",
       "comparison",
       "independent",
+      "lineage",
     ]) {
       const code = readFileSync(join(folder, name + ".ts"), "utf8");
       expect(code).not.toMatch(
@@ -249,7 +262,7 @@ describe("authority, by construction", () => {
       );
       for (const [, source] of code.matchAll(/(?:from\s+|import\s*)["']([^"']+)["']/g)) {
         expect(source).toMatch(
-          /^\.(?:\.\/(?:sha256|protocol|meeting\/perspectives|\.\.\/(?:lib\/(?:agentEvent|noise)|bethesda\/rain\/evidencePilot))|\/(?:protocol|session|comparison|artifact))\.js$/,
+          /^\.(?:\.\/(?:sha256|protocol|meeting\/perspectives|\.\.\/(?:lib\/(?:agentEvent|noise)|bethesda\/rain\/evidencePilot))|\/(?:protocol|session|comparison|artifact|independent))\.js$/,
         );
       }
     }
