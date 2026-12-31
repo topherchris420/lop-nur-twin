@@ -215,6 +215,24 @@ describe("authority, by construction", () => {
         );
     }
   });
+  it("independent studies have no transport, persistent storage or service imports", () => {
+    for (const file of [
+      "IndependentStudies.tsx",
+      "StudyPackets.tsx",
+      "StudyReplication.tsx",
+      "StudyReview.tsx",
+      "StudyFoundry.tsx",
+      "reviewDossier.ts",
+      "instrumentSummary.ts",
+      "blindReplication.ts",
+      "foundryInstrument.ts",
+    ]) {
+      const code = read(file);
+      expect(code, file).not.toMatch(
+        /fetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|\.\/client|\.\/store|\/api\/|import\s*\(/,
+      );
+    }
+  });
   it("only the offline curiosity contracts and their reviewed dependencies reach the browser", () => {
     const folder = join(dir, "../../rain/curiosity");
     for (const name of [

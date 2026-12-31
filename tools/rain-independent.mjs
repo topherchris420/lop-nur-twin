@@ -1,6 +1,10 @@
 /** Offline form rehearsal. All participants are test doubles. No external endpoints. */
 export async function rehearseStudies(custodian, peer, check) {
-  const initial = custodian.rain().length + peer.rain().length;
+  // The enclosing research panel polls its discovery status every two seconds,
+  // including while a nested dialog is active. No inputs belong in those reads.
+  const sessions = [custodian, peer];
+  const start = sessions.map((s) => s.log.rainRequests.length);
+  const origin = new URL(custodian.page.url()).origin;
   function actions(s) {
     async function input(prefix, value) {
       await s.page.evaluate(
@@ -124,11 +128,28 @@ export async function rehearseStudies(custodian, peer, check) {
       !JSON.stringify(memory).includes("Synthetic answer"),
   );
   await custodian.axe("Study archive and foundry");
+  const requests = sessions.flatMap((s, i) => s.log.rainRequests.slice(start[i]));
+  const unexpected = requests.filter(
+    (r) => r.url !== origin + "/api/rain/discovery" || r.method !== "GET" || r.hasBody,
+  );
   check(
-    "Independent study handoffs stay offline",
-    custodian.rain().length + peer.rain().length === initial &&
-      peer.log.errors.length === 0 &&
-      (await peer.page.evaluate(() => globalThis.__csp.length === 0)),
+    "Independent transfers send no data and permit only the panel’s fixed discovery status reads",
+    !unexpected.length &&
+      sessions.every((s) =>
+        s.log.requests.every(
+          (url) =>
+            url.startsWith(origin + "/") ||
+            url.startsWith("blob:") ||
+            url.startsWith("data:"),
+        ),
+      ),
+    JSON.stringify({ reads: requests.length, unexpected }),
+  );
+  const csp = await peer.page.evaluate(() => globalThis.__csp);
+  check(
+    "The independent participant has no page errors or CSP violations",
+    !csp.length && !peer.log.errors.length,
+    JSON.stringify({ csp, errors: peer.log.errors }),
   );
   await a.leave();
 }
