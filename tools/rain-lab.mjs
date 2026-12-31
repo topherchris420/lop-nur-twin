@@ -36,6 +36,7 @@
  *   JEV_LIVE_TEST=1 TYPESAFE_API_KEY=… node tools/rain-lab.mjs
  */
 import puppeteer from "puppeteer";
+import { rehearseStudies } from "./rain-independent.mjs";
 import { spawn } from "node:child_process";
 import { openSync, readdirSync, rmSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -430,6 +431,20 @@ try {
   {
     await a.click("R.A.I.N. Open Studio · Research commons");
     await a.page.waitForSelector('dialog[open] nav[aria-label="Research commons"]');
+    const separate = await browser.createBrowserContext();
+    try {
+      const peer = await open(separate, { webgl: false, phone: true });
+      await enterBethesda(peer, origin);
+      await enterLab(peer);
+      await peer.click("Research Panel");
+      await peer.page.waitForSelector("#rain-question");
+      await peer.click("R.A.I.N. Open Studio · Research commons");
+      await peer.page.waitForSelector('dialog[open] nav[aria-label="Research commons"]');
+      await rehearseStudies(a, peer, check);
+    } finally {
+      await separate.close();
+      await a.page.bringToFront();
+    }
     const beforeExchange = a.log.rainRequests.length;
     await a.click("Exchange");
     await a.page.waitForSelector(".rx-main", { visible: true });

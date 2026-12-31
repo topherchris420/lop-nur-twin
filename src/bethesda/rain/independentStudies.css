@@ -1,0 +1,158 @@
+.os .is-work {
+  padding: clamp(16px, 4vw, 42px);
+  margin: auto;
+  max-width: 970px;
+  overflow-wrap: anywhere;
+}
+.os .is-work header {
+  border-top: 3px solid var(--blue);
+  padding-top: 16px;
+}
+.os .is-work header h3 {
+  font:
+    normal clamp(30px, 5vw, 52px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 7px 0 12px;
+}
+.os .is-work header p {
+  max-width: 65ch;
+}
+.os .is-work h4 {
+  color: var(--blue);
+}
+.os .is-work h3 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.os .is-work .is-stack,
+.os .is-work.is-stack,
+.os .is-work .is-out,
+.os .is-work label {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.os .is-work label {
+  gap: 5px;
+  font-weight: 600;
+}
+.os .is-work .is-sheet,
+.os .is-work .is-consent,
+.os .is-work details[open] {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  padding: 16px;
+}
+.os .is-work .is-consent {
+  border-left: 4px solid var(--red);
+}
+.os .is-work .is-choices,
+.os .is-work .is-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 12px;
+}
+.os .is-work .is-choices {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+.os .is-choices button {
+  display: grid;
+  text-align: left;
+  align-content: start;
+  gap: 12px;
+  padding: 20px;
+  background: var(--sheet);
+}
+.os .is-choices button strong {
+  font-size: 18px;
+  line-height: 1.2;
+}
+.os .is-choices button span {
+  font: bold 14px var(--type);
+  color: var(--red);
+}
+.os .is-choices button:hover span {
+  color: inherit;
+}
+.os .is-work .is-row,
+.os .is-work .is-check {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.os .is-work .is-row {
+  flex-wrap: wrap;
+}
+.os .is-work .is-notice {
+  font-size: 14px;
+  color: var(--quiet);
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.os .is-work .is-run {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+  font-weight: 600;
+}
+.os .is-work .is-quote {
+  border-left: 2px solid var(--red);
+  font:
+    20px/1.4 Georgia,
+    serif;
+  padding-left: 16px;
+}
+.os .is-work [role="alert"] {
+  color: var(--red);
+}
+.os .is-work :is(input:not([type="checkbox"]), textarea, select) {
+  background: white;
+  width: 100%;
+  font-weight: 400;
+}
+.os .is-work textarea {
+  resize: vertical;
+}
+.os .is-work input[type="checkbox"] {
+  flex: none;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.os .is-work :is(pre, code) {
+  font: 13px/1.5 var(--type);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.os .is-work pre {
+  padding: 14px;
+  background: var(--wash);
+}
+.os .is-work summary {
+  color: var(--blue);
+  font-weight: 600;
+}
+.os .is-work details[open] > * + * {
+  margin-top: 12px;
+}
+.os .is-work :is(button, input, textarea, select, summary) {
+  scroll-margin-block: 145px 32px;
+}
+.os .is-work .is-sheet p {
+  white-space: pre-wrap;
+}
+.os .is-work :is(.is-choices, .is-grid) > * {
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .os .is-work .is-sheet,
+  .os .is-work .is-consent,
+  .os .is-work details[open] {
+    padding: 10px;
+  }
+  .os .is-work input[type="file"] {
+    padding: 6px 2px;
+  }
+}
