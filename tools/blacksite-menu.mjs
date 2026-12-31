@@ -127,7 +127,26 @@ try {
   await p.waitForSelector('.bs-menu[data-preview="false"]');
   await p.click(tool("Day, switch to night"));
   await p.click(tool("Night, switch to daylight"));
+  // Check the scene's actual bind order as well as the lobby key. In a
+  // free-for-all even a bot assigned blue must be wearing the opponent kit.
+  const kits = () =>
+    p.evaluate(() => {
+      const teams = new Set();
+      globalThis.__combat.game.characters.group.traverse((object) => {
+        if (object.isSkinnedMesh) teams.add(object.material.name.split("-")[1]);
+      });
+      return [...teams].sort();
+    });
+  await p.click(".bs-modes button:nth-child(3)");
+  await p.waitForFunction(() => globalThis.__combat.game.matchDirector?.freeForAll);
+  assert.equal(await p.$(".bs-team-key .bs-ally"), null);
+  assert.deepEqual(await kits(), ["red"]);
   await p.click(".bs-modes button:nth-child(2)");
+  await p.waitForFunction(
+    () => globalThis.__combat.game.matchDirector?.freeForAll === false,
+  );
+  assert.ok(await p.$(".bs-team-key .bs-ally"));
+  assert.deepEqual(await kits(), ["blue", "red"]);
   assert.match(await p.$eval(".bs-rules", (e) => e.innerText), /200/i);
   console.log("PASS camera, reduced motion, lighting switch and mode selection");
   for (const [w, h] of [
@@ -145,7 +164,7 @@ try {
   await size(880, 520);
   await p.click(tool("Display and audio"));
   for (const tier of [4, 3]) {
-    const choice = '.bs-levels[role="group"] button:nth-child(' + tier + ")";
+    const choice = tool("Graphics quality") + " button:nth-child(" + tier + ")";
     await p.click(choice);
     await p.waitForSelector(choice + '[aria-pressed="true"]');
     await ready();
@@ -179,10 +198,63 @@ try {
     "resume",
   );
   await checkLayout();
+  // At High, switching the preset in a paused match must shrink the actual
+  // drawing buffer and drop the second shadow map and both probe grids.
+  const checkPresets = async () => {
+    const group = tool("Graphics preset");
+    const standard = group + " button:first-child";
+    const performance = group + " button:last-child";
+    assert.ok(await p.$(standard + '[aria-pressed="true"]'));
+    const match = await p.evaluateHandle(() => {
+      const { game, r3f } = globalThis.__combat;
+      return {
+        world: game.world,
+        director: game.matchDirector,
+        epoch: game.playerSpawnEpoch,
+        width: r3f.gl.domElement.width,
+        height: r3f.gl.domElement.height,
+      };
+    });
+    for (const reduced of [true, false]) {
+      const button = reduced ? performance : standard;
+      await p.locator(button).click();
+      await p.waitForSelector(button + '[aria-pressed="true"]');
+      await p.waitForFunction(
+        (before, low) => {
+          const { gl, scene } = globalThis.__combat.r3f;
+          const { width, height } = gl.domElement;
+          const lights = ["sun-near-cascade", "gi-near", "gi-far"];
+          return (
+            (low
+              ? width < before.width && height < before.height
+              : width === before.width && height === before.height) &&
+            lights.every((name) => Boolean(scene.getObjectByName(name)) === !low)
+          );
+        },
+        { polling: 100 },
+        match,
+        reduced,
+      );
+      await frame();
+      assert.ok(
+        await p.evaluate((before) => {
+          const { game } = globalThis.__combat;
+          return (
+            game.world === before.world &&
+            game.matchDirector === before.director &&
+            game.playerSpawnEpoch === before.epoch
+          );
+        }, match),
+      );
+    }
+    await match.dispose();
+    console.log("PASS graphics presets change rendering and preserve the paused match");
+  };
   for (const n of [1, 2, 3, 4]) {
     const button = ".bs-options button:nth-child(" + n + ")";
     await p.locator(button).click();
     await p.waitForSelector("dialog[open]");
+    if (n === 1) await checkPresets();
     await checkLayout();
     await p.keyboard.press("Escape");
     await p.waitForSelector("dialog", { hidden: true });

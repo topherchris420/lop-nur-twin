@@ -59,6 +59,7 @@ interface PlayerRigProps {
   fx: FxManager | null;
   /** True when the post-processing composer owns the main render. */
   postEnabled: boolean;
+  weaponShadows: boolean;
   /** Radiance map shared with the world, so weapon metals match the sky. */
   environment: THREE.Texture | null;
   /** Called once the rig is live, so the scene can start the match. */
@@ -212,6 +213,7 @@ export function PlayerRig({
   world,
   fx,
   postEnabled,
+  weaponShadows,
   environment,
   onReady,
 }: PlayerRigProps) {
@@ -292,12 +294,9 @@ export function PlayerRig({
     stage.setEnvironment(environment);
   }, [stage, environment]);
 
-  // Weapon self-shadowing is a top-tier feature; the lower tiers keep the
-  // pass exactly as cheap as it was.
-  const qualityTier = useTwinStore((s) => s.qualityTier);
   useEffect(() => {
-    stage.setShadows(qualityTier >= 3);
-  }, [stage, qualityTier]);
+    stage.setShadows(weaponShadows);
+  }, [stage, weaponShadows]);
 
   useEffect(() => () => stage.dispose(), [stage]);
 

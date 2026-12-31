@@ -10,7 +10,15 @@ import { applyPreset, type HardSurfacePreset } from "@/gfx/greeble";
 import { normalizeForMerge } from "../weapons/geometry";
 import { mulberry32, seededNoise2D } from "@/lib/noise";
 import { flattenFactor, terrainHeight } from "@/lib/terrain";
-import { ALL_SEGMENTS, APRONS, GROUND_ZONES, RUNWAYS, STRUCTURES } from "@/lib/layout";
+import {
+  ALL_SEGMENTS,
+  APRONS,
+  COMPOUND_ROT,
+  getGroundZone,
+  GROUND_ZONES,
+  RUNWAYS,
+  STRUCTURES,
+} from "@/lib/layout";
 import type { SurfaceType } from "../core/types";
 
 /**
@@ -1231,13 +1239,15 @@ const PROPS: readonly PropDef[] = [
 const COVER_IDS = PROPS.filter((p) => p.cover).map((p) => p.id);
 const DRESSING_IDS = ["cone", "rubble", "tyres"];
 const DESERT_IDS = ["scrub", "rock", "rubble"];
+const idOf = (id: string): number => PROPS.findIndex((p) => p.id === id);
 
 /* ------------------------------------------------------------------ */
 /* Placement                                                          */
 /* ------------------------------------------------------------------ */
 
 interface Slot {
-  prop: number;
+  /** Original batch index, so clearing a lane cannot recolour or resize other props. */
+  variant: number;
   x: number;
   z: number;
   yaw: number;
@@ -1294,6 +1304,71 @@ function runwayDistance(x: number, z: number): number {
   return best;
 }
 
+/**
+ * Two approaches to Tower Yard. Work in compound metres from the neutral
+ * spawn, with the hangar to the left and the tower ahead. Replace random
+ * obstacles only after scattering so the rest of the airfield keeps its seed.
+ */
+function placeTowerYardCover(
+  slots: Slot[][],
+  clearOfBuildings: (x: number, z: number, margin: number) => boolean,
+): void {
+  const yard = getGroundZone("tower-yard");
+  if (!yard) return;
+  const [cx, cz] = yard.position;
+  const c = Math.cos(COMPOUND_ROT);
+  const s = Math.sin(COMPOUND_ROT);
+  for (const [p, def] of PROPS.entries()) {
+    if (!def.cover) continue;
+    slots[p] = slots[p]!.filter(({ x, z }) => {
+      const u = (x - cx) * c - (z - cz) * s;
+      const v = (x - cx) * s + (z - cz) * c;
+      // Leave the road between the two approaches and a crossing through
+      // the centre clear. Cones, stones and other walk-through detail stay.
+      const hangar = u >= -42 && u <= -10 && v >= -3 && v <= 15;
+      const spine = u >= -11 && u <= -3 && Math.abs(v) <= 21;
+      const crossing = u >= -3 && u <= 4 && Math.abs(v) <= 4;
+      const east = u >= 4 && u <= 19 && v >= -18 && v <= 22;
+      return !(hangar || spine || crossing || east);
+    });
+  }
+
+  const place = (
+    id: "hesco" | "jersey" | "reel" | "crate",
+    u: number,
+    v: number,
+    variant: number,
+    turn = 0,
+  ): void => {
+    const x = cx + u * c + v * s;
+    const z = cz - u * s + v * c;
+    if (!clearOfBuildings(x, z, 3) || runwayDistance(x, z) < 18) return;
+    slots[idOf(id)]!.push({
+      x,
+      z,
+      yaw: COMPOUND_ROT + turn,
+      scale: id === "hesco" ? 1.12 : 1,
+      tint: 1,
+      variant,
+    });
+  };
+
+  // Short returns across the hangar approach. Each bastion shelters a
+  // crouching player, with a lower concrete section to peek over.
+  for (const [i, u] of [-36, -26, -16].entries()) {
+    const v = i === 1 ? 10 : 6;
+    place("hesco", u, v, i);
+    place("jersey", u, v + 1.78, i);
+  }
+  // On the service side, turn the reels broadside to the tower. A clear
+  // bypass runs outside the freight as well as down the compound spine.
+  for (const [i, v] of [-13, 5, 16].entries()) {
+    const u = i === 1 ? 8 : 12;
+    place("reel", u, v, i, Math.PI / 2);
+    place("crate", u + 1.45, v, i);
+  }
+}
+
 function pickWeighted(rand: Rand, ids: readonly string[]): number {
   let total = 0;
   for (const id of ids) total += PROPS.find((p) => p.id === id)!.weight;
@@ -1308,7 +1383,7 @@ function pickWeighted(rand: Rand, ids: readonly string[]): number {
 
 export interface ClutterOptions {
   seed?: number;
-  /** Scales every count; 0 places nothing. */
+  /** Scales scatter counts. Positive tiers share the yard routes, 0 places nothing. */
   density?: number;
   /** Full prop detail (top tier). Lower tiers keep the lighter builds. */
   detailed?: boolean;
@@ -1403,7 +1478,7 @@ export function buildGroundClutter(options: ClutterOptions = {}): ClutterResult 
     const def = PROPS[prop]!;
     const [lo, hi] = def.scale;
     slots[prop]!.push({
-      prop,
+      variant: slots[prop]!.length,
       x,
       z,
       yaw,
@@ -1464,7 +1539,6 @@ export function buildGroundClutter(options: ClutterOptions = {}): ClutterResult 
   // position is sandbags and a bastion in an L. Scattering single props at
   // uniform density reads as noise no matter how many you place, whereas a
   // dozen deliberate groups read as a place someone works.
-  const idOf = (id: string): number => PROPS.findIndex((p) => p.id === id);
   const spawnCluster = (cx: number, cz: number, heading: number): void => {
     const kind = rand();
     const drop = (prop: number, ox: number, oz: number, yaw: number): void => {
@@ -1670,6 +1744,8 @@ export function buildGroundClutter(options: ClutterOptions = {}): ClutterResult 
     push(prop, x, z, rand() * Math.PI * 2);
   }
 
+  if (density > 0) placeTowerYardCover(slots, clearOfBuildings);
+
   const { keepOut } = options;
   if (keepOut) {
     for (const [i, list] of slots.entries())
@@ -1740,13 +1816,14 @@ export function buildGroundClutter(options: ClutterOptions = {}): ClutterResult 
       quaternion.setFromEuler(euler);
       positionVec.set(slot.x, y, slot.z);
       // Slight non-uniform scale so repeated instances stop rhyming.
-      scaleVec.set(slot.scale, slot.scale * (0.93 + (i % 7) * 0.022), slot.scale);
+      const height = slot.scale * (0.93 + (slot.variant % 7) * 0.022);
+      scaleVec.set(slot.scale, height, slot.scale);
       matrix.compose(positionVec, quaternion, scaleVec);
       mesh.setMatrixAt(i, matrix);
       if (def.palette) {
         // a stable pick per instance, so the palette does not consume the seed
         tintColor
-          .setHex(def.palette[(i * 7919 + p * 31) % def.palette.length]!)
+          .setHex(def.palette[(slot.variant * 7919 + p * 31) % def.palette.length]!)
           .multiplyScalar(slot.tint / 0.76);
       } else tintColor.setScalar(slot.tint);
       mesh.setColorAt(i, tintColor);

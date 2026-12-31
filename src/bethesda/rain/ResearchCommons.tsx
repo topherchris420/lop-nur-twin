@@ -17,14 +17,14 @@ import type { Snapshot, Turn } from "./studioProtocol";
 import type { Institution } from "./institution";
 import type { QuestionLog } from "./QuestionDesk";
 import type { Seed } from "./Curiosity";
-import type { Room } from "./Palimpsest";
+import type { Room } from "./PalimpsestView";
 
 const ResearchCenter = lazy(() => import("./ResearchCenter"));
 const IndependentStudies = lazy(() => import("./IndependentStudies"));
 const ResearchExchange = lazy(() => import("./ResearchExchange"));
 const Curiosity = lazy(() => import("./Curiosity"));
 const NocaAudit = lazy(() => import("./NocaAudit"));
-const Palimpsest = lazy(() => import("./Palimpsest"));
+const Palimpsest = lazy(() => import("./PalimpsestView"));
 const ResearchGraph = lazy(() => import("./ResearchGraph"));
 const VerificationWorkbench = lazy(() => import("./VerificationWorkbench"));
 const CreativeExhibition = lazy(() => import("./CreativeExhibition"));

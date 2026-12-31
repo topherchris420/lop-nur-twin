@@ -245,7 +245,7 @@ const _head = new THREE.Vector3();
 /** From the head bone, at the top of the neck, to the middle of the helmet. */
 const HEAD_CENTRE = new THREE.Vector3(0, 0.12, -0.01);
 
-export function CombatEffects() {
+export function CombatEffects({ occlusionAndGlare }: { occlusionAndGlare: boolean }) {
   const night = useTwinStore((s) => s.night);
   const [aoEnabled] = useState(() => aoOverride() ?? true);
   const [minimal] = useState(minimalPost);
@@ -343,12 +343,17 @@ export function CombatEffects() {
   // bloom chains, the new sky and fog, and the weapon pass in one walk.
   const get = useThree((s) => s.get);
   const composer = useRef<ComponentRef<typeof EffectComposer>>(null);
+  // A preset switch changes the drawing buffer without a CSS resize. Resize
+  // the HDR targets as well, including temporal history, before warming them.
+  const dpr = useThree((s) => s.viewport.dpr);
   useLayoutEffect(() => {
+    const { size } = get();
+    composer.current?.setSize(size.width, size.height);
     void warmProgramsThenRender(
       get(),
       composer.current ? compileComposerFrame(composer.current) : undefined,
     );
-  }, [get]);
+  }, [get, dpr, occlusionAndGlare]);
 
   // N8AO multiplies sunlight too; make it occlude the ambient share only.
   const occlusion = useRef<unknown>(null);
@@ -456,22 +461,21 @@ export function CombatEffects() {
     haze.drive(game.time, night ? 0 : mirageState.strength);
     const dt = Math.max(0.001, Math.min(0.1, delta));
 
-    // 1. Calculate screen-space sun position for optical flare & lens dirt
-    _scratchVec3.copy(camera.position).addScaledVector(sunState.direction, 1000);
-    _scratchVec3.project(camera);
+    if (occlusionAndGlare) {
+      // Screen-space sun position and muzzle flash for the optical flare.
+      _scratchVec3.copy(camera.position).addScaledVector(sunState.direction, 1000);
+      _scratchVec3.project(camera);
+      const inFront = _scratchVec3.z < 1.0 && sunState.direction.y > 0;
+      const sunUvX = _scratchVec3.x * 0.5 + 0.5;
+      const sunUvY = _scratchVec3.y * 0.5 + 0.5;
+      opticalFlare.setSunScreenPos(sunUvX, sunUvY, inFront);
 
-    const inFront = _scratchVec3.z < 1.0 && sunState.direction.y > 0;
-    const sunUvX = _scratchVec3.x * 0.5 + 0.5;
-    const sunUvY = _scratchVec3.y * 0.5 + 0.5;
-    opticalFlare.setSunScreenPos(sunUvX, sunUvY, inFront);
+      const timeSinceFire = game.time - game.player.lastFireTime;
+      opticalFlare.muzzleFlashIntensity =
+        timeSinceFire >= 0 && timeSinceFire < 0.09 ? 1.0 - timeSinceFire / 0.09 : 0;
+    }
 
-    // 2. Muzzle flash flare burst
-    const timeSinceFire = game.time - game.player.lastFireTime;
-    const flashEnergy =
-      timeSinceFire >= 0 && timeSinceFire < 0.09 ? 1.0 - timeSinceFire / 0.09 : 0;
-    opticalFlare.muzzleFlashIntensity = flashEnergy;
-
-    // 3. Dynamic camera velocity motion blur
+    // Dynamic camera velocity motion blur
     _prevEuler.setFromQuaternion(camera.quaternion, "YXZ");
     const curYaw = _prevEuler.y;
     const curPitch = _prevEuler.x;
@@ -555,7 +559,7 @@ export function CombatEffects() {
 
   // Always first: finite radiance guard
   passes.push(<primitive key="guard" object={guard} />);
-  if (upTo >= 7) {
+  if (occlusionAndGlare && upTo >= 7) {
     passes.push(
       <N8AO
         key="ao"
@@ -587,7 +591,7 @@ export function CombatEffects() {
   // and AgX without being darkened by the ambient-occlusion pass.
   passes.push(<primitive key="viewmodel" object={viewmodelPass} />);
   passes.push(<primitive key="lateGuard" object={lateGuard} />);
-  if (upTo >= 2) {
+  if (occlusionAndGlare && upTo >= 2) {
     passes.push(
       <Bloom
         key="bloom"
@@ -599,7 +603,7 @@ export function CombatEffects() {
       />,
     );
   }
-  if (upTo >= 3) {
+  if (occlusionAndGlare && upTo >= 3) {
     passes.push(<primitive key="streaks" object={streaks} />);
     passes.push(<primitive key="opticalFlare" object={opticalFlare} />);
   }

@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { HUMAN_METRICS, type HitRegion, type Team } from "../core/types";
 import { LAYER } from "../core/types";
 import { game, type Actor } from "../core/gameState";
+import { hostileTo } from "../core/hostility";
 import {
   makeCollider,
   updateCollider,
@@ -108,7 +109,10 @@ export class CharacterManager {
   }
 
   private buildVisual(actor: Actor, team: Team): Visual {
-    const model = buildSoldier({ team, seed: actor.seed });
+    // Like the radar, blue means friendly to the seat. Bind once per match,
+    // after the director is installed, so even blue bots wear orange in FFA.
+    const enemy = hostileTo(game.player.team, game.player.id, { id: actor.id, team });
+    const model = buildSoldier({ team: enemy ? "red" : "blue", seed: actor.seed });
     model.group.position.copy(actor.position);
     this.group.add(model.group);
 

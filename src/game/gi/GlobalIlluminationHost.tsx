@@ -62,7 +62,11 @@ export function GlobalIlluminationHost() {
     });
     system.setSources(collectVoxelSources(roots, averageTextureColor));
     if (import.meta.env.DEV) {
-      (globalThis as { __gi?: GlobalIllumination }).__gi = system;
+      const dev = globalThis as { __gi?: GlobalIllumination };
+      dev.__gi = system;
+      return () => {
+        if (dev.__gi === system) delete dev.__gi;
+      };
     }
   }, [scene, system]);
 
