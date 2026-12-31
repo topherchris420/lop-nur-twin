@@ -58,6 +58,42 @@ describe("desert layout", () => {
 });
 
 describe("desert scenery", () => {
+  it("draws scrub in full, with its shadow, only round the player", () => {
+    const built = buildDesert({ density: 1, solids: false, shadows: true });
+    const patches = built.group.children.filter(
+      (o): o is THREE.InstancedMesh =>
+        o instanceof THREE.InstancedMesh && o.name === "desert-shrubs",
+    );
+    const triangles = (m: THREE.InstancedMesh): number =>
+      (m.geometry.getAttribute("position").count / 3) * m.count;
+    const total = (): number => patches.reduce((sum, m) => sum + triangles(m), 0);
+    const everyBush = patches.reduce((sum, m) => sum + m.count, 0);
+
+    // Nobody near any of it: all of it light, none of it casting.
+    built.follow(1e5, 1e5);
+    const far = total();
+    expect(patches.some((m) => m.castShadow)).toBe(false);
+    expect(far / everyBush).toBeLessThan(60);
+
+    const [x, z] = GROUND_OVERLOOK.position;
+    built.follow(x, z);
+    expect(total()).toBeGreaterThan(far);
+    expect(total()).toBeLessThan(far * 2);
+    for (const m of patches) {
+      const { center, radius } = m.boundingSphere!;
+      const gap = Math.hypot(center.x - x, center.z - z) - radius;
+      expect(m.castShadow).toBe(gap < 70);
+    }
+    built.dispose();
+
+    const flat = buildDesert({ density: 0.3, solids: false, shadows: false });
+    flat.follow(x, z);
+    expect(flat.group.children.some((o) => o instanceof THREE.Mesh && o.castShadow)).toBe(
+      false,
+    );
+    flat.dispose();
+  });
+
   it("is solid where there is rock or a pole, and nowhere else", () => {
     const bare = buildDesert({ density: 0.2, solids: false, shadows: false });
     const world = new CollisionWorld(terrainHeight);

@@ -899,9 +899,16 @@ void main() {
   // alpha and leave the destination alone; alpha-blended ones cover it by
   // alpha. Unpremultiplied rgb here made smoke and dust add their full colour
   // whatever their alpha.
-  gl_FragColor = vec4(rgb * alpha, mix(alpha, 0.0, vAdditive));
+  //
+  // Where this shader tone-maps for itself (every tier without the post stack)
+  // a blended particle is premultiplied after that, not before: the curve lifts
+  // a dim value far more than a bright one, so a tenth of a dust puff came out
+  // at nearly half its brightness and a trail of them went white. Added light
+  // has no colour of its own to keep, and stays as it was.
+  gl_FragColor = vec4(rgb * mix(1.0, alpha, vAdditive), mix(alpha, 0.0, vAdditive));
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
+  gl_FragColor.rgb *= mix(alpha, 1.0, vAdditive);
 }
 `;
 

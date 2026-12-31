@@ -42,11 +42,23 @@ function merge(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
 const STEM = new THREE.Color(0x5a4a34);
 const TIPS = [0xa59a63, 0x8f8a55, 0xb7a56c].map((c) => new THREE.Color(c));
 
+/** A stem as one triangle: wide at the foot, nothing at the tip. */
+function sliver(length: number): THREE.BufferGeometry {
+  const g = new THREE.BufferGeometry();
+  const at = [-0.02, 0, 0, 0.02, 0, 0, 0, length, 0];
+  g.setAttribute("position", new THREE.Float32BufferAttribute(at, 3));
+  return g;
+}
+
 /**
  * A knee-high thorn bush: bent stems, each ending in a spray of narrow leaves.
  * Solid triangles, so there is nothing to sort and nothing to test for alpha.
+ *
+ * The `far` one is the same bush, stem for stem, with three wide leaves to a
+ * stem in place of ten narrow ones: the same mass from where it is seen, at a
+ * quarter of the triangles.
  */
-function shrubGeometry(kind: number): THREE.BufferGeometry {
+function shrubGeometry(kind: number, far = false): THREE.BufferGeometry {
   const rand = mulberry32(0x51b + kind * 97);
   const tip = TIPS[kind % TIPS.length]!;
   const parts: THREE.BufferGeometry[] = [];
@@ -60,10 +72,14 @@ function shrubGeometry(kind: number): THREE.BufferGeometry {
     const angle = (i / stems) * Math.PI * 2 + rand() * 0.6;
     const lean = 0.2 + Math.sqrt(rand()) * 0.85;
     const length = 0.55 + rand() * 0.45;
-    const g = new THREE.CylinderGeometry(0.003, 0.014, length, 3, 1, true);
-    g.translate(0, length / 2, 0)
-      .rotateX(lean)
-      .rotateY(angle);
+    const g = far
+      ? sliver(length)
+      : new THREE.CylinderGeometry(0.003, 0.014, length, 3, 1, true).translate(
+          0,
+          length / 2,
+          0,
+        );
+    g.rotateX(lean).rotateY(angle);
     parts.push(coloured(g, (y) => shade.copy(STEM).lerp(tip, y * 0.5)));
     // The spray: leaves up the outer half of the stem, folded along it.
     for (let k = 0; k < 10; k += 1) {
@@ -74,7 +90,8 @@ function shrubGeometry(kind: number): THREE.BufferGeometry {
       across
         .set(rand() - 0.5, 0, rand() - 0.5)
         .normalize()
-        .multiplyScalar(0.011 + rand() * 0.011);
+        .multiplyScalar((0.011 + rand() * 0.011) * (far ? 3 : 1));
+      if (far && k % 4 !== 1) continue;
       const turn = (v: THREE.Vector3): THREE.Vector3 =>
         v
           .applyAxisAngle(THREE.Object3D.DEFAULT_UP.clone().set(1, 0, 0), lean)
@@ -393,11 +410,15 @@ export interface DesertOptions {
 export interface Desert {
   group: THREE.Group;
   sway: Sway;
+  /** Draw in full what is near this point, and lightly what is not. */
+  follow(x: number, z: number): void;
   dispose(): void;
 }
 
 /** Side of the squares shrubs are drawn in, so the ones behind you are not. */
-const PATCH_M = 150;
+const PATCH_M = 100;
+/** Past this a leaf is under a pixel, and so is the shadow of one. */
+const DETAIL_M = 70;
 
 export function buildDesert({ density, solids, shadows }: DesertOptions): Desert {
   const layout = layoutDesert(density, solids);
@@ -429,7 +450,11 @@ export function buildDesert({ density, solids, shadows }: DesertOptions): Desert
   /* shrubs */
   const { material: leaf, sway } = createShrubMaterial();
   keep(leaf);
-  const bushes = [0, 1, 2].map((k) => keep(shrubGeometry(k)));
+  const bushes = [0, 1, 2].map((k) => ({
+    near: keep(shrubGeometry(k)),
+    far: keep(shrubGeometry(k, true)),
+  }));
+  const thickets: { mesh: THREE.InstancedMesh; kind: number }[] = [];
   const patches = new Map<string, Shrub[]>();
   for (const shrub of layout.shrubs) {
     const key = `${shrub.kind}:${Math.floor(shrub.x / PATCH_M)}:${Math.floor(shrub.z / PATCH_M)}`;
@@ -438,7 +463,8 @@ export function buildDesert({ density, solids, shadows }: DesertOptions): Desert
     else patches.set(key, [shrub]);
   }
   for (const patch of patches.values()) {
-    const mesh = instances(patch, bushes[patch[0]!.kind]!, leaf, (s, out) => {
+    const kind = patch[0]!.kind;
+    const mesh = instances(patch, bushes[kind]!.near, leaf, (s, out) => {
       _euler.set(0, s.yaw, 0);
       out.compose(
         _position.set(s.x, terrainHeight(s.x, s.z) - 0.02, s.z),
@@ -448,6 +474,7 @@ export function buildDesert({ density, solids, shadows }: DesertOptions): Desert
     });
     mesh.name = "desert-shrubs";
     mesh.userData["noCollide"] = true;
+    thickets.push({ mesh, kind });
   }
 
   /* rock */
@@ -502,6 +529,14 @@ export function buildDesert({ density, solids, shadows }: DesertOptions): Desert
   return {
     group,
     sway,
+    follow: (x, z) => {
+      for (const { mesh, kind } of thickets) {
+        const { center, radius } = mesh.boundingSphere!;
+        const near = Math.hypot(center.x - x, center.z - z) - radius < DETAIL_M;
+        mesh.geometry = near ? bushes[kind]!.near : bushes[kind]!.far;
+        mesh.castShadow = near && shadows;
+      }
+    },
     dispose: () => {
       for (const thing of trash) thing.dispose();
     },

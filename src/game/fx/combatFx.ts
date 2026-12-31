@@ -63,7 +63,7 @@ const MOON_TINT = new THREE.Color(0.62, 0.72, 0.95);
  * Paved or not, what lifts off this lakebed is the lakebed, and paler than the
  * ground it came from: it is the fines, with the sun through them.
  */
-const LAKEBED_DUST = new THREE.Color(0.62, 0.52, 0.38);
+const LAKEBED_DUST = new THREE.Color(0.74, 0.63, 0.47);
 /** Metres a runner covers between puffs: every other footfall. */
 const STRIDE_M = 1.5;
 const SKY_DAY = new THREE.Color(0.3, 0.36, 0.45);
@@ -1069,7 +1069,7 @@ export class FxManager {
     const paved = surface === "concrete" || surface === "metal";
     if (this.rand() > this.quality.particleScale * (paved ? 0.45 : 1)) return;
     this.raiseDust(point, vx, vz, {
-      alpha: (paved ? 0.17 : 0.32) * strength,
+      alpha: (paved ? 0.24 : 0.5) * strength,
       from: 0.9,
       to: paved ? 2.2 : 4.2,
       seconds: paved ? 2 : 4,

@@ -35,8 +35,10 @@ export function Desert() {
   }, [scene, qualityTier, battlefield]);
 
   useFrame(() => {
-    const sway = active.current?.sway;
-    if (!sway) return;
+    if (!active.current) return;
+    const { sway } = active.current;
+    const { x, z } = game.player.position;
+    active.current.follow(x, z);
     const { reducedMotion, environmentMonth } = useTwinStore.getState();
     const { windDirectionDeg, windSpeedMps } = getClimateMonth(environmentMonth);
     const from = (windDirectionDeg * Math.PI) / 180;

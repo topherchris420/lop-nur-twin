@@ -140,6 +140,8 @@ defines it. The model's own revisions are recorded in `model-history/`, not here
 
 ### Fixed
 
+- Faint smoke and dust in Blacksite no longer turn white where many puffs overlap
+  on the quality tiers below the top one.
 - `/live`'s map, zoom and turn buttons work while it has no fly to show. The
   message about it lay over them and took their clicks.
 - `/analysis`, `/compare`, `/evaluation`, `/metrology`, `/guide`,
