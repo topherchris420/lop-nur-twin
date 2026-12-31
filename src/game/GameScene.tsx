@@ -7,6 +7,7 @@ import { Structures } from "@/components/scene/Structures";
 import { Atmosphere } from "@/components/scene/Atmosphere";
 import { useTwinStore } from "@/lib/store";
 import { getQualityProfile } from "@/lib/quality";
+import { getClimateMonth } from "@/lib/siteData";
 import { terrainHeight, flattenFactor } from "@/lib/terrain";
 import { GROUND_OVERLOOK } from "@/lib/layout";
 import { readFloatParam, readHeadingParam, readSitePointParam } from "@/lib/params";
@@ -37,8 +38,8 @@ import { groundLight } from "./render/skyModel";
 import { MenuCamera } from "./render/MenuCamera";
 import {
   EnvironmentLighting as EnvironmentLightingRig,
-  SUN,
-  sunElevationRad,
+  GROUND_SUN,
+  groundSunElevationRad,
 } from "./render/environment";
 import { NearShadowCascade, installCascadeShadows } from "./render/shadowCascade";
 import { GlobalIlluminationHost } from "./gi/GlobalIlluminationHost";
@@ -230,10 +231,15 @@ interface SimulationProps {
  * inspect the live scene — camera placement, draw calls, collider counts —
  * without guessing from pixels. Stripped from production builds.
  */
-function exposeDevHandle(state: unknown): void {
+function exposeDevHandle(state: unknown, fx: FxManager | null): void {
   if (!import.meta.env.DEV) return;
   const dev = globalThis as {
-    __combat?: { r3f: unknown; game: typeof game; store: typeof useGameStore };
+    __combat?: {
+      r3f: unknown;
+      game: typeof game;
+      store: typeof useGameStore;
+      fx: FxManager | null;
+    };
     __combatModules?: unknown;
     __combatWeapons?: unknown;
   };
@@ -251,6 +257,8 @@ function exposeDevHandle(state: unknown): void {
     // every frame, so a tool that writes `camera.fov` directly is overwritten
     // before the next capture — which is why the portrait lens never took.
     store: useGameStore,
+    // So a capture can set something off and step the smoke to any age.
+    fx,
   };
 }
 
@@ -272,7 +280,7 @@ function Simulation({ world, fx }: SimulationProps) {
   const frameTimes = useRef<number[]>([]);
 
   useFrame((state, rawDelta) => {
-    exposeDevHandle(state);
+    exposeDevHandle(state, fx);
     const dt = Math.min(0.05, rawDelta);
     const playing = useGameStore.getState().screen === "playing";
     if (playing) game.time += dt;
@@ -450,8 +458,8 @@ function EnvironmentLighting({ onReady }: { onReady: (texture: THREE.Texture) =>
 
   useEffect(() => {
     const sun = {
-      elevationRad: sunElevationRad(night ? 0 : 1),
-      azimuthRad: (SUN.azimuthDeg * Math.PI) / 180,
+      elevationRad: groundSunElevationRad(night ? 0 : 1),
+      azimuthRad: (GROUND_SUN.azimuthDeg * Math.PI) / 180,
       dayFactor: night ? 0 : 1,
     };
     const lighting = new EnvironmentLightingRig(gl, { volume });
@@ -538,6 +546,14 @@ function FxHost({ onReady }: { onReady: (fx: FxManager) => void }) {
     };
   }, [scene, manager, onReady]);
 
+  const month = useTwinStore((s) => s.environmentMonth);
+  useEffect(() => {
+    // The month's own wind, as the dust field in `Atmosphere` rides it.
+    const { windDirectionDeg, windSpeedMps } = getClimateMonth(month);
+    const from = THREE.MathUtils.degToRad(windDirectionDeg);
+    manager.setWind(-Math.sin(from) * windSpeedMps, Math.cos(from) * windSpeedMps);
+  }, [manager, month]);
+
   useEffect(() => {
     manager.setQuality({
       particleScale: qualityTier >= 3 ? 1 : qualityTier >= 2 ? 0.7 : 0.4,
@@ -595,6 +611,7 @@ function CombatWorld({ onReady }: { onReady: () => void }) {
   );
   const qualityTier = useTwinStore((s) => s.qualityTier);
   const { postprocessing: post, globalIllumination } = getQualityProfile(qualityTier);
+  const battlefield = useGameStore((s) => s.battlefield);
 
   return (
     <>
@@ -607,8 +624,9 @@ function CombatWorld({ onReady }: { onReady: () => void }) {
       <Flightline />
       <DistantRelief />
       <EnvironmentLighting onReady={handleEnvironment} />
-      {/* A quality change rebuilds the seeded clutter, including solid props. */}
-      <CollisionBaker key={qualityTier} onBaked={handleBaked} />
+      {/* A quality change rebuilds the seeded clutter, including solid props;
+          the match rules decide which scenery is there at all. */}
+      <CollisionBaker key={`${qualityTier}-${battlefield}`} onBaked={handleBaked} />
       {globalIllumination && <GlobalIlluminationHost key={`gi-${qualityTier}`} />}
       <FxHost onReady={handleFx} />
       <AudioHost world={world} />

@@ -25,6 +25,7 @@ import {
   queueEnvironmentalDamage,
 } from "../core/combat";
 import { startNewLife } from "./lifecycle";
+import { cameraShake } from "./cameraShake";
 import { groundLight } from "../render/skyModel";
 import { SunReach } from "./sunReach";
 import { ViewmodelStage } from "./viewmodelStage";
@@ -638,10 +639,12 @@ export function PlayerRig({
         )
       : 0;
     if (!swaying) mount.mount.reset();
+    cameraShake.update(playing ? dt : 0, useTwinStore.getState().reducedMotion);
+    const shake = cameraShake.offset;
     _euler.set(
-      player.pitch + view.pitch + fell * 0.5,
-      player.yaw,
-      view.roll + mountRoll + fell * 1.05,
+      player.pitch + view.pitch + fell * 0.5 + shake.pitch,
+      player.yaw + shake.yaw,
+      view.roll + mountRoll + fell * 1.05 + shake.roll,
     );
     camera.quaternion.setFromEuler(_euler);
     camera.getWorldDirection(_forward);

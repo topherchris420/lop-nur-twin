@@ -86,11 +86,11 @@ const LOOK = {
     slope: 1.18,
     offset: 0,
     power: 1.1,
-    saturation: 1.08,
+    saturation: 1.14,
     logContrast: 1.1,
-    // Warmth in the highlights only; shade goes slate blue.
+    // Evening gold in the highlights only; shade goes slate blue.
     shadowTint: new THREE.Color(0.95, 0.98, 1.05),
-    highlightTint: new THREE.Color(1.04, 1.0, 0.95),
+    highlightTint: new THREE.Color(1.06, 1.0, 0.92),
     bloomIntensity: 0.55,
     bloomThreshold: 2.5,
     streakIntensity: 0.12,
@@ -105,7 +105,8 @@ const LOOK = {
     aoFalloff: 2.0,
     vignette: 0.5,
     motionBlurIntensity: 0.42,
-    fogDensity: 0.000178,
+    // Dust hangs in evening air: the ranges are a tone, not a drawing.
+    fogDensity: 0.00026,
     fogFalloff: 1 / 900,
     fogStart: 160,
     shafts: 0.5,
@@ -153,14 +154,14 @@ const LOOK = {
  */
 const BODYCAM = {
   day: {
-    exposure: 0.56,
+    exposure: 0.58,
     adaptation: { key: 0.39, strength: 0.68, range: [-1.5, 1.35], rates: [1.5, 0.8] },
-    slope: 1.26,
-    power: 1.24,
-    saturation: 0.8,
-    logContrast: 1.2,
-    shadowTint: new THREE.Color(0.95, 1.0, 1.03),
-    highlightTint: new THREE.Color(0.99, 1.01, 0.99),
+    slope: 1.24,
+    power: 1.18,
+    saturation: 0.96,
+    logContrast: 1.17,
+    shadowTint: new THREE.Color(0.96, 0.99, 1.03),
+    highlightTint: new THREE.Color(1.04, 1.0, 0.94),
     bloomIntensity: 0.8,
     bloomThreshold: 1.5,
     streakIntensity: 0,

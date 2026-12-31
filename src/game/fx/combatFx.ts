@@ -2,10 +2,18 @@ import * as THREE from "three";
 import { mulberry32 } from "@/lib/noise";
 import { sunState } from "@/lib/sunState";
 import { SURFACE_PROFILES, type ImpactRequest, type SurfaceType } from "../core/types";
+import { battlefield } from "../core/battlefield";
 import { eyePosition, game } from "../core/gameState";
 import type { CollisionWorld } from "../physics/collisionWorld";
+import { cameraShake } from "../player/cameraShake";
 import { CasingRenderer, StageCasings, type StageCasing } from "./casings";
 import { DECAL, DecalRenderer, decalIndexFor } from "./decals";
+import {
+  ExplosionFx,
+  type DetonationSpec,
+  type FireSource,
+  type FireSpec,
+} from "./explosions";
 import { MuzzleFlashRenderer, type FlashSpec } from "./muzzleFlash";
 import {
   ParticleSystem,
@@ -85,6 +93,7 @@ interface ViewmodelBinding {
 export class FxManager {
   readonly group = new THREE.Group();
   private readonly particles: ParticleSystem;
+  private readonly blasts: ExplosionFx;
   private readonly decals: DecalRenderer;
   private readonly tracers: TracerRenderer;
   private readonly casings: CasingRenderer;
@@ -133,6 +142,7 @@ export class FxManager {
 
   constructor() {
     this.particles = new ParticleSystem(8192);
+    this.blasts = new ExplosionFx(this.particles);
     this.decals = new DecalRenderer(320);
     this.tracers = new TracerRenderer(256);
     this.casings = new CasingRenderer(64);
@@ -164,6 +174,7 @@ export class FxManager {
 
   setQuality(quality: Partial<FxQuality>): void {
     this.quality = { ...this.quality, ...quality };
+    this.blasts.scale = this.quality.particleScale;
     const wantLight = this.quality.flashLights > 0;
     if (wantLight !== this.worldLightOn) {
       if (wantLight) this.group.add(this.worldLight);
@@ -543,7 +554,11 @@ export class FxManager {
 
   private impact(request: ImpactRequest): void {
     if (request.kind === "explosion") {
-      this.explosion(request.point, Math.max(0.15, Math.min(1, request.energy)));
+      this.detonate(request.point, {
+        size: 0.55 + 0.5 * THREE.MathUtils.clamp(request.energy, 0, 1),
+        fuel: 0.15,
+        surface: request.surface,
+      });
       return;
     }
     if (request.kind === "blood" || request.kind === "blood-headshot") {
@@ -958,99 +973,36 @@ export class FxManager {
     }
   }
 
-  explosion(point: THREE.Vector3, energy: number): void {
-    const rand = this.rand;
-    const scale = this.quality.particleScale;
-    _tmpD.set(0, 1, 0);
-    // Fireball.
-    for (let i = 0; i < Math.round(10 * scale); i += 1) {
-      const p = this.p();
-      p.position
-        .copy(point)
-        .add(_tmpA.set((rand() - 0.5) * 0.6, rand() * 0.5, (rand() - 0.5) * 0.6));
-      p.velocity.set((rand() - 0.5) * 7, 1.5 + rand() * 5, (rand() - 0.5) * 7);
-      p.lifetime = 0.32 + rand() * 0.28;
-      p.size0 = 0.7 * energy;
-      p.size1 = 3.4 * energy;
-      p.color0.setRGB(14, 6, 1.4);
-      p.color1.setRGB(1.2, 0.35, 0.08);
-      p.alpha0 = 1;
-      p.alpha1 = 0;
-      p.gravity = -2.5;
-      p.drag = 2.4;
-      p.rotation = rand() * 6.28;
-      p.rotationRate = (rand() - 0.5) * 3;
-      p.sprite = SPRITE.fire;
-      p.additive = 1;
-      p.turbulence = 0.6;
-      this.particles.spawn(p);
-    }
-    // Shockwave ring on the ground.
-    const ring = this.p();
-    ring.position.copy(point);
-    ring.velocity.set(0, 0.4, 0);
-    ring.lifetime = 0.45;
-    ring.size0 = 0.6;
-    ring.size1 = 11 * energy;
-    ring.color0.setRGB(3.2, 2.6, 1.9);
-    ring.color1.setRGB(0.5, 0.44, 0.35);
-    ring.alpha0 = 0.8;
-    ring.alpha1 = 0;
-    ring.drag = 0;
-    ring.sprite = SPRITE.ring;
-    ring.additive = 1;
-    this.particles.spawn(ring);
-    // Dirt column and drifting smoke.
-    for (let i = 0; i < Math.round(24 * scale); i += 1) {
-      const p = this.p();
-      p.position.copy(point);
-      const angle = rand() * Math.PI * 2;
-      const radial = 2 + rand() * 9;
-      p.velocity.set(Math.cos(angle) * radial, 3 + rand() * 11, Math.sin(angle) * radial);
-      p.lifetime = 1.6 + rand() * 2.6;
-      p.size0 = 0.4;
-      p.size1 = 3.5 + rand() * 4;
-      p.color0.setRGB(0.42, 0.38, 0.32);
-      p.color1.setRGB(0.55, 0.5, 0.44);
-      p.alpha0 = 0.55;
-      p.alpha1 = 0;
-      p.gravity = 1.4;
-      p.drag = 1.1;
-      p.rotation = rand() * 6.28;
-      p.rotationRate = (rand() - 0.5) * 1.2;
-      p.sprite = SPRITE.billow;
-      p.turbulence = 0.7;
-      p.lit = 1;
-      this.soft(p, point, _tmpD, 1.2);
-      this.particles.spawn(p);
-    }
-    // Ejecta.
-    for (let i = 0; i < Math.round(22 * scale); i += 1) {
-      const p = this.p();
-      p.position.copy(point);
-      const angle = rand() * Math.PI * 2;
-      const radial = 3 + rand() * 14;
-      p.velocity.set(Math.cos(angle) * radial, 5 + rand() * 13, Math.sin(angle) * radial);
-      p.lifetime = 1.2 + rand() * 1.2;
-      p.size0 = 0.05 + rand() * 0.09;
-      p.size1 = 0.04;
-      p.color0.setRGB(0.22, 0.19, 0.15);
-      p.color1.setRGB(0.16, 0.14, 0.11);
-      p.alpha0 = 1;
-      p.alpha1 = 0.7;
-      p.gravity = 15;
-      p.drag = 0.3;
-      p.rotation = rand() * 6.28;
-      p.rotationRate = (rand() - 0.5) * 14;
-      p.sprite = SPRITE.debris;
-      p.stretch = 0.4;
-      p.lit = 1;
-      this.particles.spawn(p);
+  /** The wind smoke and dust drift on, world x and z in m/s. */
+  setWind(x: number, z: number): void {
+    this.particles.setWind(x, z);
+  }
+
+  /** A blast: `size` 1 is a rocket's warhead, about 2 a truck and its tank. */
+  detonate(point: THREE.Vector3, spec: DetonationSpec): void {
+    this.blasts.detonate(point, spec);
+    // Part of the new rules: a match an AI player is measured in stays steady.
+    if (battlefield.rules === "live") {
+      cameraShake.add(point.distanceTo(game.cameraPosition), spec.size);
     }
     if (this.quality.decals) {
-      this.decals.add(point, _tmpD, 3.2 * energy, DECAL.scorch, 60, 0.85);
+      _tmpD.set(0, 1, 0);
+      this.decals.add(point, _tmpD, 3.4 * spec.size, DECAL.scorch, 120, 0.9);
     }
-    this.offerWorldLight(point, _tmpD, 6 * energy);
+  }
+
+  /** Something that goes on burning or smoking; the caller keeps the handle. */
+  addFire(spec: FireSpec): FireSource {
+    return this.blasts.addFire(spec);
+  }
+
+  removeFire(fire: FireSource): void {
+    this.blasts.removeFire(fire);
+  }
+
+  /** Put out every fire, for a new match. */
+  clearFires(): void {
+    this.blasts.clear();
   }
 
   /** Dust kicked up by feet, sliding and landings. */
@@ -1232,6 +1184,8 @@ export class FxManager {
     }
     game.tracerQueue.length = 0;
 
+    this.blasts.update(this.frameDt);
+
     // Flashes: this frame's are at full strength, last frame's become ghosts.
     this.fpFlash.update(dt, this.rand);
     this.tpFlash.update(dt, this.rand);
@@ -1255,9 +1209,22 @@ export class FxManager {
       if (this.worldLightEnergy > 0) this.worldLight.position.copy(this.worldLightPos);
       const energy = envelope > 0 ? envelope : 0;
       this.worldLight.intensity = 10 * energy;
+      this.worldLight.distance = 9;
     }
-    // Smoke near the flash catches it.
-    if (envelope > 0) {
+    // A fire is out of all proportion to a muzzle flash: while one is lighting
+    // the ground in view, the pooled light is its.
+    const fire = this.blasts.light;
+    if (fire.intensity > this.worldLight.intensity * 4) {
+      if (this.worldLightOn) {
+        this.worldLight.position.copy(fire.position);
+        this.worldLight.intensity = fire.intensity;
+        this.worldLight.distance = fire.reach;
+      }
+      this.lighting.flashPosition.copy(fire.position);
+      this.lighting.flashReach = fire.reach;
+      this.lighting.flashColor.copy(FLASH_LIGHT).multiplyScalar(fire.intensity * 0.05);
+    } else if (envelope > 0) {
+      // Smoke near the flash catches it.
       this.lighting.flashPosition.copy(this.worldLight.position);
       this.lighting.flashReach = 2.2;
       this.lighting.flashColor.copy(FLASH_LIGHT).multiplyScalar(1.6 * envelope);

@@ -8,7 +8,12 @@ import { terrainHeight } from "@/lib/terrain";
 import { mulberry32, SITE_SEED } from "@/lib/noise";
 import { sunState } from "@/lib/sunState";
 import { basinReflections } from "@/gfx/basinReflections";
-import { SUN, sunElevationRad } from "@/game/render/environment";
+import {
+  GROUND_SUN,
+  SUN,
+  groundSunElevationRad,
+  sunElevationRad,
+} from "@/game/render/environment";
 import { createSkyDome } from "@/game/render/skyDome";
 import {
   GROUND_MOON_DIRECTION,
@@ -50,10 +55,13 @@ const NIGHT = {
  * direction, a source in the sky and shadows of its own.
  */
 const GROUND = {
-  // Direct sun on sunlit sand is ~0.42 scene-linear against ~0.09 of sky fill
-  // in shade (with the radiance map's day scale in `environment.ts`): about
-  // the 5:1 of a clear desert noon. At 8.4 the key was barely past the fill.
-  sunKey: 13,
+  // An evening sun seventeen degrees up. It strikes level sand at a glance, so the
+  // same light that puts a wall well past white leaves the ground only a few
+  // stops over its shade; the key is set by the ground, which is most of the
+  // frame, and lands it where the grade below expects sunlit sand.
+  sunKey: 34,
+  sunLow: new THREE.Color(1.0, 0.44, 0.17),
+  sunWarm: new THREE.Color(1.0, 0.77, 0.5),
   hemiScale: 0.04,
   hemiSky: new THREE.Color(0.55, 0.7, 1.0),
   hemiGround: new THREE.Color(0.62, 0.48, 0.32),
@@ -249,8 +257,10 @@ export function Atmosphere({ groundLevel = false }: AtmosphereProps = {}) {
     dayFactor.current = next;
     if (!groundLevel) scene.environmentIntensity = 0.018 + 0.622 * next;
 
-    const elev = sunElevationRad(next);
-    const az = THREE.MathUtils.degToRad(SUN.azimuthDeg);
+    const elev = groundLevel ? groundSunElevationRad(next) : sunElevationRad(next);
+    const az = THREE.MathUtils.degToRad(
+      groundLevel ? GROUND_SUN.azimuthDeg : SUN.azimuthDeg,
+    );
     sunDir.set(
       Math.sin(az) * Math.cos(elev),
       Math.sin(elev),
@@ -288,8 +298,8 @@ export function Atmosphere({ groundLevel = false }: AtmosphereProps = {}) {
         Math.pow(strength, 0.65) *
         THREE.MathUtils.lerp(0.82, 1.08, seasonalSolar);
       sun.color.lerpColors(
-        DAY.sunLow,
-        DAY.sunWarm,
+        groundLevel ? GROUND.sunLow : DAY.sunLow,
+        groundLevel ? GROUND.sunWarm : DAY.sunWarm,
         THREE.MathUtils.clamp(strength * 2.2, 0, 1),
       );
       if (moonKey) {
