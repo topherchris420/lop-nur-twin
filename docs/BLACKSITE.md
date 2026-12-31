@@ -19,9 +19,11 @@ conclusions are all downstream of the evidence ledger, and the ledger does not
 know `/play` exists. The simulation reads the layout; it never writes to it.
 
 The one thing they share is geometry. `/play` mounts the twin's `Terrain`,
-`Pavements`, `Structures` and `Atmosphere` unchanged and bakes its collision out
-of the rendered scene graph, so the map and the twin cannot drift apart. That is
-also why a change to `layout.ts` moves the fight with it.
+`Pavements`, `Structures` and `Atmosphere` and bakes its collision out of the
+rendered scene graph, so the map and the twin cannot drift apart. That is also
+why a change to `layout.ts` moves the fight with it. The desert round the
+airfield, the convoy and the evening light belong to `/play` alone; the twin at
+`/` shows none of them.
 
 Blacksite adds cover in **Tower Yard**. Three staggered pairs of earth-filled
 barriers and concrete dividers lead in from the hangar. Cable reels and
@@ -82,6 +84,30 @@ These rules exist because a measurement said the ground did not matter. The
 story, and the numbers, are in
 [`docs/JEV_BLACKSITE.md`](JEV_BLACKSITE.md#the-marksman-exploit).
 
+## The convoy and the desert
+
+Early in a match three weathered pickups drive in off the desert, raising dust,
+and stop on the apron, where they are cover. They stop for people and for each
+other. Rounds and rockets wear a truck down: it smokes, then burns, then goes
+off, and its wreck burns under a column of black smoke that leans with the
+month's wind. (`src/game/world/convoy/`)
+
+An explosion hurts everyone it can see, by distance: a rocket reaches 9 m and a
+truck 13 m, with full damage only in the first few metres. A wall, or another
+truck, stops it. Whoever set it off gets the credit. (`core/blast.ts`)
+
+Round the airfield there is now rippled sand, scrub that moves in the wind,
+outcrops of rock that stop rounds, and a line of telephone poles. All of it is
+invented and generated in the page, like the soldiers; none of it is in the
+twin. (`world/desertLayout.ts`)
+
+**These are a person's rules.** A match whose seat is held by a brain when it
+starts is fought on the _benchmark_ battlefield: no convoy, no blast damage, no
+rock, no camera shake. Every recorded result was measured there, and one new
+truck to hide behind would make a new run incomparable with an old one. The
+choice is made when the match is set up and lasts for its whole length.
+`?battlefield=live` or `?battlefield=benchmark` pins it. (`core/battlefield.ts`)
+
 ### Controls
 
 | Input               | Action                                                                    |
@@ -115,6 +141,9 @@ phone shapes, without the Pointer Lock API, which iOS does not have.
 `/play?autoplay=1` skips the menus. `?quality=0..3` pins a quality tier,
 `?at=<x>,<z>` and `?look=<deg>` place and aim the opening spawn, and
 `?mode=tdm|ffa|domination|hardpoint|gunfight` picks the ruleset.
+
+Aiming a sniper rifle fills the view with its scope: a round field and a
+hairline cross, on every quality tier.
 
 In the lobby or while paused, **Display & audio → Graphics preset** offers
 **Standard** (the default) and **Performance** (`?graphics=performance`).

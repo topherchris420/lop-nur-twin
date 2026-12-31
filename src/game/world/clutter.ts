@@ -1387,6 +1387,11 @@ export interface ClutterOptions {
   density?: number;
   /** Full prop detail (top tier). Lower tiers keep the lighter builds. */
   detailed?: boolean;
+  /**
+   * Where nothing may stand. Applied after everything has been placed, so the
+   * props that remain are where they always were.
+   */
+  keepOut?: (x: number, z: number) => boolean;
 }
 
 /** Base roughness and metalness for each finish; paint is a dielectric. */
@@ -1740,6 +1745,12 @@ export function buildGroundClutter(options: ClutterOptions = {}): ClutterResult 
   }
 
   if (density > 0) placeTowerYardCover(slots, clearOfBuildings);
+
+  const { keepOut } = options;
+  if (keepOut) {
+    for (const [i, list] of slots.entries())
+      slots[i] = list.filter((slot) => !keepOut(slot.x, slot.z));
+  }
 
   /* ---------------------------------------------------------- build */
   const group = new THREE.Group();

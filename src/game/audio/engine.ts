@@ -135,6 +135,8 @@ const PRIORITY: Partial<Record<SoundId, number>> = {
   heartbeat: 9,
   "radio-chirp": 7,
   "shell-drop": 1,
+  engine: 1,
+  burning: 1,
   "radio-contact": 8,
   "radio-reloading": 7,
   "radio-hostile-down": 7,

@@ -114,6 +114,11 @@ export interface NavGridOptions {
   seed?: number;
   /** How far cover may stand from a cell to count, in metres. Default 1.2. */
   coverRadius?: number;
+  /**
+   * Boxes to plan around although nothing stands there yet: the convoy's
+   * parking places. The grid is built once, before the trucks have driven in.
+   */
+  reserved?: readonly Collider[];
 }
 
 interface ResolvedOptions {
@@ -125,6 +130,7 @@ interface ResolvedOptions {
   exposureSamples: number;
   seed: number;
   coverRadius: number;
+  reserved: readonly Collider[];
 }
 
 function resolveOptions(options: NavGridOptions): ResolvedOptions {
@@ -137,6 +143,7 @@ function resolveOptions(options: NavGridOptions): ResolvedOptions {
     exposureSamples: Math.max(1, Math.floor(options.exposureSamples ?? 64)),
     seed: options.seed ?? 0x5eed_1a7,
     coverRadius: options.coverRadius ?? 1.2,
+    reserved: options.reserved ?? [],
   };
 }
 
@@ -667,6 +674,7 @@ export class NavGridBuilder {
       if (c.entityId !== null) continue;
       boxes.push(projectBox(c));
     }
+    for (const c of this.options.reserved) boxes.push(projectBox(c));
     this.boxes = boxes;
     this.cursor = 1;
   }

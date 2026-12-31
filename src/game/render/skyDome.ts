@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { createCloudVolume } from "./cloudVolume";
-import { SUN } from "./environment";
+import { GROUND_SUN } from "./environment";
 import { SKY_MODEL_GLSL, skyUniforms } from "./skyModel";
 
 /**
@@ -107,7 +107,9 @@ void main() {
  */
 export function createSkyDome(cloudTaps: number): THREE.Mesh {
   const volume =
-    cloudTaps > 0 ? createCloudVolume(SUN.azimuthDeg, SUN.dayElevationDeg) : null;
+    cloudTaps > 0
+      ? createCloudVolume(GROUND_SUN.azimuthDeg, GROUND_SUN.dayElevationDeg)
+      : null;
   const material = new THREE.ShaderMaterial({
     name: "BlacksiteSky",
     vertexShader: VERTEX,

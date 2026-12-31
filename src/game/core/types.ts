@@ -409,6 +409,8 @@ export type SoundId =
   | "slide"
   | "vault"
   | "explosion"
+  | "engine"
+  | "burning"
   | "grenade-bounce"
   | "grenade-pin"
   | "hitmarker"

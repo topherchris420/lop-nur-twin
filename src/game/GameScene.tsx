@@ -6,11 +6,15 @@ import { Pavements } from "@/components/scene/Pavements";
 import { Structures } from "@/components/scene/Structures";
 import { Atmosphere } from "@/components/scene/Atmosphere";
 import { useTwinStore } from "@/lib/store";
+import { getClimateMonth } from "@/lib/siteData";
 import { terrainHeight, flattenFactor } from "@/lib/terrain";
 import { GROUND_OVERLOOK } from "@/lib/layout";
 import { readFloatParam, readHeadingParam, readSitePointParam } from "@/lib/params";
 import { CollisionWorld } from "./physics/collisionWorld";
 import { GroundClutter } from "./world/GroundClutter";
+import { Desert } from "./world/Desert";
+import { applyDuneSand } from "./world/duneSand";
+import { Convoy } from "./world/convoy/Convoy";
 import { mirageState } from "./world/mirage";
 import { Flightline } from "./world/Flightline";
 import { DistantRelief } from "./world/DistantRelief";
@@ -37,8 +41,8 @@ import { blacksiteGraphics, type BlacksiteGraphics } from "./render/graphics";
 import { MenuCamera } from "./render/MenuCamera";
 import {
   EnvironmentLighting as EnvironmentLightingRig,
-  SUN,
-  sunElevationRad,
+  GROUND_SUN,
+  groundSunElevationRad,
 } from "./render/environment";
 import { NearShadowCascade, installCascadeShadows } from "./render/shadowCascade";
 import { GlobalIlluminationHost } from "./gi/GlobalIlluminationHost";
@@ -92,7 +96,7 @@ function CollisionBaker({ onBaked }: BakeProps) {
       }
       // Cover-sized clutter is collidable; the dressing instances opt out with
       // `noCollide`, so nobody snags on a stone or a tuft of scrub.
-      if (object.name === "ground-clutter") {
+      if (object.name === "ground-clutter" || object.name === "desert") {
         baked += world.bakeFromObject(object, { minVolume: 0.12 });
       }
     });
@@ -230,10 +234,15 @@ interface SimulationProps {
  * inspect the live scene — camera placement, draw calls, collider counts —
  * without guessing from pixels. Stripped from production builds.
  */
-function exposeDevHandle(state: unknown): void {
+function exposeDevHandle(state: unknown, fx: FxManager | null): void {
   if (!import.meta.env.DEV) return;
   const dev = globalThis as {
-    __combat?: { r3f: unknown; game: typeof game; store: typeof useGameStore };
+    __combat?: {
+      r3f: unknown;
+      game: typeof game;
+      store: typeof useGameStore;
+      fx: FxManager | null;
+    };
     __combatModules?: unknown;
     __combatWeapons?: unknown;
   };
@@ -251,6 +260,8 @@ function exposeDevHandle(state: unknown): void {
     // every frame, so a tool that writes `camera.fov` directly is overwritten
     // before the next capture — which is why the portrait lens never took.
     store: useGameStore,
+    // So a capture can set something off and step the smoke to any age.
+    fx,
   };
 }
 
@@ -272,7 +283,7 @@ function Simulation({ world, fx }: SimulationProps) {
   const frameTimes = useRef<number[]>([]);
 
   useFrame((state, rawDelta) => {
-    exposeDevHandle(state);
+    exposeDevHandle(state, fx);
     const dt = Math.min(0.05, rawDelta);
     const playing = useGameStore.getState().screen === "playing";
     if (playing) game.time += dt;
@@ -450,8 +461,8 @@ function EnvironmentLighting({ onReady }: { onReady: (texture: THREE.Texture) =>
 
   useEffect(() => {
     const sun = {
-      elevationRad: sunElevationRad(night ? 0 : 1),
-      azimuthRad: (SUN.azimuthDeg * Math.PI) / 180,
+      elevationRad: groundSunElevationRad(night ? 0 : 1),
+      azimuthRad: (GROUND_SUN.azimuthDeg * Math.PI) / 180,
       dayFactor: night ? 0 : 1,
     };
     const lighting = new EnvironmentLightingRig(gl, { volume });
@@ -522,6 +533,7 @@ function FxHost({ onReady }: { onReady: (fx: FxManager) => void }) {
   const scene = useThree((s) => s.scene);
   const qualityTier = useTwinStore((s) => s.qualityTier);
 
+  const reducedMotion = useTwinStore((s) => s.reducedMotion);
   const manager = useMemo(() => new FxManager(), []);
 
   useEffect(() => {
@@ -533,14 +545,23 @@ function FxHost({ onReady }: { onReady: (fx: FxManager) => void }) {
     };
   }, [scene, manager, onReady]);
 
+  const month = useTwinStore((s) => s.environmentMonth);
+  useEffect(() => {
+    // The month's own wind, as the dust field in `Atmosphere` rides it.
+    const { windDirectionDeg, windSpeedMps } = getClimateMonth(month);
+    const from = THREE.MathUtils.degToRad(windDirectionDeg);
+    manager.setWind(-Math.sin(from) * windSpeedMps, Math.cos(from) * windSpeedMps);
+  }, [manager, month]);
+
   useEffect(() => {
     manager.setQuality({
       particleScale: qualityTier >= 3 ? 1 : qualityTier >= 2 ? 0.7 : 0.4,
       decals: qualityTier >= 1,
       casings: qualityTier >= 2,
       flashLights: qualityTier >= 2 ? 4 : qualityTier >= 1 ? 2 : 0,
+      drift: !reducedMotion,
     });
-  }, [manager, qualityTier]);
+  }, [manager, qualityTier, reducedMotion]);
 
   return null;
 }
@@ -595,20 +616,23 @@ function CombatWorld({
     [],
   );
   const { tier: qualityTier, postprocessing: post, globalIllumination } = graphics;
+  const battlefield = useGameStore((s) => s.battlefield);
 
   return (
     <>
       <Atmosphere groundLevel />
       <CombatExposure postEnabled={post} />
-      <Terrain />
+      <Terrain finish={applyDuneSand} />
       <Pavements />
       <Structures />
       <GroundClutter />
+      <Desert />
       <Flightline />
       <DistantRelief />
       <EnvironmentLighting onReady={handleEnvironment} />
-      {/* A quality change rebuilds the seeded clutter, including solid props. */}
-      <CollisionBaker key={qualityTier} onBaked={handleBaked} />
+      {/* A quality change rebuilds the seeded clutter, including solid props;
+          the match rules decide which scenery is there at all. */}
+      <CollisionBaker key={`${qualityTier}-${battlefield}`} onBaked={handleBaked} />
       {globalIllumination && <GlobalIlluminationHost key={`gi-${qualityTier}`} />}
       <FxHost onReady={handleFx} />
       <AudioHost world={world} />
@@ -626,6 +650,7 @@ function CombatWorld({
         <ShadowCascade mapSize={graphics.nearShadowMapSize} />
       )}
       {world ? <Combatants world={world} /> : null}
+      {battlefield === "live" && <Convoy world={world} fx={fx} />}
       <Simulation world={world} fx={fx} />
       {post && (
         <Suspense fallback={null}>

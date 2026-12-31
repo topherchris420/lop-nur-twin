@@ -187,7 +187,9 @@ export class EnvironmentLighting {
       uSkyScale: { value: DAY_SKY_SCALE },
       uStructure: { value: structured ? 1 : 0 },
     };
-    const deck = volume ? createCloudVolume(SUN.azimuthDeg, SUN.dayElevationDeg) : null;
+    const deck = volume
+      ? createCloudVolume(GROUND_SUN.azimuthDeg, GROUND_SUN.dayElevationDeg)
+      : null;
     this.material = new THREE.ShaderMaterial({
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
@@ -246,15 +248,43 @@ export class EnvironmentLighting {
   }
 }
 
-/** The atmosphere's sun sweep, exposed so the environment can track it. */
+/**
+ * The twin's sun sweep, for `/`: a mid-morning sun that reads the site's
+ * layout clearly from the air.
+ */
 export const SUN = {
   azimuthDeg: 112,
   nightElevationDeg: -26,
   dayElevationDeg: 29,
 } as const;
 
-export function sunElevationRad(dayFactor: number): number {
+/**
+ * The game's own sun, for `/play`: an early-summer evening, low over the open
+ * basin beyond the runway.
+ *
+ * It is on the other side of the sky from the twin's on purpose. The hangars
+ * stand on the south-east edge of the apron, and a sun this low behind them
+ * lays a seventy-metre shadow over the ground every match opens on. From this
+ * side it rakes the apron and the desert instead, lights the hangar fronts, and
+ * crosses the opening view from the right, so everything standing on the ground
+ * has a lit side, a shaded side and a long shadow.
+ */
+export const GROUND_SUN = {
+  azimuthDeg: 286,
+  nightElevationDeg: SUN.nightElevationDeg,
+  dayElevationDeg: 17,
+} as const;
+
+function sweep(sun: typeof SUN | typeof GROUND_SUN, dayFactor: number): number {
   return THREE.MathUtils.degToRad(
-    THREE.MathUtils.lerp(SUN.nightElevationDeg, SUN.dayElevationDeg, dayFactor),
+    THREE.MathUtils.lerp(sun.nightElevationDeg, sun.dayElevationDeg, dayFactor),
   );
+}
+
+export function sunElevationRad(dayFactor: number): number {
+  return sweep(SUN, dayFactor);
+}
+
+export function groundSunElevationRad(dayFactor: number): number {
+  return sweep(GROUND_SUN, dayFactor);
 }

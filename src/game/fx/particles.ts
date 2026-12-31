@@ -17,7 +17,8 @@ import { mulberry32, seededNoise2D } from "@/lib/noise";
  */
 
 export const SPRITE = {
-  smoke: 0,
+  /** Dense, tightly folded smoke: oil fires and the crust of a fireball. */
+  soot: 0,
   spark: 1,
   dust: 2,
   debris: 3,
@@ -40,7 +41,7 @@ export const SPRITE = {
 } as const;
 
 /** Sprites whose RG channels hold a shading normal rather than colour. */
-export const NORMAL_SPRITES: ReadonlySet<SpriteId> = new Set<SpriteId>([12, 13, 14]);
+export const NORMAL_SPRITES: ReadonlySet<SpriteId> = new Set<SpriteId>([0, 12, 13, 14]);
 
 export type SpriteId = (typeof SPRITE)[keyof typeof SPRITE];
 
@@ -51,37 +52,6 @@ const ATLAS_TILE = 256;
 /* ------------------------------------------------------------------ */
 /* Atlas                                                               */
 /* ------------------------------------------------------------------ */
-
-function drawSmoke(ctx: CanvasRenderingContext2D, seed: number): void {
-  const rand = mulberry32(seed);
-  const c = ATLAS_TILE / 2;
-  // Wide, low-contrast lobes. The particle colour tints this grey, so a
-  // dense white core here would read as a cotton ball instead of drift.
-  for (let i = 0; i < 16; i += 1) {
-    const angle = rand() * Math.PI * 2;
-    const dist = Math.pow(rand(), 0.5) * c * 0.66;
-    const x = c + Math.cos(angle) * dist;
-    const y = c + Math.sin(angle) * dist;
-    const r = c * (0.32 + rand() * 0.4);
-    const alpha = 0.045 + rand() * 0.05;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, `rgba(255,255,255,${alpha})`);
-    g.addColorStop(0.62, `rgba(255,255,255,${alpha * 0.35})`);
-    g.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.globalCompositeOperation = "destination-in";
-  const mask = ctx.createRadialGradient(c, c, c * 0.04, c, c, c * 0.98);
-  mask.addColorStop(0, "rgba(255,255,255,0.85)");
-  mask.addColorStop(0.65, "rgba(255,255,255,0.4)");
-  mask.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = mask;
-  ctx.fillRect(0, 0, ATLAS_TILE, ATLAS_TILE);
-  ctx.globalCompositeOperation = "source-over";
-}
 
 function drawSpark(ctx: CanvasRenderingContext2D): void {
   const c = ATLAS_TILE / 2;
@@ -350,29 +320,96 @@ function smoothstep01(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
+type DensityKind = "billow" | "wisp" | "plume" | "soot";
+
+/**
+ * The head of an oil fire: big round billows with smaller ones budding off
+ * them, each a dome, the highest showing. Returned as a function of position in
+ * the tile, u right and v up, both -1..1.
+ */
+function sootLump(
+  seed: number,
+): (u: number, v: number) => { density: number; height: number; fold: number } {
+  const rand = mulberry32(seed);
+  const domes: { u: number; v: number; r: number; z: number; heat: number }[] = [];
+  const bud = (n: number, reach: number, r0: number, r1: number, z: number): void => {
+    for (let i = 0; i < n; i += 1) {
+      // Golden-angle rings: evenly spread, never on a lattice.
+      const angle = i * 2.39996 + rand() * 0.7;
+      const out = reach * Math.sqrt((i + 0.5) / n) * (0.9 + rand() * 0.2);
+      domes.push({
+        u: Math.cos(angle) * out,
+        v: Math.sin(angle) * out,
+        r: r0 + rand() * (r1 - r0),
+        z: z * (1 - out * out),
+        heat: rand(),
+      });
+    }
+  };
+  bud(9, 0.46, 0.26, 0.38, 0.2);
+  bud(38, 0.66, 0.13, 0.21, 0.34);
+  bud(110, 0.74, 0.06, 0.11, 0.42);
+  return (u, v) => {
+    let first = -1;
+    let second = -1;
+    let heat = 0;
+    let density = 0;
+    for (const dome of domes) {
+      const d2 = (u - dome.u) ** 2 + (v - dome.v) ** 2;
+      const r2 = dome.r * dome.r;
+      if (d2 >= r2) continue;
+      const height = dome.z + Math.sqrt(r2 - d2);
+      if (height > first) {
+        second = first;
+        first = height;
+        heat = dome.heat;
+      } else if (height > second) second = height;
+      density = Math.max(density, smoothstep01(0, 0.6, 1 - Math.sqrt(d2 / r2)));
+    }
+    if (first < 0) return { density: 0, height: 0, fold: 0 };
+    const crease = second < 0 ? 0 : 1 - smoothstep01(0, 0.05, first - second);
+    return { density, height: first, fold: crease * 0.6 + heat * heat * 0.55 };
+  };
+}
+
 /**
  * A density field rasterised straight into RGBA, with its gradient baked into
  * RG as a shading normal (0.5 = flat). The particle shader tilts each pixel's
  * sphere normal by it, so the sun picks out individual billows instead of
- * lighting the whole puff as one ball. Alpha is the density itself.
+ * lighting the whole puff as one ball. Alpha is the density itself. Blue is the
+ * depth of the folds between the billows (1 in a crease), which is where a
+ * cooling fireball still shows fire.
  *
  * Pure (no canvas), so the field can be inspected without a browser.
  */
 export function buildDensityTile(
-  kind: "billow" | "wisp" | "plume",
+  kind: DensityKind,
   seed: number,
   size: number,
 ): Uint8ClampedArray<ArrayBuffer> {
   const noise = seededNoise2D(seed);
   const warp = seededNoise2D(seed ^ 0x5bd1);
   const field = new Float32Array(size * size);
+  // What the shading normal is taken from. Soot is a solid-looking lump whose
+  // density says nothing about its shape, so it carries a height of its own.
+  const relief = kind === "soot" ? new Float32Array(size * size) : field;
+  const folds = new Float32Array(size * size).fill(1);
+  const soot = kind === "soot" ? sootLump(seed) : null;
   for (let y = 0; y < size; y += 1) {
     for (let x = 0; x < size; x += 1) {
       // u right, v up, both -1..1.
       const u = ((x + 0.5) / size) * 2 - 1;
       const v = 1 - ((y + 0.5) / size) * 2;
       let d = 0;
-      if (kind === "plume") {
+      if (kind === "soot") {
+        const lump = soot!(
+          u + warp(u * 3, v * 3) * 0.022,
+          v + noise(u * 3, v * 3) * 0.022,
+        );
+        d = lump.density;
+        relief[y * size + x] = lump.height;
+        folds[y * size + x] = Math.min(1, lump.fold + noise(u * 7, v * 7) * 0.18);
+      } else if (kind === "plume") {
         // A column that widens and thins as it climbs, streaked vertically.
         const climb = (v + 1) / 2;
         const width = 0.22 + climb * 0.5;
@@ -413,9 +450,9 @@ export function buildDensityTile(
     }
   }
   const out = new Uint8ClampedArray(size * size * 4);
-  const k = kind === "plume" ? 1.6 : 2.2;
+  const k = kind === "plume" ? 1.6 : kind === "soot" ? 11 : 2.2;
   const at = (xx: number, yy: number): number =>
-    field[
+    relief[
       Math.min(size - 1, Math.max(0, yy)) * size + Math.min(size - 1, Math.max(0, xx))
     ]!;
   for (let y = 0; y < size; y += 1) {
@@ -426,7 +463,7 @@ export function buildDensityTile(
       const i = (y * size + x) * 4;
       out[i] = 128 + Math.max(-127, Math.min(127, -gx * k * 127));
       out[i + 1] = 128 + Math.max(-127, Math.min(127, -gy * k * 127));
-      out[i + 2] = 255;
+      out[i + 2] = Math.round(folds[y * size + x]! * 255);
       out[i + 3] = Math.round(field[y * size + x]! * 255);
     }
   }
@@ -462,14 +499,14 @@ export function getParticleAtlas(): THREE.CanvasTexture {
   canvas.height = ATLAS_TILE * ATLAS_ROWS;
   const ctx = canvas.getContext("2d")!;
   const density =
-    (kind: "billow" | "wisp" | "plume"): Painter =>
+    (kind: DensityKind): Painter =>
     (c, seed, ox, oy) => {
       const data = buildDensityTile(kind, seed, ATLAS_TILE);
       // putImageData ignores the transform, so it takes the tile origin.
       c.putImageData(new ImageData(data, ATLAS_TILE, ATLAS_TILE), ox, oy);
     };
   const painters: Painter[] = [
-    drawSmoke,
+    density("soot"),
     (c) => drawSpark(c),
     drawDust,
     drawDebris,
@@ -546,6 +583,20 @@ export interface SpawnParams {
    */
   softPlane: THREE.Vector4;
   softRange: number;
+  /** How far the wind carries it: 0 holds still air, 1 goes with the wind. */
+  wind: number;
+  /**
+   * Seconds the puff burns before it is only smoke. It is born incandescent,
+   * crusts over as it cools with fire left in its folds, and ends as the lit
+   * smoke `color0`..`color1` describe. 0 is smoke from the start.
+   */
+  burn: number;
+  /** Radiance of the fire while it burns, as a multiple of a fuel fire's. */
+  heat: number;
+  /** Seconds until it appears, so a trail can be laid along a path at once. */
+  delay: number;
+  /** Share of its life spent fading in; 0 is there at once. */
+  easeIn: number;
 }
 
 export function makeSpawnParams(): SpawnParams {
@@ -563,13 +614,18 @@ export function makeSpawnParams(): SpawnParams {
     drag: 0.4,
     rotation: 0,
     rotationRate: 0,
-    sprite: SPRITE.smoke,
+    sprite: SPRITE.billow,
     additive: 0,
     stretch: 0,
     turbulence: 0,
     lit: 0,
     softPlane: new THREE.Vector4(0, 1, 0, 0),
     softRange: 0,
+    wind: 0,
+    burn: 0,
+    heat: 1,
+    delay: 0,
+    easeIn: 0,
   };
 }
 
@@ -588,13 +644,18 @@ export function resetSpawnParams(p: SpawnParams): SpawnParams {
   p.drag = 0.4;
   p.rotation = 0;
   p.rotationRate = 0;
-  p.sprite = SPRITE.smoke;
+  p.sprite = SPRITE.billow;
   p.additive = 0;
   p.stretch = 0;
   p.turbulence = 0;
   p.lit = 0;
   p.softPlane.set(0, 1, 0, 0);
   p.softRange = 0;
+  p.wind = 0;
+  p.burn = 0;
+  p.heat = 1;
+  p.delay = 0;
+  p.easeIn = 0;
   return p;
 }
 
@@ -615,8 +676,10 @@ attribute vec4 aPhys;       // gravity, drag, rotation, rotationRate
 attribute vec4 aStyle;      // sprite index, additive, stretch, turbulence
 attribute vec4 aLight;      // lit, normal strength, soft range, unused
 attribute vec4 aPlane;      // soft plane normal xyz, offset w
+attribute vec3 aFire;       // wind response, burn seconds, heat
 
 uniform float uTime;
+uniform vec2 uWind;         // world x and z, m/s
 uniform vec2 uAtlas;        // cols, rows
 uniform vec3 uSunDir;       // world, toward the sun
 
@@ -630,6 +693,7 @@ varying float vSoft;
 varying vec3 vViewPos;
 varying vec3 vWorldPos;
 varying vec3 vSunView;
+varying vec3 vFire;         // heat 1..0, radiance, fade near the lens
 
 void main() {
   float age = uTime - aParams.x;
@@ -649,24 +713,27 @@ void main() {
     vViewPos = vec3(0.0);
     vWorldPos = vec3(0.0);
     vSunView = vec3(0.0, 1.0, 0.0);
+    vFire = vec3(0.0);
     return;
   }
 
   float gravity = aPhys.x;
   float drag = aPhys.y;
 
-  // Analytic integration of dv/dt = -drag*v + g. Exact, so the trajectory is
-  // identical at any frame rate and needs no CPU stepping.
+  // Analytic integration of dv/dt = -drag*(v - wind) + g. Exact, so the
+  // trajectory is identical at any frame rate and needs no CPU stepping.
   vec3 pos;
   vec3 vel;
+  vec3 wind = vec3(uWind.x, 0.0, uWind.y) * aFire.x;
   if (drag > 0.0001) {
     float e = exp(-drag * age);
-    vec3 terminal = vec3(0.0, -gravity / drag, 0.0);
+    vec3 terminal = wind + vec3(0.0, -gravity / drag, 0.0);
     pos = aSpawnPos + (aVelocity - terminal) * (1.0 - e) / drag + terminal * age;
     vel = (aVelocity - terminal) * e + terminal;
   } else {
-    pos = aSpawnPos + aVelocity * age + vec3(0.0, -0.5 * gravity * age * age, 0.0);
-    vel = aVelocity + vec3(0.0, -gravity * age, 0.0);
+    vel = aVelocity + wind;
+    pos = aSpawnPos + vel * age + vec3(0.0, -0.5 * gravity * age * age, 0.0);
+    vel.y -= gravity * age;
   }
 
   // Cheap curl-ish turbulence: three offset sines, divergence-free enough for
@@ -689,6 +756,11 @@ void main() {
   float rot = aPhys.z + aPhys.w * age;
 
   vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+
+  vFire.x = aFire.y > 0.0 ? pow(clamp(1.0 - age / aFire.y, 0.0, 1.0), 0.8) : 0.0;
+  vFire.y = aFire.z;
+  // Never let a particle fill the lens: the bigger it is, the sooner it goes.
+  vFire.z = smoothstep(0.1, 0.38 + size * 0.3, -mv.z);
 
   // Billboard, with optional stretching along the screen-space velocity.
   vec2 corner = position.xy;
@@ -726,6 +798,7 @@ void main() {
   vLight = aLight;
 
   vColor = vec4(mix(aColor0.rgb, aColor1.rgb, t), mix(aColor0.a, aColor1.a, t));
+  if (aLight.w > 0.0) vColor.a *= smoothstep(0.0, aLight.w, t);
   vAdditive = aStyle.y;
 
   // The atlas is painted with tile row 0 at the top of the canvas, and the
@@ -762,6 +835,7 @@ varying float vSoft;
 varying vec3 vViewPos;
 varying vec3 vWorldPos;
 varying vec3 vSunView;
+varying vec3 vFire;         // heat 1..0, radiance, fade near the lens
 
 void main() {
   #include <logdepthbuf_fragment>
@@ -770,9 +844,7 @@ void main() {
   // Soft against the surface the particle was born on.
   float softRange = vLight.z;
   if (softRange > 0.0) alpha *= smoothstep(0.0, softRange, vSoft);
-  // Never let a particle fill the lens.
-  float viewDist = -vViewPos.z;
-  alpha *= smoothstep(0.1, 0.38, viewDist);
+  alpha *= vFire.z;
   if (alpha < 0.003) discard;
 
   float normalStrength = vLight.y;
@@ -813,14 +885,30 @@ void main() {
     }
     rgb = mix(base, base * light, lit);
   }
+  if (vFire.x > 0.0) {
+    // Fire shows wherever the smoke has not crusted over yet, longest in the
+    // folds. Hot fuel is a yellow that clips; it cools through orange to a red
+    // that only just outshines the soot around it.
+    float h = clamp(vFire.x * 1.7 - (1.0 - texel.b) * 0.95, 0.0, 1.15);
+    float warm = h * sqrt(h);
+    vec3 fire = vec3(8.0 * warm, 0.8 * warm + 3.6 * h * h * h, 1.1 * h * h * h * h * h * h);
+    rgb = mix(rgb, fire * vFire.y, smoothstep(0.04, 0.3, h));
+  }
   // The blend is ONE, ONE_MINUS_SRC_ALPHA (premultiplied source-over), so
   // both paths premultiply rgb by alpha. Additive particles then write zero
   // alpha and leave the destination alone; alpha-blended ones cover it by
   // alpha. Unpremultiplied rgb here made smoke and dust add their full colour
   // whatever their alpha.
-  gl_FragColor = vec4(rgb * alpha, mix(alpha, 0.0, vAdditive));
+  //
+  // Where this shader tone-maps for itself (every tier without the post stack)
+  // a blended particle is premultiplied after that, not before: the curve lifts
+  // a dim value far more than a bright one, so a tenth of a dust puff came out
+  // at nearly half its brightness and a trail of them went white. Added light
+  // has no colour of its own to keep, and stays as it was.
+  gl_FragColor = vec4(rgb * mix(1.0, alpha, vAdditive), mix(alpha, 0.0, vAdditive));
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
+  gl_FragColor.rgb *= mix(alpha, 1.0, vAdditive);
 }
 `;
 
@@ -851,6 +939,7 @@ export class ParticleSystem {
   private readonly style: Float32Array;
   private readonly light: Float32Array;
   private readonly plane: Float32Array;
+  private readonly fire: Float32Array;
   private readonly geometry: THREE.InstancedBufferGeometry;
   private readonly material: THREE.ShaderMaterial;
   private dirtyLow = Infinity;
@@ -874,6 +963,7 @@ export class ParticleSystem {
     this.style = new Float32Array(capacity * 4);
     this.light = new Float32Array(capacity * 4);
     this.plane = new Float32Array(capacity * 4);
+    this.fire = new Float32Array(capacity * 3);
     // Everything starts dead: spawnTime far in the past with zero lifetime.
     for (let i = 0; i < capacity; i += 1) {
       this.params[i * 4] = -1000;
@@ -894,6 +984,7 @@ export class ParticleSystem {
     add("aStyle", this.style, 4);
     add("aLight", this.light, 4);
     add("aPlane", this.plane, 4);
+    add("aFire", this.fire, 3);
 
     this.material = new THREE.ShaderMaterial({
       name: "fx-particles",
@@ -901,6 +992,7 @@ export class ParticleSystem {
       fragmentShader: FRAGMENT,
       uniforms: {
         uTime: { value: 0 },
+        uWind: { value: new THREE.Vector2(0, 0) },
         uAtlasMap: { value: getParticleAtlas() },
         uAtlas: { value: new THREE.Vector2(ATLAS_COLS, ATLAS_ROWS) },
         uSunDir: { value: new THREE.Vector3(0.4, 0.8, -0.4).normalize() },
@@ -942,7 +1034,7 @@ export class ParticleSystem {
     this.velocity[i3] = p.velocity.x;
     this.velocity[i3 + 1] = p.velocity.y;
     this.velocity[i3 + 2] = p.velocity.z;
-    this.params[i4] = this.time;
+    this.params[i4] = this.time + p.delay;
     this.params[i4 + 1] = Math.max(0.02, p.lifetime);
     this.params[i4 + 2] = p.size0;
     this.params[i4 + 3] = p.size1;
@@ -965,15 +1057,23 @@ export class ParticleSystem {
     this.light[i4] = p.lit;
     this.light[i4 + 1] = NORMAL_SPRITES.has(p.sprite) ? 1 : 0;
     this.light[i4 + 2] = Math.max(0, p.softRange);
-    this.light[i4 + 3] = 0;
+    this.light[i4 + 3] = p.easeIn;
     this.plane[i4] = p.softPlane.x;
     this.plane[i4 + 1] = p.softPlane.y;
     this.plane[i4 + 2] = p.softPlane.z;
     this.plane[i4 + 3] = p.softPlane.w;
+    this.fire[i3] = p.wind;
+    this.fire[i3 + 1] = p.burn;
+    this.fire[i3 + 2] = p.heat;
 
     if (i < this.dirtyLow) this.dirtyLow = i;
     if (i > this.dirtyHigh) this.dirtyHigh = i;
     return i;
+  }
+
+  /** The wind everything with a `wind` response rides on, world x and z. */
+  setWind(x: number, z: number): void {
+    (this.material.uniforms["uWind"]!.value as THREE.Vector2).set(x, z);
   }
 
   /** Write this frame's sun, sky and flash into the shader. */
@@ -1024,6 +1124,7 @@ export class ParticleSystem {
     flush("aStyle", 4);
     flush("aLight", 4);
     flush("aPlane", 4);
+    flush("aFire", 3);
     this.dirtyLow = Infinity;
     this.dirtyHigh = -1;
   }

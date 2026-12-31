@@ -39,6 +39,25 @@ What it does not do: soldiers and vehicles that move receive this light but do
 not cast into it, and detail smaller than a voxel is left to the ambient
 occlusion pass.
 
+## The sun, the sand and the smoke
+
+**The sun of `/play` is not the twin's.** `GROUND_SUN` in
+`render/environment.ts` puts it low in the west-north-west (azimuth 286, 17
+degrees up), so it rakes the apron and lights the hangar fronts from the side
+players see. The twin keeps `SUN`. The sky, the clouds, the shadow light, the
+probes and the haze all read the same constant.
+
+**The sand is shading only.** `world/duneSand.ts` adds two trains of ripples to
+the lakebed's normal and colour, square to the prevailing wind, and fades them
+out near pavement. The mesh, `terrainHeight` and the collision are the twin's.
+
+**Explosions are layers** (`fx/explosions.ts`): a flash, fireball puffs that cool
+from white through orange to soot, dirt, burning pieces that trail smoke, a
+shock ring, and a dark column that keeps rising after the fire is gone. Smoke
+moves with the month's wind. The smaller tiers draw fewer puffs of the same
+shapes. The shake is `player/cameraShake.ts`, and reduced motion turns it off
+along with the drifting sand.
+
 ## The weapon
 
 The rifle is drawn in a scene of its own (`player/viewmodelStage.ts`), so that

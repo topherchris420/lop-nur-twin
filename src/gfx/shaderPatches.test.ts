@@ -35,6 +35,9 @@ import { groundedComposite } from "../game/render/groundedAO";
 import { installCascadeShadows } from "../game/render/shadowCascade";
 import { armMaterial } from "../game/weapons/arms";
 import { applyEdgeWear, getWeaponMaterials } from "../game/weapons/materials";
+import { createRockMaterial, createShrubMaterial } from "../game/world/desert";
+import { applyDuneSand } from "../game/world/duneSand";
+import { createTruckPaint } from "../game/world/convoy/truckModel";
 import { casterMaterial, clayify, withCascade } from "../garden/scene/clay";
 import { windowGlass } from "../bethesda/glazing";
 import { applyStreetLight } from "../bethesda/streetLight";
@@ -165,6 +168,19 @@ const SITES: Record<string, () => THREE.Material[]> = {
     }),
     getWeaponMaterials().lens,
   ],
+  "game/world/duneSand.ts": () => [
+    applyDuneSand(standard()),
+    applyDuneSand(
+      applyGroundDetail(standard(), {
+        ...GROUND_DETAIL_PRESETS.desert,
+        normalMap: texture(),
+        surfaceMap: texture(),
+        compactAttribute: true,
+      }),
+    ),
+  ],
+  "game/world/desert.ts": () => [createShrubMaterial().material, createRockMaterial()],
+  "game/world/convoy/truckModel.ts": () => [createTruckPaint(0x808080, 1).material],
   "game/weapons/arms.ts": () => [armMaterial("glove"), armMaterial("sleeve")],
   "game/characters/soldierShade.ts": () => [applySoldierShade(standard())],
   "bethesda/rain/figures.ts": () => [

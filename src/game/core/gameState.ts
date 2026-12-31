@@ -367,6 +367,8 @@ export interface GameState {
   cameraFov: number;
   /** 0 = hip, 1 = fully aimed. */
   adsProgress: number;
+  /** 0..1: how far the player's eye is into a rifle scope (`paintScope` draws it). */
+  scoped: number;
 
   /** Player-facing HUD values, sampled by React on a throttle. */
   hud: {
@@ -533,6 +535,7 @@ export const game: GameState = {
   cameraUp: new THREE.Vector3(0, 1, 0),
   cameraFov: 80,
   adsProgress: 0,
+  scoped: 0,
   hud: createHud(),
   stats: {
     fps: 0,

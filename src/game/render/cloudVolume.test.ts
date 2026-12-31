@@ -2,7 +2,7 @@ import { expect, it, vi } from "vitest";
 import type * as THREE from "three";
 import { bakeCloudVolume, createCloudVolume } from "./cloudVolume";
 import { createSkyDome } from "./skyDome";
-import { SUN } from "./environment";
+import { GROUND_SUN } from "./environment";
 
 it("bakes consistent density and sun occlusion, with open boundaries", () => {
   const a = bakeCloudVolume(1, 0.45);
@@ -32,7 +32,7 @@ it("keeps the low tier volume-free and releases each high tier upload independen
   expect(highMat.defines.CLOUD_STEPS).toBe(12);
   expect(ultraMat.defines.CLOUD_STEPS).toBe(18);
   const map = highMat.uniforms.cloudDeck!.value as THREE.Data3DTexture;
-  const other = createCloudVolume(SUN.azimuthDeg, SUN.dayElevationDeg);
+  const other = createCloudVolume(GROUND_SUN.azimuthDeg, GROUND_SUN.dayElevationDeg);
   expect(other.image.data).toBe(map.image.data);
   expect(other).not.toBe(map);
   const release = vi.fn();

@@ -369,6 +369,26 @@ These subsystems have contracts worth knowing before you touch them:
   the centre must go through the lens or they will miss what they mark. Look
   changes are gated with `?bodycam=0` as well as without.
 
+- **A match is fought under one of two sets of rules** (`core/battlefield.ts`).
+  `live` is a person's match; `benchmark` is what every recorded brain result
+  was measured on, and must stay as it was. The choice is latched when a match
+  is set up. Anything new that can change who wins (cover, damage, something
+  that blocks a route, a camera that moves the aim) goes behind it, or it makes
+  the archived runs incomparable.
+- **A destructible is a collider somebody answers for, not an actor**
+  (`core/destructible.ts`). Do not add trucks to `game.actors`: everything that
+  lists actors would have to learn to skip them. Blast damage goes through
+  `applyBlast`.
+- **The convoy simulation has no meshes, colliders or sound**
+  (`world/convoy/convoySim.ts`), so the same seed and frames give the same
+  convoy. `convoyHost.ts` gives it a body in the world and `Convoy.tsx` draws
+  it. Its road and parking are kept clear in the nav grid (`reserved`) and in
+  the clutter (`keepOut`): move the route and both follow.
+- **Scenery that belongs to `/play` stays out of the twin's components.**
+  `world/desertLayout.ts` places rock, scrub and poles clear of every structure,
+  pavement and clutter item; rock and poles are solid and live-only. `Terrain`
+  takes a `finish` for the sand, and `/` passes none.
+
 The light on the two top tiers is traced, and has rules of its own.
 `docs/BLACKSITE_RENDERING.md` explains the system.
 
@@ -385,6 +405,9 @@ The light on the two top tiers is traced, and has rules of its own.
   position there is not a view-space position: go through
   `fx/viewmodelSpace.ts`. Lights that belong to the view go in the stage's
   `rig`.
+- **`/play` has its own sun**, `GROUND_SUN` in `render/environment.ts`; the twin
+  keeps `SUN`. Read the constant. A second copy of the angle is how a shadow
+  and a highlight come to disagree.
 - **`material.envMapIntensity` does nothing for `scene.environment`** in the
   installed three; only `scene.environmentIntensity` does.
 - **The camera is jittered between the scene pass and `TemporalAAPass`.** A pass

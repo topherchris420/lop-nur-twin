@@ -11,6 +11,12 @@ import {
 } from "../pilot/contract";
 import { SCRIPT_POLICIES, type ScriptPolicy } from "../pilot/policies";
 import { SEAT_RULES, type SeatRules } from "./combat";
+import {
+  battlefield,
+  battlefieldFor,
+  battlefieldOverride,
+  type Battlefield,
+} from "./battlefield";
 import { PLACE_ORDERS, type PlaceOrder } from "../pilot/places";
 import { MOTOR_PROFILES, type MotorProfile } from "../pilot/motor";
 import { STALE_POLICIES, type StalePolicy } from "../pilot/staleness";
@@ -192,6 +198,13 @@ interface GameStoreState {
   matchNonce: number;
   replayMatchSeed: () => void;
 
+  /**
+   * The rules this match is fought under (`core/battlefield.ts`): live for a
+   * person, benchmark for a brain. Settled in the menu and at each rematch,
+   * never while a match runs.
+   */
+  battlefield: Battlefield;
+
   /** Who controls the player. Changes on a menu choice or a takeover. */
   brain: BrainKind;
   setBrain: (brain: BrainKind) => void;
@@ -293,6 +306,17 @@ function initialBrain(): BrainKind {
   return readEnumParam<BrainKind>("brain", BRAIN_KINDS) ?? "human";
 }
 
+const BATTLEFIELD_PARAM = battlefieldOverride();
+
+/** The rules for the match about to start, published to the frame loop too. */
+function settleBattlefield(brain: BrainKind): { battlefield: Battlefield } {
+  battlefield.rules = battlefieldFor(brain, BATTLEFIELD_PARAM);
+  return { battlefield: battlefield.rules };
+}
+
+/** Screens with a match behind them, whose rules must not move. */
+const IN_MATCH: readonly GameScreen[] = ["playing", "paused", "killcam"];
+
 const DEFAULT_MATCH_SEED = 0x5eed1;
 
 /** `?seed=<int>` pins both the match seed and the random brain's seed. */
@@ -305,7 +329,9 @@ export const useGameStore = create<GameStoreState>()((set) => ({
     set((state): Partial<GameStoreState> =>
       screen === "loadout"
         ? { screen, loadoutOrigin: state.screen === "paused" ? "paused" : "menu" }
-        : { screen },
+        : screen === "menu"
+          ? { screen, ...settleBattlefield(state.brain) }
+          : { screen },
     ),
 
   menuView: 0,
@@ -391,12 +417,21 @@ export const useGameStore = create<GameStoreState>()((set) => ({
     set((s) => ({
       matchSeed: (Math.random() * 0xffffff) >>> 0,
       matchNonce: s.matchNonce + 1,
+      ...settleBattlefield(s.brain),
     })),
   matchNonce: 0,
-  replayMatchSeed: () => set((s) => ({ matchNonce: s.matchNonce + 1 })),
+  replayMatchSeed: () =>
+    set((s) => ({ matchNonce: s.matchNonce + 1, ...settleBattlefield(s.brain) })),
 
+  ...settleBattlefield(initialBrain()),
   brain: initialBrain(),
-  setBrain: (brain) => set({ brain }),
+  setBrain: (brain) =>
+    set((s) => {
+      const midMatch =
+        IN_MATCH.includes(s.screen) ||
+        (s.screen === "loadout" && s.loadoutOrigin === "paused");
+      return midMatch ? { brain } : { brain, ...settleBattlefield(brain) };
+    }),
   brainSeed: SEED_PARAM ?? DEFAULT_MATCH_SEED,
   brainFallback: readEnumParam<"random">("fallback", ["random"]),
   brainPolicy: readEnumParam<ScriptPolicy>("policy", SCRIPT_POLICIES) ?? "marksman",

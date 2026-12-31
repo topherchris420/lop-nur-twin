@@ -19,6 +19,8 @@ import {
   type Actor,
 } from "../core/gameState";
 import { recordGunfirePing } from "../core/combat";
+import { BLASTS, applyBlast } from "../core/blast";
+import { destructibles } from "../core/destructible";
 import type { CollisionWorld } from "../physics/collisionWorld";
 
 /**
@@ -687,6 +689,12 @@ export class WeaponRuntime {
         continue;
       }
 
+      destructibles.strike(hit.colliderId, {
+        amount: damageAtRange(def.ballistics.damage, travelled) * remaining,
+        kind: "bullet",
+        attackerId: context.shooter.id,
+        point: hit.point.clone(),
+      });
       queueImpact({
         kind: penetrations > 0 ? "penetration-exit" : "bullet",
         point: hit.point.clone(),
@@ -767,7 +775,8 @@ export class WeaponRuntime {
   /** Integrate in-flight rounds. Call once per frame from the game loop. */
   updateProjectiles(dt: number, world: CollisionWorld, time: number): void {
     const gravity = 9.81;
-    const drag = this.def.weaponClass === "launcher" ? 0.02 : 0.0008;
+    const explosive = this.def.weaponClass === "launcher";
+    const drag = explosive ? 0.02 : 0.0008;
     for (const p of this.projectiles) {
       if (!p.active) continue;
       p.life += dt;
@@ -789,7 +798,7 @@ export class WeaponRuntime {
             targetId: hit.entityId,
             attackerId: p.shooterId,
             amount: base * HIT_REGION_MULTIPLIER[hit.region],
-            kind: this.def.weaponClass === "launcher" ? "explosion" : "bullet",
+            kind: explosive ? "explosion" : "bullet",
             region: hit.region,
             direction: _dir.clone(),
             point: hit.point.clone(),
@@ -798,9 +807,27 @@ export class WeaponRuntime {
             weaponId: p.weaponId,
             time,
           });
+        } else {
+          destructibles.strike(hit.colliderId, {
+            amount: base,
+            kind: explosive ? "explosion" : "bullet",
+            attackerId: p.shooterId,
+            point: hit.point.clone(),
+          });
+        }
+        if (explosive) {
+          applyBlast(world, {
+            point: hit.point,
+            spec: BLASTS.rocket,
+            attackerId: p.shooterId,
+            weaponId: p.weaponId,
+            time,
+            struckId: hit.entityId,
+            source: destructibles.at(hit.colliderId) ?? null,
+          });
         }
         queueImpact({
-          kind: this.def.weaponClass === "launcher" ? "explosion" : "bullet",
+          kind: explosive ? "explosion" : "bullet",
           point: hit.point.clone(),
           normal: hit.normal.clone(),
           surface: hit.surface,
@@ -808,7 +835,7 @@ export class WeaponRuntime {
           energy: 1,
         });
         queueSound({
-          id: this.def.weaponClass === "launcher" ? "explosion" : "impact",
+          id: explosive ? "explosion" : "impact",
           position: hit.point.clone(),
           surface: hit.surface,
         });
