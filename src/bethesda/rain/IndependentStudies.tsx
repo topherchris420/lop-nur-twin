@@ -20,6 +20,7 @@ import {
   palimpsestQuestion,
   singleLine,
 } from "./reviewDossier";
+import { PersonalHistory } from "./PersonalHistory";
 import { StudyReview } from "./StudyReview";
 import { RepeatStudy } from "./StudyReplication";
 import "./independentStudies.css";
@@ -107,6 +108,7 @@ function Respond() {
       <p>{seat.focus}</p>
       <small>Assignment · {seat.digest}</small>
       <Assignment brief={seat.brief} reading={seat.reading} />
+      <PersonalHistory packet={seat} reply={reply} />
       <label>
         Private notes · excluded from your reply
         <textarea

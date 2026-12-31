@@ -3,7 +3,9 @@ import {
   IndependentRound,
   reviewIndependent,
   type SeatPacket,
+  sealSeat,
 } from "../../../src/rain/curiosity/independent.js";
+import { recordPosition } from "../../../src/rain/curiosity/lineage.js";
 import { PERSPECTIVES, TEAM } from "../../../src/rain/meeting/perspectives.js";
 import { sha256Json } from "../../../src/rain/sha256.js";
 import type { OperatorGrant, Transport } from "./curiosityAdapter.js";
@@ -242,4 +244,49 @@ describe("independent sessions using an injected synthetic transport", () => {
       await expect(run()).rejects.toThrow("Invalid independent answer");
     }
   });
+});
+
+it("binds a chosen prior from the same seat into the request under fresh human review", async () => {
+  const { approve, local, send, stop, round } = setup();
+  const first = round.packet("James");
+  const reply = JSON.parse(
+    sealSeat(first, { ...answer, attribution: "human", model: null }),
+  );
+  const book = recordPosition(first, reply, {
+    topic: "Synthetic",
+    position: "withdrawn",
+    reason: "Confounder",
+    basis: null,
+  });
+  const brief = { ...first.brief, id: "later" };
+  const second = new IndependentRound(brief, {
+    operator: "human",
+    confirmed: true,
+    digest: reviewIndependent(brief).digest,
+  });
+  const selection = {
+    json: JSON.stringify(book),
+    digest: book.digest,
+    reply: reply.digest,
+  };
+  const call = (p: SeatPacket) =>
+    runIndependentSeat(
+      JSON.stringify(p),
+      p.digest,
+      local,
+      send,
+      approve,
+      stop.signal,
+      selection,
+    );
+  await expect(call(first)).rejects.toThrow();
+  await expect(call(second.packet("Jasmine"))).rejects.toThrow();
+  expect(approve).not.toHaveBeenCalled();
+  expect(send).not.toHaveBeenCalled();
+  const result = await call(second.packet("James"));
+  const request = approve.mock.calls[0]![0];
+  expect(JSON.parse(request.context).personal.entry.position).toBe("withdrawn");
+  expect(send.mock.calls[0]![0].context).toBe(request.context);
+  expect(result.receipt.reviewDigest).toBe(request.digest);
+  expect(result.reply).not.toContain("Confounder");
 });

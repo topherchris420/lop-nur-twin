@@ -71,6 +71,24 @@ export async function rehearseStudies(custodian, peer, check) {
     const reply = await peer.saved("rain-" + seat + "-reply");
     noLeaks &&=
       !reply.includes("private scratch") && !packet.includes("Synthetic answer");
+    if (seat === "James") {
+      await peer.page.evaluate(() =>
+        [...document.querySelectorAll(".is-work summary")]
+          .find((s) => s.textContent.includes("private research history"))
+          .click(),
+      );
+      await b.input("Research topic", "Synthetic step response");
+      await b.input("What led to this position", "Private review fixture");
+      await peer.click("Append private entry");
+      await peer.click("Save updated history");
+      const history = await peer.saved("rain-James-history");
+      check(
+        "Personal history follows only its own sealed reply",
+        JSON.parse(history).entries[0].reply === JSON.parse(reply).digest &&
+          !history.includes("private scratch") &&
+          !reply.includes("Private review fixture"),
+      );
+    }
     await b.leave();
     await a.input("Or paste sealed reply", reply);
     await custodian.click("Register reply");
@@ -128,6 +146,72 @@ export async function rehearseStudies(custodian, peer, check) {
       !JSON.stringify(memory).includes("Synthetic answer"),
   );
   await custodian.axe("Study archive and foundry");
+  await a.leave();
+  await custodian.click("Research Center");
+  await custodian.page.waitForSelector(".er-programs button", { visible: true });
+  await custodian.axe("Center for Experimental Research");
+  async function back() {
+    await custodian.click("All programs");
+    await custodian.click("Discard and return");
+  }
+  for (const title of ["Palimpsest", "Resonance", "Emergence"]) {
+    await custodian.page.evaluate(
+      (t) => document.querySelector('[data-program="' + t + '"]').click(),
+      title,
+    );
+    check(
+      "Project " + title + " opens without starting a study",
+      await custodian.page.evaluate(
+        (t) =>
+          [...document.querySelectorAll(".er-center h3")].some((h) =>
+            h.textContent.includes(t),
+          ) && !document.querySelector(".er-center .is-consent"),
+        title,
+      ),
+    );
+    await custodian.axe("Project " + title);
+    await back();
+  }
+  await custodian.click("Research histories & prototypes");
+  await a.input(
+    "Or paste james research history",
+    await peer.saved("rain-James-history"),
+  );
+  await custodian.click("Read private history");
+  await a.input("What do you expect the detector", "Synthetic step.");
+  await a.input("Positive threshold", "2");
+  await custodian.click("Freeze detector");
+  await a.input("Source reference", "Offline fixture");
+  await a.input("Signal units", "normalized");
+  await a.input("Samples ·", "[0,0,3,3,0,0]");
+  await custodian.click("Review prototype test");
+  await custodian.axe("Prototype review");
+  await a.approve("Run approved prototype");
+  await custodian.click("Save test record");
+  const trace = JSON.parse(await custodian.saved("rain-prototype-trace"));
+  check(
+    "Prototype waits for approval and identifies the second consecutive high sample",
+    trace.onsets.join(",") === "4" &&
+      !trace.authorizes_execution &&
+      !trace.scientificEvidence,
+  );
+  await back();
+  await custodian.click("Replay diagnostics");
+  await a.input("Or paste reference text", '{"id":"synthetic","value":1}');
+  await custodian.click("Stage reference");
+  await a.input("Or paste repeat text", '{"id":"synthetic","value":3}');
+  await custodian.click("Stage repeat");
+  await a.approve("Compare retained records");
+  await custodian.click("Save diagnostic report");
+  const diff = JSON.parse(await custodian.saved("rain-replay-differences"));
+  check(
+    "Replay diagnosis locates a changed field without running the underlying experiment",
+    diff.changed === 1 &&
+      diff.examples[0].field === "/value" &&
+      diff.examples[0].change === 2 &&
+      !diff.authorizes_execution,
+  );
+  await back();
   const requests = sessions.flatMap((s, i) => s.log.rainRequests.slice(start[i]));
   const unexpected = requests.filter(
     (r) => r.url !== origin + "/api/rain/discovery" || r.method !== "GET" || r.hasBody,
@@ -151,5 +235,4 @@ export async function rehearseStudies(custodian, peer, check) {
     !csp.length && !peer.log.errors.length,
     JSON.stringify({ csp, errors: peer.log.errors }),
   );
-  await a.leave();
 }

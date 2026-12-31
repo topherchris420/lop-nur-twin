@@ -2,6 +2,10 @@
 
 Open **Worlds → R.A.I.N. Lab → Research Panel → R.A.I.N. Open Studio**.
 
+## Center for Experimental Research
+
+Open **Research Center** for [three supervised programs and two workbenches](RAIN_RESEARCH_CENTER.md). Compare recorded plate patterns, evaluate held-out DRR forecasts, or study when discussion corrects a first answer. The workbenches connect private research histories to signal prototypes and locate differences between retained records.
+
 ## Independent studies
 
 Outside a live session, open **Independent studies** to [coordinate four private
