@@ -470,10 +470,20 @@ export function createSystemOneDecisionHandler(
       }
       answer = await upstreamResponse.json();
     } catch {
-      log({ event: upstream.logEvent, code: "upstream_invalid", sequence });
-      return errorResponse(502, "upstream_invalid", `${name} returned malformed JSON.`, {
+      // The deadline can also pass while the body is still arriving.
+      const timedOut = controller.signal.aborted;
+      log({
+        event: upstream.logEvent,
+        code: timedOut ? "upstream_timeout" : "upstream_invalid",
         sequence,
       });
+      return timedOut
+        ? errorResponse(504, "upstream_timeout", `${name} did not answer in time.`, {
+            sequence,
+          })
+        : errorResponse(502, "upstream_invalid", `${name} returned malformed JSON.`, {
+            sequence,
+          });
     } finally {
       clearTimeout(timer);
       limiter.release();

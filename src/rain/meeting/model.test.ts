@@ -275,6 +275,57 @@ describe("model meeting", () => {
     expect(held.artifact.turns).toEqual([]);
   });
 
+  /** Sends a reply's headers, then holds its body until the request is aborted. */
+  const stalledBody = (init: RequestInit | undefined, onStall: () => void) =>
+    new Response(
+      new ReadableStream({
+        start(body) {
+          body.enqueue(new TextEncoder().encode('{"choices":'));
+          init?.signal?.addEventListener("abort", () =>
+            body.error(new DOMException("aborted", "AbortError")),
+          );
+          setTimeout(onStall, 0);
+        },
+      }),
+      { status: 200 },
+    );
+
+  it("records an interruption when the lab cancels while a reply is arriving", async () => {
+    const controller = new AbortController();
+    const server = standIn(() => GROUNDED);
+    const fetchImpl: typeof fetch = (input, init) =>
+      server.calls.length === 2
+        ? Promise.resolve(stalledBody(init, () => controller.abort()))
+        : server.fetchImpl(input, init);
+    const held = await holdMeeting(
+      "q",
+      documents,
+      settings,
+      hooks(fetchImpl, { signal: controller.signal }),
+    );
+    expect([held.cancelled, held.modelStopped]).toEqual([true, false]);
+    expect(held.artifact.status).toBe("interrupted");
+    expect(held.artifact.turns.map((t) => t.agent)).toEqual(["James"]);
+  });
+
+  it("retries a reply that stalls after its headers, as it does a slow one", async () => {
+    const server = standIn(() => GROUNDED);
+    let stalls = 0;
+    const fetchImpl: typeof fetch = (input, init) =>
+      server.calls.length === 2 && stalls++ === 0
+        ? Promise.resolve(stalledBody(init, () => {}))
+        : server.fetchImpl(input, init);
+    const held = await holdMeeting(
+      "q",
+      documents,
+      { ...settings, timeoutMs: 50, maxRetries: 2 },
+      hooks(fetchImpl),
+    );
+    expect(stalls).toBeGreaterThan(0);
+    expect(held.modelStopped).toBe(false);
+    expect(held.artifact.status).toBe("completed");
+  });
+
   it("stands a placeholder in for an answer it cannot use", async () => {
     const server = standIn((body, turn) =>
       turn === 1 && body.messages.at(-1)!.content.includes("[Meeting Start]")

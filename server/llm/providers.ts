@@ -286,13 +286,22 @@ export class OpenAiCompatibleAdapter implements LlmAdapter {
     try {
       body = await response.json();
     } catch {
-      return {
-        ok: false,
-        kind: "upstream_error",
-        status: response.status,
-        retryAfterMs: null,
-        detail: "reply is not JSON",
-      };
+      // The deadline can also pass while the body is still arriving.
+      return signal.aborted
+        ? {
+            ok: false,
+            kind: "timeout",
+            status: null,
+            retryAfterMs: null,
+            detail: "aborted at the deadline",
+          }
+        : {
+            ok: false,
+            kind: "upstream_error",
+            status: response.status,
+            retryAfterMs: null,
+            detail: "reply is not JSON",
+          };
     }
     const reply = body as {
       id?: unknown;
