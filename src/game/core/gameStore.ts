@@ -317,6 +317,18 @@ function settleBattlefield(brain: BrainKind): { battlefield: Battlefield } {
 /** Screens with a match behind them, whose rules must not move. */
 const IN_MATCH: readonly GameScreen[] = ["playing", "paused", "killcam"];
 
+/** Whether a match is being left, finished or not, rather than one never begun. */
+function leavingMatch({
+  screen,
+  loadoutOrigin,
+}: Pick<GameStoreState, "screen" | "loadoutOrigin">): boolean {
+  return (
+    IN_MATCH.includes(screen) ||
+    screen === "results" ||
+    (screen === "loadout" && loadoutOrigin === "paused")
+  );
+}
+
 const DEFAULT_MATCH_SEED = 0x5eed1;
 
 /** `?seed=<int>` pins both the match seed and the random brain's seed. */
@@ -330,7 +342,13 @@ export const useGameStore = create<GameStoreState>()((set) => ({
       screen === "loadout"
         ? { screen, loadoutOrigin: state.screen === "paused" ? "paused" : "menu" }
         : screen === "menu"
-          ? { screen, ...settleBattlefield(state.brain) }
+          ? {
+              screen,
+              // The lobby offers a new match, not the one just left: without
+              // this, deploying again resumed the old one, over or not.
+              matchNonce: state.matchNonce + (leavingMatch(state) ? 1 : 0),
+              ...settleBattlefield(state.brain),
+            }
           : { screen },
     ),
 

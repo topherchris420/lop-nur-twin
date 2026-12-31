@@ -270,6 +270,28 @@ describe("POST /api/jev/decision — TypeSafe failures", () => {
     expect(body.error.code).toBe("upstream_timeout");
   });
 
+  it("times out a TypeSafe reply that stalls after its headers", async () => {
+    const stalled = setup(
+      () =>
+        new Response(
+          new ReadableStream({
+            start(body) {
+              body.enqueue(new TextEncoder().encode('{"model":'));
+              setTimeout(() => body.error(new DOMException("aborted", "AbortError")), 40);
+            },
+          }),
+        ),
+      { timeoutMs: 20 },
+    );
+    const response = await stalled.call(
+      post({ session: SESSION, observation: makeObservation() }),
+    );
+    expect(response.status).toBe(504);
+    const body = (await response.json()) as { error: { code: string } };
+    expect(body.error.code).toBe("upstream_timeout");
+    expect(stalled.logs.at(-1)).toContain("upstream_timeout");
+  });
+
   it("reports a network failure as upstream_error", async () => {
     const { call } = setup(() => Promise.reject(new TypeError("ECONNRESET")));
     const response = await call(

@@ -413,6 +413,32 @@ describe("openai-compatible adapter", () => {
     expect((await response.json()).error.code).toBe("upstream_timeout");
   }, 10_000);
 
+  it("reports a reply that stalls after its headers as a timeout", async () => {
+    const handler = createLlmDecisionHandler({
+      provider: "openai-compatible",
+      apiKey: KEY,
+      model: "fake-model-1",
+      baseUrl: "http://127.0.0.1:9/v1",
+      timeoutMs: 1000,
+      fetchImpl: async (_i: RequestInfo | URL, init?: RequestInit) =>
+        new Response(
+          new ReadableStream({
+            start(body) {
+              body.enqueue(new TextEncoder().encode('{"choices":'));
+              init?.signal?.addEventListener("abort", () =>
+                body.error(new DOMException("aborted", "AbortError")),
+              );
+            },
+          }),
+        ),
+      limiter: new RateLimiter({ ...DEFAULT_RATE_LIMITS, sessionMinIntervalMs: 0 }),
+      log: () => undefined,
+    });
+    const response = await handler(post(decide), { clientKey: "203.0.113.11" });
+    expect(response.status).toBe(504);
+    expect((await response.json()).error.code).toBe("upstream_timeout");
+  }, 10_000);
+
   it("drops confidence the model volunteers when none was asked for", async () => {
     const { call } = setup({ confidence: "none" }, () =>
       openAiReply(JSON.stringify(firstOptions(0.99))),

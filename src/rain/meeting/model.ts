@@ -461,9 +461,16 @@ export async function holdMeeting(
         await response.body?.cancel();
         throw new ApiError(`HTTP ${response.status}`);
       }
-      const payload = (await response.json()) as {
+      let payload: {
         choices?: { message?: { content?: unknown }; finish_reason?: unknown }[];
       };
+      try {
+        payload = (await response.json()) as typeof payload;
+      } catch (error) {
+        // A cancel or the deadline can also land while the body is arriving.
+        if (signal?.aborted) throw new MeetingCancelled();
+        throw controller.signal.aborted ? new ApiTimeout() : error;
+      }
       const choice = payload.choices?.[0];
       const content = choice?.message?.content;
       if (typeof content !== "string") throw new Error("malformed completion");
