@@ -179,6 +179,9 @@ export class ViewmodelStage {
   ): void {
     this.key.position.copy(direction).multiplyScalar(2).add(WEAPON_CENTER);
     this.key.color.copy(color);
+    // Switching off probes keeps this stage alive. Undo setWorldLight's
+    // environment multiplier just as a fresh standalone rig would.
+    this.scene.environmentIntensity = 1;
     // The weapon pass has its own lights, so it has to fall off with the
     // world's or the rifle stays daylit against a moonlit apron -- under the
     // night grade's higher exposure it rendered brighter than at noon. Matching

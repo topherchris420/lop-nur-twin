@@ -6,7 +6,6 @@ import { Pavements } from "@/components/scene/Pavements";
 import { Structures } from "@/components/scene/Structures";
 import { Atmosphere } from "@/components/scene/Atmosphere";
 import { useTwinStore } from "@/lib/store";
-import { getQualityProfile } from "@/lib/quality";
 import { terrainHeight, flattenFactor } from "@/lib/terrain";
 import { GROUND_OVERLOOK } from "@/lib/layout";
 import { readFloatParam, readHeadingParam, readSitePointParam } from "@/lib/params";
@@ -34,6 +33,7 @@ import { WEAPONS } from "./weapons/arsenal";
 import { createAudio, disposeAudio, getAudio } from "./audio";
 import { forwardToYaw, type SurfaceType } from "./core/types";
 import { groundLight } from "./render/skyModel";
+import { blacksiteGraphics, type BlacksiteGraphics } from "./render/graphics";
 import { MenuCamera } from "./render/MenuCamera";
 import {
   EnvironmentLighting as EnvironmentLightingRig,
@@ -153,19 +153,19 @@ function Combatants({ world }: { world: CollisionWorld }) {
       focus: game.player.position,
     });
     bots.onFire = (actor) => characters.reportFire(actor.id);
+    // The uniform markings use the running mode's hostility rule at bind time.
+    const director = new MatchDirector(mode);
+    game.matchDirector = director;
     characters.syncWithActors();
     scene.add(characters.group);
-
     game.characters = characters;
 
-    const director = new MatchDirector(mode);
     const spawns = new SpawnSelector(world);
     // Everyone respawns through the scored, LOS-checked spawn selector —
     // including the player, so a death puts you back into action safely.
     director.requestSpawn = (actor) =>
       spawns.pickSpawn(actor.team, game.actors, actor.position);
     director.onEnd = () => setScreen("results");
-    game.matchDirector = director;
 
     managers.current = { bots, characters, director };
     // Dev-only: `tools/engagement.mjs` steps these with a fixed delta. A
@@ -485,20 +485,15 @@ function EnvironmentLighting({ onReady }: { onReady: (texture: THREE.Texture) =>
  * nothing smaller than a building casts anything. See `render/shadowCascade.ts`
  * for why this is a second *map* rather than a second light.
  */
-function ShadowCascade() {
+function ShadowCascade({ mapSize }: { mapSize: number }) {
   const scene = useThree((s) => s.scene);
-  const qualityTier = useTwinStore((s) => s.qualityTier);
-  const mapSize = getQualityProfile(qualityTier).shadowMapSize;
 
   // The shader patch has to be in place before the first program is linked, so
   // it happens during render rather than in an effect. It is idempotent.
   const cascade = useMemo(() => {
-    // Tier 0 turns the sun's own shadow off; a lone cascade would be a shadow
-    // map with nothing to refine.
-    if (qualityTier === 0) return null;
     if (!installCascadeShadows()) return null;
     return new NearShadowCascade({ mapSize });
-  }, [qualityTier, mapSize]);
+  }, [mapSize]);
 
   useEffect(() => {
     if (!cascade) return;
@@ -576,7 +571,13 @@ function placeOpeningSpawn(world: CollisionWorld): void {
   placePlayer(world, ax, az, yaw);
 }
 
-function CombatWorld({ onReady }: { onReady: () => void }) {
+function CombatWorld({
+  onReady,
+  graphics,
+}: {
+  onReady: () => void;
+  graphics: BlacksiteGraphics;
+}) {
   const [world, setWorld] = useState<CollisionWorld | null>(null);
   const [fx, setFx] = useState<FxManager | null>(null);
   const [environment, setEnvironment] = useState<THREE.Texture | null>(null);
@@ -593,8 +594,7 @@ function CombatWorld({ onReady }: { onReady: () => void }) {
     (texture: THREE.Texture) => setEnvironment(texture),
     [],
   );
-  const qualityTier = useTwinStore((s) => s.qualityTier);
-  const { postprocessing: post, globalIllumination } = getQualityProfile(qualityTier);
+  const { tier: qualityTier, postprocessing: post, globalIllumination } = graphics;
 
   return (
     <>
@@ -614,14 +614,22 @@ function CombatWorld({ onReady }: { onReady: () => void }) {
       <AudioHost world={world} />
       <MirageByDaylight />
       <SeatRulesHost />
-      <PlayerRig world={world} fx={fx} postEnabled={post} environment={environment} />
+      <PlayerRig
+        world={world}
+        fx={fx}
+        postEnabled={post}
+        weaponShadows={graphics.weaponShadows}
+        environment={environment}
+      />
       <MenuCamera />
-      <ShadowCascade />
+      {graphics.nearShadowMapSize > 0 && (
+        <ShadowCascade mapSize={graphics.nearShadowMapSize} />
+      )}
       {world ? <Combatants world={world} /> : null}
       <Simulation world={world} fx={fx} />
       {post && (
         <Suspense fallback={null}>
-          <CombatEffects />
+          <CombatEffects occlusionAndGlare={graphics.occlusionAndGlare} />
         </Suspense>
       )}
     </>
@@ -637,13 +645,14 @@ function nearOverride(): number {
 
 export function GameScene({ onReady }: { onReady: () => void }) {
   const qualityTier = useTwinStore((s) => s.qualityTier);
-  const profile = getQualityProfile(qualityTier);
+  const preset = useGameStore((s) => s.graphicsPreset);
+  const graphics = blacksiteGraphics(qualityTier, preset);
   const fov = useGameStore((s) => s.fov);
 
   return (
     <Canvas
       shadows={qualityTier > 0 ? "percentage" : false}
-      dpr={[1, profile.dprMax]}
+      dpr={graphics.dpr}
       camera={{
         fov,
         // The viewmodel has its own pass now, so the world camera only has to
@@ -663,7 +672,7 @@ export function GameScene({ onReady }: { onReady: () => void }) {
       }}
     >
       <Suspense fallback={null}>
-        <CombatWorld onReady={onReady} />
+        <CombatWorld onReady={onReady} graphics={graphics} />
       </Suspense>
     </Canvas>
   );

@@ -24,6 +24,7 @@ import { isCoarsePointer } from "@/lib/touchInput";
 import { game } from "../core/gameState";
 import { useGameStore } from "../core/gameStore";
 import { MODE_RULES } from "../modes/match";
+import { GRAPHICS_PRESETS } from "../render/graphics";
 import { MENU_VIEWS } from "../render/MenuCamera";
 import { CHOICES, PlayerControlSelector } from "./JevHud";
 import { pilot } from "../pilot/pilot";
@@ -96,6 +97,8 @@ function Title() {
 
 function DisplayOptions() {
   const lobby = useGameStore((s) => s.screen === "menu");
+  const preset = useGameStore((s) => s.graphicsPreset);
+  const setPreset = useGameStore((s) => s.setGraphicsPreset);
   const quality = useTwinStore((s) => s.qualityTier);
   const setQuality = useTwinStore((s) => s.setQualityTier);
   const reduced = useTwinStore((s) => s.reducedMotion);
@@ -126,18 +129,37 @@ function DisplayOptions() {
               </button>
             ))}
           </div>
-          <p className="bs-hint">
-            {
-              [
-                "Minimal detail and no dynamic shadows.",
-                "Ground texture and soft shadows for smaller screens.",
-                "Volumetric clouds, reflections and high resolution shadows.",
-                "Adds contact shading, atmospheric haze and cinematic color. Best on a dedicated GPU.",
-              ][quality]
-            }
-          </p>
+          {preset === "standard" && (
+            <p className="bs-hint">
+              {
+                [
+                  "Minimal detail and no dynamic shadows.",
+                  "Ground texture and soft shadows for smaller screens.",
+                  "Volumetric clouds, reflections and high resolution shadows.",
+                  "Adds contact shading, atmospheric haze and cinematic color. Best on a dedicated GPU.",
+                ][quality]
+              }
+            </p>
+          )}
         </>
       )}
+      <p className="bs-small">Graphics preset</p>
+      <div role="group" aria-label="Graphics preset" className="bs-levels">
+        {GRAPHICS_PRESETS.map((id) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={preset === id}
+            onClick={() => setPreset(id)}
+          >
+            {id === "standard" ? "Standard" : "Performance"}
+          </button>
+        ))}
+      </div>
+      <p className="bs-hint">
+        Performance lowers 3D resolution and skips extra shadows, light probes and
+        cinematic glare where available. The HUD stays sharp.
+      </p>
       {quality === 3 && (
         <div className="bs-levels">
           <button type="button" aria-pressed={bodyCamera} onClick={toggleBodyCamera}>
@@ -279,6 +301,15 @@ function InputOptions() {
         onChange={store.toggleShowFps}
       />
     </>
+  );
+}
+
+function TeamKey({ freeForAll }: { freeForAll: boolean }) {
+  return (
+    <span className="bs-team-key">
+      {!freeForAll && <span className="bs-ally">Allies · two blue bands</span>}
+      <span>{freeForAll ? "Everyone else" : "Enemies"} · one orange band</span>
+    </span>
   );
 }
 
@@ -504,6 +535,7 @@ export function BlacksiteMenu({ ready }: { ready: boolean }) {
         </div>
         <p className="bs-summary" aria-live="polite">
           {MODES.find((m) => m.id === mode)?.summary ?? rules.name}
+          <TeamKey freeForAll={rules.freeForAll} />
         </p>
         <Range label="Bots" min={0} max={23} value={botCount} onChange={setBotCount} />
         <Range
@@ -591,6 +623,7 @@ export function PauseMenu() {
           Blacksite <b>/</b> {rules.name}
         </p>
         <h2 id="bs-paused">Paused</h2>
+        <TeamKey freeForAll={rules.freeForAll} />
         <div className="bs-standing">
           <div>
             <span>{rules.freeForAll ? "You" : "Blue"}</span>
