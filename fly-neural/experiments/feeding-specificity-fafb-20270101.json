@@ -1,0 +1,97 @@
+{
+  "schema": "fly-neural-experiment/v1",
+  "id": "feeding-specificity-fafb-20270101",
+  "title": "Offline feeding-readout specificity: fafb",
+  "source": "Shiu et al. (2024), doi:10.1038/s41586-024-07763-9; Bates et al. (2026), doi:10.1038/s41586-026-10735-w; Berkh Jadamba, preliminary cross-connectome comparison, https://github.com/brkh1222-byte/fly-connectome-replication",
+  "preregistration": "Prospective follow-up after inspection of historical results; not a new analysis of the old holdout. No full-connectome runs for these new configs have been performed. Report every condition and gate without retuning. Freeze this config, populations, data hashes, engine revision and seeds before any held-out run. Zero-rate sham is not a physiological spontaneous-activity model. MN9 is a neural proxy, not observed feeding.",
+  "protocol": {
+    "duration_ms": 1000,
+    "trials": 30,
+    "sign_policy": "shiu",
+    "w_syn_mV": 0.275,
+    "connectome": "fafb-v783-shiu",
+    "notes": "Use each dataset's own existing populations; per-cell stimulus rate is matched, not population count or input current. No pooled estimates. BANC configurations differ ONLY in fixed synaptic scale and identifiers/descriptions; no optimization against new seeds."
+  },
+  "seeds": {
+    "dev": 27010101,
+    "heldout": 27010102
+  },
+  "conditions": [
+    {
+      "name": "labellar-sugar-sham",
+      "stimulate": {
+        "sugar_shiu": 0
+      }
+    },
+    {
+      "name": "labellar-sugar-100",
+      "stimulate": {
+        "sugar_shiu": 100
+      }
+    },
+    {
+      "name": "labellar-sugar-100-weight-shuffle",
+      "stimulate": {
+        "sugar_shiu": 100
+      },
+      "wiring": "weight-shuffle"
+    },
+    {
+      "name": "labellar-bitter-200",
+      "stimulate": {
+        "bitter_shiu": 200
+      }
+    },
+    {
+      "name": "labellar-sugar-100-bitter-200",
+      "stimulate": {
+        "sugar_shiu": 100,
+        "bitter_shiu": 200
+      }
+    },
+    {
+      "name": "labellar-water-100",
+      "stimulate": {
+        "water_shiu": 100
+      }
+    },
+    {
+      "name": "labellar-water-200",
+      "stimulate": {
+        "water_shiu": 200
+      }
+    }
+  ],
+  "readouts": [
+    "mn9_shiu"
+  ],
+  "criteria": [
+    {
+      "id": "F1",
+      "claim": "Labellar sugar elicits at least one MN9 spike in nearly every simulated trial",
+      "test": "fraction_active",
+      "condition": "labellar-sugar-100",
+      "readout": "mn9_shiu",
+      "min": 0.95,
+      "threshold_note": "Engineering decision threshold, not an estimate of biological sensitivity. All primary gates must pass jointly."
+    },
+    {
+      "id": "F2",
+      "claim": "Zero-rate labellar sham rarely activates MN9",
+      "test": "fraction_active_max",
+      "condition": "labellar-sugar-sham",
+      "readout": "mn9_shiu",
+      "max": 0.1,
+      "threshold_note": "Engineering decision threshold, not an estimate of biological sensitivity. All primary gates must pass jointly."
+    },
+    {
+      "id": "F3",
+      "claim": "Weight-shuffled labellar control rarely activates MN9",
+      "test": "fraction_active_max",
+      "condition": "labellar-sugar-100-weight-shuffle",
+      "readout": "mn9_shiu",
+      "max": 0.1,
+      "threshold_note": "Engineering decision threshold, not an estimate of biological sensitivity. All primary gates must pass jointly."
+    }
+  ]
+}

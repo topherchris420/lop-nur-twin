@@ -128,6 +128,10 @@ TTMn jump motor neuron; `motor`, each leg's motor neurons and the wing power
 motor neurons). The motor readouts decide nothing. v1 and v2 on BANC, and v3
 on FAFB, are refused before anything runs.
 
+## Prospective feeding-readout specificity
+
+See [the January 1 protocol](experiments/FEEDING-SPECIFICITY-20270101.md) for a matched offline comparison of labellar and tarsal sugar, sham and shuffled controls on the pinned FAFB and BANC configurations. It preserves prior negative findings and is not a report of new full-connectome results.
+
 ## FlyWire Codex: a reference layer
 
 [Codex](https://codex.flywire.ai/) is a research explorer, and
