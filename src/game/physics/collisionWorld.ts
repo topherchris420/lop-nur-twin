@@ -661,7 +661,41 @@ export class CollisionWorld {
     const dist = _losDir.length();
     if (dist < 1e-4) return true;
     _losDir.multiplyScalar(1 / dist);
-    return this.raycast(from, _losDir, dist - 0.05, mask, ignoreEntity) === null;
+    return !this.isBlocked(from, _losDir, dist - 0.05, mask, ignoreEntity);
+  }
+
+  /**
+   * Whether `raycast` would hit anything, without asking what or where. The
+   * first collider found settles it, so a blocked ray never marches the ground:
+   * bots and the place search ask this hundreds of times a second.
+   */
+  private isBlocked(
+    origin: THREE.Vector3,
+    dir: THREE.Vector3,
+    maxDist: number,
+    mask: number,
+    ignoreEntity: EntityId | null,
+  ): boolean {
+    this.stamp += 1;
+    let blocked = false;
+    const consider = (c: Collider): void => {
+      if (blocked || (c.layer & mask) === 0) return;
+      if (ignoreEntity !== null && c.entityId === ignoreEntity) return;
+      const lo = toLocal(c, origin, _rayLocalOrigin);
+      const ld = dirToLocal(c, dir, _rayLocalDir);
+      const slab = raySlab(lo, ld, c.halfExtents);
+      if (!slab) return;
+      const t = slab.tMin >= 0 ? slab.tMin : slab.tMax >= 0 ? 0 : -1;
+      if (t >= 0 && t < maxDist) blocked = true;
+    };
+    for (const c of this.dynamic) consider(c);
+    if (blocked) return true;
+    this.staticGrid.traverseRay(origin, dir, maxDist, this.stamps, this.stamp, (index) =>
+      consider(this.staticGrid.at(index)),
+    );
+    if (blocked) return true;
+    const ground = this.raycastGround(origin, dir, maxDist);
+    return ground !== null && ground < maxDist;
   }
 
   /** Ray/heightfield march with a bisection refine. Returns distance or null. */

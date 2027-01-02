@@ -133,8 +133,11 @@ monitor is not.
 | `?hud=0`     | the picture without crosshair, map, score or ammunition |
 | `?stage=n`   | the first n passes of the stack; no TAA or eye          |
 
-Add `quality=3` to hold the top tier; without it the page drops a tier when
-frames run long.
+Add `quality=3` to hold the top tier at its full resolution. Without a pinned
+tier the page draws the 3D view at a lower resolution when frames run long, in
+three steps down to 0.6 pixels per CSS pixel, and climbs back when there is room
+(`render/adaptiveResolution.ts`). The tier itself never changes in a match:
+another tier has other cover, so it would start the match again.
 
 In a development build, `__gi` holds the probe system (`updates`, `near`,
 `far`, `sources`) and `__adaptation.inspect()` returns the metered luminance

@@ -7,6 +7,7 @@ import { Structures } from "@/components/scene/Structures";
 import { Atmosphere } from "@/components/scene/Atmosphere";
 import { useTwinStore } from "@/lib/store";
 import { getClimateMonth } from "@/lib/siteData";
+import { QualityLadder } from "@/lib/qualityLadder";
 import { terrainHeight, flattenFactor } from "@/lib/terrain";
 import { GROUND_OVERLOOK } from "@/lib/layout";
 import { readFloatParam, readHeadingParam, readSitePointParam } from "@/lib/params";
@@ -38,6 +39,11 @@ import { createAudio, disposeAudio, getAudio } from "./audio";
 import { forwardToYaw, type SurfaceType } from "./core/types";
 import { groundLight } from "./render/skyModel";
 import { blacksiteGraphics, type BlacksiteGraphics } from "./render/graphics";
+import {
+  FULL_RESOLUTION,
+  dprAtStep,
+  type ResolutionStep,
+} from "./render/adaptiveResolution";
 import { MenuCamera } from "./render/MenuCamera";
 import {
   EnvironmentLighting as EnvironmentLightingRig,
@@ -661,6 +667,26 @@ function CombatWorld({
   );
 }
 
+/**
+ * Steps the canvas's resolution when frames run long, and back when they do
+ * not. `?quality=` pins it along with the tier, so a capture never moves.
+ */
+function AdaptiveResolution({
+  step,
+  onStep,
+}: {
+  step: ResolutionStep;
+  onStep: (step: ResolutionStep) => void;
+}) {
+  const ladder = useRef(new QualityLadder());
+  useFrame((_state, delta) => {
+    if (!useTwinStore.getState().autoQuality) return;
+    const next = ladder.current.sample(delta, step);
+    if (next !== null) onStep(next);
+  });
+  return null;
+}
+
 /** `?near=<m>` overrides the world camera's near plane, for A/B capture. */
 function nearOverride(): number {
   // A near plane at 0 or beyond the far plane collapses the depth range, so
@@ -673,11 +699,12 @@ export function GameScene({ onReady }: { onReady: () => void }) {
   const preset = useGameStore((s) => s.graphicsPreset);
   const graphics = blacksiteGraphics(qualityTier, preset);
   const fov = useGameStore((s) => s.fov);
+  const [step, setStep] = useState<ResolutionStep>(FULL_RESOLUTION);
 
   return (
     <Canvas
       shadows={qualityTier > 0 ? "percentage" : false}
-      dpr={graphics.dpr}
+      dpr={dprAtStep(graphics.dpr, step, window.devicePixelRatio)}
       camera={{
         fov,
         // The viewmodel has its own pass now, so the world camera only has to
@@ -698,6 +725,12 @@ export function GameScene({ onReady }: { onReady: () => void }) {
     >
       <Suspense fallback={null}>
         <CombatWorld onReady={onReady} graphics={graphics} />
+        {/* A new tier or preset is a new cost: judge it from the start. */}
+        <AdaptiveResolution
+          key={`${qualityTier}-${preset}`}
+          step={step}
+          onStep={setStep}
+        />
       </Suspense>
     </Canvas>
   );
